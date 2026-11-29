@@ -57,6 +57,9 @@ POSTS_SEO = {
     "51-windows-server-baseline-drift": {
         "es": "Línea base de seguridad de Windows Server: revisión mensual por servidor, deriva, excepciones y una GPO sin vincular que explica 112 de 138 desvíos.",
     },
+    "53-dns-dhcp-ipam-review": {
+        "es": "DNS, DHCP e IPAM en Windows Server: revisión mensual de ámbitos llenos, conmutación, registros antiguos, DHCP no autorizado, zonas inseguras y plan IP.",
+    },
 }
 
 GUIDES_SEO = {

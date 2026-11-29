@@ -2795,7 +2795,7 @@ El análisis funciona con Python y solo la librería estándar, y genera `report
 ## De dónde sale
 
 La hice a partir de gestionar equipos Windows, macOS, iOS y Android con Intune, el cifrado con BitLocker y el cumplimiento, dirigir una migración a Windows 11 y trabajar con Endpoint Privilege Management, Defender y Entra ID. Detrás hay dos lecciones: el equipo más peligroso es el que ninguna herramienta conoce, así que el cruce va antes que cualquier porcentaje; y un instalador que se aprueba a mano decenas de veces al mes es una regla que nadie ha escrito todavía."""),
-dict(n="53", repo="53-dns-dhcp-ipam-review", date="2026-11-14", cat="tools",
+dict(n="53", repo="53-dns-dhcp-ipam-review", date="2026-11-14", updated="2026-11-29", cat="tools",
  title_en="An eight-day lease leaves a guest Wi-Fi at 94 %, and a retired domain controller is still handed out in five scopes",
  title_es="Una concesión de ocho días deja la wifi de invitados al 94 %, y cinco ámbitos aún reparten un controlador retirado",
  seo_title_en="DNS, DHCP and IPAM review on Windows Server · Iñigo González",
