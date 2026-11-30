@@ -616,6 +616,7 @@ Si una cuenta se bloquea una y otra vez, el origen suele ser una contraseña ant
 - Haz una plantilla de PowerShell por departamento: OU y grupos fijos, y solo cambian nombre y cargo.
 - Aprende a leer `Get-ADPrincipalGroupMembership` para auditorías de acceso.
 - En el Nivel 2 verás cómo Azure AD Connect lleva estas cuentas a Entra ID y qué atributos importan.
+- ¿Quieres practicarlo? Hay 10 tickets gratis de Active Directory en SysAdmin Desks: [practicar Active Directory](https://sysadmindesksbyigg.pages.dev/tickets/active-directory).
 """,
   en="""
 ## What you'll get
@@ -704,6 +705,7 @@ If an account locks again and again, the cause is usually an old password saved 
 - Make a PowerShell template per department: fixed OU and groups, only name and title change.
 - Learn to read `Get-ADPrincipalGroupMembership` for access audits.
 - In Level 2 you'll see how Azure AD Connect takes these accounts to Entra ID and which attributes matter.
+- Want to practise? There are 10 free Active Directory tickets in SysAdmin Desks: [practise Active Directory](https://sysadmindesksbyigg.pages.dev/tickets/active-directory).
 """)
 
 # ---------------------------------------------------------------- 2 · Android

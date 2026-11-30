@@ -1264,6 +1264,8 @@ def _ginline(t):
     t = _re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
     # [text](other-guide.html): a link to another guide (local slugs only)
     t = _re.sub(r"\[([^\[\]]+)\]\(([a-z0-9-]+\.html)\)", r'<a href="\2">\1</a>', t)
+    # [text](https://sysadmindesksbyigg.pages.dev/...): a link to practise the guide in SysAdmin Desks (that host only)
+    t = _re.sub(r"\[([^\[\]]+)\]\((https://sysadmindesksbyigg\.pages\.dev/[a-z0-9/-]*)\)", r'<a href="\2">\1</a>', t)
     # *text* → italics (menu names, statuses), never inside <code>
     parts = _re.split(r"(<code>.*?</code>)", t)
     return "".join(x if x.startswith("<code>") else _re.sub(r"(?<![*\w])\*(\S(?:[^*\n]*?\S)?)\*(?![*\w])", r"<em>\1</em>", x) for x in parts)
