@@ -257,7 +257,7 @@ Se puede cambiar kind por un clúster real, BIND por el proveedor de DNS en exte
 
 El laboratorio viene de trabajar con plataformas de contenedores como Red Hat OpenShift y Kubernetes en local. Mi siguiente paso es contribuir de vuelta: documentación o una good first issue en alguno de estos proyectos."""),
 
-dict(n="07", repo="07-aws-private-connectivity", date="2026-10-01", cat="cloud",
+dict(n="07", repo="07-aws-private-connectivity", date="2026-10-01", updated="2026-11-30", cat="cloud",
  title_en="The pipeline of a private AWS connectivity lab caught a Terraform bug that OpenTofu did not flag",
  title_es="La CI de un laboratorio de conectividad privada en AWS pilló un fallo de Terraform que OpenTofu no marcó",
  seo_title_en="AWS PrivateLink and private DNS with Terraform · Iñigo González",
