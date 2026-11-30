@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>BitLocker recovery key audit with Intune and Entra ID · Iñigo González</title>
+<meta name="description" content="Monthly BitLocker audit: devices with no recovery key in Entra ID or AD, drives not encrypted or suspended, keys read and not rotated, BIOS rollouts.">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/blog/67-bitlocker-recovery-key-audit.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/blog/67-bitlocker-recovery-key-audit.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/blog/67-bitlocker-recovery-key-audit.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/blog/67-bitlocker-recovery-key-audit.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:type" content="article">
+<meta property="og:title" content="BitLocker recovery key audit with Intune and Entra ID · Iñigo González">
+<meta property="og:description" content="Monthly BitLocker audit: devices with no recovery key in Entra ID or AD, drives not encrypted or suspended, keys read and not rotated, BIOS rollouts.">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/blog/67-bitlocker-recovery-key-audit.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/67-bitlocker-recovery-key-audit.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BitLocker recovery key audit with Intune and Entra ID · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"A BIOS update made seven ThinkPads ask for their BitLocker key in four days","alternativeHeadline":"Una actualización de BIOS hizo que siete ThinkPad pidieran su clave de BitLocker en cuatro días","description":"The audit, published with fictional data from an engineering firm with 412 Windows devices, reads the devices, the state of each drive, the recovery keys in Entra ID and Active Directory and who read a key, together.","datePublished":"2026-11-30","dateModified":"2026-11-30","inLanguage":"en","image":"https://inigogonzalezgarcia.github.io/assets/og/67-bitlocker-recovery-key-audit.png","url":"https://inigogonzalezgarcia.github.io/blog/67-bitlocker-recovery-key-audit.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/blog/67-bitlocker-recovery-key-audit.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"isPartOf":{"@id":"https://inigogonzalezgarcia.github.io/blog/#blog"},"articleSection":"IT Ops tools"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://inigogonzalezgarcia.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://inigogonzalezgarcia.github.io/blog/"},{"@type":"ListItem","position":3,"name":"A BIOS update made seven ThinkPads ask for their BitLocker key in four days","item":"https://inigogonzalezgarcia.github.io/blog/67-bitlocker-recovery-key-audit.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="en">Skip to content</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Main"><a href="../journey.html"><span class="en">Journey</span></a><a href="../about.html"><span class="en">About</span></a><a href="../blog/" aria-current="page"><span class="en">Blog</span></a><a href="../guias.html"><span class="en">Guides</span></a><a href="../store.html"><span class="en">Services</span></a><a href="../recursos.html"><span class="en">Resources</span></a><a href="../links.html"><span class="en">Links</span></a></nav>
+    <div class="head-actions">
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="en">Menu</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../es/blog/67-bitlocker-recovery-key-audit.html" hreflang="es" aria-label="Leer esta página en español" lang="es"><span data-l="es">ES</span> · <span data-l="en" class="on">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="en">Close ×</span></button>
+  </div>
+  <nav aria-label="Menu"><a href="../journey.html"><span class="label">01</span><span class="en">Journey</span></a><a href="../about.html"><span class="label">02</span><span class="en">About</span></a><a href="../blog/"><span class="label">03</span><span class="en">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="en">Guides</span></a><a href="../store.html"><span class="label">05</span><span class="en">Services</span></a><a href="../recursos.html"><span class="label">06</span><span class="en">Resources</span></a><a href="../links.html"><span class="label">07</span><span class="en">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="en">Contact</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="./">Blog</a> · 67</p>
+    <h1><span class="en">A BIOS update made seven ThinkPads ask for their BitLocker key in four days</span></h1>
+    <p class="lede"><span class="en">The audit, published with fictional data from an engineering firm with 412 Windows devices, reads the devices, the state of each drive, the recovery keys in Entra ID and Active Directory and who read a key, together.</span></p><p class="label post-meta"><span class="en">IT Ops tools</span> · <span class="en">30 Nov 2026</span> · <span class="en">4 min read</span></p>
+  </div>
+</section>
+
+<section class="section post">
+  <div class="wrap post-grid">
+    <article class="prose">
+      <figure class="post-fig"><a href="https://github.com/inigogonzalezgarcia/67-bitlocker-recovery-key-audit" target="_blank" rel="noopener noreferrer"><img src="../assets/blog/67.webp" alt="Report of 67-bitlocker-recovery-key-audit from the fictional demo data" width="1000" height="820" decoding="async"></a><figcaption class="small muted"><span class="en">Report the repo builds from the fictional demo data.</span></figcaption></figure>
+      
+      <div class="en" lang="en">
+<p>On Thursday 12 November a BIOS update reached the ThinkPad T14 Gen 4 laptops of the Madrid office. By Sunday seven of them had stopped at the BitLocker recovery screen, two of them twice, and the service desk had read each recovery key out over the phone. That pattern, a model that starts asking for its key all at once, is one of the things the BitLocker recovery key audit published with this post looks for. It is an open-source project that runs on sample data from a fictional engineering firm.</p>
+<p>BitLocker is easy to switch on and hard to keep honest. A laptop is encrypted while the step that backs up its key fails, and nobody notices until the day it asks. A firmware tool suspends protection for a reboot that never comes. A key read out over the phone stays valid for months. The audit reads the devices, the drives, the keys and the reads together once a month, using the key IDs and dates only, never the keys.</p>
+<h2>Encryption</h2>
+<p>Six system drives are not encrypted: three warehouse desktops in Porto, one Valencia laptop stuck in progress and two devices in Madrid. Four ThinkPads have protection suspended, so the disk opens without the TPM check. Twenty-two Valencia desktops from an old image are on XTS-AES 128 and three on AES-CBC 128, against a policy of XTS-AES 256: a changed policy does not re-encrypt drives that are already encrypted. Two engineering workstations have the data drive unencrypted.</p>
+<h2>Recovery keys</h2>
+<p>Nine encrypted devices have no recovery key anywhere: six laptops in Entra ID and three hybrid desktops, one of them with no recovery password on the drive at all. If any of them asks for its key, the data is gone, so this one is due tomorrow. Fourteen hybrid desktops have their key only in Active Directory, where the service desk working from Intune does not look. Five loan laptops, rebuilt again and again, carry six to nine keys each, and 30 keys belong to 12 devices that are no longer in the inventory, the oldest from 2023: anyone with the right role can still read them.</p>
+<h2>Recoveries and key reads</h2>
+<p>Besides the ThinkPads, one Valencia laptop on a faulty dock asked for its key five times in a month. Eleven hybrid desktops had their key read more than a week ago and still have the same key. Four reads have no ticket behind them, and an admin account read 23 keys in one afternoon under a change for an asset export: that is not a recovery, so it is reported on its own and left out of the model and repeated-recovery checks. Seven devices have not synced for 17 to 63 days, so their state may be old.</p>
+<p>The demo scores 331 of 412 devices (80.3%) with no finding, 1.3 points down on the last review, with eight red and nine amber findings and seven decisions: back up the missing keys, encrypt what is not and switch protection back on, find out what makes devices ask for their key, rotate the keys that were read and control who reads them, get the silent devices reporting again, bring the drives up to the policy&#x27;s method, and tidy the key store.</p>
+<h2>How to use it with real data</h2>
+<p>A read-only Python script exports the Windows devices, the recovery keys&#x27; metadata and the key reads from the Entra ID audit log through Microsoft Graph; the permission it asks for returns each key&#x27;s ID, device and date, not the key. A PowerShell script that runs as an Intune remediation reports the state of every BitLocker volume, and another one exports the keys backed up to Active Directory without asking for the recovery password. The tickets come from the ITSM tool. It runs on Python with no external dependencies and produces a web report, a one-page pack for the review and CSV files with every device, key read, model, finding and action. The demo data is fictional: the company, the names, the devices and the figures.</p>
+<h2>Where it comes from</h2>
+<p>The tool comes from endpoint management and security: BitLocker on the Windows fleet, managed with Intune and Active Directory, Entra ID devices, roles and Conditional Access, and leading the Windows 11 migration of the Madrid offices.</p>
+<p>Want to bring it to your environment or adapt it to your case? <a href="../about.html#contacto">Get in touch</a> and we can look at it together.</p>
+      </div>
+      <div class="news-box">
+        <p class="label kicker">Tech Career Lab · newsletter</p>
+        <p class="news-box-t"><span class="en">Found this useful? Every two weeks I send one practical idea for IT professionals: LinkedIn, projects, networking and hiring processes.</span></p>
+        <a class="btn" href="../recursos.html"><span class="en">Sign up and get the 33 ideas</span> →</a>
+      </div>
+    </article>
+    <aside class="post-aside">
+      <p class="label muted"><span class="en">The repository</span></p>
+      <p class="repo-name">67-bitlocker-recovery-key-audit</p>
+      <a class="btn" href="https://github.com/inigogonzalezgarcia/67-bitlocker-recovery-key-audit" target="_blank" rel="noopener noreferrer"><span class="en">View on GitHub</span> ↗</a>
+      <p class="muted small"><span class="en">Synthetic data. No employer code, data or systems.</span></p>
+      <div class="share">
+        <p class="label muted"><span class="en">Share</span></p>
+        
+        <div class="share-row en" lang="en"><a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Finigogonzalezgarcia.github.io%2Fblog%2F67-bitlocker-recovery-key-audit.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">LinkedIn</a><a class="share-btn" href="https://x.com/intent/post?url=https%3A%2F%2Finigogonzalezgarcia.github.io%2Fblog%2F67-bitlocker-recovery-key-audit.html&amp;text=A%20BIOS%20update%20made%20seven%20ThinkPads%20ask%20for%20their%20BitLocker%20key%20in%20four%20days%20%C2%B7%20I%C3%B1igo%20Gonz%C3%A1lez" target="_blank" rel="noopener noreferrer" aria-label="Share on X">X</a><a class="share-btn" href="https://wa.me/?text=A%20BIOS%20update%20made%20seven%20ThinkPads%20ask%20for%20their%20BitLocker%20key%20in%20four%20days%20%C2%B7%20I%C3%B1igo%20Gonz%C3%A1lez%20https%3A%2F%2Finigogonzalezgarcia.github.io%2Fblog%2F67-bitlocker-recovery-key-audit.html" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp">WhatsApp</a><a class="share-btn" href="mailto:?subject=A%20BIOS%20update%20made%20seven%20ThinkPads%20ask%20for%20their%20BitLocker%20key%20in%20four%20days%20%C2%B7%20I%C3%B1igo%20Gonz%C3%A1lez&amp;body=https%3A%2F%2Finigogonzalezgarcia.github.io%2Fblog%2F67-bitlocker-recovery-key-audit.html" aria-label="Share on Email">Email</a><button class="share-btn" type="button" data-copy="https://inigogonzalezgarcia.github.io/blog/67-bitlocker-recovery-key-audit.html" data-copied="Link copied">Copy link</button><button class="share-btn" type="button" data-share="https://inigogonzalezgarcia.github.io/blog/67-bitlocker-recovery-key-audit.html" data-title="A BIOS update made seven ThinkPads ask for their BitLocker key in four days" hidden>More…</button></div>
+        <p class="share-msg small muted" role="status" aria-live="polite"></p>
+      </div>
+    </aside>
+  </div>
+  
+  <div class="wrap related">
+    <h2 class="label kicker related-h"><span class="en">Related</span></h2>
+    <div class="related-grid"><a class="related-link" href="02-intune-compliance-report.html"><span class="label muted"><span class="en">Blog · 02</span></span><span class="related-t"><span class="en">An Intune report turns non-compliant devices into a one-page summary and a list of machines to fix</span></span></a><a class="related-link" href="52-endpoint-security-coverage.html"><span class="label muted"><span class="en">Blog · 52</span></span><span class="related-t"><span class="en">Only 76.9 % of laptops and desktops are fully protected, and the gaps sit between Intune, Defender and the CMDB</span></span></a><a class="related-link" href="41-windows-update-ring-tracker.html"><span class="label muted"><span class="en">Blog · 41</span></span><span class="related-t"><span class="en">A paused and forgotten update ring left the trading floor two months behind on Windows updates</span></span></a><a class="related-link" href="../guias/bitlocker-estado-y-clave-de-recuperacion.html"><span class="label muted"><span class="en">Guide · Level 1</span></span><span class="related-t"><span class="en">BitLocker: checking encryption and recovering a device that asks for the key</span></span></a><a class="related-link" href="../guias/usb-y-bitlocker-to-go-por-gpo-bloquear-almacenamiento-extraible-permitir-solo-cifrados-y-un-usb-que-no-deja-escribir.html"><span class="label muted"><span class="en">Guide · Level 1</span></span><span class="related-t"><span class="en">USB and BitLocker To Go by GPO: blocking removable storage, allowing only approved models, requiring encryption to write, the key in AD, the same with Intune, and an approved USB that won&#x27;t let you write</span></span></a><a class="related-link" href="../guias/intune-perfiles-y-cumplimiento-en-windows-macos-ios-android-y-dispositivo-que-no-cumple.html"><span class="label muted"><span class="en">Guide · Level 3</span></span><span class="related-t"><span class="en">Intune on Windows, macOS, iOS and Android: configuration profiles, compliance and a device that is non-compliant</span></span></a></div>
+  </div>
+  <div class="wrap post-nav">
+    <a class="post-nav-link prev" href="66-grafana-alert-hygiene.html"><span class="label muted"><span class="en">Previous</span></span><span><span class="en">The replication-lag alert showed Normal for nine days because no data was set to OK</span></span></a>
+    <span></span>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="en">IT operations, Modern Workplace and infrastructure from Madrid. Open tools, guides and a free simulator to practise.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="en">Get in touch</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="en">Tools</span></dt><dd>67</dd></div><div><dt><span class="en">Guides</span></dt><dd>190</dd></div><div><dt><span class="en">In IT since</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div class="foot-col"><p class="foot-h label"><span class="en">The site</span></p><ul><li><a href="../journey.html"><span class="en">Journey</span></a></li><li><a href="../about.html"><span class="en">About</span></a></li><li><a href="../blog/"><span class="en">Blog</span></a></li><li><a href="../guias.html"><span class="en">Guides</span></a></li><li><a href="../store.html"><span class="en">Services</span></a></li><li><a href="../recursos.html"><span class="en">Resources</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="en">Projects</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="en">Tools on GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="en">Free</span></p><ul><li><a href="../guias.html"><span class="en">Step-by-step IT guides</span></a></li><li><a href="../recursos.html"><span class="en">33 ideas and newsletter</span></a></li><li><span class="en"><a href="https://sysadmindesksbyigg.pages.dev/about#en" target="_blank" rel="noopener noreferrer">SysAdmin Desks: about <span aria-hidden="true">↗</span></a></span></li><li><span class="en"><a href="https://sysadmindesksbyigg.pages.dev/faq#en" target="_blank" rel="noopener noreferrer">Questions and answers <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="en">Legal notice</span></a></li><li><a href="../privacidad.html"><span class="en">Privacy and cookies</span></a></li><li><a href="../condiciones.html"><span class="en">Terms</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="en">Cookie settings</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="en">Hand-built in HTML, CSS and Python · Analytics only if you accept</span></span>
+      <a class="foot-up" href="#top"><span class="en">Back to top</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/consent.js"></script>
+</body>
+</html>
