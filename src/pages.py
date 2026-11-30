@@ -332,7 +332,8 @@ def _layout(lang, *, R, path, active, title_en, title_es, desc, desc_es, body, h
 
 <script src="{R}assets/data.js"></script>
 <script src="{R}assets/app.js"></script>
-<script src="{R}assets/consent.js"></script>{gsap_tags(R, gsap)}
+<script src="{R}assets/consent.js"></script>
+<script src="{R}assets/xmas.js" defer></script>{gsap_tags(R, gsap)}
 </body>
 </html>
 '''

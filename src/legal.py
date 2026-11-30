@@ -68,6 +68,7 @@ def shell(*, path, title_es, title_en, desc_es, desc_en, es, en):
 <script src="assets/data.js"></script>
 <script src="assets/legal.js"></script>
 <script src="assets/consent.js"></script>
+<script src="assets/xmas.js" defer></script>
 </body>
 </html>
 ''', path, desc_es, desc_en)
