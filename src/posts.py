@@ -3659,4 +3659,67 @@ Un script de Python de solo lectura exporta de la API de Grafana, con un token d
 
 La herramienta nace de la monitorización y la respuesta a incidentes: monitorizar con Grafana, SolarWinds, Zabbix, Dynatrace y Datadog y responder a las alarmas, las guardias y los runbooks que las sostienen, y dirigir la respuesta técnica a incidentes graves y los post-mortem que vienen después."""),
 
+dict(n="67", repo="67-bitlocker-recovery-key-audit", date="2026-11-30", cat="tools",
+ title_en="A BIOS update made seven ThinkPads ask for their BitLocker key in four days",
+ title_es="Una actualización de BIOS hizo que siete ThinkPad pidieran su clave de BitLocker en cuatro días",
+ seo_title_en="BitLocker recovery key audit with Intune and Entra ID · Iñigo González",
+ seo_title_es="Auditoría de claves de recuperación de BitLocker · Iñigo González",
+ seo_desc="Monthly BitLocker audit: devices with no recovery key in Entra ID or AD, drives not encrypted or suspended, keys read and not rotated, BIOS rollouts.",
+ seo_desc_es="Auditoría mensual de BitLocker: equipos sin clave de recuperación en Entra ID o AD, discos sin cifrar o suspendidos, claves leídas sin rotar y BIOS.",
+ dek_en="The audit, published with fictional data from an engineering firm with 412 Windows devices, reads the devices, the state of each drive, the recovery keys in Entra ID and Active Directory and who read a key, together.",
+ dek_es="La auditoría, publicada con datos ficticios de una ingeniería con 412 equipos Windows, lee juntos los equipos, el estado de cada disco, las claves de recuperación en Entra ID y Active Directory y quién leyó una clave.",
+ en="""
+On Thursday 12 November a BIOS update reached the ThinkPad T14 Gen 4 laptops of the Madrid office. By Sunday seven of them had stopped at the BitLocker recovery screen, two of them twice, and the service desk had read each recovery key out over the phone. That pattern, a model that starts asking for its key all at once, is one of the things the BitLocker recovery key audit published with this post looks for. It is an open-source project that runs on sample data from a fictional engineering firm.
+
+BitLocker is easy to switch on and hard to keep honest. A laptop is encrypted while the step that backs up its key fails, and nobody notices until the day it asks. A firmware tool suspends protection for a reboot that never comes. A key read out over the phone stays valid for months. The audit reads the devices, the drives, the keys and the reads together once a month, using the key IDs and dates only, never the keys.
+
+## Encryption
+
+Six system drives are not encrypted: three warehouse desktops in Porto, one Valencia laptop stuck in progress and two devices in Madrid. Four ThinkPads have protection suspended, so the disk opens without the TPM check. Twenty-two Valencia desktops from an old image are on XTS-AES 128 and three on AES-CBC 128, against a policy of XTS-AES 256: a changed policy does not re-encrypt drives that are already encrypted. Two engineering workstations have the data drive unencrypted.
+
+## Recovery keys
+
+Nine encrypted devices have no recovery key anywhere: six laptops in Entra ID and three hybrid desktops, one of them with no recovery password on the drive at all. If any of them asks for its key, the data is gone, so this one is due tomorrow. Fourteen hybrid desktops have their key only in Active Directory, where the service desk working from Intune does not look. Five loan laptops, rebuilt again and again, carry six to nine keys each, and 30 keys belong to 12 devices that are no longer in the inventory, the oldest from 2023: anyone with the right role can still read them.
+
+## Recoveries and key reads
+
+Besides the ThinkPads, one Valencia laptop on a faulty dock asked for its key five times in a month. Eleven hybrid desktops had their key read more than a week ago and still have the same key. Four reads have no ticket behind them, and an admin account read 23 keys in one afternoon under a change for an asset export: that is not a recovery, so it is reported on its own and left out of the model and repeated-recovery checks. Seven devices have not synced for 17 to 63 days, so their state may be old.
+
+The demo scores 331 of 412 devices (80.3%) with no finding, 1.3 points down on the last review, with eight red and nine amber findings and seven decisions: back up the missing keys, encrypt what is not and switch protection back on, find out what makes devices ask for their key, rotate the keys that were read and control who reads them, get the silent devices reporting again, bring the drives up to the policy's method, and tidy the key store.
+
+## How to use it with real data
+
+A read-only Python script exports the Windows devices, the recovery keys' metadata and the key reads from the Entra ID audit log through Microsoft Graph; the permission it asks for returns each key's ID, device and date, not the key. A PowerShell script that runs as an Intune remediation reports the state of every BitLocker volume, and another one exports the keys backed up to Active Directory without asking for the recovery password. The tickets come from the ITSM tool. It runs on Python with no external dependencies and produces a web report, a one-page pack for the review and CSV files with every device, key read, model, finding and action. The demo data is fictional: the company, the names, the devices and the figures.
+
+## Where it comes from
+
+The tool comes from endpoint management and security: BitLocker on the Windows fleet, managed with Intune and Active Directory, Entra ID devices, roles and Conditional Access, and leading the Windows 11 migration of the Madrid offices.""",
+ es="""
+El jueves 12 de noviembre llegó una actualización de BIOS a los portátiles ThinkPad T14 Gen 4 de la oficina de Madrid. El domingo, siete de ellos se habían parado en la pantalla de recuperación de BitLocker, dos de ellos dos veces, y el service desk había dictado por teléfono cada clave de recuperación. Ese patrón, un modelo que empieza a pedir su clave de golpe, es una de las cosas que busca la auditoría de claves de recuperación de BitLocker que acompaña a este post, un proyecto de código abierto que se ejecuta con datos de ejemplo de una ingeniería ficticia.
+
+BitLocker es fácil de activar y difícil de mantener en orden. Un portátil se cifra mientras falla el paso que guarda su clave, y nadie se entera hasta el día en que la pide. Una herramienta de firmware suspende la protección para un reinicio que no llega nunca. Una clave dictada por teléfono sigue valiendo durante meses. La auditoría lee juntos, una vez al mes, los equipos, los discos, las claves y las lecturas, solo con los identificadores y las fechas de las claves, nunca con las claves.
+
+## Cifrado
+
+Seis discos del sistema no están cifrados: tres sobremesas del almacén de Oporto, un portátil de Valencia atascado a medio cifrar y dos equipos de Madrid. Cuatro ThinkPad tienen la protección suspendida, así que el disco se abre sin la comprobación del TPM. Veintidós sobremesas de Valencia instalados con una imagen antigua usan XTS-AES 128 y tres AES-CBC 128, cuando la directiva pide XTS-AES 256: cambiar la directiva no vuelve a cifrar los discos que ya lo estaban. Dos estaciones de ingeniería tienen el disco de datos sin cifrar.
+
+## Claves de recuperación
+
+Nueve equipos cifrados no tienen clave de recuperación en ninguna parte: seis portátiles en Entra ID y tres sobremesas híbridos, uno de ellos sin contraseña de recuperación en el disco. Si cualquiera de ellos pide su clave, los datos se pierden, así que este hallazgo vence mañana. Catorce sobremesas híbridos tienen la clave solo en Active Directory, donde no mira el service desk que trabaja desde Intune. Cinco portátiles de préstamo, reinstalados una y otra vez, acumulan entre seis y nueve claves cada uno, y 30 claves son de 12 equipos que ya no están en el inventario, la más antigua de 2023: cualquiera con el rol adecuado aún puede leerlas.
+
+## Recuperaciones y lecturas de claves
+
+Además de los ThinkPad, un portátil de Valencia con una base de conexión defectuosa pidió su clave cinco veces en un mes. A once sobremesas híbridos se les leyó la clave hace más de una semana y siguen con la misma. Cuatro lecturas no tienen ticket detrás, y una cuenta de administración leyó 23 claves en una tarde con un cambio para exportar el inventario: eso no es una recuperación, así que se informa aparte y no cuenta en las comprobaciones por modelo ni en las recuperaciones repetidas. Siete equipos llevan entre 17 y 63 días sin sincronizar, así que su estado puede estar desfasado.
+
+La demo saca 331 de 412 equipos (80,3%) sin hallazgos, 1,3 puntos menos que en la revisión anterior, con ocho hallazgos rojos y nueve ámbar y siete decisiones: guardar las claves que faltan, cifrar lo que no lo está y volver a activar la protección, averiguar qué hace que los equipos pidan su clave, rotar las claves que se leyeron y controlar quién las lee, conseguir que vuelvan a informar los equipos callados, llevar los discos al método de la directiva y ordenar el almacén de claves.
+
+## Cómo usarlo con datos reales
+
+Un script de Python de solo lectura exporta con Microsoft Graph los equipos Windows, los metadatos de las claves de recuperación y las lecturas de claves del registro de auditoría de Entra ID; el permiso que pide devuelve el identificador, el equipo y la fecha de cada clave, no la clave. Un script de PowerShell que se ejecuta como corrección de Intune informa del estado de cada volumen de BitLocker, y otro exporta las claves guardadas en Active Directory sin pedir la contraseña de recuperación. Los tickets salen de la herramienta de ITSM. Funciona con Python y sin dependencias externas, y genera un informe web, un dosier de una página para la revisión y ficheros CSV con cada equipo, lectura de clave, modelo, hallazgo y acción. Los datos de la demo son ficticios: la empresa, los nombres, los equipos y las cifras.
+
+## De dónde sale
+
+La herramienta nace de la gestión de puestos y la seguridad: BitLocker en el parque de equipos Windows, gestionado con Intune y Active Directory, los dispositivos, roles y acceso condicional de Entra ID, y dirigir la migración a Windows 11 de las oficinas de Madrid."""),
+
+
 ]
