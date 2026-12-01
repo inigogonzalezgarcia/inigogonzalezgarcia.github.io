@@ -3727,4 +3727,67 @@ Un script de Python de solo lectura exporta con Microsoft Graph los equipos Wind
 La herramienta nace de la gestión de puestos y la seguridad: BitLocker en el parque de equipos Windows, gestionado con Intune y Active Directory, los dispositivos, roles y acceso condicional de Entra ID, y dirigir la migración a Windows 11 de las oficinas de Madrid."""),
 
 
+dict(n="68", repo="68-intune-app-deployment-health", date="2026-12-01", cat="tools",
+ title_en="The VPN client failed on 172 laptops, and most of them had it installed",
+ title_es="El cliente de VPN falló en 172 portátiles, y la mayoría lo tenía instalado",
+ seo_title_en="Intune app deployment health review · Iñigo González",
+ seo_title_es="Revisión de despliegue de aplicaciones en Intune · Iñigo González",
+ seo_desc="Monthly Intune app review: failed installs and detection rules, install loops, superseded apps still assigned, old versions on devices and package owners.",
+ seo_desc_es="Revisión mensual de apps en Intune: instalaciones fallidas y reglas de detección, bucles, apps reemplazadas aún asignadas y versiones antiguas.",
+ dek_en="The review, published with fictional data from a logistics company with 860 Windows devices and 46 apps, reads the apps, their assignments, the install results and the versions on the devices together.",
+ dek_es="La revisión, publicada con datos ficticios de una empresa de logística con 860 equipos Windows y 46 aplicaciones, lee juntas las aplicaciones, sus asignaciones, los resultados de instalación y las versiones de los equipos.",
+ en="""
+Intune says Cisco Secure Client failed on 172 of 860 devices. On 150 of them the error is 0x87D1041C: the installer finished and then Intune could not find the app, because the detection rule still looks for the previous version. The VPN works on those laptops; the report says it does not, and the real failures are hidden among them. That is the first thing the Intune app deployment review published with this post points at. It is an open-source project that runs on sample data from a fictional logistics company.
+
+App deployment rarely fails loudly. It fills up with small contradictions: an old package still required after a newer one superseded it, an uninstall assignment added to the same group that requires the app, a pilot pointed at a group nobody was added to. The review reads the apps, the assignments, the install results and the versions on the devices together once a month.
+
+## Installs
+
+Besides the VPN client, the Zebra label printer driver failed on 58 of the 210 warehouse devices, mostly with the MSI's fatal error 1603, and Adobe Acrobat Reader on 97 devices, because another installation was running or the user cancelled it. Thirty-one devices have been waiting for Power BI Desktop since early November.
+
+## Assignments
+
+Java 8 is required for the ERP clients and, since a clean-up project, also set to uninstall for the same group: the devices go back and forth. SAP GUI and Visio are assigned to groups with nobody in them, Notepad++ and Paint.NET are required for every device or user although they are not core apps, and ten apps are assigned to nobody, six of them already superseded.
+
+## Versions and packages
+
+7-Zip 22.01 and Chrome 128 are still required after newer packages superseded them, so new laptops install the old version first. Power BI Desktop is packaged twice, as a Win32 app and from the Store, and both are required. On the devices, 313 still run an older 7-Zip, 162 an older Chrome, 96 an older Acrobat Reader and 41 an older Java. The FortiClient VPN and HP print driver packages have not changed for 560 and 759 days, nine assigned apps have no owner and four Win32 apps have no uninstall command.
+
+The demo scores 16 of 46 apps (34.8%) with no finding, 1.4 points down on the last review, with three red and 18 amber findings and seven decisions: stop the apps that install and uninstall in a loop, fix the packages that fail, leave one current version of each app, point the assignments at the right people, unblock the devices stuck in pending, update or justify the old packages, and tidy the catalogue.
+
+## How to use it with real data
+
+A read-only Python script exports from Microsoft Graph the Windows apps with their assignments and supersedence, the members of each assigned group, each app's install summary, the devices where an install failed or is pending with the error code, and the apps Intune discovered on the devices. It runs on Python with no external dependencies and produces a web report, a one-page pack for the endpoint review and CSV files with every app, error, version, finding and action. The demo data is fictional: the company, the names, the owners and the figures.
+
+## Where it comes from
+
+The tool comes from endpoint management: packaging and deploying applications with SCCM and Intune, managing Windows devices with Intune and MECM, and leading the Windows 11 migration of the Madrid offices.""",
+ es="""
+Intune dice que Cisco Secure Client falló en 172 de 860 equipos. En 150 de ellos el error es 0x87D1041C: el instalador terminó y después Intune no encontró la aplicación, porque la regla de detección sigue buscando la versión anterior. La VPN funciona en esos portátiles; el informe dice que no, y los fallos de verdad quedan escondidos entre ellos. Es lo primero que señala la revisión de despliegue de aplicaciones en Intune que acompaña a este post, un proyecto de código abierto que se ejecuta con datos de ejemplo de una empresa de logística ficticia.
+
+El despliegue de aplicaciones rara vez falla de forma escandalosa. Se llena de pequeñas contradicciones: un paquete antiguo que sigue como obligatorio después de que otro más nuevo lo reemplazara, una asignación de desinstalación añadida al mismo grupo que tiene la aplicación como obligatoria, un piloto apuntado a un grupo en el que nunca se metió a nadie. La revisión lee juntas, una vez al mes, las aplicaciones, las asignaciones, los resultados de instalación y las versiones de los equipos.
+
+## Instalaciones
+
+Además del cliente de VPN, el controlador de las impresoras de etiquetas Zebra falló en 58 de los 210 equipos del almacén, sobre todo con el error fatal 1603 del MSI, y Adobe Acrobat Reader en 97 equipos, porque había otra instalación en curso o el usuario la canceló. Treinta y un equipos llevan esperando Power BI Desktop desde principios de noviembre.
+
+## Asignaciones
+
+Java 8 es obligatorio para los clientes del ERP y, desde un proyecto de limpieza, también está marcado para desinstalarse en el mismo grupo: los equipos van y vienen. SAP GUI y Visio están asignados a grupos sin nadie dentro, Notepad++ y Paint.NET son obligatorios para todos los equipos o usuarios aunque no son aplicaciones básicas, y diez aplicaciones no están asignadas a nadie, seis de ellas ya reemplazadas.
+
+## Versiones y paquetes
+
+7-Zip 22.01 y Chrome 128 siguen como obligatorios después de que paquetes más nuevos los reemplazaran, así que los portátiles nuevos instalan primero la versión antigua. Power BI Desktop está empaquetado dos veces, como aplicación Win32 y desde la Store, y las dos son obligatorias. En los equipos, 313 siguen con un 7-Zip anterior, 162 con un Chrome anterior, 96 con un Acrobat Reader anterior y 41 con un Java anterior. Los paquetes de FortiClient VPN y del controlador de impresión de HP no han cambiado en 560 y 759 días, nueve aplicaciones asignadas no tienen responsable y cuatro aplicaciones Win32 no tienen comando de desinstalación.
+
+La demo saca 16 de 46 aplicaciones (34,8%) sin hallazgos, 1,4 puntos menos que en la revisión anterior, con tres hallazgos rojos y 18 ámbar y siete decisiones: parar las aplicaciones que se instalan y desinstalan en bucle, arreglar los paquetes que fallan, dejar una sola versión actual de cada aplicación, apuntar las asignaciones a quien corresponde, desbloquear los equipos atascados en pendiente, actualizar o justificar los paquetes antiguos y ordenar el catálogo.
+
+## Cómo usarlo con datos reales
+
+Un script de Python de solo lectura exporta de Microsoft Graph las aplicaciones de Windows con sus asignaciones y reemplazos, los miembros de cada grupo asignado, el resumen de instalación de cada aplicación, los equipos donde una instalación falló o está pendiente con su código de error y las aplicaciones que Intune ha encontrado en los equipos. Funciona con Python y sin dependencias externas, y genera un informe web, un dosier de una página para la revisión de puestos y ficheros CSV con cada aplicación, error, versión, hallazgo y acción. Los datos de la demo son ficticios: la empresa, los nombres, los responsables y las cifras.
+
+## De dónde sale
+
+La herramienta nace de la gestión de puestos: empaquetar y desplegar aplicaciones con SCCM e Intune, gestionar equipos Windows con Intune y MECM, y dirigir la migración a Windows 11 de las oficinas de Madrid."""),
+
+
 ]
