@@ -594,9 +594,9 @@ def sim_more(p, lang):
     u = p["app"]
     if lang == "es":
         return (f'\n<p>Más sobre el simulador: <a href="{u}about">qué es SysAdmin Desks</a>, <a href="{u}help">cómo se resuelve un ticket paso a paso</a>, '
-                f'<a href="{u}faq">preguntas frecuentes</a> y <a href="{u}tickets/">los 24 tickets para practicar</a>.</p>')
+                f'<a href="{u}faq">preguntas frecuentes</a> y <a href="{u}tickets/">los 193 tickets para practicar</a>, entre ellos <a href="{u}tickets/active-directory">los tickets de Active Directory</a>.</p>')
     return (f'\n<p>More about the simulator: <a href="{u}about#en">what SysAdmin Desks is</a>, <a href="{u}help#en">how a ticket is solved step by step</a>, '
-            f'<a href="{u}faq#en">frequently asked questions</a> and <a href="{u}tickets/#en">the 24 tickets to practise</a>.</p>')
+            f'<a href="{u}faq#en">frequently asked questions</a> and <a href="{u}tickets/#en">the 193 tickets to practise</a>, including <a href="{u}tickets/active-directory#en">the Active Directory tickets</a>.</p>')
 
 def aside_cta(p):
     if p.get("app"):
@@ -1086,8 +1086,8 @@ sizes["links.html"] = write("links.html", layout(R="", path="links.html", active
 # guides
 GUIDE_LINKS = [
     ("https://sysadmindesksbyigg.pages.dev/", "Práctica", "Practice", "SysAdmin Desks", "SysAdmin Desks",
-     "Practica 24 tickets de soporte en una consola simulada: de Active Directory y Microsoft 365 a VPN, Veeam, Citrix, Linux, SQL Server, redes Cisco y FortiGate y RMA. Cada puesto enlaza con su guía. Gratis, con tu propia cuenta.",
-     "Practise 24 support tickets in a simulated console: from Active Directory and Microsoft 365 to VPN, Veeam, Citrix, Linux, SQL Server, Cisco and FortiGate networking and RMA. Each desk links to its guide. Free, with your own account."),
+     "Practica 193 tickets de soporte en una consola simulada: de Active Directory y Microsoft 365 a VPN, Veeam, Citrix, Linux, SQL Server, redes Cisco y FortiGate y RMA. Cada puesto enlaza con su guía. Gratis, con tu propia cuenta.",
+     "Practise 193 support tickets in a simulated console: from Active Directory and Microsoft 365 to VPN, Veeam, Citrix, Linux, SQL Server, Cisco and FortiGate networking and RMA. Each desk links to its guide. Free, with your own account."),
     ("recursos.html", "Gratis", "Free", "33 ideas + newsletter", "33 ideas + newsletter",
      "Apúntate a <em>Tech Career Lab</em> y recibe las 33 ideas para que te encuentren si trabajas en IT. Te aviso cuando salgan las primeras guías.",
      "Join <em>Tech Career Lab</em> and get the 33 ideas to get found if you work in IT. I'll let you know when the first guides are out."),

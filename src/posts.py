@@ -257,7 +257,7 @@ Se puede cambiar kind por un clúster real, BIND por el proveedor de DNS en exte
 
 El laboratorio viene de trabajar con plataformas de contenedores como Red Hat OpenShift y Kubernetes en local. Mi siguiente paso es contribuir de vuelta: documentación o una good first issue en alguno de estos proyectos."""),
 
-dict(n="07", repo="07-aws-private-connectivity", date="2026-10-01", updated="2026-11-30", cat="cloud",
+dict(n="07", repo="07-aws-private-connectivity", date="2026-10-01", updated="2026-12-01", cat="cloud",
  title_en="The pipeline of a private AWS connectivity lab caught a Terraform bug that OpenTofu did not flag",
  title_es="La CI de un laboratorio de conectividad privada en AWS pilló un fallo de Terraform que OpenTofu no marcó",
  seo_title_en="AWS PrivateLink and private DNS with Terraform · Iñigo González",
@@ -1807,22 +1807,25 @@ El repositorio incluye un exportador de solo lectura en PowerShell para Active D
 ## De dónde sale
 
 La herramienta nace de administrar Active Directory y Entra ID con PIM y acceso just-in-time, de gestionar cuentas privilegiadas en CyberArk y ManageEngine Password Manager Pro, de ser responsable del proceso de altas y de responder a auditorías bajo ISO 27001. Dos lecciones le dan forma: la cuenta de una baja es un hallazgo aunque nadie la haya usado, y el cambio de puesto es el momento en que el acceso se tuerce, no la siguiente campaña."""),
-dict(n="37b", label="SD", repo="sysadmindesksbyigg", app="https://sysadmindesksbyigg.pages.dev/", date="2026-10-29", cat="sim",
+dict(n="37b", label="SD", repo="sysadmindesksbyigg", app="https://sysadmindesksbyigg.pages.dev/", date="2026-10-29", updated="2026-12-01", cat="sim",
  title_en="The fix that looks right and does not close the ticket: SysAdmin Desks, a free simulator to practise IT support",
  title_es="El arreglo que parece bueno y no cierra el ticket: SysAdmin Desks, un simulador gratuito para practicar soporte IT",
  seo_title_en="SysAdmin Desks: free IT support simulator · Iñigo González",
  seo_title_es="SysAdmin Desks: practica soporte IT gratis · Iñigo González",
- seo_desc="Free IT support simulator in English and Spanish: 24 tickets with SLA, a console, Active Directory, a network room, RMA, labs and a work note that gets marked.",
- dek_en="A support desk in the browser: a ticket queue with SLA, the requester and the device, a console where the commands do something, a simulated Active Directory, a desktop to fix things on the user's machine, a network room with switch and firewall CLIs, shipments and RMA, 24 tickets from first line to second line, a tempting fix that does not solve the cause, and a work note that gets marked. Free, in English and Spanish.",
- dek_es="Una mesa de soporte en el navegador: cola de tickets con SLA, el solicitante y su equipo, una consola donde los comandos hacen algo, un Active Directory simulado, un escritorio para arreglar en la máquina del usuario, una sala de red con la CLI de switches y cortafuegos, envíos y RMA, 24 tickets de primer y segundo nivel, un arreglo tentador que no resuelve la causa y una nota de trabajo que se corrige. Gratis, en español e inglés.",
+ seo_desc="Free IT support simulator in English and Spanish: 193 tickets from intern to CIO, with SLA, a console, Active Directory, RMA and a work note that gets marked.",
+ seo_desc_es="Simulador de soporte IT gratis en español e inglés: 193 tickets de becario/a a CIO, con SLA, consola, Active Directory, RMA y nota de trabajo corregida.",
+ dek_en="A support desk in the browser: a ticket queue with SLA, the requester and the device, a console where the commands do something, a simulated Active Directory, a desktop to fix things on the user's machine, a network room with switch and firewall CLIs, shipments and RMA, 193 tickets from intern to CIO, a tempting fix that does not solve the cause, and a work note that gets marked. Free, in English and Spanish.",
+ dek_es="Una mesa de soporte en el navegador: cola de tickets con SLA, el solicitante y su equipo, una consola donde los comandos hacen algo, un Active Directory simulado, un escritorio para arreglar en la máquina del usuario, una sala de red con la CLI de switches y cortafuegos, envíos y RMA, 193 tickets de becario/a a CIO, un arreglo tentador que no resuelve la causa y una nota de trabajo que se corrige. Gratis, en español e inglés.",
  en="""
+Update (Dec 2026): the simulator now has 193 tickets, from intern to CIO.
+
 ## The problem
 Most people learn support on the job, with real users waiting. Labs teach the commands, but not the ticket: reading what the user really says, finding the cause instead of the symptom, checking that it works before closing, and leaving a note the next engineer can use. The classic mistake is the fix that looks right. You unlock the account that locks every morning, the user is happy for an hour, and the ticket comes back because the old password is still saved on the phone. I wanted a place to practise that loop without a real company behind it.
 
 ## What I built
 - A ticket queue with priority, SLA (20, 30 or 45 minutes) and status. Assigning a ticket starts the clock and opens the console.
 - A ticket page with the requester and the device, cards that change as the scenario changes, and actions from the page that do the same as the command, traps included.
-- 24 tickets across Active Directory, DNS, Windows, printers, Exchange Online, Intune and BitLocker, VPN, Microsoft 365 licences, Azure AD Connect, Veeam, MECM, Red Hat, Citrix, Conditional Access, SAML single sign-on, Linux joined to AD, SQL Server, Cisco, HP and FortiGate networking, warranty RMAs and leavers' equipment. Each one has a root cause, a tempting fix that does not close it and a check to prove it works.
+- Tickets across Active Directory, DNS, Windows, printers, Exchange Online, Intune and BitLocker, VPN, Microsoft 365 licences, Azure AD Connect, Veeam, MECM, Red Hat, Citrix, Conditional Access, SAML single sign-on, Linux joined to AD, SQL Server, Cisco, HP and FortiGate networking, warranty RMAs and leavers' equipment. Each one has a root cause, a tempting fix that does not close it and a check to prove it works.
 - Closing a ticket asks for a resolution code and a work note. The note is marked on cause, change, verification and follow-up, and the result is Resolved, Resolved with remarks or Not resolved, with what is missing.
 - A simulated Active Directory with OUs, users, groups and computers, where every button runs a visible PowerShell command; a desktop for the tickets that are fixed on the user's machine, with an event viewer; and an inventory of servers and printers linked to the open tickets.
 - A knowledge base built from your own approved notes, downloadable as Markdown, progress with a streak, a weekly goal and badges, and an internal mailbox with real requests and phishing to tell apart from them.
@@ -1843,13 +1846,15 @@ From working tickets and teaching others to work them: the work note is part of 
 - Keep the network room, a ticket's shipments and the labs as they were after reloading the page.
 """,
  es="""
+Actualización (dic. 2026): el simulador tiene ya 193 tickets, de becario/a a CIO.
+
 ## El problema
 Casi todo el mundo aprende soporte trabajando, con usuarios reales esperando. Los laboratorios enseñan los comandos, pero no el ticket: leer lo que el usuario dice de verdad, encontrar la causa y no el síntoma, comprobar que funciona antes de cerrar y dejar una nota que le sirva al siguiente técnico. El error clásico es el arreglo que parece bueno. Desbloqueas la cuenta que se bloquea cada mañana, el usuario está contento una hora y el ticket vuelve, porque la contraseña antigua sigue guardada en el móvil. Quería un sitio para practicar ese ciclo sin una empresa real detrás.
 
 ## Qué he hecho
 - Una cola de tickets con prioridad, SLA (20, 30 o 45 minutos) y estado. Al asignarte un ticket empieza a correr el reloj y se abre la consola.
 - Una ficha del ticket con el solicitante y su equipo, tarjetas que cambian según avanza el caso y acciones desde la ficha que hacen lo mismo que el comando, trampas incluidas.
-- 24 tickets de Active Directory, DNS, Windows, impresoras, Exchange Online, Intune y BitLocker, VPN, licencias de Microsoft 365, Azure AD Connect, Veeam, MECM, Red Hat, Citrix, acceso condicional, inicio de sesión único con SAML, Linux unido a AD, SQL Server, redes Cisco, HP y FortiGate, RMA en garantía y equipos de bajas. Cada uno tiene una causa raíz, un arreglo tentador que no lo cierra y una comprobación para demostrar que funciona.
+- Tickets de Active Directory, DNS, Windows, impresoras, Exchange Online, Intune y BitLocker, VPN, licencias de Microsoft 365, Azure AD Connect, Veeam, MECM, Red Hat, Citrix, acceso condicional, inicio de sesión único con SAML, Linux unido a AD, SQL Server, redes Cisco, HP y FortiGate, RMA en garantía y equipos de bajas. Cada uno tiene una causa raíz, un arreglo tentador que no lo cierra y una comprobación para demostrar que funciona.
 - Para cerrar un ticket hay que elegir un código de resolución y escribir una nota de trabajo. La nota se corrige por causa, cambio, verificación y seguimiento, y el resultado es Resuelto, Resuelto con observaciones o No resuelto, con lo que falta.
 - Un Active Directory simulado con OU, usuarios, grupos y equipos, donde cada botón ejecuta un comando de PowerShell visible; un escritorio para los tickets que se arreglan en la máquina del usuario, con visor de eventos; y un inventario de servidores e impresoras ligado a los tickets abiertos.
 - Una base de conocimiento que se crea con tus propias notas aprobadas y se descarga en Markdown, progreso con racha, objetivo semanal e insignias, y un buzón interno con peticiones reales y phishing que hay que saber distinguir.

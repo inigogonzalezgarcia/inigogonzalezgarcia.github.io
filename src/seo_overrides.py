@@ -18,6 +18,7 @@ POSTS_SEO = {
     },
     "07-aws-private-connectivity": {
         "en": "AWS PrivateLink and private DNS in Terraform: SSM endpoints in five modules, tested without an AWS account through format, validation and security checks.",
+        "es": "AWS PrivateLink y DNS privado en Terraform: endpoints de SSM en cinco módulos, probados sin cuenta de AWS con controles de formato, validación y seguridad.",
     },
     "09-gpu-node-remediation": {
         "en": "Kubernetes controller for GPU nodes: XID errors, ECC and temperature move each node through a state machine to drain, repair or quarantine it.",
