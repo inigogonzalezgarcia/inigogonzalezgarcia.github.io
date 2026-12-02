@@ -29089,10 +29089,10 @@ $ & "C:\\Program Files\\GLPI-Agent\\glpi-agent.bat" --force --debug
 """)
 
 # ---------------------------------------------------------------- 1.x · Windows: user profiles
-g(slug="windows-11-perfil-temporal-o-danado-diagnostico-reparacion-y-datos-del-usuario", topic="windows", date="2026-11-03", updated="2026-11-13",
+g(slug="windows-11-perfil-temporal-o-danado-diagnostico-reparacion-y-datos-del-usuario", topic="windows", date="2026-11-03", updated="2026-12-02",
   title_es="Windows 11: perfil temporal o dañado, diagnóstico, reparación segura y los datos del usuario",
   title_en="Windows 11: temporary or corrupted user profile, diagnosis, a safe fix and the user's data",
-  seo_title_en="Windows 11: fix a temporary user profile · Iñigo González",
+  seo_title_en="Windows 11: fix a temp (temporary) user profile · Iñigo González",
   seo_title_es="Windows 11: perfil temporal o dañado · Iñigo González",
   dek_es="El usuario entra y no tiene escritorio ni archivos: reconocer un perfil temporal, leer los eventos del servicio de perfiles, las claves .bak de ProfileList, la reparación sin perder nada, un perfil nuevo con los datos copiados, OneDrive y cómo evitar que se repita.",
   dek_en="The user signs in and their desktop and files are gone: spotting a temporary profile, reading User Profile Service events, the ProfileList .bak keys, a fix that loses nothing, a new profile with the data copied across, OneDrive, and how to stop it happening again.",

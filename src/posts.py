@@ -2658,11 +2658,11 @@ La herramienta funciona con Python y solo la librería estándar, y genera `repo
 ## De dónde sale
 
 La hice a partir de la gestión de activos de software y el control de costes de licencias con Apptio y Flexera, de administrar Microsoft 365 como administrador global y gestionar las licencias de Office 365 y de Adobe, y de negociar contratos con proveedores. Detrás hay dos lecciones: el mismo euro no puede aparecer en dos ahorros, o finanzas deja de creerse el total; y el shadow IT suele ser una necesidad que IT no cubrió, así que hablar con quien lo paga funciona mejor que bloquear la tarjeta."""),
-dict(n="51", repo="51-windows-server-baseline-drift", date="2026-11-12", updated="2026-11-28", cat="tools",
+dict(n="51", repo="51-windows-server-baseline-drift", date="2026-11-12", updated="2026-12-02", cat="tools",
  title_en="One GPO not linked to a new OU explains 112 of the 138 settings that drifted on Windows servers in a month",
  title_es="Una GPO sin vincular a una OU nueva explica 112 de los 138 ajustes desviados en los servidores Windows en un mes",
  seo_title_en="Windows Server baseline drift review · Iñigo González",
- seo_title_es="Deriva de la línea base de Windows Server · Iñigo González",
+ seo_title_es="Línea base de Windows Server: revisión de la deriva · Iñigo González",
  seo_desc="Windows Server security baseline review: compliance per server and tier, high-risk deviations, drift since last month, GPOs not applied and exceptions.",
  seo_desc_es="Revisión de la línea base de seguridad de Windows Server: cumplimiento por servidor, desviaciones de alto riesgo, deriva, GPO que no se aplican y excepciones.",
  dek_en="The monthly baseline review, published with fictional data from an aerospace manufacturer with 56 servers, compares each server's settings with the approved security baseline, last month's state, the exceptions and the Group Policy results to explain why it drifted.",
