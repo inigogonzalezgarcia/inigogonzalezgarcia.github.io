@@ -3790,4 +3790,66 @@ Un script de Python de solo lectura exporta de Microsoft Graph las aplicaciones 
 La herramienta nace de la gestión de puestos: empaquetar y desplegar aplicaciones con SCCM e Intune, gestionar equipos Windows con Intune y MECM, y dirigir la migración a Windows 11 de las oficinas de Madrid."""),
 
 
+dict(n="69", repo="69-pim-role-activation-review", date="2026-12-03", cat="tools",
+ title_en="One administrator activated Exchange Administrator 58 times in a quarter, and the role did not ask for MFA",
+ title_es="Un administrador activó Exchange Administrator 58 veces en un trimestre, y el rol no pedía MFA",
+ seo_title_en="PIM role activation review for Entra ID · Iñigo González",
+ seo_title_es="Revisión de activaciones de roles PIM en Entra ID · Iñigo González",
+ seo_desc="Quarterly Entra ID PIM review: permanent admin roles, apps and guests with roles, weak reasons, long activations, role settings and emergency accounts.",
+ seo_desc_es="Revisión trimestral de PIM en Entra ID: roles permanentes, apps e invitados con roles, motivos vacíos, activaciones largas y cuentas de emergencia.",
+ dek_en="The review, published with fictional data from an asset manager with 52 privileged accounts, reads the role assignments, the PIM activations, the role settings and the accounts together.",
+ dek_es="La revisión, publicada con datos ficticios de una gestora de activos con 52 cuentas privilegiadas, lee juntas las asignaciones de roles, las activaciones de PIM, la configuración de cada rol y las cuentas.",
+ en="""
+In 90 days, one administrator activated Exchange Administrator through PIM 58 times, about five times a week. Each activation was legitimate, with a ticket and a reason. But a role activated every working day is part of the daily job, and it is too big for it. On top of that, activating Exchange Administrator in that tenant did not ask for MFA: a stolen password and an eligible assignment were enough. That is the kind of finding the PIM role activation review published with this post points at. It is an open-source project that runs on sample data from a fictional asset manager.
+
+PIM, the Entra ID feature that grants admin roles only when they are needed and for a limited time, is switched on in most Microsoft 365 tenants. What drifts is how it is used: roles left active permanently "until the migration finishes", apps given Global Administrator to get them working, reasons that say "BAU", and emergency accounts nobody has tested. The review reads the role assignments, the activations, the role settings and the accounts together once a quarter.
+
+## Standing access
+
+In the demo, three people hold Global Administrator permanently instead of eligible through PIM, one of them a legacy admin account nobody has signed in to since March. Two Exchange, three Intune and four Helpdesk Administrators are permanent too. A backup connector app holds Global Administrator and an HR sync app holds User Administrator: PIM, MFA and approval do not apply to apps, and anyone with their secret holds the role. A consultant's guest account is eligible for Application Administrator, with its sign-in and MFA controlled by another organisation. Eight accounts can be Global Administrator against a limit of four, and two people who left in October are disabled but still eligible.
+
+## Activations
+
+Of 355 activations in the quarter, 28 give a reason that says nothing (".", "BAU", "admin", "fix"), most of them from four people. Security Administrator was activated for 24 hours 14 times, because the role allows it. Besides the 58 Exchange activations, 15 eligible assignments were never activated in 90 days: access nobody uses, waiting to be misused.
+
+## Role settings and emergency accounts
+
+Exchange Administrator does not ask for MFA on activation, Global Administrator needs no approval and Security Administrator allows 24-hour windows. Of the two emergency (break-glass) accounts, one was signed in to on a Friday afternoon that was not a planned test, and the other was last tested in June.
+
+The demo scores 18 of 52 privileged accounts (34.6%) with no finding, 23.7 points down on the last review, with five red and 13 amber findings and six decisions: check the emergency accounts, remove the standing access, tighten the PIM settings of the critical roles, bring the Global Administrators down to four, remove the roles nobody uses, and ask for real reasons, shorter windows and smaller daily roles.
+
+## How to use it with real data
+
+A read-only Python script exports from Microsoft Graph every eligible and active directory role assignment, the PIM activations of the last 90 days with their reason, ticket and duration, each role's PIM settings and the accounts behind the roles with their last sign-in. It runs on Python with no external dependencies and produces a web report, a one-page pack for the identity and security review and CSV files with every account, role, finding and action. The demo data is fictional: the company, the names, the partner and the figures.
+
+## Where it comes from
+
+The tool comes from administering a Microsoft 365 tenant as Global Administrator, with PIM and just-in-time access to the admin roles, and from Entra ID: roles, Conditional Access, SAML applications and app registrations.""",
+ es="""
+En 90 días, un administrador activó Exchange Administrator con PIM 58 veces, unas cinco a la semana. Cada activación era legítima, con su ticket y su motivo. Pero un rol que se activa cada día laborable forma parte del trabajo diario, y es demasiado grande para él. Además, activar Exchange Administrator en ese tenant no pedía MFA: bastaban una contraseña robada y una asignación elegible. Ese es el tipo de hallazgo que señala la revisión de activaciones de roles PIM publicada con este artículo. Es un proyecto de código abierto que funciona con datos de ejemplo de una gestora de activos ficticia.
+
+PIM, la función de Entra ID que concede los roles de administración solo cuando hacen falta y por un tiempo limitado, está activado en la mayoría de los tenants de Microsoft 365. Lo que se desvía es cómo se usa: roles activos de forma permanente "hasta que termine la migración", aplicaciones con Global Administrator para que funcionen, motivos que dicen "BAU" y cuentas de emergencia que nadie ha probado. La revisión lee juntas las asignaciones de roles, las activaciones, la configuración de cada rol y las cuentas una vez al trimestre.
+
+## Accesos permanentes
+
+En la demo, tres personas tienen Global Administrator de forma permanente en lugar de elegible con PIM, y una de ellas es una cuenta de administración antigua en la que nadie inicia sesión desde marzo. Dos Exchange, tres Intune y cuatro Helpdesk Administrators también son permanentes. Una aplicación de copias de seguridad tiene Global Administrator y una de sincronización de RR. HH. tiene User Administrator: PIM, MFA y la aprobación no se aplican a las aplicaciones, y quien tenga su secreto tiene el rol. La cuenta de invitado de un consultor es elegible para Application Administrator, con su inicio de sesión y su MFA en manos de otra organización. Ocho cuentas pueden ser Global Administrator frente a un límite de cuatro, y dos personas que se fueron en octubre están deshabilitadas pero siguen siendo elegibles.
+
+## Activaciones
+
+De 355 activaciones en el trimestre, 28 dan un motivo que no dice nada (".", "BAU", "admin", "fix"), la mayoría de cuatro personas. Security Administrator se activó durante 24 horas 14 veces, porque el rol lo permite. Además de las 58 activaciones de Exchange, 15 asignaciones elegibles no se activaron ni una vez en 90 días: accesos que nadie usa, esperando a que alguien los use mal.
+
+## Configuración de los roles y cuentas de emergencia
+
+Exchange Administrator no pide MFA al activarse, Global Administrator no necesita aprobación y Security Administrator permite ventanas de 24 horas. De las dos cuentas de emergencia (break-glass), en una se inició sesión un viernes por la tarde que no era una prueba planificada, y la otra se probó por última vez en junio.
+
+La demo saca 18 de 52 cuentas privilegiadas (34,6%) sin hallazgos, 23,7 puntos menos que en la revisión anterior, con cinco hallazgos rojos y 13 ámbar y seis decisiones: revisar las cuentas de emergencia, quitar los accesos permanentes, endurecer la configuración de PIM de los roles críticos, bajar los Global Administrators a cuatro, quitar los roles que nadie usa y pedir motivos reales, ventanas más cortas y roles diarios más pequeños.
+
+## Cómo usarlo con datos reales
+
+Un script de Python de solo lectura exporta de Microsoft Graph cada asignación de rol de directorio, elegible o activa, las activaciones de PIM de los últimos 90 días con su motivo, ticket y duración, la configuración de PIM de cada rol y las cuentas que hay detrás con su último inicio de sesión. Funciona con Python y sin dependencias externas, y genera un informe web, un dosier de una página para la revisión de identidad y seguridad y ficheros CSV con cada cuenta, rol, hallazgo y acción. Los datos de la demo son ficticios: la empresa, los nombres, el socio externo y las cifras.
+
+## De dónde sale
+
+La herramienta nace de administrar un tenant de Microsoft 365 como Global Administrator, con PIM y acceso just-in-time a los roles de administración, y de Entra ID: roles, Acceso condicional, aplicaciones SAML y registros de aplicaciones."""),
+
 ]
