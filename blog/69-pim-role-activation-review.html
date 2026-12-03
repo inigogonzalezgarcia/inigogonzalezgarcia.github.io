@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>PIM role activation review for Entra ID · Iñigo González</title>
+<meta name="description" content="Quarterly Entra ID PIM review: permanent admin roles, apps and guests with roles, weak reasons, long activations, role settings and emergency accounts.">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/blog/69-pim-role-activation-review.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/blog/69-pim-role-activation-review.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/blog/69-pim-role-activation-review.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/blog/69-pim-role-activation-review.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PIM role activation review for Entra ID · Iñigo González">
+<meta property="og:description" content="Quarterly Entra ID PIM review: permanent admin roles, apps and guests with roles, weak reasons, long activations, role settings and emergency accounts.">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/blog/69-pim-role-activation-review.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/69-pim-role-activation-review.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PIM role activation review for Entra ID · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"One administrator activated Exchange Administrator 58 times in a quarter, and the role did not ask for MFA","alternativeHeadline":"Un administrador activó Exchange Administrator 58 veces en un trimestre, y el rol no pedía MFA","description":"The review, published with fictional data from an asset manager with 52 privileged accounts, reads the role assignments, the PIM activations, the role settings and the accounts together.","datePublished":"2026-12-03","dateModified":"2026-12-03","inLanguage":"en","image":"https://inigogonzalezgarcia.github.io/assets/og/69-pim-role-activation-review.png","url":"https://inigogonzalezgarcia.github.io/blog/69-pim-role-activation-review.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/blog/69-pim-role-activation-review.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"isPartOf":{"@id":"https://inigogonzalezgarcia.github.io/blog/#blog"},"articleSection":"IT Ops tools"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://inigogonzalezgarcia.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://inigogonzalezgarcia.github.io/blog/"},{"@type":"ListItem","position":3,"name":"One administrator activated Exchange Administrator 58 times in a quarter, and the role did not ask for MFA","item":"https://inigogonzalezgarcia.github.io/blog/69-pim-role-activation-review.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="en">Skip to content</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Main"><a href="../journey.html"><span class="en">Journey</span></a><a href="../about.html"><span class="en">About</span></a><a href="../blog/" aria-current="page"><span class="en">Blog</span></a><a href="../guias.html"><span class="en">Guides</span></a><a href="../store.html"><span class="en">Services</span></a><a href="../recursos.html"><span class="en">Resources</span></a><a href="../links.html"><span class="en">Links</span></a></nav>
+    <div class="head-actions">
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="en">Menu</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../es/blog/69-pim-role-activation-review.html" hreflang="es" aria-label="Leer esta página en español" lang="es"><span data-l="es">ES</span> · <span data-l="en" class="on">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="en">Close ×</span></button>
+  </div>
+  <nav aria-label="Menu"><a href="../journey.html"><span class="label">01</span><span class="en">Journey</span></a><a href="../about.html"><span class="label">02</span><span class="en">About</span></a><a href="../blog/"><span class="label">03</span><span class="en">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="en">Guides</span></a><a href="../store.html"><span class="label">05</span><span class="en">Services</span></a><a href="../recursos.html"><span class="label">06</span><span class="en">Resources</span></a><a href="../links.html"><span class="label">07</span><span class="en">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="en">Contact</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="./">Blog</a> · 69</p>
+    <h1><span class="en">One administrator activated Exchange Administrator 58 times in a quarter, and the role did not ask for MFA</span></h1>
+    <p class="lede"><span class="en">The review, published with fictional data from an asset manager with 52 privileged accounts, reads the role assignments, the PIM activations, the role settings and the accounts together.</span></p><p class="label post-meta"><span class="en">IT Ops tools</span> · <span class="en">3 Dec 2026</span> · <span class="en">3 min read</span></p>
+  </div>
+</section>
+
+<section class="section post">
+  <div class="wrap post-grid">
+    <article class="prose">
+      <figure class="post-fig"><a href="https://github.com/inigogonzalezgarcia/69-pim-role-activation-review" target="_blank" rel="noopener noreferrer"><img src="../assets/blog/69.webp" alt="Report of 69-pim-role-activation-review from the fictional demo data" width="1000" height="820" decoding="async"></a><figcaption class="small muted"><span class="en">Report the repo builds from the fictional demo data.</span></figcaption></figure>
+      
+      <div class="en" lang="en">
+<p>In 90 days, one administrator activated Exchange Administrator through PIM 58 times, about five times a week. Each activation was legitimate, with a ticket and a reason. But a role activated every working day is part of the daily job, and it is too big for it. On top of that, activating Exchange Administrator in that tenant did not ask for MFA: a stolen password and an eligible assignment were enough. That is the kind of finding the PIM role activation review published with this post points at. It is an open-source project that runs on sample data from a fictional asset manager.</p>
+<p>PIM, the Entra ID feature that grants admin roles only when they are needed and for a limited time, is switched on in most Microsoft 365 tenants. What drifts is how it is used: roles left active permanently &quot;until the migration finishes&quot;, apps given Global Administrator to get them working, reasons that say &quot;BAU&quot;, and emergency accounts nobody has tested. The review reads the role assignments, the activations, the role settings and the accounts together once a quarter.</p>
+<h2>Standing access</h2>
+<p>In the demo, three people hold Global Administrator permanently instead of eligible through PIM, one of them a legacy admin account nobody has signed in to since March. Two Exchange, three Intune and four Helpdesk Administrators are permanent too. A backup connector app holds Global Administrator and an HR sync app holds User Administrator: PIM, MFA and approval do not apply to apps, and anyone with their secret holds the role. A consultant&#x27;s guest account is eligible for Application Administrator, with its sign-in and MFA controlled by another organisation. Eight accounts can be Global Administrator against a limit of four, and two people who left in October are disabled but still eligible.</p>
+<h2>Activations</h2>
+<p>Of 355 activations in the quarter, 28 give a reason that says nothing (&quot;.&quot;, &quot;BAU&quot;, &quot;admin&quot;, &quot;fix&quot;), most of them from four people. Security Administrator was activated for 24 hours 14 times, because the role allows it. Besides the 58 Exchange activations, 15 eligible assignments were never activated in 90 days: access nobody uses, waiting to be misused.</p>
+<h2>Role settings and emergency accounts</h2>
+<p>Exchange Administrator does not ask for MFA on activation, Global Administrator needs no approval and Security Administrator allows 24-hour windows. Of the two emergency (break-glass) accounts, one was signed in to on a Friday afternoon that was not a planned test, and the other was last tested in June.</p>
+<p>The demo scores 18 of 52 privileged accounts (34.6%) with no finding, 23.7 points down on the last review, with five red and 13 amber findings and six decisions: check the emergency accounts, remove the standing access, tighten the PIM settings of the critical roles, bring the Global Administrators down to four, remove the roles nobody uses, and ask for real reasons, shorter windows and smaller daily roles.</p>
+<h2>How to use it with real data</h2>
+<p>A read-only Python script exports from Microsoft Graph every eligible and active directory role assignment, the PIM activations of the last 90 days with their reason, ticket and duration, each role&#x27;s PIM settings and the accounts behind the roles with their last sign-in. It runs on Python with no external dependencies and produces a web report, a one-page pack for the identity and security review and CSV files with every account, role, finding and action. The demo data is fictional: the company, the names, the partner and the figures.</p>
+<h2>Where it comes from</h2>
+<p>The tool comes from administering a Microsoft 365 tenant as Global Administrator, with PIM and just-in-time access to the admin roles, and from Entra ID: roles, Conditional Access, SAML applications and app registrations.</p>
+<p>Want to bring it to your environment or adapt it to your case? <a href="../about.html#contacto">Get in touch</a> and we can look at it together.</p>
+      </div>
+      <div class="news-box">
+        <p class="label kicker">Tech Career Lab · newsletter</p>
+        <p class="news-box-t"><span class="en">Found this useful? Every two weeks I send one practical idea for IT professionals: LinkedIn, projects, networking and hiring processes.</span></p>
+        <a class="btn" href="../recursos.html"><span class="en">Sign up and get the 33 ideas</span> →</a>
+      </div>
+    </article>
+    <aside class="post-aside">
+      <p class="label muted"><span class="en">The repository</span></p>
+      <p class="repo-name">69-pim-role-activation-review</p>
+      <a class="btn" href="https://github.com/inigogonzalezgarcia/69-pim-role-activation-review" target="_blank" rel="noopener noreferrer"><span class="en">View on GitHub</span> ↗</a>
+      <p class="muted small"><span class="en">Synthetic data. No employer code, data or systems.</span></p>
+      <div class="share">
+        <p class="label muted"><span class="en">Share</span></p>
+        
+        <div class="share-row en" lang="en"><a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Finigogonzalezgarcia.github.io%2Fblog%2F69-pim-role-activation-review.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">LinkedIn</a><a class="share-btn" href="https://x.com/intent/post?url=https%3A%2F%2Finigogonzalezgarcia.github.io%2Fblog%2F69-pim-role-activation-review.html&amp;text=One%20administrator%20activated%20Exchange%20Administrator%2058%20times%20in%20a%20quarter%2C%20and%20the%20role%20did%20not%20ask%20for%20MFA%20%C2%B7%20I%C3%B1igo%20Gonz%C3%A1lez" target="_blank" rel="noopener noreferrer" aria-label="Share on X">X</a><a class="share-btn" href="https://wa.me/?text=One%20administrator%20activated%20Exchange%20Administrator%2058%20times%20in%20a%20quarter%2C%20and%20the%20role%20did%20not%20ask%20for%20MFA%20%C2%B7%20I%C3%B1igo%20Gonz%C3%A1lez%20https%3A%2F%2Finigogonzalezgarcia.github.io%2Fblog%2F69-pim-role-activation-review.html" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp">WhatsApp</a><a class="share-btn" href="mailto:?subject=One%20administrator%20activated%20Exchange%20Administrator%2058%20times%20in%20a%20quarter%2C%20and%20the%20role%20did%20not%20ask%20for%20MFA%20%C2%B7%20I%C3%B1igo%20Gonz%C3%A1lez&amp;body=https%3A%2F%2Finigogonzalezgarcia.github.io%2Fblog%2F69-pim-role-activation-review.html" aria-label="Share on Email">Email</a><button class="share-btn" type="button" data-copy="https://inigogonzalezgarcia.github.io/blog/69-pim-role-activation-review.html" data-copied="Link copied">Copy link</button><button class="share-btn" type="button" data-share="https://inigogonzalezgarcia.github.io/blog/69-pim-role-activation-review.html" data-title="One administrator activated Exchange Administrator 58 times in a quarter, and the role did not ask for MFA" hidden>More…</button></div>
+        <p class="share-msg small muted" role="status" aria-live="polite"></p>
+      </div>
+    </aside>
+  </div>
+  
+  <div class="wrap related">
+    <h2 class="label kicker related-h"><span class="en">Related</span></h2>
+    <div class="related-grid"><a class="related-link" href="62-conditional-access-policy-review.html"><span class="label muted"><span class="en">Blog · 62</span></span><span class="related-t"><span class="en">A /10 range in the office trusted location let 74 sign-ins through with no Conditional Access policy at all</span></span></a><a class="related-link" href="37-iam-access-review.html"><span class="label muted"><span class="en">Blog · 37</span></span><span class="related-t"><span class="en">An administrator who left three weeks ago is still in Domain Admins and a trader signed in after his last day</span></span></a><a class="related-link" href="27-m365-tenant-governance-review.html"><span class="label muted"><span class="en">Blog · 27</span></span><span class="related-t"><span class="en">A Global Admin left on for two years and a rejected change made anyway show how a Microsoft 365 tenant drifts</span></span></a><a class="related-link" href="../guias/entra-conditional-access-politicas-base-y-usuario-bloqueado.html"><span class="label muted"><span class="en">Guide · Level 3</span></span><span class="related-t"><span class="en">Entra ID Conditional Access: the baseline policies, report-only mode and a blocked user</span></span></a><a class="related-link" href="../guias/microsoft-365-roles-de-administracion-pim-y-cuentas-de-emergencia.html"><span class="label muted"><span class="en">Guide · Level 4</span></span><span class="related-t"><span class="en">Microsoft 365: admin roles, PIM and the emergency accounts</span></span></a><a class="related-link" href="../guias/pim-acceso-just-in-time-para-administradores-de-una-sede-financiera.html"><span class="label muted"><span class="en">Guide · Sector 5</span></span><span class="related-t"><span class="en">PIM: just-in-time access for site administrators, with ticket, approval and reviews</span></span></a></div>
+  </div>
+  <div class="wrap post-nav">
+    <a class="post-nav-link prev" href="68-intune-app-deployment-health.html"><span class="label muted"><span class="en">Previous</span></span><span><span class="en">The VPN client failed on 172 laptops, and most of them had it installed</span></span></a>
+    <span></span>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="en">IT operations, Modern Workplace and infrastructure from Madrid. Open tools, guides and a free simulator to practise.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="en">Get in touch</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="en">Tools</span></dt><dd>69</dd></div><div><dt><span class="en">Guides</span></dt><dd>190</dd></div><div><dt><span class="en">In IT since</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div class="foot-col"><p class="foot-h label"><span class="en">The site</span></p><ul><li><a href="../journey.html"><span class="en">Journey</span></a></li><li><a href="../about.html"><span class="en">About</span></a></li><li><a href="../blog/"><span class="en">Blog</span></a></li><li><a href="../guias.html"><span class="en">Guides</span></a></li><li><a href="../store.html"><span class="en">Services</span></a></li><li><a href="../recursos.html"><span class="en">Resources</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="en">Projects</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="en">Tools on GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="en">Free</span></p><ul><li><a href="../guias.html"><span class="en">Step-by-step IT guides</span></a></li><li><a href="../recursos.html"><span class="en">33 ideas and newsletter</span></a></li><li><span class="en"><a href="https://sysadmindesksbyigg.pages.dev/about#en" target="_blank" rel="noopener noreferrer">SysAdmin Desks: about <span aria-hidden="true">↗</span></a></span></li><li><span class="en"><a href="https://sysadmindesksbyigg.pages.dev/faq#en" target="_blank" rel="noopener noreferrer">Questions and answers <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="en">Legal notice</span></a></li><li><a href="../privacidad.html"><span class="en">Privacy and cookies</span></a></li><li><a href="../condiciones.html"><span class="en">Terms</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="en">Cookie settings</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="en">Hand-built in HTML, CSS and Python · Analytics only if you accept</span></span>
+      <a class="foot-up" href="#top"><span class="en">Back to top</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/consent.js"></script>
+<script src="../assets/xmas.js" defer></script>
+</body>
+</html>
