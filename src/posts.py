@@ -3852,4 +3852,62 @@ Un script de Python de solo lectura exporta de Microsoft Graph cada asignación 
 
 La herramienta nace de administrar un tenant de Microsoft 365 como Global Administrator, con PIM y acceso just-in-time a los roles de administración, y de Entra ID: roles, Acceso condicional, aplicaciones SAML y registros de aplicaciones."""),
 
+dict(n="70", repo="70-sql-server-maintenance-review", date="2026-12-03", cat="tools",
+ title_en="The log backup job was switched off, and one database's log grew to nearly four times its data",
+ title_es="El trabajo de copia del log estaba desactivado, y el log de una base de datos creció hasta casi cuatro veces sus datos",
+ seo_title_en="SQL Server maintenance review · Iñigo González",
+ seo_title_es="Revisión de mantenimiento de SQL Server · Iñigo González",
+ seo_desc="Monthly SQL Server review: full and log backups by tier, restore tests, DBCC CHECKDB, failing Agent jobs, availability groups, versions and sysadmin.",
+ seo_desc_es="Revisión mensual de SQL Server: copias completas y de log por nivel, pruebas de restauración, DBCC CHECKDB, jobs que fallan y sysadmin.",
+ dek_en="The review, published with fictional data from an insurer with four instances and 19 databases, reads the databases, the backups in msdb, the indexes, the Agent jobs and the logins together.",
+ dek_es="La revisión, publicada con datos ficticios de una aseguradora con cuatro instancias y 19 bases de datos, lee juntas las bases de datos, las copias de msdb, los índices, los jobs del Agente y los inicios de sesión.",
+ en="""
+On one instance, the job that backs up the transaction logs was switched off in late November. The broker extranet's database is in the full recovery model, so its log cannot be reused until it is backed up: it has grown to 46 GB against 12 GB of data, and a restore today would lose everything since the last differential backup. Nothing failed, so nothing alerted. That is the first thing the SQL Server maintenance review published with this post points at. It is an open-source project that runs on sample data from a fictional insurer.
+
+SQL Server rarely fails all at once. Its maintenance drifts: a job disabled during a migration, an integrity check that fails every Sunday without anyone reading the Agent's history, a big database left out of the check because it did not fit the window. The review reads the instances, the databases, the newest backups in msdb, the indexes, the Agent jobs, the logins and the restore tests together once a month.
+
+## Backups and integrity
+
+In the demo, procurement's newest full backup is 19 days old and an old quoting database has never had one. Reporting Services is in full recovery with no log backup ever. Payroll, a critical database, is in the simple recovery model, so a restore can only go back to the night before. The 2016 instance writes its backups to its own E: drive and without CHECKSUM. Claims was last restored as a test in July, and payroll never.
+
+The integrity check job on that instance has failed since mid-November, leaving seven databases without a recent DBCC CHECKDB. The 1.8 TB document store has not had a clean check since August, because it did not fit the weekly window.
+
+## Jobs, availability and security
+
+Besides the integrity check, the nightly data warehouse load failed this morning, and the warehouse's index job was switched off in September: its biggest indexes are over 30% fragmented and its statistics are weeks old. In the availability group, the document store stopped synchronising on the secondary replica, so a failover now would not bring it back as it is. The 2016 instance has been out of extended support since 14 July 2026, with default memory and parallelism settings. On security, a developer's account and an application's SQL login are sysadmin, sa is enabled, and three databases and three jobs are owned by people.
+
+The demo scores 7 of 19 databases (36.8%) with no finding on backups, integrity, availability or support, 21.1 points down on the last review, with ten red and 26 amber findings and eight decisions: back up what is behind, bring the availability group back in sync, fix the jobs, run the integrity checks, plan the upgrade, prove the backups, cut sysadmin down and tune the maintenance.
+
+## How to use it with real data
+
+A read-only PowerShell script exports, with SELECT queries against the system views, the DMVs and msdb, each instance's version and settings, each database's recovery model, log and last clean DBCC CHECKDB, the newest backup of each type, the big indexes with their statistics, the Agent jobs with their last outcome, the logins in sysadmin and, from the test server, the restore tests. It runs on Python with no external dependencies and produces a web report, a one-page pack for the DBA review and CSV files with every database, instance, finding and action. The demo data is fictional: the company, the servers, the names and the figures.
+
+## Where it comes from
+
+The tool comes from working with databases: administration and backups of SQL Server, PostgreSQL and MySQL, performance tuning, high availability and disaster recovery, database security, and designing and testing backup and DR plans.""",
+ es="""
+En una instancia, el trabajo que hace copia de los logs de transacciones se desactivó a finales de noviembre. La base de datos de la extranet de mediadores está en modelo de recuperación completo, así que su log no se puede reutilizar hasta que se copia: ha crecido hasta 46 GB frente a 12 GB de datos, y una restauración hoy perdería todo lo posterior a la última copia diferencial. No falló nada, así que nada avisó. Es lo primero que señala la revisión de mantenimiento de SQL Server publicada con este artículo. Es un proyecto de código abierto que funciona con datos de ejemplo de una aseguradora ficticia.
+
+SQL Server rara vez falla de golpe. Su mantenimiento se va desviando: un job desactivado durante una migración, una comprobación de integridad que falla cada domingo sin que nadie lea el historial del Agente, una base de datos grande que se quedó fuera de la comprobación porque no cabía en la ventana. La revisión lee juntas las instancias, las bases de datos, las últimas copias de msdb, los índices, los jobs del Agente, los inicios de sesión y las pruebas de restauración una vez al mes.
+
+## Copias e integridad
+
+En la demo, la última copia completa de compras tiene 19 días y una base de datos antigua de presupuestos no ha tenido ninguna. Reporting Services está en recuperación completa sin ninguna copia de log. Nóminas, una base de datos crítica, está en modelo de recuperación simple, así que una restauración solo puede volver a la noche anterior. La instancia 2016 guarda sus copias en su propia unidad E: y sin CHECKSUM. Siniestros se restauró como prueba por última vez en julio, y nóminas nunca.
+
+El job de comprobación de integridad de esa instancia falla desde mediados de noviembre y deja siete bases de datos sin un DBCC CHECKDB reciente. El gestor documental de 1,8 TB no tiene una comprobación limpia desde agosto, porque no cabía en la ventana semanal.
+
+## Jobs, disponibilidad y seguridad
+
+Además de la comprobación de integridad, la carga nocturna del almacén de datos ha fallado esta mañana, y el job de índices del almacén se desactivó en septiembre: sus índices más grandes están fragmentados por encima del 30% y sus estadísticas tienen semanas. En el grupo de disponibilidad, el gestor documental dejó de sincronizarse en la réplica secundaria, así que una conmutación ahora no lo traería tal como está. La instancia 2016 está fuera del soporte extendido desde el 14 de julio de 2026, con la configuración de memoria y paralelismo por defecto. En seguridad, la cuenta de un desarrollador y el inicio de sesión SQL de una aplicación son sysadmin, sa está habilitado, y tres bases de datos y tres jobs son propiedad de personas.
+
+La demo saca 7 de 19 bases de datos (36,8%) sin hallazgos de copias, integridad, disponibilidad o soporte, 21,1 puntos menos que en la revisión anterior, con diez hallazgos rojos y 26 ámbar y ocho decisiones: copiar lo que va con retraso, volver a sincronizar el grupo de disponibilidad, arreglar los jobs, pasar las comprobaciones de integridad, planificar la actualización, demostrar que las copias sirven, reducir sysadmin y ajustar el mantenimiento.
+
+## Cómo usarlo con datos reales
+
+Un script de PowerShell de solo lectura exporta, con consultas SELECT a las vistas del sistema, las DMV y msdb, la versión y la configuración de cada instancia, el modelo de recuperación, el log y el último DBCC CHECKDB limpio de cada base de datos, la última copia de cada tipo, los índices grandes con sus estadísticas, los jobs del Agente con su último resultado, los inicios de sesión en sysadmin y, desde el servidor de pruebas, las pruebas de restauración. Funciona con Python y sin dependencias externas, y genera un informe web, un dosier de una página para la revisión con el equipo de bases de datos y ficheros CSV con cada base de datos, instancia, hallazgo y acción. Los datos de la demo son ficticios: la empresa, los servidores, los nombres y las cifras.
+
+## De dónde sale
+
+La herramienta nace de trabajar con bases de datos: administración y copias de SQL Server, PostgreSQL y MySQL, ajuste de rendimiento, alta disponibilidad y recuperación ante desastres, seguridad de bases de datos, y diseñar y probar planes de copia y DR."""),
+
 ]
