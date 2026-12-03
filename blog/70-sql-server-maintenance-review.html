@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>SQL Server maintenance review · Iñigo González</title>
+<meta name="description" content="Monthly SQL Server review: full and log backups by tier, restore tests, DBCC CHECKDB, failing Agent jobs, availability groups, versions and sysadmin.">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/blog/70-sql-server-maintenance-review.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/blog/70-sql-server-maintenance-review.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/blog/70-sql-server-maintenance-review.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/blog/70-sql-server-maintenance-review.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SQL Server maintenance review · Iñigo González">
+<meta property="og:description" content="Monthly SQL Server review: full and log backups by tier, restore tests, DBCC CHECKDB, failing Agent jobs, availability groups, versions and sysadmin.">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/blog/70-sql-server-maintenance-review.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/70-sql-server-maintenance-review.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SQL Server maintenance review · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"The log backup job was switched off, and one database's log grew to nearly four times its data","alternativeHeadline":"El trabajo de copia del log estaba desactivado, y el log de una base de datos creció hasta casi cuatro veces sus datos","description":"The review, published with fictional data from an insurer with four instances and 19 databases, reads the databases, the backups in msdb, the indexes, the Agent jobs and the logins together.","datePublished":"2026-12-03","dateModified":"2026-12-03","inLanguage":"en","image":"https://inigogonzalezgarcia.github.io/assets/og/70-sql-server-maintenance-review.png","url":"https://inigogonzalezgarcia.github.io/blog/70-sql-server-maintenance-review.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/blog/70-sql-server-maintenance-review.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"isPartOf":{"@id":"https://inigogonzalezgarcia.github.io/blog/#blog"},"articleSection":"IT Ops tools"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://inigogonzalezgarcia.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://inigogonzalezgarcia.github.io/blog/"},{"@type":"ListItem","position":3,"name":"The log backup job was switched off, and one database's log grew to nearly four times its data","item":"https://inigogonzalezgarcia.github.io/blog/70-sql-server-maintenance-review.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="en">Skip to content</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Main"><a href="../journey.html"><span class="en">Journey</span></a><a href="../about.html"><span class="en">About</span></a><a href="../blog/" aria-current="page"><span class="en">Blog</span></a><a href="../guias.html"><span class="en">Guides</span></a><a href="../store.html"><span class="en">Services</span></a><a href="../recursos.html"><span class="en">Resources</span></a><a href="../links.html"><span class="en">Links</span></a></nav>
+    <div class="head-actions">
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="en">Menu</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../es/blog/70-sql-server-maintenance-review.html" hreflang="es" aria-label="Leer esta página en español" lang="es"><span data-l="es">ES</span> · <span data-l="en" class="on">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="en">Close ×</span></button>
+  </div>
+  <nav aria-label="Menu"><a href="../journey.html"><span class="label">01</span><span class="en">Journey</span></a><a href="../about.html"><span class="label">02</span><span class="en">About</span></a><a href="../blog/"><span class="label">03</span><span class="en">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="en">Guides</span></a><a href="../store.html"><span class="label">05</span><span class="en">Services</span></a><a href="../recursos.html"><span class="label">06</span><span class="en">Resources</span></a><a href="../links.html"><span class="label">07</span><span class="en">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="en">Contact</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="./">Blog</a> · 70</p>
+    <h1><span class="en">The log backup job was switched off, and one database&#x27;s log grew to nearly four times its data</span></h1>
+    <p class="lede"><span class="en">The review, published with fictional data from an insurer with four instances and 19 databases, reads the databases, the backups in msdb, the indexes, the Agent jobs and the logins together.</span></p><p class="label post-meta"><span class="en">IT Ops tools</span> · <span class="en">3 Dec 2026</span> · <span class="en">3 min read</span></p>
+  </div>
+</section>
+
+<section class="section post">
+  <div class="wrap post-grid">
+    <article class="prose">
+      <figure class="post-fig"><a href="https://github.com/inigogonzalezgarcia/70-sql-server-maintenance-review" target="_blank" rel="noopener noreferrer"><img src="../assets/blog/70.webp" alt="Report of 70-sql-server-maintenance-review from the fictional demo data" width="1000" height="820" decoding="async"></a><figcaption class="small muted"><span class="en">Report the repo builds from the fictional demo data.</span></figcaption></figure>
+      
+      <div class="en" lang="en">
+<p>On one instance, the job that backs up the transaction logs was switched off in late November. The broker extranet&#x27;s database is in the full recovery model, so its log cannot be reused until it is backed up: it has grown to 46 GB against 12 GB of data, and a restore today would lose everything since the last differential backup. Nothing failed, so nothing alerted. That is the first thing the SQL Server maintenance review published with this post points at. It is an open-source project that runs on sample data from a fictional insurer.</p>
+<p>SQL Server rarely fails all at once. Its maintenance drifts: a job disabled during a migration, an integrity check that fails every Sunday without anyone reading the Agent&#x27;s history, a big database left out of the check because it did not fit the window. The review reads the instances, the databases, the newest backups in msdb, the indexes, the Agent jobs, the logins and the restore tests together once a month.</p>
+<h2>Backups and integrity</h2>
+<p>In the demo, procurement&#x27;s newest full backup is 19 days old and an old quoting database has never had one. Reporting Services is in full recovery with no log backup ever. Payroll, a critical database, is in the simple recovery model, so a restore can only go back to the night before. The 2016 instance writes its backups to its own E: drive and without CHECKSUM. Claims was last restored as a test in July, and payroll never.</p>
+<p>The integrity check job on that instance has failed since mid-November, leaving seven databases without a recent DBCC CHECKDB. The 1.8 TB document store has not had a clean check since August, because it did not fit the weekly window.</p>
+<h2>Jobs, availability and security</h2>
+<p>Besides the integrity check, the nightly data warehouse load failed this morning, and the warehouse&#x27;s index job was switched off in September: its biggest indexes are over 30% fragmented and its statistics are weeks old. In the availability group, the document store stopped synchronising on the secondary replica, so a failover now would not bring it back as it is. The 2016 instance has been out of extended support since 14 July 2026, with default memory and parallelism settings. On security, a developer&#x27;s account and an application&#x27;s SQL login are sysadmin, sa is enabled, and three databases and three jobs are owned by people.</p>
+<p>The demo scores 7 of 19 databases (36.8%) with no finding on backups, integrity, availability or support, 21.1 points down on the last review, with ten red and 26 amber findings and eight decisions: back up what is behind, bring the availability group back in sync, fix the jobs, run the integrity checks, plan the upgrade, prove the backups, cut sysadmin down and tune the maintenance.</p>
+<h2>How to use it with real data</h2>
+<p>A read-only PowerShell script exports, with SELECT queries against the system views, the DMVs and msdb, each instance&#x27;s version and settings, each database&#x27;s recovery model, log and last clean DBCC CHECKDB, the newest backup of each type, the big indexes with their statistics, the Agent jobs with their last outcome, the logins in sysadmin and, from the test server, the restore tests. It runs on Python with no external dependencies and produces a web report, a one-page pack for the DBA review and CSV files with every database, instance, finding and action. The demo data is fictional: the company, the servers, the names and the figures.</p>
+<h2>Where it comes from</h2>
+<p>The tool comes from working with databases: administration and backups of SQL Server, PostgreSQL and MySQL, performance tuning, high availability and disaster recovery, database security, and designing and testing backup and DR plans.</p>
+<p>Want to bring it to your environment or adapt it to your case? <a href="../about.html#contacto">Get in touch</a> and we can look at it together.</p>
+      </div>
+      <div class="news-box">
+        <p class="label kicker">Tech Career Lab · newsletter</p>
+        <p class="news-box-t"><span class="en">Found this useful? Every two weeks I send one practical idea for IT professionals: LinkedIn, projects, networking and hiring processes.</span></p>
+        <a class="btn" href="../recursos.html"><span class="en">Sign up and get the 33 ideas</span> →</a>
+      </div>
+    </article>
+    <aside class="post-aside">
+      <p class="label muted"><span class="en">The repository</span></p>
+      <p class="repo-name">70-sql-server-maintenance-review</p>
+      <a class="btn" href="https://github.com/inigogonzalezgarcia/70-sql-server-maintenance-review" target="_blank" rel="noopener noreferrer"><span class="en">View on GitHub</span> ↗</a>
+      <p class="muted small"><span class="en">Synthetic data. No employer code, data or systems.</span></p>
+      <div class="share">
+        <p class="label muted"><span class="en">Share</span></p>
+        
+        <div class="share-row en" lang="en"><a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Finigogonzalezgarcia.github.io%2Fblog%2F70-sql-server-maintenance-review.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">LinkedIn</a><a class="share-btn" href="https://x.com/intent/post?url=https%3A%2F%2Finigogonzalezgarcia.github.io%2Fblog%2F70-sql-server-maintenance-review.html&amp;text=The%20log%20backup%20job%20was%20switched%20off%2C%20and%20one%20database%27s%20log%20grew%20to%20nearly%20four%20times%20its%20data%20%C2%B7%20I%C3%B1igo%20Gonz%C3%A1lez" target="_blank" rel="noopener noreferrer" aria-label="Share on X">X</a><a class="share-btn" href="https://wa.me/?text=The%20log%20backup%20job%20was%20switched%20off%2C%20and%20one%20database%27s%20log%20grew%20to%20nearly%20four%20times%20its%20data%20%C2%B7%20I%C3%B1igo%20Gonz%C3%A1lez%20https%3A%2F%2Finigogonzalezgarcia.github.io%2Fblog%2F70-sql-server-maintenance-review.html" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp">WhatsApp</a><a class="share-btn" href="mailto:?subject=The%20log%20backup%20job%20was%20switched%20off%2C%20and%20one%20database%27s%20log%20grew%20to%20nearly%20four%20times%20its%20data%20%C2%B7%20I%C3%B1igo%20Gonz%C3%A1lez&amp;body=https%3A%2F%2Finigogonzalezgarcia.github.io%2Fblog%2F70-sql-server-maintenance-review.html" aria-label="Share on Email">Email</a><button class="share-btn" type="button" data-copy="https://inigogonzalezgarcia.github.io/blog/70-sql-server-maintenance-review.html" data-copied="Link copied">Copy link</button><button class="share-btn" type="button" data-share="https://inigogonzalezgarcia.github.io/blog/70-sql-server-maintenance-review.html" data-title="The log backup job was switched off, and one database&#x27;s log grew to nearly four times its data" hidden>More…</button></div>
+        <p class="share-msg small muted" role="status" aria-live="polite"></p>
+      </div>
+    </aside>
+  </div>
+  
+  <div class="wrap related">
+    <h2 class="label kicker related-h"><span class="en">Related</span></h2>
+    <div class="related-grid"><a class="related-link" href="32-backup-restore-test-tracker.html"><span class="label muted"><span class="en">Blog · 32</span></span><span class="related-t"><span class="en">A nightly backup that fails three nights in a row leaves a system three days outside its RPO</span></span></a><a class="related-link" href="65-application-operations-review.html"><span class="label muted"><span class="en">Blog · 65</span></span><span class="related-t"><span class="en">The sanctions list stopped updating on a Tuesday, nothing failed, and the screening ran against old data for three days</span></span></a><a class="related-link" href="35-private-cloud-capacity-review.html"><span class="label muted"><span class="en">Blog · 35</span></span><span class="related-t"><span class="en">A private cloud cluster at 74% of its RAM crosses its N+1 limit in January once projects are counted</span></span></a><a class="related-link" href="../guias/mysql-mariadb-y-postgresql-permisos-minimos-copia-programada-restauracion-probada-y-copias-de-0-bytes.html"><span class="label muted"><span class="en">Guide · Level 3</span></span><span class="related-t"><span class="en">MySQL, MariaDB and PostgreSQL: least-privilege users, a scheduled logical backup, a tested restore, replication lag and 0-byte backups</span></span></a><a class="related-link" href="../guias/postgresql-mysql-sql-server-tareas-de-operaciones-copia-restauracion-espacio-y-consulta-lenta.html"><span class="label muted"><span class="en">Guide · Level 3</span></span><span class="related-t"><span class="en">PostgreSQL, MySQL and SQL Server: the operations tasks, from backup to slow query</span></span></a><a class="related-link" href="../guias/replicacion-mysql-gtid-y-postgresql-streaming-conmutacion-planificada-failover-cadena-de-conexion-y-replica-con-horas-de-retraso.html"><span class="label muted"><span class="en">Guide · Level 3</span></span><span class="related-t"><span class="en">Replication and failover: MySQL 8.4 with GTID, PostgreSQL streaming replication, lag, switchover versus failover, the connection string and a replica hours behind</span></span></a></div>
+  </div>
+  <div class="wrap post-nav">
+    <a class="post-nav-link prev" href="69-pim-role-activation-review.html"><span class="label muted"><span class="en">Previous</span></span><span><span class="en">One administrator activated Exchange Administrator 58 times in a quarter, and the role did not ask for MFA</span></span></a>
+    <span></span>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="en">IT operations, Modern Workplace and infrastructure from Madrid. Open tools, guides and a free simulator to practise.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="en">Get in touch</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="en">Tools</span></dt><dd>70</dd></div><div><dt><span class="en">Guides</span></dt><dd>190</dd></div><div><dt><span class="en">In IT since</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div class="foot-col"><p class="foot-h label"><span class="en">The site</span></p><ul><li><a href="../journey.html"><span class="en">Journey</span></a></li><li><a href="../about.html"><span class="en">About</span></a></li><li><a href="../blog/"><span class="en">Blog</span></a></li><li><a href="../guias.html"><span class="en">Guides</span></a></li><li><a href="../store.html"><span class="en">Services</span></a></li><li><a href="../recursos.html"><span class="en">Resources</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="en">Projects</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="en">Tools on GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="en">Free</span></p><ul><li><a href="../guias.html"><span class="en">Step-by-step IT guides</span></a></li><li><a href="../recursos.html"><span class="en">33 ideas and newsletter</span></a></li><li><span class="en"><a href="https://sysadmindesksbyigg.pages.dev/about#en" target="_blank" rel="noopener noreferrer">SysAdmin Desks: about <span aria-hidden="true">↗</span></a></span></li><li><span class="en"><a href="https://sysadmindesksbyigg.pages.dev/faq#en" target="_blank" rel="noopener noreferrer">Questions and answers <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="en">Legal notice</span></a></li><li><a href="../privacidad.html"><span class="en">Privacy and cookies</span></a></li><li><a href="../condiciones.html"><span class="en">Terms</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="en">Cookie settings</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="en">Hand-built in HTML, CSS and Python · Analytics only if you accept</span></span>
+      <a class="foot-up" href="#top"><span class="en">Back to top</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/consent.js"></script>
+<script src="../assets/xmas.js" defer></script>
+</body>
+</html>
