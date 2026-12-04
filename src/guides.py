@@ -33,8 +33,8 @@ LEVELS = {
                     h_es="Infraestructura híbrida,<br>seguridad y continuidad.", h_en="Hybrid infrastructure,<br>security and continuity.",
                     d_es="Infraestructura híbrida, redes, seguridad y continuidad de negocio.",
                     d_en="Hybrid infrastructure, networking, security and business continuity.",
-                    l_es="Veintitrés temas para quien diseña, decide y responde cuando algo grande falla: nube e infraestructura como código, contenedores, redes y cortafuegos, acceso privilegiado, detección con Sentinel y Splunk, vulnerabilidades, protección de datos, cumplimiento normativo y el AI Act, costes de Azure, las criptomonedas en la empresa, el business case y la recuperación ante desastres.",
-                    l_en="Twenty-three topics for people who design, decide and respond when something big fails: cloud and infrastructure as code, containers, networks and firewalls, privileged access, detection with Sentinel and Splunk, vulnerabilities, data protection, compliance and the AI Act, Azure costs, cryptocurrency in the company, the business case and disaster recovery.",
+                    l_es="Veinticuatro temas para quien diseña, decide y responde cuando algo grande falla: la gestión de incidencias graves, cambios y problemas, nube e infraestructura como código, contenedores, redes y cortafuegos, acceso privilegiado, detección con Sentinel y Splunk, vulnerabilidades, protección de datos, cumplimiento normativo y el AI Act, costes de Azure, las criptomonedas en la empresa, el business case y la recuperación ante desastres.",
+                    l_en="Twenty-four topics for people who design, decide and respond when something big fails: major incident, change and problem management, cloud and infrastructure as code, containers, networks and firewalls, privileged access, detection with Sentinel and Splunk, vulnerabilities, data protection, compliance and the AI Act, Azure costs, cryptocurrency in the company, the business case and disaster recovery.",
                     seo_es="Guías IT paso a paso de nivel experto: AWS, Azure Virtual Desktop, Sentinel, Purview, CyberArk, FortiGate, Kubernetes, Terraform, DR/BCP e ISO 27001/NIS2.",
                     seo="Step-by-step expert IT guides: AWS, Azure Virtual Desktop, Sentinel, Purview, CyberArk, FortiGate, Kubernetes, Terraform, DR/BCP and ISO 27001/NIS2.",
                     seo_title_en="Expert IT guides: AWS, Sentinel, CyberArk · Iñigo González",
@@ -75,8 +75,8 @@ LEVELS = {
                     h_es="Servicios financieros<br>y trading.", h_en="Financial services<br>and trading.",
                     d_es="Una sede con sala de trading que no puede parar: red, acceso, salas y continuidad.",
                     d_en="A site with a trading floor that can't stop: network, access, rooms and continuity.",
-                    l_es="Catorce guías para una sede con sala de trading: salas de comunicaciones, su inventario en Device42, el SAI, una línea de voz caída, una oficina que crece de 15 a 120 personas, acceso condicional, una prueba de recuperación, salas de Teams sobre Crestron, PIM, operadores de conectividad y la migración a Windows 11.",
-                    l_en="Fourteen guides for a site with a trading floor: comms rooms, their inventory in Device42, the UPS, a voice line down, an office growing from 15 to 120 people, Conditional Access, a recovery test, Teams rooms on Crestron, PIM, connectivity providers and the move to Windows 11.",
+                    l_es="Quince guías para una sede con sala de trading: salas de comunicaciones, su inventario en Device42, el SAI, una línea de voz caída, un precio congelado en la mesa, una oficina que crece de 15 a 120 personas, acceso condicional, una prueba de recuperación, salas de Teams sobre Crestron, PIM, operadores de conectividad y la migración a Windows 11.",
+                    l_en="Fifteen guides for a site with a trading floor: comms rooms, their inventory in Device42, the UPS, a voice line down, a frozen price on the desk, an office growing from 15 to 120 people, Conditional Access, a recovery test, Teams rooms on Crestron, PIM, connectivity providers and the move to Windows 11.",
                     seo_es="Guías IT para servicios financieros y trading: salas de comunicaciones, Device42, SAI, voz, Conditional Access, prueba de DR, Teams Rooms, PIM y Windows 11.",
                     seo="IT guides for financial services and trading floors: comms rooms, Device42 inventory, UPS, voice lines, office growth, Conditional Access for a site, DR test, Teams Rooms on Crestron, PIM just-in-time, connectivity providers and Windows 11 migration."),
 }
@@ -381,6 +381,9 @@ TOPICS = [
     ("nivel-4", "zos", "z/OS para quien viene de Windows", "z/OS for people coming from Windows",
      "LPAR, IPL, JES y la salida de los trabajos, RACF, CICS e IMS, registros SMF y REXX, explicados con equivalencias del mundo Windows y un trabajo que no termina.",
      "LPARs, IPL, JES and job output, RACF, CICS and IMS, SMF records and REXX, explained with Windows equivalents and a job that never ends."),
+    ("nivel-4", "itsm", "ITSM: incidencias graves, cambios, problemas y backlog", "ITSM: major incidents, changes, problems and backlog",
+     "Declarar y coordinar una incidencia grave, un CAB que decide, la causa raíz de lo que se repite y un backlog que deja de crecer.",
+     "Declaring and running a major incident, a CAB that decides, the root cause of what repeats and a backlog that stops growing."),
     ("sector-1", "cashdro", "CashDro - Integración con el TPV", "CashDro - Integration with the POS",
      "El cobro en efectivo automático: red, credenciales, la rutina diaria y el arqueo.",
      "Automatic cash payments: network, credentials, the daily routine and the cash count."),
@@ -516,6 +519,9 @@ TOPICS = [
     ("sector-5", "consejo", "Consejo de administración - Soporte técnico a la reunión", "Board meeting - Technical support",
      "Preparación con secretaría, prueba técnica de la sala, consejeros remotos, dispositivos y portal del consejo, plan B y un consejero que no oye la sala.",
      "Preparation with the company secretary, room tech check, remote directors, devices and the board portal, a plan B and a director who cannot hear the room."),
+    ("sector-5", "datos-mercado", "Datos de mercado - Un precio congelado en la mesa", "Market data - A frozen price on the desk",
+     "Alcance, hora de la última actualización, permisos en DACS o EMRS, multicast y hora de los servidores, el caso con el proveedor y las suscripciones sin uso.",
+     "Scope, last update time, DACS or EMRS entitlements, multicast and server time, the vendor case and unused subscriptions."),
 ]
 
 GUIDES = []
@@ -55398,4 +55404,3684 @@ In the ticket: `/replsummary` output before and after, code 1722 and the blocked
 - The [DNS and DHCP on Windows Server](dns-y-dhcp-en-windows-server-zonas-ambitos-conmutacion-y-un-equipo-sin-ip.html) guide covers AD-integrated zones, forwarders and scavenging, the cause of error 8524.
 - With replication healthy, the [delegation, recycle bin and who changed this user](active-directory-delegar-permisos-papelera-y-quien-ha-cambiado-este-usuario.html) guide uses `repadmin /showobjmeta` to trace a change back to its originating DC.
 - If users at one site get locked out or do not pick up a new password, the [password and lockout policy](active-directory-directiva-de-contrasenas-pso-bloqueos-y-la-cuenta-que-se-bloquea-cada-manana.html) guide explains the PDC emulator's role.
+""")
+
+# ---------------------------------------------------------------- Tanda dic-2026 · Windows y AD
+g(slug="active-directory-relacion-de-confianza-con-el-dominio-rota-diagnostico-y-reparacion-sin-sacar-el-equipo", topic="active-directory", date="2026-12-04",
+  title_es="Active Directory: «la relación de confianza entre esta estación de trabajo y el dominio principal falló», diagnóstico y reparación sin sacar el equipo del dominio",
+  title_en="Active Directory: \"the trust relationship between this workstation and the primary domain failed\", diagnosis and a fix without leaving the domain",
+  seo_title_en="Trust relationship failed: fix without rejoin · Iñigo González",
+  seo_title_es="Relación de confianza con el dominio rota · Iñigo González",
+  dek_es="El usuario no puede iniciar sesión y Windows culpa a la relación de confianza: qué es la contraseña de la cuenta de equipo, cómo confirmarlo con Test-ComputerSecureChannel y nltest, los eventos 3210 y 5722, la reparación en un minuto y cuándo sí hay que volver a unir el equipo sin perder la clave de BitLocker.",
+  dek_en="The user cannot sign in and Windows blames the trust relationship: what the computer account password is, how to confirm it with Test-ComputerSecureChannel and nltest, events 3210 and 5722, the one-minute fix, and when a rejoin is really needed without losing the BitLocker key.",
+  seo_desc="Fix \"the trust relationship between this workstation and the primary domain failed\": Test-ComputerSecureChannel -Repair, nltest, events 3210/5722, no rejoin.",
+  es="""
+## Qué vas a conseguir
+
+Resolver el ticket de la pantalla de inicio de sesión que dice **"Error en la relación de confianza entre esta estación de trabajo y el dominio principal"** sin sacar el equipo del dominio ni borrar su cuenta en Active Directory. Sabrás por qué pasa, cómo confirmarlo en dos comandos y qué hacer en el caso raro en que no basta con repararlo.
+
+## Antes de empezar
+
+- La contraseña del **administrador local** del equipo (LAPS) o, si el usuario ya había iniciado sesión antes en ese equipo, un rato con el cable de red quitado (luego verás por qué).
+- Una cuenta de dominio con permiso para restablecer cuentas de equipo en su OU. En esta guía, `CONTOSO\\adm-jruiz`.
+- El nombre del equipo (`PC-0412`) y un controlador de dominio (`DC01`).
+
+## 1. Qué se ha roto en realidad
+
+Cada equipo del dominio tiene una cuenta en Active Directory con su propia **contraseña**, que el equipo cambia solo cada 30 días y guarda en local. Con ella abre el **canal seguro** con un controlador de dominio cada vez que alguien inicia sesión. Si la contraseña que guarda el equipo y la que tiene AD no coinciden, el canal no se abre y Windows muestra el error de la relación de confianza.
+
+Las causas que vas a ver:
+
+- Una **máquina virtual o un equipo restaurado** desde un punto de control o una imagen antigua: vuelve con una contraseña de hace semanas.
+- Alguien **restableció o borró** la cuenta del equipo en *Usuarios y equipos de Active Directory*.
+- Se instaló otro equipo **con el mismo nombre** y se unió al dominio: la cuenta ahora es suya.
+- Un equipo que estuvo meses guardado **no** es una causa: el equipo inicia el cambio de contraseña y AD no la caduca.
+
+## 2. Entrar en el equipo
+
+Dos caminos:
+
+1. **Administrador local**: en la pantalla de inicio de sesión, usuario `.\\Administrador` (o el nombre de la cuenta de LAPS) y su contraseña.
+2. **Credenciales en caché**: si el usuario ya había entrado antes, quita el cable de red y desactiva el wifi. Sin red, Windows no intenta hablar con el dominio y deja entrar con las credenciales guardadas. Conecta la red cuando ya estés en el escritorio.
+
+## 3. Confirmarlo
+
+Desde una consola de PowerShell como administrador en el equipo:
+
+:::term PowerShell (administrador) · PC-0412
+$ Test-ComputerSecureChannel -Verbose
+VERBOSE: Performing the operation "Test-ComputerSecureChannel" on target "PC-0412".
+VERBOSE: The secure channel between the local computer and the domain contoso.local is broken.
+False
+$ nltest /sc_verify:contoso.local
+Flags: 0
+Trusted DC Name
+Trusted DC Connection Status Status = 5 0x5 ERROR_ACCESS_DENIED
+Trust Verification Status = 1787 0x6fb ERROR_NO_TRUST_SAM_ACCOUNT
+The command completed successfully
+:::
+
+`False` y `ERROR_ACCESS_DENIED` confirman el canal roto. Si en vez de eso sale que no encuentra un controlador de dominio, el problema es de red o de DNS, no de la cuenta: revisa con la guía de [diagnóstico de red de Windows 11](windows-11-diagnostico-de-red-ipconfig-test-netconnection-dns-puertos-proxy-wifi-e-internet-si-intranet-no.html).
+
+Los eventos lo cuentan desde los dos lados:
+
+- En el equipo, registro **Sistema**, origen **NETLOGON**, evento **3210**: *"Este equipo no pudo autenticarse con \\\\DC01.contoso.local..."*.
+- En el controlador de dominio, evento **5722**: *"No se pudo autenticar la configuración de sesión del equipo PC-0412..."*.
+
+Mira también la cuenta en AD, desde cualquier equipo con las herramientas RSAT:
+
+:::term PowerShell · equipo de soporte
+$ Get-ADComputer PC-0412 -Properties Enabled, PasswordLastSet, whenChanged, DistinguishedName | Format-List Enabled, PasswordLastSet, whenChanged, DistinguishedName
+Enabled           : True
+PasswordLastSet   : 14/11/2026 9:12:40
+whenChanged       : 02/12/2026 17:03:11
+DistinguishedName : CN=PC-0412,OU=Portatiles,OU=Madrid,DC=contoso,DC=local
+:::
+
+Si la cuenta existe y está habilitada, la reparación del punto 4 basta. Si no existe, salta al punto 5.
+
+## 4. Repararlo sin sacar el equipo del dominio
+
+Con la red conectada y la sesión de administrador local:
+
+:::term PowerShell (administrador) · PC-0412
+$ Test-ComputerSecureChannel -Repair -Server DC01.contoso.local -Credential CONTOSO\\adm-jruiz
+True
+$ Test-ComputerSecureChannel
+True
+:::
+
+`-Repair` pone una contraseña nueva en el equipo y en AD a la vez. Una alternativa que hace lo mismo es `Reset-ComputerMachinePassword -Server DC01 -Credential CONTOSO\\adm-jruiz`.
+
+Reinicia el equipo y pide al usuario que inicie sesión con su cuenta. Comprueba que se aplican las directivas:
+
+:::term Símbolo del sistema · sesión del usuario
+$ gpupdate /force
+Actualizando directiva...
+La actualización de la directiva de equipo se completó correctamente.
+La actualización de la directiva de usuario se completó correctamente.
+:::
+
+> Usa siempre `-Server` con el controlador de dominio de la sede del usuario. Si reparas contra un DC lejano, los demás tardarán en enterarse por la replicación y el siguiente inicio de sesión puede volver a fallar unos minutos.
+
+## 5. Cuando la cuenta ya no está
+
+Si `Get-ADComputer` dice que no encuentra el objeto, alguien lo borró. Antes de volver a unir el equipo:
+
+1. **Recupéralo de la papelera de reciclaje de AD**, si está activada. Así vuelven sus grupos, su OU y, sobre todo, **la clave de recuperación de BitLocker**, que se guarda dentro del objeto del equipo. La guía de [delegación, papelera y auditoría](active-directory-delegar-permisos-papelera-y-quien-ha-cambiado-este-usuario.html) lo explica paso a paso. Después, repara con el punto 4.
+2. Si no hay papelera, **guarda la clave de BitLocker** del propio equipo antes de tocar nada:
+
+:::term PowerShell (administrador) · PC-0412
+$ (Get-BitLockerVolume -MountPoint C:).KeyProtector | Where-Object KeyProtectorType -eq RecoveryPassword | Select-Object KeyProtectorId, RecoveryPassword
+:::
+
+3. Saca el equipo del dominio y vuelve a unirlo. Créalo antes en su OU para que reciba las directivas correctas desde el primer reinicio:
+
+:::term PowerShell (administrador) · PC-0412
+$ Remove-Computer -WorkgroupName TEMPORAL -Force
+$ Restart-Computer
+$ Add-Computer -DomainName contoso.local -OUPath "OU=Portatiles,OU=Madrid,DC=contoso,DC=local" -Credential CONTOSO\\adm-jruiz -Restart
+:::
+
+4. Tras el reinicio, sube otra vez la clave a AD con `manage-bde -protectors -adbackup C: -id {<KeyProtectorId>}` y comprueba que aparece en la pestaña de BitLocker del objeto.
+
+! Si el equipo está unido de forma híbrida a Entra ID, la cuenta nueva genera un dispositivo nuevo en Entra al sincronizarse. Hasta que eso pase, el acceso condicional que pide un dispositivo unido o conforme puede bloquear Outlook y Teams un rato. Borra el dispositivo antiguo de Entra cuando el nuevo aparezca.
+
+## 6. Que no se repita
+
+- **Máquinas virtuales**: no restaures puntos de control de equipos del dominio. Si tienes que hacerlo, repara el canal justo después.
+- **Reinstalaciones**: si reutilizas el nombre, en AD usa **Restablecer cuenta** sobre el objeto antes de unir el equipo nuevo, en lugar de borrarlo.
+- **Bajas de equipos**: deshabilita y mueve a una OU de equipos retirados, no borres. La guía de [cuentas inactivas](active-directory-cuentas-inactivas-de-usuarios-y-equipos-informe-deshabilitar-esperar-y-borrar-sin-romper-nada.html) tiene el proceso.
+
+## 7. El ticket: "no me deja entrar en el portátil"
+
+Martes, 8:40. Laura Prado no puede iniciar sesión en `PC-0412`. Ayer le restauraron el portátil desde una imagen porque no arrancaba.
+
+1. Entras con LAPS. `Test-ComputerSecureChannel` devuelve `False` y el evento 3210 está ahí desde el primer arranque tras la restauración.
+2. La cuenta existe en AD, habilitada, con `PasswordLastSet` del 14 de noviembre: la imagen era más antigua.
+3. `Test-ComputerSecureChannel -Repair -Server DC01 -Credential CONTOSO\\adm-jruiz` devuelve `True`. Reinicio.
+4. Laura entra, `gpupdate /force` correcto, Outlook abre.
+
+En el ticket: causa (imagen anterior al último cambio de contraseña de la cuenta), comando usado, DC y comprobación final.
+
+## Siguientes pasos
+
+- La guía de [alta de usuario y grupos](active-directory-alta-usuario-grupos.html) es la primera de este tema.
+- Para ver si los controladores de dominio replican bien entre sí, la de [comandos de salud de Active Directory](active-directory-comprobar-la-salud-dcdiag-repadmin-dns-sysvol-y-un-dc-que-no-replica.html).
+""",
+  en="""
+## What you will achieve
+
+Fix the sign-in screen ticket that says **"The trust relationship between this workstation and the primary domain failed"** without taking the device out of the domain or deleting its Active Directory account. You will know why it happens, how to confirm it with two commands and what to do in the rare case where a repair is not enough.
+
+## Before you start
+
+- The device's **local administrator** password (LAPS) or, if the user has signed in on that device before, a few minutes with the network cable unplugged (you will see why below).
+- A domain account allowed to reset computer accounts in its OU. In this guide, `CONTOSO\\adm-jruiz`.
+- The device name (`PC-0412`) and a domain controller (`DC01`).
+
+## 1. What is actually broken
+
+Every domain-joined device has an Active Directory account with its own **password**, which the device changes by itself every 30 days and keeps locally. It uses it to open the **secure channel** with a domain controller whenever someone signs in. If the password on the device and the one in AD no longer match, the channel does not open and Windows shows the trust relationship error.
+
+The causes you will meet:
+
+- A **virtual machine or a device restored** from a checkpoint or an old image: it comes back with a password from weeks ago.
+- Someone **reset or deleted** the computer account in *Active Directory Users and Computers*.
+- Another device was built **with the same name** and joined the domain: the account is now that device's.
+- A device that sat in a drawer for months is **not** a cause: the device starts the password change and AD does not expire it.
+
+## 2. Getting into the device
+
+Two ways:
+
+1. **Local administrator**: at the sign-in screen, user `.\\Administrator` (or the LAPS account name) and its password.
+2. **Cached credentials**: if the user has signed in before, unplug the cable and turn off wifi. With no network, Windows does not try to reach the domain and lets the user in with the cached credentials. Reconnect once you are on the desktop.
+
+## 3. Confirm it
+
+From an elevated PowerShell on the device:
+
+:::term PowerShell (administrator) · PC-0412
+$ Test-ComputerSecureChannel -Verbose
+VERBOSE: Performing the operation "Test-ComputerSecureChannel" on target "PC-0412".
+VERBOSE: The secure channel between the local computer and the domain contoso.local is broken.
+False
+$ nltest /sc_verify:contoso.local
+Flags: 0
+Trusted DC Name
+Trusted DC Connection Status Status = 5 0x5 ERROR_ACCESS_DENIED
+Trust Verification Status = 1787 0x6fb ERROR_NO_TRUST_SAM_ACCOUNT
+The command completed successfully
+:::
+
+`False` and `ERROR_ACCESS_DENIED` confirm the broken channel. If instead it cannot find a domain controller, the problem is the network or DNS, not the account: check it with the [Windows 11 network diagnosis](windows-11-diagnostico-de-red-ipconfig-test-netconnection-dns-puertos-proxy-wifi-e-internet-si-intranet-no.html) guide.
+
+The events tell the story from both sides:
+
+- On the device, **System** log, source **NETLOGON**, event **3210**: *"This computer could not authenticate with \\\\DC01.contoso.local..."*.
+- On the domain controller, event **5722**: *"The session setup from the computer PC-0412 failed to authenticate..."*.
+
+Look at the account in AD too, from any machine with RSAT:
+
+:::term PowerShell · support machine
+$ Get-ADComputer PC-0412 -Properties Enabled, PasswordLastSet, whenChanged, DistinguishedName | Format-List Enabled, PasswordLastSet, whenChanged, DistinguishedName
+Enabled           : True
+PasswordLastSet   : 14/11/2026 9:12:40
+whenChanged       : 02/12/2026 17:03:11
+DistinguishedName : CN=PC-0412,OU=Laptops,OU=Madrid,DC=contoso,DC=local
+:::
+
+If the account exists and is enabled, the repair in step 4 is enough. If it does not exist, go to step 5.
+
+## 4. Repair it without leaving the domain
+
+With the network connected and the local administrator session open:
+
+:::term PowerShell (administrator) · PC-0412
+$ Test-ComputerSecureChannel -Repair -Server DC01.contoso.local -Credential CONTOSO\\adm-jruiz
+True
+$ Test-ComputerSecureChannel
+True
+:::
+
+`-Repair` sets a new password on the device and in AD at the same time. `Reset-ComputerMachinePassword -Server DC01 -Credential CONTOSO\\adm-jruiz` does the same.
+
+Restart the device and ask the user to sign in with their own account. Check that policies apply:
+
+:::term Command Prompt · user session
+$ gpupdate /force
+Updating policy...
+Computer Policy update has completed successfully.
+User Policy update has completed successfully.
+:::
+
+> Always use `-Server` with the domain controller at the user's site. If you repair against a distant DC, the others learn about it only through replication and the next sign-in may fail for a few minutes.
+
+## 5. When the account is gone
+
+If `Get-ADComputer` cannot find the object, someone deleted it. Before rejoining the device:
+
+1. **Restore it from the AD Recycle Bin**, if it is enabled. Its groups, its OU and, above all, **the BitLocker recovery key**, which is stored inside the computer object, come back with it. The [delegation, recycle bin and auditing](active-directory-delegar-permisos-papelera-y-quien-ha-cambiado-este-usuario.html) guide shows how. Then repair with step 4.
+2. With no recycle bin, **save the BitLocker key** from the device itself before you touch anything:
+
+:::term PowerShell (administrator) · PC-0412
+$ (Get-BitLockerVolume -MountPoint C:).KeyProtector | Where-Object KeyProtectorType -eq RecoveryPassword | Select-Object KeyProtectorId, RecoveryPassword
+:::
+
+3. Take the device out of the domain and join it again. Pre-create it in its OU so it gets the right policies from the first restart:
+
+:::term PowerShell (administrator) · PC-0412
+$ Remove-Computer -WorkgroupName TEMP -Force
+$ Restart-Computer
+$ Add-Computer -DomainName contoso.local -OUPath "OU=Laptops,OU=Madrid,DC=contoso,DC=local" -Credential CONTOSO\\adm-jruiz -Restart
+:::
+
+4. After the restart, back the key up to AD again with `manage-bde -protectors -adbackup C: -id {<KeyProtectorId>}` and check it shows on the object's BitLocker tab.
+
+! If the device is hybrid joined to Entra ID, the new account creates a new device in Entra when it syncs. Until then, Conditional Access policies that require a joined or compliant device can block Outlook and Teams for a while. Delete the old device in Entra once the new one appears.
+
+## 6. Stop it happening again
+
+- **Virtual machines**: do not restore checkpoints of domain members. If you must, repair the channel straight afterwards.
+- **Rebuilds**: if you reuse the name, use **Reset Account** on the AD object before joining the new build, instead of deleting it.
+- **Retired devices**: disable and move them to a retired devices OU, do not delete. The [inactive accounts](active-directory-cuentas-inactivas-de-usuarios-y-equipos-informe-deshabilitar-esperar-y-borrar-sin-romper-nada.html) guide has the process.
+
+## 7. The ticket: "it won't let me into my laptop"
+
+Tuesday, 8:40. Laura Prado cannot sign in on `PC-0412`. Yesterday her laptop was restored from an image because it would not boot.
+
+1. You sign in with LAPS. `Test-ComputerSecureChannel` returns `False` and event 3210 has been there since the first boot after the restore.
+2. The account exists in AD, enabled, with `PasswordLastSet` on 14 November: the image was older than that.
+3. `Test-ComputerSecureChannel -Repair -Server DC01 -Credential CONTOSO\\adm-jruiz` returns `True`. Restart.
+4. Laura signs in, `gpupdate /force` succeeds, Outlook opens.
+
+In the ticket: the cause (an image older than the account's last password change), the command used, the DC and the final check.
+
+## Next steps
+
+- The [new user and groups](active-directory-alta-usuario-grupos.html) guide is the first in this topic.
+- To check that the domain controllers replicate properly, see [Active Directory health commands](active-directory-comprobar-la-salud-dcdiag-repadmin-dns-sysvol-y-un-dc-que-no-replica.html).
+""")
+
+g(slug="active-directory-cuentas-inactivas-de-usuarios-y-equipos-informe-deshabilitar-esperar-y-borrar-sin-romper-nada", topic="ad-delegacion", date="2026-12-04",
+  title_es="Active Directory: cuentas inactivas de usuarios y equipos, del informe a deshabilitar, esperar y borrar sin romper nada",
+  title_en="Active Directory: inactive user and computer accounts, from the report to disable, wait and delete without breaking anything",
+  seo_title_en="Clean up inactive AD users and computers · Iñigo González",
+  seo_title_es="AD: limpiar cuentas inactivas sin romper nada · Iñigo González",
+  dek_es="lastLogonTimestamp y por qué va con retraso, Search-ADAccount, equipos por PasswordLastSet, usuarios que solo trabajan en la nube, excepciones, una OU de cuarentena con fecha y ticket, la clave de BitLocker antes de borrar un equipo y un script que se ejecuta primero con -WhatIf.",
+  dek_en="lastLogonTimestamp and why it lags, Search-ADAccount, computers by PasswordLastSet, users who only work in the cloud, exceptions, a quarantine OU with date and ticket, the BitLocker key before deleting a computer and a script that runs with -WhatIf first.",
+  seo_desc="Clean up inactive AD users and computers: lastLogonTimestamp, Search-ADAccount, Entra sign-ins, a disable-then-delete process and a -WhatIf script.",
+  es="""
+## Qué vas a conseguir
+
+Un proceso para las cuentas que ya nadie usa: encontrarlas sin falsos positivos, deshabilitarlas con rastro, esperar un plazo acordado y borrarlas sin llevarte por delante una cuenta de servicio, un buzón compartido o la clave de BitLocker de un portátil que vuelve de una baja. Es de lo primero que pide una auditoría.
+
+## Antes de empezar
+
+- El módulo **ActiveDirectory** (RSAT) y una cuenta con permisos sobre las OU de usuarios y equipos.
+- La **papelera de reciclaje de AD** activada. Si no lo está, actívala antes de borrar nada: la guía de [delegación, papelera y auditoría](active-directory-delegar-permisos-papelera-y-quien-ha-cambiado-este-usuario.html) explica cómo.
+- Un plazo acordado con seguridad y con RR. HH. En esta guía: **90 días** sin actividad para deshabilitar y **60 días** más para borrar.
+
+## 1. Cómo sabe AD que una cuenta no se usa
+
+- **lastLogon** se guarda en cada controlador de dominio por separado y no se replica. Sirve para una cuenta concreta, consultando todos los DC.
+- **lastLogonTimestamp** sí se replica, pero solo se actualiza si el valor anterior tiene más de unos 9 a 14 días. Es perfecto para buscar cuentas con 90 días sin actividad, no para saber si alguien entró ayer.
+- En los **equipos**, **PasswordLastSet** es aún más fiable: un equipo encendido cambia su contraseña cada 30 días. Si tiene más de 90 días, lleva al menos dos meses sin hablar con el dominio.
+
+## 2. El informe
+
+:::term PowerShell · equipo de soporte
+$ $limite = (Get-Date).AddDays(-90)
+$ Search-ADAccount -AccountInactive -UsersOnly -TimeSpan 90.00:00:00 | Where-Object Enabled | Get-ADUser -Properties lastLogonTimestamp, whenCreated, Description, Manager | Select-Object SamAccountName, Name, @{n='UltimoInicio';e={[datetime]::FromFileTime($_.lastLogonTimestamp)}}, whenCreated, Description | Sort-Object UltimoInicio | Export-Csv C:\\Informes\\usuarios-inactivos.csv -NoTypeInformation -Encoding UTF8
+$ Get-ADComputer -Filter 'Enabled -eq $true' -Properties PasswordLastSet, lastLogonTimestamp, OperatingSystem | Where-Object PasswordLastSet -lt $limite | Select-Object Name, OperatingSystem, PasswordLastSet, @{n='UltimoInicio';e={[datetime]::FromFileTime($_.lastLogonTimestamp)}}, DistinguishedName | Export-Csv C:\\Informes\\equipos-inactivos.csv -NoTypeInformation -Encoding UTF8
+:::
+
+`Search-ADAccount -AccountInactive` incluye también las cuentas que **nunca** han iniciado sesión. Las que se crearon hace dos días para alguien que empieza el lunes salen en la lista: por eso el informe lleva `whenCreated`.
+
+## 3. Quitar los falsos positivos
+
+Antes de deshabilitar nada, revisa estos casos:
+
+- **Usuarios que solo trabajan en la nube.** Quien usa Outlook, Teams y SharePoint desde el móvil o un equipo unido solo a Entra ID puede no tocar AD en meses y estar trabajando cada día. Cruza la lista con el último inicio de sesión en Entra ID (`signInActivity` en Microsoft Graph). La guía de [Microsoft Graph con PowerShell](microsoft-graph-primeras-consultas-con-powershell-y-un-informe-que-no-existe-en-el-portal.html) tiene la consulta.
+- **Cuentas de servicio.** Muchas no inician sesión de forma interactiva y parecen inactivas. Si siguen esa convención, sácalas por nombre (`svc-*`) o por OU. Mejor aún, pásalas a gMSA.
+- **Cuentas de buzones compartidos y salas** en un entorno híbrido: están deshabilitadas a propósito y no deben borrarse.
+- **Bajas largas, excedencias y expatriados.** Pide a RR. HH. la lista y anota la excepción con fecha de revisión.
+- **Cuentas de emergencia.** Por diseño casi no se usan.
+
+Guarda las excepciones en un CSV que el script lea, no en la cabeza de quien lo ejecuta.
+
+## 4. Deshabilitar con rastro
+
+Crea una OU de cuarentena, por ejemplo `OU=Deshabilitadas,DC=contoso,DC=local`, sin directivas que concedan acceso. Para cada cuenta: deshabilitar, dejar fecha y ticket en la descripción y moverla.
+
+:::term PowerShell · Deshabilitar-Inactivos.ps1
+$ $excepciones = (Import-Csv C:\\Informes\\excepciones.csv).SamAccountName
+$ $ticket = 'CHG-2026-1204'
+$ $hoy = Get-Date -Format 'yyyy-MM-dd'
+$ Import-Csv C:\\Informes\\usuarios-inactivos.csv | Where-Object { $_.SamAccountName -notin $excepciones } | ForEach-Object {
+$   $u = Get-ADUser $_.SamAccountName -Properties Description
+$   Disable-ADAccount $u -WhatIf
+$   Set-ADUser $u -Description "Deshabilitada $hoy por inactividad ($ticket). Antes: $($u.Description)" -WhatIf
+$   Move-ADObject $u -TargetPath 'OU=Deshabilitadas,DC=contoso,DC=local' -WhatIf
+$ }
+:::
+
+Ejecútalo primero **con `-WhatIf`**: enseña lo que haría sin hacerlo. Revisa la salida, quita `-WhatIf` y vuelve a ejecutarlo. Guarda el CSV del día con el ticket.
+
+## 5. Antes de borrar un equipo: BitLocker
+
+La clave de recuperación de BitLocker de un equipo se guarda **dentro del objeto del equipo** en AD. Si lo borras y luego aparece el portátil en un cajón pidiendo la clave, no hay forma de recuperarla (salvo desde la papelera, mientras dure). Antes de borrar, expórtalas:
+
+:::term PowerShell · equipo de soporte
+$ Get-ADComputer -SearchBase 'OU=Equipos-Deshabilitados,DC=contoso,DC=local' -Filter * | ForEach-Object { $pc = $_.Name; Get-ADObject -SearchBase $_.DistinguishedName -Filter 'objectClass -eq "msFVE-RecoveryInformation"' -Properties msFVE-RecoveryPassword | Select-Object @{n='Equipo';e={$pc}}, Name, msFVE-RecoveryPassword } | Export-Csv C:\\Custodia\\bitlocker-antes-de-borrar.csv -NoTypeInformation
+:::
+
+Guarda ese fichero donde guardas otros secretos, no en una carpeta compartida. Si la clave está también en Entra ID o en Intune, comprueba que sigue allí.
+
+## 6. Borrar, pasado el plazo
+
+Pasados los 60 días, borra lo que lleve ese tiempo en cuarentena y nadie haya reclamado:
+
+:::term PowerShell · equipo de soporte
+$ Get-ADUser -SearchBase 'OU=Deshabilitadas,DC=contoso,DC=local' -Filter 'Enabled -eq $false' -Properties whenChanged | Where-Object whenChanged -lt (Get-Date).AddDays(-60) | Remove-ADUser -WhatIf
+:::
+
+Mismo patrón: primero `-WhatIf`. Lo borrado queda en la papelera de reciclaje durante su vida útil (180 días por defecto) y se puede restaurar con sus grupos.
+
+## 7. Cada mes, no una vez al año
+
+- Programa el informe con una tarea y una cuenta gMSA, como en la guía de [PowerShell en producción](powershell-scripts-en-produccion-tarea-programada-firma-de-codigo-registro-avisos-y-una-tarea-que-no-termina.html).
+- Envía la lista a cada responsable antes de deshabilitar, con una semana para responder.
+- Lleva la cuenta: cuántas se deshabilitaron, cuántas se reactivaron (señal de un plazo demasiado corto) y cuántas se borraron.
+
+## 8. El ticket: "la auditoría pide la lista de cuentas sin uso"
+
+1. El informe da 74 usuarios y 112 equipos con más de 90 días.
+2. 21 usuarios aparecen activos en Entra ID esta semana (trabajan desde el móvil): fuera. 6 cuentas de servicio y 9 buzones compartidos: fuera. 3 bajas largas confirmadas por RR. HH.: excepción hasta marzo.
+3. Se deshabilitan 35 usuarios y 112 equipos con el ticket del cambio. Dos usuarios llaman en la primera semana: se reactivan y se anota el motivo.
+4. A los 60 días se exportan las claves de BitLocker y se borra lo que sigue en cuarentena.
+
+## Siguientes pasos
+
+- El [informe semanal de Active Directory](powershell-informe-semanal-de-active-directory-inactivos-contrasenas-y-cuentas-deshabilitadas.html) en PowerShell es el punto de partida de este proceso.
+- La guía de [BitLocker](bitlocker-estado-y-clave-de-recuperacion.html) explica qué hacer cuando un equipo pide la clave.
+""",
+  en="""
+## What you will achieve
+
+A process for the accounts nobody uses any more: find them without false positives, disable them with a trail, wait an agreed period and delete them without taking a service account, a shared mailbox or the BitLocker key of a laptop coming back from long leave with them. It is one of the first things an audit asks for.
+
+## Before you start
+
+- The **ActiveDirectory** module (RSAT) and an account with rights over the user and computer OUs.
+- The **AD Recycle Bin** enabled. If it is not, enable it before you delete anything: the [delegation, recycle bin and auditing](active-directory-delegar-permisos-papelera-y-quien-ha-cambiado-este-usuario.html) guide explains how.
+- A period agreed with security and HR. In this guide: **90 days** without activity to disable and **60 more days** to delete.
+
+## 1. How AD knows an account is not used
+
+- **lastLogon** is kept on each domain controller separately and does not replicate. Useful for one account, querying every DC.
+- **lastLogonTimestamp** does replicate, but is only updated when the previous value is older than about 9 to 14 days. Perfect to find accounts with 90 days of inactivity, not to know whether someone signed in yesterday.
+- On **computers**, **PasswordLastSet** is even more reliable: a device that is switched on changes its password every 30 days. If it is older than 90 days, it has not talked to the domain for at least two months.
+
+## 2. The report
+
+:::term PowerShell · support machine
+$ $limit = (Get-Date).AddDays(-90)
+$ Search-ADAccount -AccountInactive -UsersOnly -TimeSpan 90.00:00:00 | Where-Object Enabled | Get-ADUser -Properties lastLogonTimestamp, whenCreated, Description, Manager | Select-Object SamAccountName, Name, @{n='LastLogon';e={[datetime]::FromFileTime($_.lastLogonTimestamp)}}, whenCreated, Description | Sort-Object LastLogon | Export-Csv C:\\Reports\\inactive-users.csv -NoTypeInformation -Encoding UTF8
+$ Get-ADComputer -Filter 'Enabled -eq $true' -Properties PasswordLastSet, lastLogonTimestamp, OperatingSystem | Where-Object PasswordLastSet -lt $limit | Select-Object Name, OperatingSystem, PasswordLastSet, @{n='LastLogon';e={[datetime]::FromFileTime($_.lastLogonTimestamp)}}, DistinguishedName | Export-Csv C:\\Reports\\inactive-computers.csv -NoTypeInformation -Encoding UTF8
+:::
+
+`Search-ADAccount -AccountInactive` also includes accounts that have **never** signed in. The one created two days ago for someone starting on Monday shows up: that is why the report carries `whenCreated`.
+
+## 3. Remove the false positives
+
+Before disabling anything, check these cases:
+
+- **Users who only work in the cloud.** Someone using Outlook, Teams and SharePoint from a phone or an Entra-only joined device may not touch AD for months and still work every day. Cross the list with the last Entra ID sign-in (`signInActivity` in Microsoft Graph). The [Microsoft Graph with PowerShell](microsoft-graph-primeras-consultas-con-powershell-y-un-informe-que-no-existe-en-el-portal.html) guide has the query.
+- **Service accounts.** Many never sign in interactively and look inactive. If they follow a naming convention, exclude them by name (`svc-*`) or by OU. Better still, move them to gMSA.
+- **Shared mailbox and room accounts** in a hybrid setup: disabled on purpose and must not be deleted.
+- **Long leave, sabbaticals and secondments.** Ask HR for the list and record the exception with a review date.
+- **Emergency accounts.** By design they are almost never used.
+
+Keep the exceptions in a CSV that the script reads, not in the head of whoever runs it.
+
+## 4. Disable with a trail
+
+Create a quarantine OU, for example `OU=Disabled,DC=contoso,DC=local`, with no policies that grant access. For each account: disable it, write the date and ticket in the description and move it.
+
+:::term PowerShell · Disable-Inactive.ps1
+$ $exceptions = (Import-Csv C:\\Reports\\exceptions.csv).SamAccountName
+$ $ticket = 'CHG-2026-1204'
+$ $today = Get-Date -Format 'yyyy-MM-dd'
+$ Import-Csv C:\\Reports\\inactive-users.csv | Where-Object { $_.SamAccountName -notin $exceptions } | ForEach-Object {
+$   $u = Get-ADUser $_.SamAccountName -Properties Description
+$   Disable-ADAccount $u -WhatIf
+$   Set-ADUser $u -Description "Disabled $today for inactivity ($ticket). Before: $($u.Description)" -WhatIf
+$   Move-ADObject $u -TargetPath 'OU=Disabled,DC=contoso,DC=local' -WhatIf
+$ }
+:::
+
+Run it **with `-WhatIf`** first: it shows what it would do without doing it. Check the output, remove `-WhatIf` and run it again. Keep the day's CSV with the ticket.
+
+## 5. Before deleting a computer: BitLocker
+
+A device's BitLocker recovery key is stored **inside the computer object** in AD. If you delete it and the laptop later turns up in a drawer asking for the key, there is no way to get it back (except from the recycle bin, while it lasts). Export the keys before deleting:
+
+:::term PowerShell · support machine
+$ Get-ADComputer -SearchBase 'OU=Disabled-Computers,DC=contoso,DC=local' -Filter * | ForEach-Object { $pc = $_.Name; Get-ADObject -SearchBase $_.DistinguishedName -Filter 'objectClass -eq "msFVE-RecoveryInformation"' -Properties msFVE-RecoveryPassword | Select-Object @{n='Computer';e={$pc}}, Name, msFVE-RecoveryPassword } | Export-Csv C:\\Vault\\bitlocker-before-delete.csv -NoTypeInformation
+:::
+
+Keep that file where you keep other secrets, not on a file share. If the key is also in Entra ID or Intune, check it is still there.
+
+## 6. Delete, once the period is over
+
+After 60 days, delete what has been in quarantine that long and nobody has claimed:
+
+:::term PowerShell · support machine
+$ Get-ADUser -SearchBase 'OU=Disabled,DC=contoso,DC=local' -Filter 'Enabled -eq $false' -Properties whenChanged | Where-Object whenChanged -lt (Get-Date).AddDays(-60) | Remove-ADUser -WhatIf
+:::
+
+Same pattern: `-WhatIf` first. Deleted objects stay in the recycle bin for their lifetime (180 days by default) and can be restored with their groups.
+
+## 7. Every month, not once a year
+
+- Schedule the report as a task with a gMSA, as in the [PowerShell in production](powershell-scripts-en-produccion-tarea-programada-firma-de-codigo-registro-avisos-y-una-tarea-que-no-termina.html) guide.
+- Send the list to each owner before disabling, with a week to reply.
+- Keep count: how many were disabled, how many were re-enabled (a sign the period is too short) and how many were deleted.
+
+## 8. The ticket: "the audit wants the list of unused accounts"
+
+1. The report finds 74 users and 112 computers with more than 90 days.
+2. 21 users show as active in Entra ID this week (they work from their phones): out. 6 service accounts and 9 shared mailboxes: out. 3 long leaves confirmed by HR: exception until March.
+3. 35 users and 112 computers are disabled under the change ticket. Two users call in the first week: re-enabled, with the reason recorded.
+4. After 60 days the BitLocker keys are exported and whatever is still in quarantine is deleted.
+
+## Next steps
+
+- The [weekly Active Directory report](powershell-informe-semanal-de-active-directory-inactivos-contrasenas-y-cuentas-deshabilitadas.html) in PowerShell is the starting point for this process.
+- The [BitLocker](bitlocker-estado-y-clave-de-recuperacion.html) guide explains what to do when a device asks for the key.
+""")
+
+g(slug="outlook-pide-la-contrasena-en-bucle-o-no-conecta-con-microsoft-365-credenciales-wam-y-perfil-nuevo", topic="outlook", date="2026-12-04",
+  title_es="Outlook pide la contraseña en bucle o se queda en «Desconectado» con Microsoft 365: registro de inicios de sesión, credenciales guardadas, el agente de cuentas de Windows y un perfil nuevo",
+  title_en="Outlook keeps asking for the password or stays \"Disconnected\" with Microsoft 365: sign-in logs, saved credentials, the Windows account broker and a new profile",
+  seo_title_en="Outlook keeps asking for password in M365 · Iñigo González",
+  seo_title_es="Outlook pide la contraseña en bucle · Iñigo González",
+  dek_es="Separar un problema de la cuenta de uno del equipo con Outlook en la web y el registro de inicios de sesión de Entra ID, los códigos 50126, 50076 y 53003, dsregcmd, el Administrador de credenciales, el componente AAD.BrokerPlugin, un perfil de Outlook nuevo y lo que no hay que tocar en el registro.",
+  dek_en="Telling an account problem from a device problem with Outlook on the web and the Entra ID sign-in log, codes 50126, 50076 and 53003, dsregcmd, Credential Manager, the AAD.BrokerPlugin component, a new Outlook profile and the registry tweaks to leave alone.",
+  seo_desc="Outlook keeps asking for the password with Microsoft 365: Entra sign-in log codes, dsregcmd, Credential Manager, AAD.BrokerPlugin and a new Outlook profile.",
+  es="""
+## Qué vas a conseguir
+
+Cerrar el ticket de "Outlook me pide la contraseña cada cinco minutos" o "pone Desconectado abajo" en un puesto con Microsoft 365. Primero separarás si el problema es de la **cuenta** o del **equipo**, que es lo que más tiempo ahorra, y después aplicarás el arreglo en orden, del más suave al más drástico.
+
+## Antes de empezar
+
+- Acceso de lectura al **registro de inicios de sesión** de Entra ID (rol *Lector de informes* o *Lector global*).
+- Sesión remota en el equipo del usuario. En esta guía, `PC-0731` y la usuaria `marta.ibanez@contoso.com`.
+- Outlook clásico para Windows (Microsoft 365 Apps). El nuevo Outlook usa otro sistema de cuentas.
+
+## 1. ¿La cuenta o el equipo?
+
+Pide al usuario que abra **Outlook en la web** (`outlook.office.com`) en el navegador, en una ventana privada:
+
+- **Si tampoco entra**, el problema es de la cuenta: contraseña caducada, MFA sin registrar, cuenta bloqueada o una directiva de acceso condicional. Ve al punto 2.
+- **Si entra sin problema**, la cuenta está bien y el problema está en el equipo: salta al punto 3.
+
+## 2. El registro de inicios de sesión
+
+En el **Centro de administración de Microsoft Entra › Identidad › Supervisión y estado › Registros de inicio de sesión**, filtra por el usuario y la aplicación **Microsoft Office**. Cada intento fallido tiene un código:
+
+| Código | Qué significa | Qué haces |
+|---|---|---|
+| 50126 | Usuario o contraseña incorrectos | Contraseña cambiada en otro sitio y antigua en el equipo: punto 4 |
+| 50053 | Cuenta bloqueada por demasiados intentos | Busca el dispositivo que sigue probando la contraseña antigua (a menudo un móvil) |
+| 50076 / 50079 | Hace falta MFA o registrarlo | El usuario debe completar el registro en `aka.ms/mysecurityinfo` |
+| 53003 | Bloqueado por acceso condicional | Abre la pestaña *Acceso condicional* del intento: dice qué directiva y por qué |
+| 50173 | El token caducó tras un cambio de contraseña | Cerrar sesión en Office y volver a entrar (punto 4) |
+
+El 53003 es frecuente cuando una directiva pide **dispositivo conforme** y el equipo ha dejado de serlo en Intune. La guía de [acceso condicional](entra-conditional-access-politicas-base-y-usuario-bloqueado.html) explica cómo leerlo.
+
+## 3. El estado del equipo
+
+En el equipo, desde la sesión del usuario:
+
+:::term Símbolo del sistema · sesión del usuario
+$ dsregcmd /status | findstr /i "AzureAdJoined DomainJoined AzureAdPrt WorkplaceJoined"
+             AzureAdJoined : YES
+              DomainJoined : YES
+                AzureAdPrt : NO
+           WorkplaceJoined : NO
+:::
+
+**AzureAdPrt : NO** es la pista: el equipo no tiene el token principal de Entra ID con el que Office inicia sesión sin pedir contraseña. Suele pasar tras un cambio de contraseña o cuando el componente que gestiona las cuentas en Windows está dañado. En un equipo sano debe salir `YES`. Más abajo, en la salida completa de `dsregcmd /status`, el apartado *Diagnostic Data* da el error concreto.
+
+## 4. El arreglo, en orden
+
+Ve paso a paso y prueba Outlook después de cada uno.
+
+1. **Cerrar sesión en Office.** En Outlook: **Archivo › Cuenta de Office › Cerrar sesión**. Cierra todas las aplicaciones de Office, ábrelas y vuelve a entrar.
+2. **Borrar las credenciales guardadas.** En **Panel de control › Administrador de credenciales › Credenciales de Windows**, elimina las que empiezan por `MicrosoftOffice16_Data` y las de `SSO_POP_Device` o `virtualapp/didlogical` si las hay. Desde la consola:
+
+:::term Símbolo del sistema · sesión del usuario
+$ cmdkey /list | findstr /i "MicrosoftOffice"
+    Destino: LegacyGeneric:target=MicrosoftOffice16_Data:SSPI:marta.ibanez@contoso.com
+$ cmdkey /delete:"LegacyGeneric:target=MicrosoftOffice16_Data:SSPI:marta.ibanez@contoso.com"
+CMDKEY: La credencial se eliminó correctamente.
+:::
+
+3. **Reparar el agente de cuentas de Windows** (`AAD.BrokerPlugin`). Es el componente que guarda las cuentas de trabajo. Si está dañado, Office no consigue el token y pide contraseña sin fin. Se vuelve a registrar desde la sesión del usuario, sin permisos de administrador:
+
+:::term PowerShell · sesión del usuario
+$ Get-Process outlook, winword, excel, teams, ms-teams -ErrorAction SilentlyContinue | Stop-Process
+$ Add-AppxPackage -Register "$env:windir\\SystemApps\\Microsoft.AAD.BrokerPlugin_cw5n1h2txyewy\\Appxmanifest.xml" -DisableDevelopmentMode -ForceApplicationShutdown
+:::
+
+Después, **cierra sesión en Windows y vuelve a entrar**. Comprueba que `dsregcmd /status` muestra `AzureAdPrt : YES`.
+
+4. **Un perfil de Outlook nuevo.** Si Outlook ya autentica pero sigue *Desconectado* o sin actualizar carpetas, el perfil está dañado. **Panel de control › Correo (Microsoft Outlook) › Mostrar perfiles › Agregar**, crea `Marta-2026` y marca **Solicitar un perfil**. Abre Outlook con el nuevo y, cuando todo funcione, elimina el antiguo. El fichero `.ost` se descarga de nuevo: avisa al usuario de que tardará un rato.
+
+! No apliques claves de registro antiguas como `EnableADAL` o `DisableADALatopWAMOverride`, que circulan por foros. Ya no tienen efecto en Microsoft 365 o rompen el inicio de sesión único. Si alguien las puso en el pasado, quítalas.
+
+## 5. Si sigue fallando
+
+- **Hora del equipo**: con más de cinco minutos de desfase, los tokens se rechazan. La guía de [la hora del dominio](active-directory-la-hora-del-dominio-emulador-de-pdc-ntp-dc-virtuales-y-un-equipo-con-seis-minutos-de-desfase.html) lo explica.
+- **Proxy o inspección TLS** que corta `login.microsoftonline.com`: prueba desde otra red.
+- **Asistente de soporte**: la aplicación *Obtener ayuda* de Windows tiene un solucionador de problemas de Outlook que recoge registros.
+
+## 6. El ticket: "Outlook me pide la contraseña cada vez que lo abro"
+
+1. Marta entra en Outlook en la web sin problemas: la cuenta está bien.
+2. En el registro de inicios de sesión, intentos con 50173 justo después de su cambio de contraseña de ayer.
+3. En el equipo, `AzureAdPrt : NO`. Cerrar sesión en Office no basta.
+4. Se borran las credenciales `MicrosoftOffice16_Data`, se vuelve a registrar `AAD.BrokerPlugin` y Marta cierra sesión en Windows. Al volver: `AzureAdPrt : YES` y Outlook abre sin pedir nada.
+
+En el ticket: resultado de Outlook en la web, código del registro de inicios de sesión, estado de `dsregcmd` antes y después, y los pasos aplicados.
+
+## Siguientes pasos
+
+- Para buzones compartidos, permisos y respuestas automáticas, la guía de [Outlook y Exchange Online](outlook-exchange-online-buzon-compartido-permisos-autorespuesta.html).
+- Para un buzón lleno o un NDR 5.2.2, la de [buzón lleno, cuotas y archivo en línea](outlook-exchange-online-buzon-lleno-cuotas-archivo-en-linea-y-ndr-5-2-2.html).
+""",
+  en="""
+## What you will achieve
+
+Close the "Outlook asks for my password every five minutes" or "it says Disconnected at the bottom" ticket on a Microsoft 365 device. First you will tell whether the problem is the **account** or the **device**, which saves the most time, then apply the fixes in order, from the gentlest to the most drastic.
+
+## Before you start
+
+- Read access to the Entra ID **sign-in log** (*Reports Reader* or *Global Reader* role).
+- A remote session on the user's device. In this guide, `PC-0731` and the user `marta.ibanez@contoso.com`.
+- Classic Outlook for Windows (Microsoft 365 Apps). The new Outlook uses a different account system.
+
+## 1. The account or the device?
+
+Ask the user to open **Outlook on the web** (`outlook.office.com`) in a private browser window:
+
+- **If that fails too**, the problem is the account: expired password, MFA not registered, a locked account or a Conditional Access policy. Go to step 2.
+- **If it works**, the account is fine and the problem is on the device: go to step 3.
+
+## 2. The sign-in log
+
+In the **Microsoft Entra admin centre › Identity › Monitoring & health › Sign-in logs**, filter by the user and the **Microsoft Office** application. Each failed attempt has a code:
+
+| Code | What it means | What you do |
+|---|---|---|
+| 50126 | Wrong username or password | Password changed elsewhere, old one on the device: step 4 |
+| 50053 | Account locked after too many attempts | Find the device still trying the old password (often a phone) |
+| 50076 / 50079 | MFA required or must be registered | The user completes registration at `aka.ms/mysecurityinfo` |
+| 53003 | Blocked by Conditional Access | Open the attempt's *Conditional Access* tab: it says which policy and why |
+| 50173 | Token expired after a password change | Sign out of Office and back in (step 4) |
+
+53003 is common when a policy requires a **compliant device** and the device has stopped being compliant in Intune. The [Conditional Access](entra-conditional-access-politicas-base-y-usuario-bloqueado.html) guide shows how to read it.
+
+## 3. The device's state
+
+On the device, from the user's session:
+
+:::term Command Prompt · user session
+$ dsregcmd /status | findstr /i "AzureAdJoined DomainJoined AzureAdPrt WorkplaceJoined"
+             AzureAdJoined : YES
+              DomainJoined : YES
+                AzureAdPrt : NO
+           WorkplaceJoined : NO
+:::
+
+**AzureAdPrt : NO** is the clue: the device has no Entra ID primary refresh token, which Office uses to sign in without asking for a password. It usually happens after a password change or when the Windows component that handles accounts is damaged. On a healthy device it says `YES`. Further down the full `dsregcmd /status` output, the *Diagnostic Data* section gives the exact error.
+
+## 4. The fix, in order
+
+Go step by step and test Outlook after each one.
+
+1. **Sign out of Office.** In Outlook: **File › Office Account › Sign out**. Close every Office app, open them and sign in again.
+2. **Delete saved credentials.** In **Control Panel › Credential Manager › Windows Credentials**, remove the ones starting with `MicrosoftOffice16_Data` and any `SSO_POP_Device` or `virtualapp/didlogical` entries. From the console:
+
+:::term Command Prompt · user session
+$ cmdkey /list | findstr /i "MicrosoftOffice"
+    Target: LegacyGeneric:target=MicrosoftOffice16_Data:SSPI:marta.ibanez@contoso.com
+$ cmdkey /delete:"LegacyGeneric:target=MicrosoftOffice16_Data:SSPI:marta.ibanez@contoso.com"
+CMDKEY: Credential deleted successfully.
+:::
+
+3. **Repair the Windows account broker** (`AAD.BrokerPlugin`). It is the component that holds work accounts. When it is damaged, Office cannot get a token and keeps asking for the password. Re-register it from the user's session, no admin rights needed:
+
+:::term PowerShell · user session
+$ Get-Process outlook, winword, excel, teams, ms-teams -ErrorAction SilentlyContinue | Stop-Process
+$ Add-AppxPackage -Register "$env:windir\\SystemApps\\Microsoft.AAD.BrokerPlugin_cw5n1h2txyewy\\Appxmanifest.xml" -DisableDevelopmentMode -ForceApplicationShutdown
+:::
+
+Then **sign out of Windows and back in**. Check that `dsregcmd /status` shows `AzureAdPrt : YES`.
+
+4. **A new Outlook profile.** If Outlook now authenticates but stays *Disconnected* or folders do not update, the profile is damaged. **Control Panel › Mail (Microsoft Outlook) › Show Profiles › Add**, create `Marta-2026` and tick **Prompt for a profile to be used**. Open Outlook with the new one and, once everything works, remove the old one. The `.ost` file downloads again: tell the user it will take a while.
+
+! Do not apply old registry keys such as `EnableADAL` or `DisableADALatopWAMOverride` that circulate on forums. They no longer have an effect with Microsoft 365 or they break single sign-on. If someone set them in the past, remove them.
+
+## 5. If it still fails
+
+- **Device clock**: with more than five minutes of drift, tokens are rejected. The [domain time](active-directory-la-hora-del-dominio-emulador-de-pdc-ntp-dc-virtuales-y-un-equipo-con-seis-minutos-de-desfase.html) guide covers it.
+- **Proxy or TLS inspection** breaking `login.microsoftonline.com`: test from another network.
+- **Support tool**: the Windows *Get Help* app has an Outlook troubleshooter that collects logs.
+
+## 6. The ticket: "Outlook asks for my password every time I open it"
+
+1. Marta signs in to Outlook on the web with no problem: the account is fine.
+2. In the sign-in log, attempts with 50173 right after yesterday's password change.
+3. On the device, `AzureAdPrt : NO`. Signing out of Office is not enough.
+4. The `MicrosoftOffice16_Data` credentials are deleted, `AAD.BrokerPlugin` is re-registered and Marta signs out of Windows. Back in: `AzureAdPrt : YES` and Outlook opens without asking.
+
+In the ticket: the Outlook on the web result, the sign-in log code, `dsregcmd` before and after, and the steps applied.
+
+## Next steps
+
+- For shared mailboxes, permissions and automatic replies, the [Outlook and Exchange Online](outlook-exchange-online-buzon-compartido-permisos-autorespuesta.html) guide.
+- For a full mailbox or an NDR 5.2.2, the [full mailbox, quotas and online archive](outlook-exchange-online-buzon-lleno-cuotas-archivo-en-linea-y-ndr-5-2-2.html) guide.
+""")
+
+g(slug="nuevo-microsoft-teams-no-arranca-pantalla-en-blanco-o-bucle-de-inicio-de-sesion-cache-restablecer-webview2-y-reinstalar", topic="teams", date="2026-12-04",
+  title_es="El nuevo Microsoft Teams no arranca, se queda en blanco o vuelve a pedir el inicio de sesión: caché, restablecer la aplicación, WebView2 y reinstalar para todos los usuarios",
+  title_en="New Microsoft Teams will not start, shows a blank window or keeps asking to sign in: cache, resetting the app, WebView2 and reinstalling for every user",
+  seo_title_en="New Teams not opening or blank: fix it · Iñigo González",
+  seo_title_es="Nuevo Teams no arranca o se queda en blanco · Iñigo González",
+  dek_es="Dónde vive el nuevo Teams, cerrar ms-teams de verdad, borrar la caché sin perder nada, Restablecer desde Configuración, comprobar WebView2, recoger los registros, reinstalar con teamsbootstrapper para todo el equipo y quitar los restos del Teams clásico.",
+  dek_en="Where new Teams lives, really closing ms-teams, clearing the cache without losing anything, Reset from Settings, checking WebView2, collecting logs, reinstalling with teamsbootstrapper for the whole device and removing classic Teams leftovers.",
+  seo_desc="New Microsoft Teams not opening, blank or stuck signing in: ms-teams process, MSTeams cache folder, Reset in Settings, WebView2 and teamsbootstrapper -p.",
+  es="""
+## Qué vas a conseguir
+
+Arreglar el nuevo Teams cuando no abre, se queda con la ventana en blanco o morada, o pide iniciar sesión una y otra vez. El nuevo Teams es una aplicación de la tienda (MSIX) que se instala para todo el equipo, así que muchos trucos del Teams clásico ya no sirven: aquí tienes los que sí.
+
+## Antes de empezar
+
+- Sesión remota en el equipo y la sesión del usuario abierta.
+- Para reinstalar: permisos de administrador local y el instalador `teamsbootstrapper.exe` que descargas del sitio de Microsoft o tienes en tu herramienta de despliegue.
+- En esta guía, el equipo `PC-0219` y el usuario `CONTOSO\\dlopez`.
+
+## 1. Comprobar qué Teams tiene y si está vivo
+
+:::term PowerShell · sesión del usuario
+$ Get-AppxPackage -Name MSTeams | Select-Object Name, Version, InstallLocation
+Name    Version         InstallLocation
+----    -------         ---------------
+MSTeams 25290.205.3961.6 C:\\Program Files\\WindowsApps\\MSTeams_25290.205.3961.6_x64__8wekyb3d8bbwe
+$ Get-Process ms-teams -ErrorAction SilentlyContinue | Select-Object Id, StartTime
+   Id StartTime
+   -- ---------
+ 9124 04/12/2026 8:02:11
+:::
+
+- Si `Get-AppxPackage` no devuelve nada, el nuevo Teams no está instalado para este usuario: salta al punto 5.
+- Si hay un proceso `ms-teams` pero no se ve ninguna ventana, se ha quedado colgado. Ciérralo de verdad: el botón **Salir** del icono junto al reloj, o `Get-Process ms-teams | Stop-Process -Force`. Cerrar la ventana con la X solo lo minimiza.
+
+## 2. Borrar la caché
+
+La caché del nuevo Teams está en la carpeta del paquete. Borrarla no toca chats, archivos ni reuniones, que viven en Microsoft 365. Sí se pierden ajustes locales como el idioma o el tema, que vuelven al iniciar sesión.
+
+:::term PowerShell · sesión del usuario
+$ Get-Process ms-teams -ErrorAction SilentlyContinue | Stop-Process -Force
+$ $cache = "$env:LOCALAPPDATA\\Packages\\MSTeams_8wekyb3d8bbwe\\LocalCache\\Microsoft\\MSTeams"
+$ Rename-Item $cache "$cache.old-$(Get-Date -Format yyyyMMdd)"
+$ Start-Process "ms-teams:"
+:::
+
+Renombrar en lugar de borrar deja una vuelta atrás. Cuando Teams funcione, borra la carpeta `.old`.
+
+## 3. Restablecer la aplicación
+
+Si la caché no basta, Windows puede restablecer el paquete entero para ese usuario:
+
+:::ui Configuración de Windows
+> Configuración › Aplicaciones › Aplicaciones instaladas › Microsoft Teams › ··· › Opciones avanzadas
+[Terminar]
+[Restablecer]
+:::
+
+**Terminar** cierra todos sus procesos. **Restablecer** borra todos los datos locales de la aplicación (es como el punto 2, pero completo). El usuario tendrá que iniciar sesión otra vez.
+
+## 4. WebView2 y el inicio de sesión
+
+El nuevo Teams dibuja su interfaz con **Microsoft Edge WebView2**. Si falta o está dañado, la ventana sale en blanco. Compruébalo:
+
+:::term PowerShell · sesión del usuario
+$ Get-ItemProperty 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\EdgeUpdate\\Clients\\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}' -ErrorAction SilentlyContinue | Select-Object pv
+pv
+--
+142.0.3595.53
+:::
+
+Si no devuelve versión, instala el *Evergreen Runtime* de WebView2 con tu herramienta de despliegue.
+
+Si el problema es que **pide iniciar sesión sin parar**, no es Teams: es la cuenta de trabajo de Windows. Los pasos son los mismos que en la guía de [Outlook que pide la contraseña en bucle](outlook-pide-la-contrasena-en-bucle-o-no-conecta-con-microsoft-365-credenciales-wam-y-perfil-nuevo.html): `dsregcmd /status`, el registro de inicios de sesión y el componente `AAD.BrokerPlugin`.
+
+Para abrir un caso con Microsoft o mirar con calma, recoge los registros con **Ctrl + Alt + Mayús + 1** con Teams abierto. Se guardan en *Descargas* como un `.zip`.
+
+## 5. Reinstalar para todo el equipo
+
+El nuevo Teams se aprovisiona para el equipo y cada usuario lo recibe al iniciar sesión. Para reinstalarlo, desde una consola de administrador:
+
+:::term PowerShell (administrador) · PC-0219
+$ .\\teamsbootstrapper.exe -x
+{"success":true}
+$ .\\teamsbootstrapper.exe -p
+{"success":true}
+:::
+
+- `-x` quita el aprovisionamiento del equipo.
+- `-p` lo vuelve a aprovisionar con la última versión. Se puede añadir `-o "C:\\Ruta\\MSTeams-x64.msix"` para instalar desde un fichero local cuando el equipo no tiene salida a internet.
+
+Después, el usuario cierra sesión y vuelve a entrar.
+
+! Si el equipo todavía tiene **Teams clásico** o el **complemento de reuniones de Teams** antiguo en Outlook, desinstálalos. Conviven mal con el nuevo y el botón de reunión de Outlook puede seguir apuntando al clásico.
+
+## 6. El ticket: "Teams se abre en blanco desde esta mañana"
+
+1. `MSTeams` está instalado y hay un proceso `ms-teams` desde las 8:02, pero no hay ventana.
+2. Se cierra el proceso y se renombra la caché. Teams abre, pero sigue en blanco.
+3. WebView2 no aparece en el registro: una limpieza de software de ayer lo desinstaló.
+4. Se instala el runtime de WebView2. Teams abre con normalidad.
+
+En el ticket: versión de Teams, estado de WebView2, qué se probó y en qué orden. Y un aviso a quien hizo la limpieza para excluir WebView2.
+
+## Siguientes pasos
+
+- La guía de [los cinco problemas que más llegan de Teams](teams-los-problemas-mas-comunes.html) cubre audio, cámara, notificaciones y uso compartido de pantalla.
+- Para las salas, la de [Microsoft Teams Rooms](teams-rooms-poner-en-marcha-una-sala.html).
+""",
+  en="""
+## What you will achieve
+
+Fix the new Teams when it does not open, stays on a blank or purple window, or keeps asking to sign in. The new Teams is a store app (MSIX) installed for the whole device, so many classic Teams tricks no longer apply: these are the ones that do.
+
+## Before you start
+
+- A remote session on the device with the user's session open.
+- To reinstall: local admin rights and the `teamsbootstrapper.exe` installer, downloaded from Microsoft or held in your deployment tool.
+- In this guide, the device `PC-0219` and the user `CONTOSO\\dlopez`.
+
+## 1. Check which Teams it has and whether it is alive
+
+:::term PowerShell · user session
+$ Get-AppxPackage -Name MSTeams | Select-Object Name, Version, InstallLocation
+Name    Version         InstallLocation
+----    -------         ---------------
+MSTeams 25290.205.3961.6 C:\\Program Files\\WindowsApps\\MSTeams_25290.205.3961.6_x64__8wekyb3d8bbwe
+$ Get-Process ms-teams -ErrorAction SilentlyContinue | Select-Object Id, StartTime
+   Id StartTime
+   -- ---------
+ 9124 04/12/2026 8:02:11
+:::
+
+- If `Get-AppxPackage` returns nothing, the new Teams is not installed for this user: go to step 5.
+- If there is an `ms-teams` process but no window, it is hung. Really close it: **Quit** from the icon next to the clock, or `Get-Process ms-teams | Stop-Process -Force`. Closing the window with the X only minimises it.
+
+## 2. Clear the cache
+
+The new Teams cache lives in the package folder. Clearing it does not touch chats, files or meetings, which live in Microsoft 365. Local settings such as language or theme are lost and come back on sign-in.
+
+:::term PowerShell · user session
+$ Get-Process ms-teams -ErrorAction SilentlyContinue | Stop-Process -Force
+$ $cache = "$env:LOCALAPPDATA\\Packages\\MSTeams_8wekyb3d8bbwe\\LocalCache\\Microsoft\\MSTeams"
+$ Rename-Item $cache "$cache.old-$(Get-Date -Format yyyyMMdd)"
+$ Start-Process "ms-teams:"
+:::
+
+Renaming instead of deleting leaves a way back. Once Teams works, delete the `.old` folder.
+
+## 3. Reset the app
+
+If the cache is not enough, Windows can reset the whole package for that user:
+
+:::ui Windows Settings
+> Settings › Apps › Installed apps › Microsoft Teams › ··· › Advanced options
+[Terminate]
+[Reset]
+:::
+
+**Terminate** closes all its processes. **Reset** deletes all the app's local data (like step 2, but complete). The user has to sign in again.
+
+## 4. WebView2 and sign-in
+
+The new Teams draws its interface with **Microsoft Edge WebView2**. If it is missing or damaged, the window comes up blank. Check it:
+
+:::term PowerShell · user session
+$ Get-ItemProperty 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\EdgeUpdate\\Clients\\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}' -ErrorAction SilentlyContinue | Select-Object pv
+pv
+--
+142.0.3595.53
+:::
+
+If it returns no version, deploy the WebView2 *Evergreen Runtime* with your deployment tool.
+
+If the problem is that it **keeps asking to sign in**, it is not Teams: it is the Windows work account. The steps are the same as in the [Outlook keeps asking for the password](outlook-pide-la-contrasena-en-bucle-o-no-conecta-con-microsoft-365-credenciales-wam-y-perfil-nuevo.html) guide: `dsregcmd /status`, the sign-in log and the `AAD.BrokerPlugin` component.
+
+To open a case with Microsoft or look at it calmly, collect the logs with **Ctrl + Alt + Shift + 1** while Teams is open. They are saved to *Downloads* as a `.zip`.
+
+## 5. Reinstall for the whole device
+
+The new Teams is provisioned for the device and each user gets it at sign-in. To reinstall, from an elevated console:
+
+:::term PowerShell (administrator) · PC-0219
+$ .\\teamsbootstrapper.exe -x
+{"success":true}
+$ .\\teamsbootstrapper.exe -p
+{"success":true}
+:::
+
+- `-x` removes the device provisioning.
+- `-p` provisions it again with the latest version. Add `-o "C:\\Path\\MSTeams-x64.msix"` to install from a local file when the device has no internet access.
+
+Then the user signs out and back in.
+
+! If the device still has **classic Teams** or the old **Teams Meeting add-in** in Outlook, uninstall them. They do not live well with the new one and Outlook's meeting button may keep pointing at the classic client.
+
+## 6. The ticket: "Teams has opened blank since this morning"
+
+1. `MSTeams` is installed and there is an `ms-teams` process since 8:02, but no window.
+2. The process is closed and the cache renamed. Teams opens, still blank.
+3. WebView2 is not in the registry: yesterday's software clean-up uninstalled it.
+4. The WebView2 runtime is installed. Teams opens normally.
+
+In the ticket: the Teams version, WebView2's state, what was tried and in what order. Plus a note to whoever ran the clean-up to exclude WebView2.
+
+## Next steps
+
+- The [five most common Teams problems](teams-los-problemas-mas-comunes.html) guide covers audio, camera, notifications and screen sharing.
+- For meeting rooms, see [Microsoft Teams Rooms](teams-rooms-poner-en-marcha-una-sala.html).
+""")
+
+g(slug="windows-11-inicio-de-sesion-lento-eventos-de-directiva-de-grupo-scripts-unidades-perfil-y-aplicaciones-de-inicio", topic="windows", date="2026-12-04",
+  title_es="Windows 11: inicio de sesión lento, del «Espere» al escritorio, con los eventos de directiva de grupo, los scripts y las unidades, el perfil y las aplicaciones de inicio",
+  title_en="Windows 11: slow sign-in, from \"Please wait\" to the desktop, with Group Policy events, scripts and drive maps, the profile and startup apps",
+  seo_title_en="Windows 11 slow login: find the cause · Iñigo González",
+  seo_title_es="Windows 11: inicio de sesión lento, la causa · Iñigo González",
+  dek_es="Medir antes de tocar: el evento 8001 de directiva de grupo, el 5016 por extensión, los tiempos del servicio de perfiles y Diagnostics-Performance; las causas de siempre (una unidad a un servidor que ya no existe, esperar a la red, un perfil enorme, demasiadas aplicaciones al inicio) y cómo comprobar la mejora.",
+  dek_en="Measure before touching: Group Policy event 8001, event 5016 per extension, the profile service timings and Diagnostics-Performance; the usual causes (a drive map to a server that no longer exists, waiting for the network, a huge profile, too many startup apps) and how to prove the improvement.",
+  seo_desc="Windows 11 slow login: Group Policy events 8001 and 5016, logon scripts and drive maps, profile load time, startup apps, and how to measure the fix.",
+  es="""
+## Qué vas a conseguir
+
+Encontrar por qué un usuario tarda dos o tres minutos en ver su escritorio, con números y no a ojo. Windows registra cuánto tarda cada fase del inicio de sesión: aquí verás dónde mirarlo, cómo reconocer las causas habituales y cómo demostrar que lo has arreglado.
+
+## Antes de empezar
+
+- Acceso de administrador al equipo, en remoto. En esta guía, `PC-1187` y la usuaria `CONTOSO\\agarcia`.
+- Saber si es **un equipo**, **un usuario** o **toda una sede**. Si son todos los de una sede a la vez, empieza por la red y los controladores de dominio de esa sede, no por el equipo.
+- Que el usuario te diga a qué hora inició sesión por última vez.
+
+## 1. Medir: el tiempo de las directivas
+
+El registro **Microsoft-Windows-GroupPolicy/Operational** guarda el tiempo total de cada procesamiento:
+
+:::term PowerShell (administrador) · PC-1187
+$ Get-WinEvent -LogName 'Microsoft-Windows-GroupPolicy/Operational' -FilterXPath '*[System[(EventID=8001)]]' -MaxEvents 3 | Select-Object TimeCreated, Message | Format-List
+TimeCreated : 04/12/2026 8:14:52
+Message     : Se completó el procesamiento de la directiva de inicio de sesión de usuario para CONTOSO\\agarcia en 87 segundos.
+:::
+
+- **8001** es el inicio de sesión de usuario; **8000**, el arranque del equipo. Por encima de 30 segundos, hay algo que mirar.
+- Para ver qué parte se lleva el tiempo, busca los **5016** del mismo momento: uno por cada extensión (Registro, Scripts, Preferencias de unidades, Impresoras...), con sus milisegundos.
+
+:::term PowerShell (administrador) · PC-1187
+$ Get-WinEvent -LogName 'Microsoft-Windows-GroupPolicy/Operational' -FilterXPath '*[System[(EventID=5016)]]' -MaxEvents 20 | Where-Object TimeCreated -gt (Get-Date '04/12/2026 8:13') | ForEach-Object { $_.Message -replace '\\r?\\n.*','' }
+La extensión Group Policy Drive Maps completó el procesamiento en 62375 milisegundos.
+La extensión Registry completó el procesamiento en 421 milisegundos.
+La extensión Scripts completó el procesamiento en 8122 milisegundos.
+:::
+
+En este ejemplo, las **unidades de red** se llevan 62 de los 87 segundos.
+
+## 2. Medir: el perfil y el arranque
+
+- **Perfil**: en *Microsoft › Windows › User Profile Service › Operational*, los eventos **1** (empieza la carga) y **2** (termina). La diferencia es lo que tarda en cargar el perfil. Con perfiles móviles o redirección de carpetas a un servidor lento, aquí aparecen los minutos.
+- **Arranque completo**: en *Microsoft › Windows › Diagnostics-Performance › Operational*, el evento **100** da la duración del arranque, y los eventos **101 a 110** señalan qué aplicación, controlador o servicio lo retrasó. Este registro solo está activo en algunas ediciones y configuraciones; si está vacío, no pasa nada.
+
+## 3. Las causas de siempre
+
+**Una unidad de red o una impresora que apunta a un servidor que ya no existe.** Windows espera a que la conexión falle por tiempo. Es la causa número uno tras una migración de servidores de ficheros. Busca rutas antiguas en las preferencias de unidades y en los scripts:
+
+:::term PowerShell · equipo de soporte
+$ Get-GPOReport -All -ReportType Xml | Select-String -Pattern '\\\\\\\\FS-ANTIGUO' -SimpleMatch | Select-Object -First 5 LineNumber, Line
+:::
+
+La guía de [unidades de red e impresoras por GPO](gpo-unidades-de-red-e-impresoras-con-preferencias-filtrado-y-una-unidad-que-no-aparece.html) explica cómo filtrarlas por grupo para que cada usuario solo procese las suyas.
+
+**Esperar siempre a la red.** La directiva *Esperar siempre a la red en el arranque y el inicio de sesión del equipo* convierte cada inicio de sesión en síncrono. A veces hace falta (redirección de carpetas, instalación de software por GPO), pero muchas veces está activada "por si acaso". Compruébalo con `gpresult /h C:\\Temp\\gp.html`.
+
+**Scripts de inicio de sesión.** Un `.bat` o `.ps1` que copia ficheros, consulta un servidor o espera a algo. Mira el 5016 de *Scripts* y lee el script.
+
+**Un perfil enorme.** Perfiles móviles de varios GB, o redirección de *AppData*. Comprueba el tamaño y piensa en OneDrive con la copia de seguridad de carpetas en lugar de redirección.
+
+**Aplicaciones de inicio.** Esto no retrasa la pantalla de "Espere", pero sí que el escritorio responda. En **Administrador de tareas › Aplicaciones de inicio**, la columna *Impacto de inicio* dice cuáles pesan. Para toda la flota, mejor gestionarlo con Intune o GPO que equipo a equipo.
+
+**DNS y controlador de dominio.** Si el equipo usa un DNS que no es el de AD, o encuentra un DC de otra sede, todo tarda más. `nltest /dsgetdc:contoso.local` dice qué DC usa y de qué sitio.
+
+## 4. Arreglar y volver a medir
+
+En el ejemplo, la preferencia de unidad `P:` apuntaba a `\\\\FS-ANTIGUO\\Proyectos`, apagado hace un mes:
+
+1. Cambias la ruta en la GPO al servidor nuevo (o quitas la unidad si ya no hace falta).
+2. En el equipo, `gpupdate /force` y que el usuario cierre sesión y vuelva a entrar.
+3. Vuelves a leer el 8001:
+
+:::term PowerShell (administrador) · PC-1187
+$ Get-WinEvent -LogName 'Microsoft-Windows-GroupPolicy/Operational' -FilterXPath '*[System[(EventID=8001)]]' -MaxEvents 1 | Select-Object TimeCreated, Message | Format-List
+TimeCreated : 04/12/2026 11:32:07
+Message     : Se completó el procesamiento de la directiva de inicio de sesión de usuario para CONTOSO\\agarcia en 14 segundos.
+:::
+
+De 87 a 14 segundos: ese dato va al ticket.
+
+## 5. Para toda la flota
+
+- Recoge el último 8001 de cada equipo con un script en remoto (la guía de [PowerShell remoto](powershell-remoto-winrm-invoke-command-en-lote-segundo-salto-jea-y-acceso-denegado.html) tiene el patrón) y ordena por segundos. Los peores suelen compartir la misma GPO o la misma sede.
+- Si tienes una herramienta de experiencia digital, el tiempo de inicio de sesión suele venir ya medido. Úsalo como punto de partida.
+
+## 6. El ticket: "tardo tres minutos en poder trabajar"
+
+1. Ana García, `PC-1187`. El 8001 dice 87 segundos y el 5016 señala *Drive Maps* con 62.
+2. Su departamento tiene una unidad `P:` a `\\\\FS-ANTIGUO`, retirado tras la migración de noviembre.
+3. Se corrige la GPO para todo el departamento (doce personas). Ana baja a 14 segundos.
+4. Se revisan las demás GPO con la ruta antigua: aparecen dos más y se corrigen.
+
+En el ticket: tiempo antes y después, la extensión culpable, la GPO cambiada y los usuarios afectados.
+
+## Siguientes pasos
+
+- La guía de [diagnóstico básico de un equipo lento](windows-diagnostico-basico-equipo-lento-o-con-errores.html) cubre lo que pasa después del inicio de sesión: disco, memoria y eventos.
+- Si el usuario entra con un escritorio vacío, es otro problema: la guía de [perfil temporal o dañado](windows-11-perfil-temporal-o-danado-diagnostico-reparacion-y-datos-del-usuario.html).
+""",
+  en="""
+## What you will achieve
+
+Find out why a user waits two or three minutes to see their desktop, with numbers rather than guesses. Windows logs how long each phase of sign-in takes: here you will see where to read it, how to recognise the usual causes and how to prove you fixed it.
+
+## Before you start
+
+- Remote admin access to the device. In this guide, `PC-1187` and the user `CONTOSO\\agarcia`.
+- Know whether it is **one device**, **one user** or **a whole site**. If it is everyone at a site at once, start with that site's network and domain controllers, not the device.
+- The time the user last signed in.
+
+## 1. Measure: policy processing time
+
+The **Microsoft-Windows-GroupPolicy/Operational** log records the total time of each processing run:
+
+:::term PowerShell (administrator) · PC-1187
+$ Get-WinEvent -LogName 'Microsoft-Windows-GroupPolicy/Operational' -FilterXPath '*[System[(EventID=8001)]]' -MaxEvents 3 | Select-Object TimeCreated, Message | Format-List
+TimeCreated : 04/12/2026 8:14:52
+Message     : Completed user logon policy processing for CONTOSO\\agarcia in 87 seconds.
+:::
+
+- **8001** is user sign-in; **8000**, computer startup. Anything above 30 seconds deserves a look.
+- To see which part takes the time, look for the **5016** events at the same moment: one per extension (Registry, Scripts, Drive Maps, Printers...), with their milliseconds.
+
+:::term PowerShell (administrator) · PC-1187
+$ Get-WinEvent -LogName 'Microsoft-Windows-GroupPolicy/Operational' -FilterXPath '*[System[(EventID=5016)]]' -MaxEvents 20 | Where-Object TimeCreated -gt (Get-Date '04/12/2026 8:13') | ForEach-Object { $_.Message -replace '\\r?\\n.*','' }
+Completed Group Policy Drive Maps Extension Processing in 62375 milliseconds.
+Completed Registry Extension Processing in 421 milliseconds.
+Completed Scripts Extension Processing in 8122 milliseconds.
+:::
+
+In this example, **drive maps** take 62 of the 87 seconds.
+
+## 2. Measure: profile and boot
+
+- **Profile**: in *Microsoft › Windows › User Profile Service › Operational*, events **1** (load starts) and **2** (load ends). The gap is the profile load time. With roaming profiles or folder redirection to a slow server, this is where the minutes show.
+- **Full boot**: in *Microsoft › Windows › Diagnostics-Performance › Operational*, event **100** gives the boot duration, and events **101 to 110** name the app, driver or service that slowed it down. This log is only active on some editions and configurations; if it is empty, that is fine.
+
+## 3. The usual causes
+
+**A drive map or printer pointing to a server that no longer exists.** Windows waits for the connection to time out. It is the number one cause after a file server migration. Look for old paths in drive preferences and scripts:
+
+:::term PowerShell · support machine
+$ Get-GPOReport -All -ReportType Xml | Select-String -Pattern '\\\\\\\\FS-OLD' -SimpleMatch | Select-Object -First 5 LineNumber, Line
+:::
+
+The [drive maps and printers with GPO](gpo-unidades-de-red-e-impresoras-con-preferencias-filtrado-y-una-unidad-que-no-aparece.html) guide shows how to filter them by group so each user only processes their own.
+
+**Always wait for the network.** The *Always wait for the network at computer startup and logon* policy makes every sign-in synchronous. Sometimes it is needed (folder redirection, software installation by GPO), but it is often enabled "just in case". Check with `gpresult /h C:\\Temp\\gp.html`.
+
+**Logon scripts.** A `.bat` or `.ps1` that copies files, queries a server or waits for something. Look at the *Scripts* 5016 and read the script.
+
+**A huge profile.** Roaming profiles of several GB, or redirected *AppData*. Check the size and consider OneDrive with known folder backup instead of redirection.
+
+**Startup apps.** They do not delay the "Please wait" screen, but they delay a responsive desktop. In **Task Manager › Startup apps**, the *Startup impact* column shows which ones weigh. For the whole fleet, manage them with Intune or GPO rather than device by device.
+
+**DNS and domain controller.** If the device uses a DNS server that is not AD's, or finds a DC at another site, everything is slower. `nltest /dsgetdc:contoso.local` shows which DC it uses and from which site.
+
+## 4. Fix and measure again
+
+In the example, the `P:` drive preference pointed to `\\\\FS-OLD\\Projects`, switched off a month ago:
+
+1. Change the path in the GPO to the new server (or remove the drive if it is no longer needed).
+2. On the device, `gpupdate /force` and have the user sign out and back in.
+3. Read event 8001 again:
+
+:::term PowerShell (administrator) · PC-1187
+$ Get-WinEvent -LogName 'Microsoft-Windows-GroupPolicy/Operational' -FilterXPath '*[System[(EventID=8001)]]' -MaxEvents 1 | Select-Object TimeCreated, Message | Format-List
+TimeCreated : 04/12/2026 11:32:07
+Message     : Completed user logon policy processing for CONTOSO\\agarcia in 14 seconds.
+:::
+
+From 87 to 14 seconds: that number goes into the ticket.
+
+## 5. For the whole fleet
+
+- Collect each device's last 8001 with a remote script (the [PowerShell remoting](powershell-remoto-winrm-invoke-command-en-lote-segundo-salto-jea-y-acceso-denegado.html) guide has the pattern) and sort by seconds. The worst ones usually share the same GPO or the same site.
+- If you have a digital experience tool, sign-in time is usually already measured. Use it as a starting point.
+
+## 6. The ticket: "it takes me three minutes before I can work"
+
+1. Ana García, `PC-1187`. Event 8001 says 87 seconds and 5016 points at *Drive Maps* with 62.
+2. Her department has a `P:` drive to `\\\\FS-OLD`, retired after November's migration.
+3. The GPO is fixed for the whole department (twelve people). Ana drops to 14 seconds.
+4. The other GPOs are searched for the old path: two more turn up and are fixed.
+
+In the ticket: time before and after, the culprit extension, the GPO changed and the users affected.
+
+## Next steps
+
+- The [basic diagnosis of a slow device](windows-diagnostico-basico-equipo-lento-o-con-errores.html) guide covers what happens after sign-in: disk, memory and events.
+- If the user signs in to an empty desktop, that is a different problem: the [temporary or corrupted profile](windows-11-perfil-temporal-o-danado-diagnostico-reparacion-y-datos-del-usuario.html) guide.
+""")
+
+g(slug="windows-11-disco-c-lleno-que-ocupa-el-espacio-y-como-liberarlo-sin-romper-nada", topic="windows", date="2026-12-04",
+  title_es="Windows 11: disco C: lleno, qué ocupa el espacio y cómo liberarlo sin romper nada (WinSxS, Windows Update, perfiles, OST, hibernación y la caché de MECM)",
+  title_en="Windows 11: C: drive full, what is using the space and how to free it without breaking anything (WinSxS, Windows Update, profiles, OST, hibernation and the MECM cache)",
+  seo_title_en="Windows 11 C drive full: free up space safely · Iñigo González",
+  seo_title_es="Windows 11: disco C lleno, liberar espacio · Iñigo González",
+  dek_es="Ver en un minuto qué carpetas pesan, limpiar con las herramientas de Windows (Liberador de espacio, DISM y el almacén de componentes, Windows Update), perfiles antiguos, el .ost de Outlook, OneDrive, la hibernación y la caché de MECM, y lo que nunca se borra a mano.",
+  dek_en="See in a minute which folders weigh most, clean up with Windows' own tools (Disk Cleanup, DISM and the component store, Windows Update), old profiles, the Outlook .ost, OneDrive, hibernation and the MECM cache, and what you never delete by hand.",
+  seo_desc="Windows 11 C: drive full: find what uses the space, Disk Cleanup, DISM StartComponentCleanup, SoftwareDistribution, old profiles, OST, OneDrive and ccmcache.",
+  es="""
+## Qué vas a conseguir
+
+Recuperar espacio en un `C:` lleno sin borrar nada que Windows o el usuario necesiten. Con el disco al 98 %, fallan las actualizaciones, Outlook deja de sincronizar y el perfil del usuario puede no cargar. Aquí tienes el orden: medir, limpiar con las herramientas de Windows y luego mirar lo que es del usuario.
+
+## Antes de empezar
+
+- Sesión de administrador en el equipo. En esta guía, `PC-0956`, un portátil con 256 GB y 3 GB libres.
+- Que el usuario cierre Outlook y Teams mientras limpias.
+
+## 1. ¿Cuánto queda y qué ocupa?
+
+:::term PowerShell (administrador) · PC-0956
+$ Get-PSDrive C | Select-Object @{n='UsadoGB';e={[math]::Round($_.Used/1GB,1)}}, @{n='LibreGB';e={[math]::Round($_.Free/1GB,1)}}
+UsadoGB LibreGB
+------- -------
+  234.6     3.1
+$ Get-ChildItem C:\\ -Directory -Force -ErrorAction SilentlyContinue | ForEach-Object { [pscustomobject]@{ Carpeta = $_.FullName; GB = [math]::Round((Get-ChildItem $_.FullName -Recurse -File -Force -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum/1GB,1) } } | Sort-Object GB -Descending | Select-Object -First 6
+Carpeta                 GB
+-------                 --
+C:\\Users             118.4
+C:\\Windows            41.7
+C:\\Program Files      19.2
+C:\\hiberfil.sys       12.8
+C:\\Windows\\ccmcache    9.6
+C:\\ProgramData         7.1
+:::
+
+El recorrido tarda unos minutos. Repite el mismo comando sobre `C:\\Users` y sobre el perfil más grande para bajar un nivel. Ten en cuenta que los archivos de OneDrive *a petición* aparecen con su tamaño completo aunque no ocupen sitio en el disco.
+
+## 2. Lo que limpia Windows sin riesgo
+
+**Liberador de espacio en disco** con los archivos del sistema. Desde una consola de administrador, `cleanmgr /sageset:1` abre la lista para elegir qué limpiar (Limpieza de Windows Update, archivos temporales, informes de errores, *Instalaciones anteriores de Windows*). Después, `cleanmgr /sagerun:1` lo ejecuta con esa selección, también en remoto o desde un script.
+
+**Sensor de almacenamiento**: en **Configuración › Sistema › Almacenamiento**, el mismo trabajo con una interfaz más clara y la opción de que se ejecute solo.
+
+**El almacén de componentes (WinSxS).** No se borra a mano nunca. DISM dice cuánto se puede recuperar y lo limpia:
+
+:::term PowerShell (administrador) · PC-0956
+$ Dism.exe /Online /Cleanup-Image /AnalyzeComponentStore
+Tamaño real del almacén de componentes : 9.31 GB
+Paquetes reclamables : 6
+Se recomienda la limpieza del almacén de componentes : Sí
+$ Dism.exe /Online /Cleanup-Image /StartComponentCleanup
+La operación se completó correctamente.
+:::
+
+! No uses `/ResetBase` salvo que sepas lo que haces: borra la posibilidad de desinstalar las actualizaciones ya instaladas.
+
+**La descarga de Windows Update.** Si `C:\\Windows\\SoftwareDistribution\\Download` pesa varios GB, se puede vaciar con el servicio parado. Se volverá a descargar lo que haga falta. Antes, comprueba que no hay una actualización a medio instalar pendiente de reinicio.
+
+:::term PowerShell (administrador) · PC-0956
+$ Stop-Service wuauserv, bits -Force
+$ Remove-Item C:\\Windows\\SoftwareDistribution\\Download\\* -Recurse -Force
+$ Start-Service wuauserv, bits
+:::
+
+## 3. Lo que es de IT, pero no de Windows
+
+- **Caché del cliente de MECM** (`C:\\Windows\\ccmcache`): los instaladores de las aplicaciones desplegadas. Se vacía desde el **Panel de control › Configuration Manager › Caché › Eliminar archivos**, nunca borrando la carpeta (el cliente cree que siguen ahí). Si pasa en muchos equipos, reduce el tamaño de la caché en la configuración de cliente.
+- **Hibernación** (`hiberfil.sys`): ocupa una parte grande de la RAM. En sobremesas que nunca hibernan, `powercfg /h off` lo elimina, pero también desactiva el *inicio rápido*. En portátiles, mejor dejarlo.
+- **Perfiles antiguos** de usuarios que ya no usan el equipo: se eliminan con *Configuración avanzada del sistema › Perfiles de usuario* o con `Remove-CimInstance` sobre `Win32_UserProfile`, nunca borrando la carpeta. La guía de [perfil temporal o dañado](windows-11-perfil-temporal-o-danado-diagnostico-reparacion-y-datos-del-usuario.html) explica por qué.
+- **Registros que crecen sin control**: `C:\\Windows\\Logs\\CBS` con CBS.log de varios GB, o los de una aplicación de terceros. Comprímelos o bórralos tras revisar que no hay un error repitiéndose: un registro enorme suele ser el síntoma de otro problema.
+
+## 4. Lo que es del usuario
+
+Esto se habla con el usuario antes de tocarlo:
+
+- **El .ost de Outlook** (`AppData\\Local\\Microsoft\\Outlook`). Con un buzón de 50 GB y todo en caché, el .ost pesa lo mismo. En **Archivo › Configuración de la cuenta › Cambiar**, la barra *Descargar correo electrónico del pasado* reduce lo que se guarda en local (por ejemplo, a 1 año). Por GPO se aplica a todos.
+- **OneDrive**: con *Archivos a petición*, los archivos que no se usan pueden liberarse. Clic derecho en la carpeta › **Liberar espacio**, o que el Sensor de almacenamiento lo haga con los que lleven 30 días sin abrirse.
+- **Descargas** con instaladores e ISO de hace años. Que el usuario revise y decida.
+
+## 5. Que no vuelva a pasar
+
+- Una alerta cuando `C:` baja del 10 % libre, desde Intune (informe de almacenamiento o un script de corrección), desde la herramienta de monitorización o desde la de experiencia digital.
+- Sensor de almacenamiento activado por directiva.
+- Tamaño de la caché de MECM y ventana de sincronización de Outlook definidos para toda la flota, no equipo a equipo.
+
+## 6. El ticket: "no puedo guardar nada, dice que no hay espacio"
+
+1. `PC-0956`, 3,1 GB libres de 256.
+2. Limpieza de Windows Update y `StartComponentCleanup`: +7 GB. Caché de MECM vaciada desde el panel: +9,6 GB.
+3. El .ost pesa 41 GB con todo el buzón descargado. Con el usuario, la ventana pasa a 1 año: el .ost baja a 9 GB.
+4. Resultado: 51 GB libres. Se abre una petición para revisar el tamaño de la caché de MECM en toda la flota.
+
+En el ticket: espacio antes y después, qué se limpió y cuánto aportó cada paso.
+
+## Siguientes pasos
+
+- La guía de [diagnóstico básico de un equipo lento](windows-diagnostico-basico-equipo-lento-o-con-errores.html), donde el disco es la primera comprobación.
+- Si las actualizaciones siguen fallando cuando ya hay espacio, la de [actualizaciones que fallan o se deshacen](windows-11-actualizaciones-que-fallan-o-se-deshacen-historial-registros-dism-sfc-y-reinicio-de-componentes.html).
+""",
+  en="""
+## What you will achieve
+
+Win back space on a full `C:` without deleting anything Windows or the user needs. With the drive at 98 %, updates fail, Outlook stops syncing and the user's profile may not load. Here is the order: measure, clean with Windows' own tools, then look at what belongs to the user.
+
+## Before you start
+
+- An admin session on the device. In this guide, `PC-0956`, a 256 GB laptop with 3 GB free.
+- Ask the user to close Outlook and Teams while you clean.
+
+## 1. How much is left and what uses it?
+
+:::term PowerShell (administrator) · PC-0956
+$ Get-PSDrive C | Select-Object @{n='UsedGB';e={[math]::Round($_.Used/1GB,1)}}, @{n='FreeGB';e={[math]::Round($_.Free/1GB,1)}}
+UsedGB FreeGB
+------ ------
+ 234.6    3.1
+$ Get-ChildItem C:\\ -Directory -Force -ErrorAction SilentlyContinue | ForEach-Object { [pscustomobject]@{ Folder = $_.FullName; GB = [math]::Round((Get-ChildItem $_.FullName -Recurse -File -Force -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum/1GB,1) } } | Sort-Object GB -Descending | Select-Object -First 6
+Folder                  GB
+------                  --
+C:\\Users             118.4
+C:\\Windows            41.7
+C:\\Program Files      19.2
+C:\\hiberfil.sys       12.8
+C:\\Windows\\ccmcache    9.6
+C:\\ProgramData         7.1
+:::
+
+The scan takes a few minutes. Repeat the same command on `C:\\Users` and on the largest profile to go one level down. Bear in mind that OneDrive *files on demand* show their full size even when they take no space on disk.
+
+## 2. What Windows cleans safely
+
+**Disk Cleanup** with system files. From an elevated console, `cleanmgr /sageset:1` opens the list to choose what to clean (Windows Update Cleanup, temporary files, error reports, *Previous Windows installations*). Then `cleanmgr /sagerun:1` runs it with that selection, remotely or from a script too.
+
+**Storage Sense**: in **Settings › System › Storage**, the same work with a clearer interface and the option to run on its own.
+
+**The component store (WinSxS).** Never delete it by hand. DISM tells you how much can be reclaimed and cleans it:
+
+:::term PowerShell (administrator) · PC-0956
+$ Dism.exe /Online /Cleanup-Image /AnalyzeComponentStore
+Actual Size of Component Store : 9.31 GB
+Number of Reclaimable Packages : 6
+Component Store Cleanup Recommended : Yes
+$ Dism.exe /Online /Cleanup-Image /StartComponentCleanup
+The operation completed successfully.
+:::
+
+! Do not use `/ResetBase` unless you know what you are doing: it removes the ability to uninstall updates already installed.
+
+**The Windows Update download.** If `C:\\Windows\\SoftwareDistribution\\Download` holds several GB, it can be emptied with the service stopped. Whatever is needed is downloaded again. First check there is no half-installed update waiting for a restart.
+
+:::term PowerShell (administrator) · PC-0956
+$ Stop-Service wuauserv, bits -Force
+$ Remove-Item C:\\Windows\\SoftwareDistribution\\Download\\* -Recurse -Force
+$ Start-Service wuauserv, bits
+:::
+
+## 3. What belongs to IT, not to Windows
+
+- **The MECM client cache** (`C:\\Windows\\ccmcache`): installers of deployed apps. Empty it from **Control Panel › Configuration Manager › Cache › Delete Files**, never by deleting the folder (the client thinks they are still there). If it happens on many devices, reduce the cache size in the client settings.
+- **Hibernation** (`hiberfil.sys`): takes a large share of the RAM size. On desktops that never hibernate, `powercfg /h off` removes it, but it also disables *fast startup*. On laptops, leave it.
+- **Old profiles** of users who no longer use the device: remove them with *Advanced system settings › User Profiles* or with `Remove-CimInstance` on `Win32_UserProfile`, never by deleting the folder. The [temporary or corrupted profile](windows-11-perfil-temporal-o-danado-diagnostico-reparacion-y-datos-del-usuario.html) guide explains why.
+- **Logs growing out of control**: `C:\\Windows\\Logs\\CBS` with a CBS.log of several GB, or a third-party app's logs. Compress or delete them after checking there is no error repeating: a huge log is usually the symptom of another problem.
+
+## 4. What belongs to the user
+
+Talk to the user before touching this:
+
+- **The Outlook .ost** (`AppData\\Local\\Microsoft\\Outlook`). With a 50 GB mailbox fully cached, the .ost is the same size. In **File › Account Settings › Change**, the *Download email for the past* slider reduces what is kept locally (for example, 1 year). A GPO applies it to everyone.
+- **OneDrive**: with *Files On-Demand*, files not in use can be freed. Right-click the folder › **Free up space**, or let Storage Sense do it for files not opened in 30 days.
+- **Downloads** full of installers and ISOs from years ago. Let the user review and decide.
+
+## 5. Stop it happening again
+
+- An alert when `C:` drops below 10 % free, from Intune (storage report or a remediation script), from the monitoring tool or from the digital experience tool.
+- Storage Sense enabled by policy.
+- MECM cache size and Outlook sync window set for the whole fleet, not device by device.
+
+## 6. The ticket: "I can't save anything, it says there is no space"
+
+1. `PC-0956`, 3.1 GB free out of 256.
+2. Windows Update Cleanup and `StartComponentCleanup`: +7 GB. MECM cache emptied from the panel: +9.6 GB.
+3. The .ost is 41 GB with the whole mailbox downloaded. With the user, the window goes to 1 year: the .ost drops to 9 GB.
+4. Result: 51 GB free. A request is raised to review the MECM cache size across the fleet.
+
+In the ticket: space before and after, what was cleaned and how much each step gave back.
+
+## Next steps
+
+- The [basic diagnosis of a slow device](windows-diagnostico-basico-equipo-lento-o-con-errores.html) guide, where the disk is the first check.
+- If updates still fail once there is space, the [updates that fail or roll back](windows-11-actualizaciones-que-fallan-o-se-deshacen-historial-registros-dism-sfc-y-reinicio-de-componentes.html) guide.
+""")
+
+# ---------------------------------------------------------------- Tanda dic-2026 · repos 67-71
+g(slug="intune-aplicacion-win32-empaquetar-intunewin-reglas-de-deteccion-supersedencia-y-registros-del-ime", topic="intune", date="2026-12-04",
+  title_es="Intune: una aplicación Win32 de principio a fin, con el paquete .intunewin, comandos y códigos de retorno, reglas de detección, supersedencia, los registros del IME y el error 0x87D1041C",
+  title_en="Intune: a Win32 app from start to finish, with the .intunewin package, commands and return codes, detection rules, supersedence, the IME logs and error 0x87D1041C",
+  seo_title_en="Intune Win32 app: package and troubleshoot · Iñigo González",
+  seo_title_es="Intune: aplicación Win32 paso a paso · Iñigo González",
+  dek_es="Empaquetar con IntuneWinAppUtil, instalar en silencio en el contexto correcto, códigos de retorno, una regla de detección que no mienta, requisitos, asignar a grupos de dispositivos con anillos, reemplazar la versión anterior con supersedencia y leer IntuneManagementExtension.log cuando la instalación «termina bien» pero Intune dice que ha fallado.",
+  dek_en="Packaging with IntuneWinAppUtil, a silent install in the right context, return codes, a detection rule that does not lie, requirements, assigning to device groups in rings, replacing the previous version with supersedence and reading IntuneManagementExtension.log when the install \"succeeds\" but Intune says it failed.",
+  seo_desc="Deploy a Win32 app with Intune: IntuneWinAppUtil, install command, return codes, detection rules, supersedence, IME logs and error 0x87D1041C explained.",
+  es="""
+## Qué vas a conseguir
+
+Publicar una aplicación de escritorio en Intune como **Win32**, que es el tipo que sirve para casi todo: instaladores `.exe`, `.msi` con transformaciones, scripts y dependencias. Y saber diagnosticarla cuando un equipo dice que ha fallado, que es donde se va el tiempo de verdad.
+
+## Antes de empezar
+
+- Rol de *Administrador de aplicaciones de Intune* o superior.
+- El instalador de la aplicación y su comando silencioso. En esta guía, un visor de PDF ficticio: `VisorPDF-24.3.msi`.
+- Un grupo de **dispositivos** piloto (`GD-Piloto-Apps`) con tres o cuatro equipos de IT.
+- Un equipo de pruebas limpio, mejor una máquina virtual con punto de control.
+
+## 1. Probar el instalador en local
+
+Antes de Intune, en el equipo de pruebas y como **SYSTEM** (que es como instalará Intune por defecto). PsExec de Sysinternals abre una consola así: `psexec -s -i cmd`.
+
+:::term Símbolo del sistema (SYSTEM) · equipo de pruebas
+$ msiexec /i "VisorPDF-24.3.msi" /qn /norestart /l*v C:\\Temp\\visorpdf-install.log
+$ echo %errorlevel%
+0
+:::
+
+Apunta tres cosas: el comando que funciona, el código de retorno y **qué deja en el equipo** que demuestre que está instalada (código de producto MSI, un fichero con su versión o una clave de registro). Eso será la regla de detección.
+
+## 2. Empaquetar
+
+`IntuneWinAppUtil.exe` (la *Microsoft Win32 Content Prep Tool*) comprime la carpeta del instalador en un `.intunewin`:
+
+:::term PowerShell · equipo de empaquetado
+$ .\\IntuneWinAppUtil.exe -c C:\\Paquetes\\VisorPDF\\origen -s VisorPDF-24.3.msi -o C:\\Paquetes\\VisorPDF\\salida -q
+INFO   Validating parameters
+INFO   Compressing the source folder 'C:\\Paquetes\\VisorPDF\\origen' to 'IntunePackage.intunewin'
+INFO   Done!!!
+:::
+
+Todo lo que haya en la carpeta de origen va dentro: deja solo lo necesario (instalador, transformación `.mst`, ficheros de configuración).
+
+## 3. Crear la aplicación
+
+:::ui Centro de administración de Microsoft Intune
+> Aplicaciones › Windows › Agregar › Aplicación de Windows (Win32)
+= Archivo del paquete: VisorPDF-24.3.intunewin
+= Nombre: Visor PDF · Editor: (el fabricante) · Versión: 24.3
+= Comando de instalación: msiexec /i "VisorPDF-24.3.msi" /qn /norestart
+= Comando de desinstalación: msiexec /x {5A7C1E2B-0000-4000-8000-0000000000A1} /qn
+= Comportamiento de instalación: Sistema
+= Comportamiento de reinicio del dispositivo: Determinar el comportamiento en función de los códigos de retorno
+:::
+
+**Códigos de retorno.** Los que vienen por defecto: `0` correcto, `1707` correcto, `3010` reinicio suave, `1641` reinicio forzado y `1618` reintentar (otra instalación en curso). Si el fabricante usa otros, añádelos aquí: un `.exe` que devuelve `2` cuando todo fue bien acabará como fallo si no lo declaras.
+
+**Requisitos.** Arquitectura (x64), versión mínima de Windows y, si hace falta, espacio en disco. Un equipo que no cumple los requisitos aparece como *No aplicable*, no como fallido.
+
+## 4. La regla de detección
+
+Es lo que Intune comprueba **después** de instalar para decidir si funcionó, y **antes**, para no reinstalar lo que ya está. Una regla mal hecha es la causa número uno de fallos falsos.
+
+- **MSI**: el código de producto. Simple, pero cambia en cada versión: perfecto para detectar *esta* versión.
+- **Archivo**: ruta y **versión mínima** del ejecutable, por ejemplo `C:\\Program Files\\VisorPDF\\visorpdf.exe` con versión mayor o igual que `24.3.0.0`. Cuidado con `C:\\Program Files` frente a `C:\\Program Files (x86)` y con la casilla *Asociado con una aplicación de 32 bits en clientes de 64 bits*.
+- **Registro**: la clave de desinstalación de la aplicación con el valor `DisplayVersion`.
+- **Script personalizado**: para casos raros. Debe terminar con código `0` **y** escribir algo en la salida estándar para contar como detectada.
+
+## 5. Asignar con anillos
+
+- **Obligatorio** a `GD-Piloto-Apps`. Dispositivos mejor que usuarios para aplicaciones que se instalan como SYSTEM: así no depende de quién inicie sesión.
+- Notificaciones al usuario: *Mostrar solo reinicios* para no llenarle la pantalla.
+- Cuando el piloto lleve unos días bien, añade el grupo del siguiente anillo. Para que la tengan disponible en el Portal de empresa sin forzarla, asigna como **Disponible** a un grupo de usuarios.
+
+## 6. Reemplazar la versión anterior
+
+Cuando sale la 24.4, crea una aplicación nueva y en **Supersedencia** añade la 24.3:
+
+- **Desinstalar la versión anterior: Sí** cuando la nueva no se instala encima (algunos `.exe`).
+- **No** cuando el instalador nuevo actualiza encima, que es lo normal en un `.msi` bien hecho.
+
+Las **dependencias** son otra cosa: aplicaciones que deben estar antes (un runtime de .NET o de Visual C++). Intune las instala primero si marcas *Instalar automáticamente*.
+
+## 7. Cuando falla: el IME y sus registros
+
+En el equipo, las aplicaciones Win32 las instala la **Intune Management Extension** (IME). Sus registros están en `C:\\ProgramData\\Microsoft\\IntuneManagementExtension\\Logs`. Los que importan son `IntuneManagementExtension.log` y `AppWorkload.log`. Ábrelos con CMTrace o busca el nombre de la aplicación:
+
+:::term PowerShell (administrador) · PC-0388
+$ Select-String -Path C:\\ProgramData\\Microsoft\\IntuneManagementExtension\\Logs\\AppWorkload*.log -Pattern 'VisorPDF|detect|exit code' | Select-Object -Last 6 Line
+[Win32App] Launch Win32AppInstaller in machine session
+[Win32App] lpExitCode 0
+[Win32App] Admin did NOT set mapping for lpExitCode: 0 of app: ... Defaulting to Success
+[Win32App][DetectionActionHandler] Detection for policy ... resulted in IsInstalled: False
+[Win32App] app result (id = ..., name = Visor PDF, version = 24.3) is not detected after installation
+:::
+
+Ese es el **0x87D1041C**: *la aplicación no se detectó después de que la instalación terminara correctamente*. El instalador devolvió `0`, pero la regla de detección no encuentra lo que espera. Casi siempre: ruta de 32 bits frente a 64, versión del fichero distinta a la anunciada, o un código de producto de otra versión. Compara la regla con lo que hay realmente en el equipo.
+
+Otros que verás:
+
+- **1603**: error grave del MSI. La causa está en el registro detallado `/l*v` (busca `Return value 3`).
+- **1618**: otra instalación en marcha. Intune reintenta solo.
+- **Pendiente** durante horas: el IME comprueba las aplicaciones Win32 cada hora. Para acelerarlo, **Portal de empresa › Configuración › Sincronizar**, o reinicia el servicio *Microsoft Intune Management Extension*.
+
+Tras un fallo, Intune no reintenta enseguida: vuelve a evaluar la aplicación pasadas unas 24 horas. Arregla la causa y sincroniza.
+
+## 8. El ticket: "el visor de PDF sale como fallido en 40 equipos"
+
+1. En Intune, el estado de instalación muestra *0x87D1041C* en todos.
+2. En `AppWorkload.log` de uno de ellos: código de salida `0` y `IsInstalled: False`.
+3. La regla de detección busca `visorpdf.exe` en `C:\\Program Files`, pero el MSI de 24.3 instala en `C:\\Program Files (x86)`.
+4. Se corrige la regla (ruta y casilla de 32 bits) y se sincroniza el piloto. Los 40 pasan a *Instalado* sin reinstalar nada.
+
+En el ticket: código de error, extracto del registro, qué tenía la regla y qué tiene ahora.
+
+## Siguientes pasos
+
+- La guía de [Intune en Windows, macOS, iOS y Android](intune-perfiles-y-cumplimiento-en-windows-macos-ios-android-y-dispositivo-que-no-cumple.html) cubre perfiles y cumplimiento.
+- Si vienes de Configuration Manager, la de [MECM / SCCM: empaquetar y desplegar](mecm-sccm-empaquetar-una-aplicacion-y-desplegarla.html) usa la misma lógica de detección.
+""",
+  en="""
+## What you will achieve
+
+Publish a desktop app in Intune as **Win32**, the type that covers almost everything: `.exe` installers, `.msi` with transforms, scripts and dependencies. And know how to troubleshoot it when a device reports a failure, which is where the real time goes.
+
+## Before you start
+
+- The *Intune Application Administrator* role or higher.
+- The app installer and its silent command. In this guide, a fictional PDF viewer: `PDFViewer-24.3.msi`.
+- A pilot **device** group (`GD-Pilot-Apps`) with three or four IT devices.
+- A clean test machine, ideally a virtual machine with a checkpoint.
+
+## 1. Test the installer locally
+
+Before Intune, on the test machine and as **SYSTEM** (which is how Intune installs by default). Sysinternals PsExec opens such a console: `psexec -s -i cmd`.
+
+:::term Command Prompt (SYSTEM) · test machine
+$ msiexec /i "PDFViewer-24.3.msi" /qn /norestart /l*v C:\\Temp\\pdfviewer-install.log
+$ echo %errorlevel%
+0
+:::
+
+Note three things: the command that works, the return code and **what it leaves on the device** that proves it is installed (MSI product code, a file with its version or a registry key). That becomes the detection rule.
+
+## 2. Package it
+
+`IntuneWinAppUtil.exe` (the *Microsoft Win32 Content Prep Tool*) compresses the installer folder into an `.intunewin`:
+
+:::term PowerShell · packaging machine
+$ .\\IntuneWinAppUtil.exe -c C:\\Packages\\PDFViewer\\source -s PDFViewer-24.3.msi -o C:\\Packages\\PDFViewer\\output -q
+INFO   Validating parameters
+INFO   Compressing the source folder 'C:\\Packages\\PDFViewer\\source' to 'IntunePackage.intunewin'
+INFO   Done!!!
+:::
+
+Everything in the source folder goes in: keep only what is needed (installer, `.mst` transform, configuration files).
+
+## 3. Create the app
+
+:::ui Microsoft Intune admin centre
+> Apps › Windows › Add › Windows app (Win32)
+= App package file: PDFViewer-24.3.intunewin
+= Name: PDF Viewer · Publisher: (the vendor) · Version: 24.3
+= Install command: msiexec /i "PDFViewer-24.3.msi" /qn /norestart
+= Uninstall command: msiexec /x {5A7C1E2B-0000-4000-8000-0000000000A1} /qn
+= Install behaviour: System
+= Device restart behaviour: Determine behaviour based on return codes
+:::
+
+**Return codes.** The defaults: `0` success, `1707` success, `3010` soft reboot, `1641` hard reboot and `1618` retry (another installation in progress). If the vendor uses others, add them here: an `.exe` that returns `2` when everything went well ends up as a failure unless you declare it.
+
+**Requirements.** Architecture (x64), minimum Windows version and, if needed, disk space. A device that does not meet them shows as *Not applicable*, not failed.
+
+## 4. The detection rule
+
+This is what Intune checks **after** installing to decide whether it worked, and **before**, so it does not reinstall what is already there. A bad rule is the number one cause of false failures.
+
+- **MSI**: the product code. Simple, but it changes with each version: perfect to detect *this* version.
+- **File**: path and **minimum version** of the executable, for example `C:\\Program Files\\PDFViewer\\pdfviewer.exe` with version greater than or equal to `24.3.0.0`. Watch out for `C:\\Program Files` versus `C:\\Program Files (x86)` and the *Associated with a 32-bit app on 64-bit clients* setting.
+- **Registry**: the app's uninstall key with its `DisplayVersion` value.
+- **Custom script**: for odd cases. It must exit with code `0` **and** write something to standard output to count as detected.
+
+## 5. Assign in rings
+
+- **Required** to `GD-Pilot-Apps`. Devices are better than users for apps that install as SYSTEM: it does not depend on who signs in.
+- End-user notifications: *Show toast notifications for computer restarts* only, to keep the screen clean.
+- When the pilot has been fine for a few days, add the next ring's group. To offer it in Company Portal without forcing it, assign it as **Available** to a user group.
+
+## 6. Replace the previous version
+
+When 24.4 comes out, create a new app and add 24.3 under **Supersedence**:
+
+- **Uninstall previous version: Yes** when the new one does not install on top (some `.exe` installers).
+- **No** when the new installer upgrades in place, which is normal for a well-built `.msi`.
+
+**Dependencies** are a different thing: apps that must be present first (a .NET or Visual C++ runtime). Intune installs them first if you tick *Automatically install*.
+
+## 7. When it fails: the IME and its logs
+
+On the device, Win32 apps are installed by the **Intune Management Extension** (IME). Its logs live in `C:\\ProgramData\\Microsoft\\IntuneManagementExtension\\Logs`. The ones that matter are `IntuneManagementExtension.log` and `AppWorkload.log`. Open them with CMTrace or search for the app name:
+
+:::term PowerShell (administrator) · PC-0388
+$ Select-String -Path C:\\ProgramData\\Microsoft\\IntuneManagementExtension\\Logs\\AppWorkload*.log -Pattern 'PDFViewer|detect|exit code' | Select-Object -Last 6 Line
+[Win32App] Launch Win32AppInstaller in machine session
+[Win32App] lpExitCode 0
+[Win32App] Admin did NOT set mapping for lpExitCode: 0 of app: ... Defaulting to Success
+[Win32App][DetectionActionHandler] Detection for policy ... resulted in IsInstalled: False
+[Win32App] app result (id = ..., name = PDF Viewer, version = 24.3) is not detected after installation
+:::
+
+That is **0x87D1041C**: *the application was not detected after installation completed successfully*. The installer returned `0`, but the detection rule cannot find what it expects. Almost always: a 32-bit versus 64-bit path, a file version different from the one advertised, or another version's product code. Compare the rule with what is really on the device.
+
+Others you will see:
+
+- **1603**: fatal MSI error. The cause is in the verbose `/l*v` log (search for `Return value 3`).
+- **1618**: another installation running. Intune retries by itself.
+- **Pending** for hours: the IME checks Win32 apps every hour. To speed it up, **Company Portal › Settings › Sync**, or restart the *Microsoft Intune Management Extension* service.
+
+After a failure, Intune does not retry straight away: it re-evaluates the app after about 24 hours. Fix the cause and sync.
+
+## 8. The ticket: "the PDF viewer shows as failed on 40 devices"
+
+1. In Intune, the install status shows *0x87D1041C* on all of them.
+2. In one device's `AppWorkload.log`: exit code `0` and `IsInstalled: False`.
+3. The detection rule looks for `pdfviewer.exe` in `C:\\Program Files`, but the 24.3 MSI installs to `C:\\Program Files (x86)`.
+4. The rule is fixed (path and the 32-bit setting) and the pilot is synced. All 40 move to *Installed* without reinstalling anything.
+
+In the ticket: the error code, the log extract, what the rule had and what it has now.
+
+## Next steps
+
+- The [Intune on Windows, macOS, iOS and Android](intune-perfiles-y-cumplimiento-en-windows-macos-ios-android-y-dispositivo-que-no-cumple.html) guide covers profiles and compliance.
+- If you come from Configuration Manager, [MECM / SCCM: package and deploy](mecm-sccm-empaquetar-una-aplicacion-y-desplegarla.html) uses the same detection logic.
+""")
+
+g(slug="sql-server-mantenimiento-dbcc-checkdb-indices-estadisticas-copias-de-log-y-trabajos-del-agente", topic="databases", date="2026-12-04",
+  title_es="SQL Server: el mantenimiento que no puede faltar, con DBCC CHECKDB, índices, estadísticas, copias de log con CHECKSUM, trabajos del Agente que fallan y un registro de transacciones que no para de crecer",
+  title_en="SQL Server: the maintenance you cannot skip, with DBCC CHECKDB, indexes, statistics, log backups WITH CHECKSUM, failing Agent jobs and a transaction log that keeps growing",
+  seo_title_en="SQL Server maintenance: CHECKDB, indexes, stats · Iñigo González",
+  seo_title_es="SQL Server: plan de mantenimiento completo · Iñigo González",
+  dek_es="Qué comprobar cada mañana con cuatro consultas, el plan semanal (integridad, índices, estadísticas y copias) con la solución de mantenimiento de Ola Hallengren o con planes propios, por qué no se reduce un fichero de datos, log_reuse_wait_desc y cómo saber si las copias se pueden restaurar.",
+  dek_en="What to check every morning with four queries, the weekly plan (integrity, indexes, statistics and backups) with Ola Hallengren's maintenance solution or your own jobs, why you do not shrink a data file, log_reuse_wait_desc and how to know your backups can be restored.",
+  seo_desc="SQL Server maintenance plan: DBCC CHECKDB, index and statistics jobs, log backups WITH CHECKSUM, log_reuse_wait_desc, failing Agent jobs and restore tests.",
+  es="""
+## Qué vas a conseguir
+
+Un mantenimiento de SQL Server que cubre lo que de verdad importa: que las bases de datos estén **íntegras**, que las **copias** existan y se puedan restaurar, que las consultas no se degraden por **índices y estadísticas**, y que te enteres cuando un trabajo falla. Con cuatro consultas para revisarlo cada mañana.
+
+## Antes de empezar
+
+- SQL Server 2016 o posterior y **SQL Server Management Studio** o `sqlcmd`.
+- Un inicio de sesión con `VIEW SERVER STATE` y acceso a `msdb`. Para crear los trabajos, `sysadmin` o el rol del Agente correspondiente.
+- El **RPO** acordado de cada base de datos. En esta guía: el ERP, 15 minutos; la intranet, 24 horas.
+- Una instancia de ejemplo: `SQLPROD01`.
+
+## 1. La revisión de cada mañana
+
+**¿Cuándo fue la última copia de cada tipo?**
+
+:::term T-SQL · SQLPROD01
+$ SELECT d.name, d.recovery_model_desc, MAX(CASE WHEN b.type='D' THEN b.backup_finish_date END) AS ultima_completa, MAX(CASE WHEN b.type='I' THEN b.backup_finish_date END) AS ultima_diferencial, MAX(CASE WHEN b.type='L' THEN b.backup_finish_date END) AS ultimo_log FROM sys.databases d LEFT JOIN msdb.dbo.backupset b ON b.database_name = d.name AND b.is_copy_only = 0 WHERE d.name <> 'tempdb' GROUP BY d.name, d.recovery_model_desc ORDER BY d.name;
+name     recovery_model_desc ultima_completa      ultima_diferencial   ultimo_log
+ERP      FULL                2026-11-30 01:12:04  2026-12-04 01:05:51  2026-12-04 08:45:02
+Intranet SIMPLE              2026-12-04 02:10:33  NULL                 NULL
+Ventas   FULL                2026-11-30 01:40:19  2026-12-04 01:22:10  NULL
+:::
+
+`Ventas` está en recuperación **completa** y no tiene copia de log: su registro crecerá sin parar y, si cae, solo se recupera hasta la última diferencial. O se le añaden copias de log o se pasa a simple si su RPO lo permite.
+
+**¿Cuándo pasó DBCC CHECKDB sin errores?**
+
+:::term T-SQL · SQLPROD01
+$ SELECT name, DATABASEPROPERTYEX(name, 'LastGoodCheckDbTime') AS ultimo_checkdb_correcto FROM sys.databases WHERE name <> 'tempdb';
+:::
+
+Más de una semana es tarde. `1900-01-01` significa que nunca.
+
+**¿Qué trabajos del Agente fallaron?**
+
+:::term T-SQL · SQLPROD01
+$ SELECT j.name, h.run_date, h.run_time, LEFT(h.message, 120) AS mensaje FROM msdb.dbo.sysjobhistory h JOIN msdb.dbo.sysjobs j ON j.job_id = h.job_id WHERE h.step_id = 0 AND h.run_status = 0 AND h.run_date >= CONVERT(int, CONVERT(char(8), DATEADD(day, -1, GETDATE()), 112));
+:::
+
+**¿Por qué no se vacía un registro?**
+
+:::term T-SQL · SQLPROD01
+$ SELECT name, log_reuse_wait_desc FROM sys.databases WHERE log_reuse_wait_desc <> 'NOTHING';
+name   log_reuse_wait_desc
+Ventas LOG_BACKUP
+:::
+
+`LOG_BACKUP` = falta copia de log. `ACTIVE_TRANSACTION` = una transacción abierta desde hace rato. `AVAILABILITY_REPLICA` = una réplica del grupo de disponibilidad va atrasada.
+
+## 2. El plan semanal
+
+Una propuesta razonable para empezar, que luego ajustas al tamaño y a las ventanas de cada base de datos:
+
+| Tarea | Frecuencia | Notas |
+|---|---|---|
+| Copia completa | Semanal (domingo) | `WITH CHECKSUM, COMPRESSION` |
+| Copia diferencial | Diaria | Menos tiempo de restauración que muchos logs |
+| Copia de log | Cada 15 min (o lo que diga el RPO) | Solo en recuperación completa |
+| DBCC CHECKDB | Semanal | `PHYSICAL_ONLY` entre semana en bases muy grandes |
+| Índices | Semanal | Solo los que tienen más de 1.000 páginas |
+| Estadísticas | Diaria | Las que han cambiado |
+| Limpieza de historial | Semanal | `msdb` también crece |
+
+La forma más habitual de montarlo es la **solución de mantenimiento de Ola Hallengren**, gratuita y muy extendida: instala los procedimientos `DatabaseBackup`, `DatabaseIntegrityCheck` e `IndexOptimize` y crea los trabajos del Agente. Un ejemplo de llamada:
+
+:::term T-SQL · trabajo "IndexOptimize - USER_DATABASES"
+$ EXECUTE dbo.IndexOptimize @Databases = 'USER_DATABASES', @FragmentationLow = NULL, @FragmentationMedium = 'INDEX_REORGANIZE,INDEX_REBUILD_ONLINE,INDEX_REBUILD_OFFLINE', @FragmentationHigh = 'INDEX_REBUILD_ONLINE,INDEX_REBUILD_OFFLINE', @FragmentationLevel1 = 5, @FragmentationLevel2 = 30, @MinNumberOfPages = 1000, @UpdateStatistics = 'ALL', @OnlyModifiedStatistics = 'Y', @LogToTable = 'Y';
+:::
+
+- Por debajo del 5 % de fragmentación no se toca; entre 5 y 30 se reorganiza; por encima de 30 se reconstruye (en línea si la edición lo permite).
+- `@OnlyModifiedStatistics = 'Y'` actualiza solo las estadísticas con cambios: en la mayoría de los sistemas, unas estadísticas al día importan más para el rendimiento que la fragmentación.
+
+## 3. Copias que se puedan restaurar
+
+- `WITH CHECKSUM` comprueba las páginas al hacer la copia y deja la suma de verificación para restaurar después.
+- `RESTORE VERIFYONLY ... WITH CHECKSUM` comprueba que el fichero se puede leer, pero **no** es una prueba de restauración.
+- La única prueba de verdad es **restaurar** en otro servidor y abrir la aplicación o, al menos, ejecutar `DBCC CHECKDB` sobre la copia restaurada. Hazlo cada mes con las bases críticas y apunta cuánto tardó: es tu RTO real.
+- Copias fuera del servidor: si la copia está en el mismo disco que los datos, no protege de nada.
+
+La guía de [copias del ERP y restauración a un punto en el tiempo](sql-server-copias-y-restauracion-de-la-base-de-datos-del-erp.html) explica la restauración paso a paso.
+
+## 4. Lo que no se hace
+
+- **No reducir (shrink) ficheros de datos** de forma habitual: fragmenta todos los índices y el fichero volverá a crecer. Solo una vez, tras borrar muchos datos y con un plan.
+- **No activar `AUTO_SHRINK`**. Si alguna base lo tiene, desactívalo.
+- **No reconstruir todos los índices cada noche** "por si acaso": genera mucho log, alarga las copias y apenas mejora nada.
+- **No olvidar `master`, `model` y `msdb`**: también necesitan copia y CHECKDB.
+
+## 5. Avisos
+
+- Configura **Correo electrónico de base de datos** y un operador (`dba@contoso.com`) y marca *Notificar al operador cuando el trabajo falle* en cada trabajo.
+- Alertas del Agente para los errores de gravedad 19 a 25 y para los errores 823, 824 y 825 (problemas de E/S que anuncian corrupción).
+- Si tienes monitorización (Zabbix, la de tu proveedor o un script), vigila también el espacio de los discos de log y de copias.
+
+## 6. El ticket: "el ERP no puede guardar: registro de transacciones lleno"
+
+1. El error de la aplicación es el 9002. `log_reuse_wait_desc` de `ERP` dice `LOG_BACKUP`.
+2. El trabajo de copias de log lleva dos días fallando: el recurso de red de destino cambió de nombre en una migración y nadie recibió el aviso porque el operador no estaba configurado.
+3. Se corrige la ruta y se lanza una copia de log a mano: el registro se libera y el ERP vuelve a guardar.
+4. Se configura el operador en todos los trabajos y se añade la consulta de copias a la revisión diaria.
+
+En el ticket: error, `log_reuse_wait_desc`, causa del fallo del trabajo, acción y cambios para que no se repita.
+
+## Siguientes pasos
+
+- La guía de [tareas de operaciones en PostgreSQL, MySQL y SQL Server](postgresql-mysql-sql-server-tareas-de-operaciones-copia-restauracion-espacio-y-consulta-lenta.html) compara las tres plataformas.
+- Para alta disponibilidad, la de [réplica y conmutación](replicacion-mysql-gtid-y-postgresql-streaming-conmutacion-planificada-failover-cadena-de-conexion-y-replica-con-horas-de-retraso.html) explica switchover y failover.
+""",
+  en="""
+## What you will achieve
+
+SQL Server maintenance that covers what really matters: databases that are **consistent**, **backups** that exist and can be restored, queries that do not degrade because of **indexes and statistics**, and knowing when a job fails. With four queries to check it every morning.
+
+## Before you start
+
+- SQL Server 2016 or later and **SQL Server Management Studio** or `sqlcmd`.
+- A login with `VIEW SERVER STATE` and access to `msdb`. To create jobs, `sysadmin` or the relevant Agent role.
+- The agreed **RPO** for each database. In this guide: the ERP, 15 minutes; the intranet, 24 hours.
+- An example instance: `SQLPROD01`.
+
+## 1. The morning check
+
+**When was the last backup of each type?**
+
+:::term T-SQL · SQLPROD01
+$ SELECT d.name, d.recovery_model_desc, MAX(CASE WHEN b.type='D' THEN b.backup_finish_date END) AS last_full, MAX(CASE WHEN b.type='I' THEN b.backup_finish_date END) AS last_diff, MAX(CASE WHEN b.type='L' THEN b.backup_finish_date END) AS last_log FROM sys.databases d LEFT JOIN msdb.dbo.backupset b ON b.database_name = d.name AND b.is_copy_only = 0 WHERE d.name <> 'tempdb' GROUP BY d.name, d.recovery_model_desc ORDER BY d.name;
+name     recovery_model_desc last_full            last_diff            last_log
+ERP      FULL                2026-11-30 01:12:04  2026-12-04 01:05:51  2026-12-04 08:45:02
+Intranet SIMPLE              2026-12-04 02:10:33  NULL                 NULL
+Sales    FULL                2026-11-30 01:40:19  2026-12-04 01:22:10  NULL
+:::
+
+`Sales` is in **full** recovery with no log backup: its log will grow forever and, if it fails, it only recovers to the last differential. Either add log backups or move it to simple if its RPO allows.
+
+**When did DBCC CHECKDB last pass without errors?**
+
+:::term T-SQL · SQLPROD01
+$ SELECT name, DATABASEPROPERTYEX(name, 'LastGoodCheckDbTime') AS last_good_checkdb FROM sys.databases WHERE name <> 'tempdb';
+:::
+
+More than a week is late. `1900-01-01` means never.
+
+**Which Agent jobs failed?**
+
+:::term T-SQL · SQLPROD01
+$ SELECT j.name, h.run_date, h.run_time, LEFT(h.message, 120) AS message FROM msdb.dbo.sysjobhistory h JOIN msdb.dbo.sysjobs j ON j.job_id = h.job_id WHERE h.step_id = 0 AND h.run_status = 0 AND h.run_date >= CONVERT(int, CONVERT(char(8), DATEADD(day, -1, GETDATE()), 112));
+:::
+
+**Why is a log not emptying?**
+
+:::term T-SQL · SQLPROD01
+$ SELECT name, log_reuse_wait_desc FROM sys.databases WHERE log_reuse_wait_desc <> 'NOTHING';
+name  log_reuse_wait_desc
+Sales LOG_BACKUP
+:::
+
+`LOG_BACKUP` = a log backup is missing. `ACTIVE_TRANSACTION` = a transaction open for a long time. `AVAILABILITY_REPLICA` = an availability group replica is behind.
+
+## 2. The weekly plan
+
+A reasonable starting point, which you then adjust to each database's size and windows:
+
+| Task | Frequency | Notes |
+|---|---|---|
+| Full backup | Weekly (Sunday) | `WITH CHECKSUM, COMPRESSION` |
+| Differential backup | Daily | Shorter restores than many logs |
+| Log backup | Every 15 min (or what the RPO says) | Full recovery only |
+| DBCC CHECKDB | Weekly | `PHYSICAL_ONLY` midweek on very large databases |
+| Indexes | Weekly | Only those with more than 1,000 pages |
+| Statistics | Daily | The ones that changed |
+| History clean-up | Weekly | `msdb` grows too |
+
+The most common way to build it is **Ola Hallengren's maintenance solution**, free and widely used: it installs the `DatabaseBackup`, `DatabaseIntegrityCheck` and `IndexOptimize` procedures and creates the Agent jobs. An example call:
+
+:::term T-SQL · job "IndexOptimize - USER_DATABASES"
+$ EXECUTE dbo.IndexOptimize @Databases = 'USER_DATABASES', @FragmentationLow = NULL, @FragmentationMedium = 'INDEX_REORGANIZE,INDEX_REBUILD_ONLINE,INDEX_REBUILD_OFFLINE', @FragmentationHigh = 'INDEX_REBUILD_ONLINE,INDEX_REBUILD_OFFLINE', @FragmentationLevel1 = 5, @FragmentationLevel2 = 30, @MinNumberOfPages = 1000, @UpdateStatistics = 'ALL', @OnlyModifiedStatistics = 'Y', @LogToTable = 'Y';
+:::
+
+- Below 5 % fragmentation, nothing; between 5 and 30, reorganise; above 30, rebuild (online if the edition allows).
+- `@OnlyModifiedStatistics = 'Y'` only updates statistics with changes: on most systems, up-to-date statistics matter more for performance than fragmentation.
+
+## 3. Backups you can restore
+
+- `WITH CHECKSUM` checks pages while backing up and stores the checksum for the restore.
+- `RESTORE VERIFYONLY ... WITH CHECKSUM` checks the file can be read, but it is **not** a restore test.
+- The only real test is to **restore** on another server and open the app or, at least, run `DBCC CHECKDB` on the restored copy. Do it monthly for critical databases and note how long it took: that is your real RTO.
+- Off-server backups: a backup on the same disk as the data protects against nothing.
+
+The [ERP backups and point-in-time restore](sql-server-copias-y-restauracion-de-la-base-de-datos-del-erp.html) guide walks through the restore.
+
+## 4. What you do not do
+
+- **Do not shrink data files** as routine: it fragments every index and the file grows back. Only once, after deleting a lot of data, with a plan.
+- **Do not turn on `AUTO_SHRINK`**. If a database has it, turn it off.
+- **Do not rebuild every index every night** "just in case": it generates a lot of log, lengthens backups and barely improves anything.
+- **Do not forget `master`, `model` and `msdb`**: they need backups and CHECKDB too.
+
+## 5. Alerts
+
+- Set up **Database Mail** and an operator (`dba@contoso.com`) and tick *Notify operator when the job fails* on every job.
+- Agent alerts for severity 19 to 25 errors and for errors 823, 824 and 825 (I/O problems that announce corruption).
+- If you have monitoring (Zabbix, your provider's or a script), also watch free space on the log and backup drives.
+
+## 6. The ticket: "the ERP cannot save: transaction log full"
+
+1. The app's error is 9002. `log_reuse_wait_desc` for `ERP` says `LOG_BACKUP`.
+2. The log backup job has been failing for two days: the destination share was renamed during a migration and nobody got the alert because no operator was set.
+3. The path is fixed and a log backup is run by hand: the log frees up and the ERP saves again.
+4. The operator is set on every job and the backup query is added to the daily check.
+
+In the ticket: the error, `log_reuse_wait_desc`, why the job failed, the action and the changes so it does not happen again.
+
+## Next steps
+
+- The [PostgreSQL, MySQL and SQL Server operations tasks](postgresql-mysql-sql-server-tareas-de-operaciones-copia-restauracion-espacio-y-consulta-lenta.html) guide compares the three platforms.
+- For high availability, [replication and failover](replicacion-mysql-gtid-y-postgresql-streaming-conmutacion-planificada-failover-cadena-de-conexion-y-replica-con-horas-de-retraso.html) explains switchover and failover.
+""")
+
+g(slug="certificados-que-caducan-inventario-de-tls-secretos-de-app-registrations-firma-saml-y-ca-interna-y-renovacion-sin-corte", topic="ndes-pki", date="2026-12-04",
+  title_es="Certificados que caducan: inventario de los TLS, los secretos de las App Registrations, la firma SAML y la CA interna, con dueño y fecha, y una renovación sin corte",
+  title_en="Expiring certificates: an inventory of TLS, App Registration secrets, SAML signing and the internal CA, with an owner and a date, and a renewal without an outage",
+  seo_title_en="Certificate expiry: TLS, app secrets, SAML, PKI · Iñigo González",
+  seo_title_es="Certificados que caducan: inventario · Iñigo González",
+  dek_es="Encontrar los certificados antes de que caduquen: openssl contra los servicios publicados, el almacén de Windows y los enlaces de IIS, los secretos y certificados de las App Registrations con Microsoft Graph, la firma SAML de las aplicaciones empresariales, certutil en la CA interna, un calendario con dueños y el cambio de certificado SAML con el proveedor.",
+  dek_en="Find certificates before they expire: openssl against published services, the Windows store and IIS bindings, App Registration secrets and certificates with Microsoft Graph, the SAML signing certificate of enterprise apps, certutil on the internal CA, a calendar with owners and the SAML certificate rollover with the vendor.",
+  seo_desc="Track expiring certificates: openssl and IIS for TLS, App Registration secrets and SAML signing certs with Graph, certutil on AD CS and a no-outage renewal.",
+  es="""
+## Qué vas a conseguir
+
+Que un certificado caducado no vuelva a tirar un servicio un lunes por la mañana. Montarás un inventario de las cuatro fuentes habituales (servicios TLS, credenciales de aplicaciones en Entra ID, certificados de firma SAML y la CA interna), le pondrás un **dueño** a cada uno y harás la renovación de un certificado SAML sin cortar el inicio de sesión.
+
+## Antes de empezar
+
+- Acceso de lectura a los servidores web y equipos de red que publican servicios.
+- En Entra ID, el permiso de Graph `Application.Read.All` (rol *Lector global* basta).
+- En la CA interna (AD CS), permiso de lectura de la base de datos de la entidad de certificación.
+- Una hoja o un CMDB donde guardar el inventario con: servicio, certificado, fecha de caducidad, dueño, cómo se renueva.
+
+## 1. Servicios TLS publicados
+
+Desde cualquier equipo con OpenSSL, contra cada nombre y puerto:
+
+:::term Bash · equipo de soporte
+$ echo | openssl s_client -connect portal.contoso.com:443 -servername portal.contoso.com 2>/dev/null | openssl x509 -noout -subject -issuer -enddate -ext subjectAltName
+subject=CN = portal.contoso.com
+issuer=C = US, O = (entidad pública), CN = (CA intermedia)
+notAfter=Dec 18 23:59:59 2026 GMT
+X509v3 Subject Alternative Name:
+    DNS:portal.contoso.com, DNS:www.portal.contoso.com
+:::
+
+`-servername` es importante: sin él, un servidor con varios sitios puede devolver otro certificado. Con una lista de nombres y un bucle tienes el inventario externo en minutos.
+
+En los servidores Windows, el almacén del equipo y los enlaces de IIS:
+
+:::term PowerShell (administrador) · WEB01
+$ Get-ChildItem Cert:\\LocalMachine\\My | Where-Object NotAfter -lt (Get-Date).AddDays(60) | Select-Object Subject, NotAfter, Thumbprint
+$ Get-WebBinding -Protocol https | Select-Object bindingInformation, certificateHash
+:::
+
+Cruza las huellas (`Thumbprint` con `certificateHash`): así sabes qué sitio usa cada certificado. Un mismo comodín instalado en diez servidores es **una** renovación, pero diez instalaciones.
+
+> Los certificados que se renuevan solos (ACME, por ejemplo) también entran en el inventario. La renovación automática puede fallar en silencio durante semanas: si a siete días de caducar no se ha renovado, ya es una incidencia.
+
+## 2. Secretos y certificados de las App Registrations
+
+Cada aplicación registrada en Entra ID puede tener **secretos de cliente** y **certificados** que caducan. Cuando caducan, la integración deja de funcionar sin más aviso que un error 401 en sus registros.
+
+:::term PowerShell · Microsoft Graph
+$ Connect-MgGraph -Scopes Application.Read.All
+$ Get-MgApplication -All -Property displayName, appId, passwordCredentials, keyCredentials | ForEach-Object { $app = $_; @($_.PasswordCredentials | Select-Object @{n='Tipo';e={'Secreto'}}, DisplayName, EndDateTime) + @($_.KeyCredentials | Select-Object @{n='Tipo';e={'Certificado'}}, DisplayName, EndDateTime) | Where-Object EndDateTime -lt (Get-Date).AddDays(60) | Select-Object @{n='App';e={$app.DisplayName}}, Tipo, DisplayName, EndDateTime } | Sort-Object EndDateTime
+App              Tipo        DisplayName      EndDateTime
+---              ----        -----------      -----------
+Sync-RRHH        Secreto     prod-2025        12/12/2026 10:00:00
+Informes-Graph   Certificado CN=informes      05/01/2027 9:31:12
+:::
+
+- Si una aplicación ya tiene **otra credencial nueva** con fecha posterior, la antigua no es un problema: es la rotación en curso. Bórrala cuando la nueva esté en uso.
+- Los secretos de dos años o más son una mala señal: mejor certificados, o identidades administradas si la aplicación corre en Azure.
+- Mira quién es el **propietario** de cada aplicación (`Get-MgApplicationOwner`). Sin propietario, nadie recibirá el aviso.
+
+## 3. La firma SAML de las aplicaciones empresariales
+
+Las aplicaciones con inicio de sesión único por SAML firman sus tokens con un certificado que Entra ID crea con tres años de vida. En la aplicación empresarial, **Inicio de sesión único › Certificados SAML**, está su fecha y el campo **Direcciones de correo de notificación**: Entra avisa a esas direcciones antes de que caduque. Pon ahí un buzón del equipo, no una persona.
+
+La renovación sin corte:
+
+1. **Crear un certificado nuevo** en esa misma pantalla. Queda *inactivo*.
+2. Enviar al proveedor el **certificado nuevo o la URL de metadatos** y acordar una fecha y hora para el cambio.
+3. A la hora acordada, **activar** el nuevo en Entra y, a la vez, el proveedor lo carga en su lado. Algunos proveedores aceptan dos certificados a la vez: entonces se carga antes y el cambio no corta nada.
+4. Probar el inicio de sesión con un usuario de prueba. Si falla, se vuelve a activar el anterior mientras siga vigente.
+
+La guía de [SSO con SAML en Entra ID](entra-sso-saml-dar-de-alta-una-aplicacion-y-login-que-falla.html) explica cómo leer un inicio de sesión que falla.
+
+## 4. La CA interna
+
+En la CA emisora de AD CS, los certificados emitidos que caducan en los próximos 60 días:
+
+:::term Símbolo del sistema · CA-EMISORA
+$ certutil -view -restrict "NotAfter<=03/02/2027,Disposition=20" -out "RequestID,RequesterName,CommonName,NotAfter,CertificateTemplate" csv > C:\\Informes\\caducan.csv
+:::
+
+- `Disposition=20` filtra los emitidos (no los revocados ni los pendientes).
+- Los que vienen de una plantilla con **inscripción automática** se renuevan solos: comprueba que la plantilla la tiene y que los equipos la reciben.
+- El **certificado de la propia CA** también caduca. Con `certutil -ca.cert C:\\Temp\\ca.cer` y `certutil -dump C:\\Temp\\ca.cer` ves su fecha. Renuévalo con meses de margen: una CA no puede emitir certificados que duren más que ella.
+
+Para los certificados que Intune entrega a los dispositivos por SCEP, la guía de [NDES y Cloud PKI](ndes-y-cloud-pki-certificados-a-los-dispositivos-desde-intune.html).
+
+## 5. Un calendario con dueños
+
+Junta las cuatro fuentes en una sola lista ordenada por fecha. Para cada certificado:
+
+- **Dueño** (persona o equipo) y **servicio** que se cae si caduca.
+- **Cómo se renueva**: automático, a mano en el servidor, con el proveedor.
+- **Avisos** a 60, 30 y 7 días, al buzón del dueño, no a quien montó la herramienta.
+- Mira también las **semanas cargadas**: diez renovaciones manuales en la misma semana son un riesgo en sí mismas. Adelanta algunas.
+
+## 6. El ticket: "la tienda online da error de certificado"
+
+1. `openssl s_client` contra `tienda.contoso.com` devuelve un certificado que caduca en cinco días, aunque la renovación es automática con ACME.
+2. En el servidor, el registro del cliente ACME lleva tres semanas con el mismo error: el reto HTTP no llega porque una regla del cortafuegos nueva bloquea el puerto 80 desde fuera.
+3. Se abre el puerto 80 solo para la ruta del reto y se fuerza la renovación. El certificado nuevo dura 90 días.
+4. Se añade al inventario un aviso para los certificados automáticos a 7 días de caducar, que antes no se vigilaban.
+
+En el ticket: fecha de caducidad, por qué no se renovó, el cambio del cortafuegos y el aviso nuevo.
+
+## Siguientes pasos
+
+- La guía de [IIS: sitios, enlaces y certificados HTTPS](iis-sitios-enlaces-grupos-de-aplicaciones-certificados-y-un-503.html) muestra cómo cambiar el certificado de un sitio.
+- Para las App Registrations y los permisos de Graph, la de [Microsoft Graph con PowerShell](microsoft-graph-primeras-consultas-con-powershell-y-un-informe-que-no-existe-en-el-portal.html).
+""",
+  en="""
+## What you will achieve
+
+Stop an expired certificate from taking a service down on a Monday morning. You will build an inventory of the four usual sources (TLS services, application credentials in Entra ID, SAML signing certificates and the internal CA), give each one an **owner** and roll over a SAML certificate without breaking sign-in.
+
+## Before you start
+
+- Read access to the web servers and network devices that publish services.
+- In Entra ID, the Graph `Application.Read.All` permission (the *Global Reader* role is enough).
+- On the internal CA (AD CS), read access to the certification authority database.
+- A sheet or CMDB to keep the inventory: service, certificate, expiry date, owner, how it is renewed.
+
+## 1. Published TLS services
+
+From any machine with OpenSSL, against each name and port:
+
+:::term Bash · support machine
+$ echo | openssl s_client -connect portal.contoso.com:443 -servername portal.contoso.com 2>/dev/null | openssl x509 -noout -subject -issuer -enddate -ext subjectAltName
+subject=CN = portal.contoso.com
+issuer=C = US, O = (public authority), CN = (intermediate CA)
+notAfter=Dec 18 23:59:59 2026 GMT
+X509v3 Subject Alternative Name:
+    DNS:portal.contoso.com, DNS:www.portal.contoso.com
+:::
+
+`-servername` matters: without it, a server hosting several sites may return another certificate. With a list of names and a loop you have the external inventory in minutes.
+
+On Windows servers, the machine store and the IIS bindings:
+
+:::term PowerShell (administrator) · WEB01
+$ Get-ChildItem Cert:\\LocalMachine\\My | Where-Object NotAfter -lt (Get-Date).AddDays(60) | Select-Object Subject, NotAfter, Thumbprint
+$ Get-WebBinding -Protocol https | Select-Object bindingInformation, certificateHash
+:::
+
+Match the thumbprints (`Thumbprint` with `certificateHash`): that tells you which site uses each certificate. One wildcard installed on ten servers is **one** renewal, but ten installations.
+
+> Certificates that renew by themselves (ACME, for example) go in the inventory too. Automatic renewal can fail silently for weeks: if it has not renewed seven days before expiry, that is already an incident.
+
+## 2. App Registration secrets and certificates
+
+Each application registered in Entra ID can have **client secrets** and **certificates** that expire. When they do, the integration just stops working, with no warning other than a 401 in its logs.
+
+:::term PowerShell · Microsoft Graph
+$ Connect-MgGraph -Scopes Application.Read.All
+$ Get-MgApplication -All -Property displayName, appId, passwordCredentials, keyCredentials | ForEach-Object { $app = $_; @($_.PasswordCredentials | Select-Object @{n='Type';e={'Secret'}}, DisplayName, EndDateTime) + @($_.KeyCredentials | Select-Object @{n='Type';e={'Certificate'}}, DisplayName, EndDateTime) | Where-Object EndDateTime -lt (Get-Date).AddDays(60) | Select-Object @{n='App';e={$app.DisplayName}}, Type, DisplayName, EndDateTime } | Sort-Object EndDateTime
+App             Type        DisplayName EndDateTime
+---             ----        ----------- -----------
+HR-Sync         Secret      prod-2025   12/12/2026 10:00:00
+Graph-Reports   Certificate CN=reports  05/01/2027 9:31:12
+:::
+
+- If an app already has **another, newer credential** with a later date, the old one is not a problem: it is a rotation in progress. Remove it once the new one is in use.
+- Secrets valid for two years or more are a bad sign: certificates are better, or managed identities if the app runs in Azure.
+- Check who **owns** each app (`Get-MgApplicationOwner`). With no owner, nobody gets the warning.
+
+## 3. SAML signing for enterprise apps
+
+Apps with SAML single sign-on sign their tokens with a certificate Entra ID creates with a three-year life. In the enterprise app, **Single sign-on › SAML Certificates**, you see its date and the **Notification email addresses** field: Entra warns those addresses before it expires. Put a team mailbox there, not a person.
+
+The rollover without an outage:
+
+1. **Create a new certificate** on that same screen. It stays *inactive*.
+2. Send the vendor the **new certificate or the metadata URL** and agree a date and time for the switch.
+3. At the agreed time, **make the new one active** in Entra while the vendor loads it on their side. Some vendors accept two certificates at once: then it is loaded beforehand and the switch breaks nothing.
+4. Test sign-in with a test user. If it fails, make the previous one active again while it is still valid.
+
+The [SAML SSO in Entra ID](entra-sso-saml-dar-de-alta-una-aplicacion-y-login-que-falla.html) guide explains how to read a failing sign-in.
+
+## 4. The internal CA
+
+On the AD CS issuing CA, the issued certificates expiring in the next 60 days:
+
+:::term Command Prompt · ISSUING-CA
+$ certutil -view -restrict "NotAfter<=03/02/2027,Disposition=20" -out "RequestID,RequesterName,CommonName,NotAfter,CertificateTemplate" csv > C:\\Reports\\expiring.csv
+:::
+
+- `Disposition=20` filters issued certificates (not revoked or pending ones).
+- Those from a template with **autoenrolment** renew by themselves: check the template has it and that devices receive it.
+- **The CA's own certificate** expires too. `certutil -ca.cert C:\\Temp\\ca.cer` and `certutil -dump C:\\Temp\\ca.cer` show its date. Renew it months ahead: a CA cannot issue certificates that outlive it.
+
+For the certificates Intune delivers to devices through SCEP, see the [NDES and Cloud PKI](ndes-y-cloud-pki-certificados-a-los-dispositivos-desde-intune.html) guide.
+
+## 5. A calendar with owners
+
+Put the four sources in one list sorted by date. For each certificate:
+
+- **Owner** (person or team) and the **service** that goes down if it expires.
+- **How it renews**: automatically, by hand on the server, with the vendor.
+- **Warnings** at 60, 30 and 7 days, to the owner's mailbox, not to whoever built the tool.
+- Look at **crowded weeks** too: ten manual renewals in the same week are a risk in themselves. Bring some forward.
+
+## 6. The ticket: "the online shop shows a certificate error"
+
+1. `openssl s_client` against `shop.contoso.com` returns a certificate expiring in five days, even though renewal is automatic with ACME.
+2. On the server, the ACME client log has shown the same error for three weeks: the HTTP challenge does not arrive because a new firewall rule blocks port 80 from outside.
+3. Port 80 is opened for the challenge path only and renewal is forced. The new certificate lasts 90 days.
+4. A warning for automatic certificates seven days before expiry is added to the inventory; they were not watched before.
+
+In the ticket: the expiry date, why it did not renew, the firewall change and the new warning.
+
+## Next steps
+
+- The [IIS: sites, bindings and HTTPS certificates](iis-sitios-enlaces-grupos-de-aplicaciones-certificados-y-un-503.html) guide shows how to change a site's certificate.
+- For App Registrations and Graph permissions, see [Microsoft Graph with PowerShell](microsoft-graph-primeras-consultas-con-powershell-y-un-informe-que-no-existe-en-el-portal.html).
+""")
+
+# ---------------------------------------------------------------- Tanda dic-2026 · repos 72-79
+g(slug="citrix-inicio-de-sesion-lento-director-desglose-del-logon-perfiles-gpo-y-scripts", topic="citrix-vdi", date="2026-12-04",
+  title_es="Citrix: inicio de sesión lento en los escritorios y aplicaciones publicadas, con el desglose de Director, el perfil, las GPO, los scripts y la sesión interactiva",
+  title_en="Citrix: slow logon to virtual desktops and published apps, with Director's breakdown, the profile, GPOs, scripts and the interactive session",
+  seo_title_en="Citrix slow logon: read Director's breakdown · Iñigo González",
+  seo_title_es="Citrix: inicio de sesión lento, la causa · Iñigo González",
+  dek_es="Leer las fases del logon en Citrix Director (intermediación, arranque de la VM, conexión HDX, autenticación, GPO, scripts, carga del perfil, sesión interactiva), qué causa cada una, el perfil como sospechoso habitual con Citrix Profile Management o FSLogix, y cómo comparar un usuario con la media del grupo de entrega.",
+  dek_en="Reading the logon phases in Citrix Director (brokering, VM start, HDX connection, authentication, GPOs, scripts, profile load, interactive session), what causes each one, the profile as the usual suspect with Citrix Profile Management or FSLogix, and comparing a user with the delivery group average.",
+  seo_desc="Citrix slow logon: Director's logon duration breakdown (brokering, GPOs, scripts, profile load, interactive session), profile fixes and comparing users.",
+  es="""
+## Qué vas a conseguir
+
+Saber en cinco minutos por qué un usuario tarda dos minutos en ver su escritorio de Citrix o su aplicación publicada, sin probar cambios a ciegas. **Citrix Director** mide cada fase del inicio de sesión: aquí verás cómo leer ese desglose y qué hacer con cada fase lenta.
+
+## Antes de empezar
+
+- Acceso a **Citrix Director** con, al menos, el rol de *Help Desk Administrator*.
+- Saber si es un usuario, un grupo de entrega o todos. En esta guía: la usuaria `CONTOSO\\pmolina`, que entra al escritorio publicado `Escritorio-Oficina` en el grupo de entrega `DG-Oficina-W11`.
+
+## 1. El desglose en Director
+
+En Director, busca al usuario y abre su sesión (o la última si ya la cerró). El panel **Duración del inicio de sesión** muestra la barra del usuario y, al lado, la **media del grupo de entrega**. Esa comparación es lo primero: si todos tardan lo mismo, el problema es de la imagen o de la plataforma; si solo ella, es su perfil o sus directivas.
+
+Las fases y lo que suele haber detrás:
+
+| Fase | Qué es | Lento cuando... |
+|---|---|---|
+| Intermediación | El Delivery Controller elige una máquina | Controladores sobrecargados o base de datos de sitio lenta |
+| Arranque de la VM | Encender una máquina apagada | Gestión de energía con pocas máquinas encendidas a esa hora |
+| Conexión HDX | Establecer el canal entre el cliente y el VDA | Red, Gateway o una versión antigua de la aplicación Citrix Workspace |
+| Autenticación | Inicio de sesión de Windows | Un DC lejano o lento |
+| GPO | Procesar las directivas de grupo | Unidades a servidores que no existen, demasiadas GPO |
+| Scripts de inicio de sesión | Ejecutar los scripts | Un script que espera o copia ficheros |
+| Carga del perfil | Montar el perfil del usuario | Perfil grande o almacenamiento de perfiles lento |
+| Sesión interactiva | Desde que se carga el perfil hasta el escritorio | Aplicaciones de inicio, Active Setup, el shell |
+
+En el ejemplo, la media del grupo es de 28 segundos y Pilar tarda 96: 61 de ellos en **carga del perfil**.
+
+## 2. El perfil, el sospechoso habitual
+
+Mira cuánto ocupa su perfil y qué hay dentro.
+
+- Con **Citrix Profile Management**, el perfil se copia de un recurso de red al VDA en cada inicio de sesión. Un perfil de 4 GB por culpa de una caché de navegador o de una carpeta de *Descargas* llena tarda lo que tarda en copiarse. Las soluciones son las **exclusiones** (cachés, `AppData\\Local` casi entero) y el **streaming de perfiles**, que solo trae los ficheros cuando se usan.
+- Con **FSLogix**, el perfil es un disco VHDX que se monta en red. Monta rápido aunque sea grande, pero se vuelve lento si el recurso compartido es lento o si el disco está bloqueado por otra sesión. La guía de [FSLogix](fslogix-contenedores-de-perfil-en-avd-y-citrix-vhdlocations-registros-perfil-bloqueado-y-tamano.html) tiene los pasos.
+
+En el VDA, el registro de eventos **Aplicación** con el origen *Citrix Profile Management* (o los registros de FSLogix) dice qué tardó.
+
+## 3. GPO y scripts
+
+Si la fase lenta es **GPO**, el problema y el diagnóstico son los mismos que en un equipo físico: en el VDA, el evento **8001** de *GroupPolicy/Operational* y los **5016** por extensión. La guía de [inicio de sesión lento en Windows 11](windows-11-inicio-de-sesion-lento-eventos-de-directiva-de-grupo-scripts-unidades-perfil-y-aplicaciones-de-inicio.html) explica cómo leerlos.
+
+Dos cosas propias de Citrix:
+
+- Las GPO de **usuario** se aplican a cada sesión. Si tienes GPO pensadas para portátiles (unidades, impresoras locales, software), filtra para que no lleguen a los VDA, por ejemplo con el procesamiento de bucle invertido en la OU de los VDA.
+- La **asignación de impresoras** de cliente puede alargar el inicio de sesión. Limítala a la impresora predeterminada del cliente con una directiva de Citrix.
+
+## 4. La sesión interactiva
+
+Si todo lo anterior es rápido pero la fase **interactiva** se lleva medio minuto, el culpable está en lo que arranca cuando se carga el perfil: aplicaciones de inicio, *Active Setup* de cada aplicación instalada en la imagen, agentes de seguridad o de inventario. Prueba con un usuario nuevo (perfil limpio): si es rápido, es el perfil; si es igual de lento, es la imagen.
+
+## 5. Arreglar y comparar
+
+En el ejemplo:
+
+1. El perfil de Pilar pesa 6,2 GB: 5 GB son la caché de un navegador y un `.pst` antiguo en *Documentos*.
+2. Se añade la caché del navegador a las exclusiones de Profile Management (para todo el grupo) y se mueve el `.pst` a OneDrive con ella.
+3. Siguiente inicio de sesión: 31 segundos, en línea con la media.
+
+## 6. El ticket: "el escritorio de Citrix tarda dos minutos en abrir"
+
+1. En Director, Pilar: 96 s; media de `DG-Oficina-W11`: 28 s. Fase lenta: carga del perfil, 61 s.
+2. Perfil de 6,2 GB. Caché del navegador sin excluir y un `.pst` en *Documentos*.
+3. Exclusión añadida en la directiva de Profile Management (cambio con aprobación porque afecta a todo el grupo) y `.pst` movido.
+4. 31 s en el siguiente inicio de sesión. Se revisan los diez perfiles más grandes del grupo.
+
+## Siguientes pasos
+
+- La guía de [Citrix: publicar una aplicación y una sesión que no abre](citrix-vdi-publicar-aplicacion-y-sesion-que-no-abre.html) es la primera de este tema.
+- En el sector sanitario, la de [aplicaciones clínicas en Citrix](citrix-publicar-aplicacion-clinica-y-dar-soporte-en-planta.html).
+""",
+  en="""
+## What you will achieve
+
+Know in five minutes why a user waits two minutes for their Citrix desktop or published app, without trying changes blindly. **Citrix Director** measures each phase of the logon: here you will see how to read that breakdown and what to do with each slow phase.
+
+## Before you start
+
+- Access to **Citrix Director** with at least the *Help Desk Administrator* role.
+- Whether it is one user, one delivery group or everyone. In this guide: the user `CONTOSO\\pmolina`, who opens the published desktop `Office-Desktop` in the `DG-Office-W11` delivery group.
+
+## 1. The breakdown in Director
+
+In Director, find the user and open their session (or the last one if they have logged off). The **Logon Duration** panel shows the user's bar and, next to it, the **delivery group average**. That comparison comes first: if everyone takes the same, the problem is the image or the platform; if only she does, it is her profile or her policies.
+
+The phases and what usually sits behind them:
+
+| Phase | What it is | Slow when... |
+|---|---|---|
+| Brokering | The Delivery Controller picks a machine | Overloaded controllers or a slow site database |
+| VM start | Powering on a machine that was off | Power management with too few machines on at that time |
+| HDX connection | Setting up the channel between client and VDA | Network, Gateway or an old Citrix Workspace app |
+| Authentication | Windows sign-in | A distant or slow DC |
+| GPOs | Processing Group Policy | Drive maps to servers that no longer exist, too many GPOs |
+| Logon scripts | Running the scripts | A script that waits or copies files |
+| Profile load | Mounting the user's profile | A large profile or slow profile storage |
+| Interactive session | From profile loaded to desktop | Startup apps, Active Setup, the shell |
+
+In the example, the group average is 28 seconds and Pilar takes 96: 61 of them in **profile load**.
+
+## 2. The profile, the usual suspect
+
+Check how big her profile is and what is inside.
+
+- With **Citrix Profile Management**, the profile is copied from a file share to the VDA at each logon. A 4 GB profile because of a browser cache or a full *Downloads* folder takes as long as it takes to copy. The fixes are **exclusions** (caches, most of `AppData\\Local`) and **profile streaming**, which only fetches files when they are used.
+- With **FSLogix**, the profile is a VHDX disk mounted over the network. It mounts fast even when large, but gets slow if the share is slow or the disk is locked by another session. The [FSLogix](fslogix-contenedores-de-perfil-en-avd-y-citrix-vhdlocations-registros-perfil-bloqueado-y-tamano.html) guide has the steps.
+
+On the VDA, the **Application** event log with the *Citrix Profile Management* source (or the FSLogix logs) tells you what took the time.
+
+## 3. GPOs and scripts
+
+If the slow phase is **GPOs**, the problem and the diagnosis are the same as on a physical device: on the VDA, event **8001** in *GroupPolicy/Operational* and the **5016** events per extension. The [Windows 11 slow sign-in](windows-11-inicio-de-sesion-lento-eventos-de-directiva-de-grupo-scripts-unidades-perfil-y-aplicaciones-de-inicio.html) guide explains how to read them.
+
+Two things specific to Citrix:
+
+- **User** GPOs apply to every session. If you have GPOs meant for laptops (drive maps, local printers, software), filter them so they do not reach the VDAs, for example with loopback processing on the VDA OU.
+- Client **printer mapping** can lengthen logon. Limit it to the client's default printer with a Citrix policy.
+
+## 4. The interactive session
+
+If everything before is fast but the **interactive** phase takes half a minute, the culprit is what starts once the profile loads: startup apps, *Active Setup* for each app installed in the image, security or inventory agents. Try a new user (clean profile): if it is fast, it is the profile; if it is just as slow, it is the image.
+
+## 5. Fix and compare
+
+In the example:
+
+1. Pilar's profile is 6.2 GB: 5 GB are a browser cache and an old `.pst` in *Documents*.
+2. The browser cache is added to the Profile Management exclusions (for the whole group) and the `.pst` is moved to OneDrive with her.
+3. Next logon: 31 seconds, in line with the average.
+
+## 6. The ticket: "the Citrix desktop takes two minutes to open"
+
+1. In Director, Pilar: 96 s; `DG-Office-W11` average: 28 s. Slow phase: profile load, 61 s.
+2. Profile of 6.2 GB. Browser cache not excluded and a `.pst` in *Documents*.
+3. Exclusion added to the Profile Management policy (an approved change, as it affects the whole group) and the `.pst` moved.
+4. 31 s at the next logon. The ten largest profiles in the group are reviewed.
+
+## Next steps
+
+- The [Citrix: publish an app and a session that will not open](citrix-vdi-publicar-aplicacion-y-sesion-que-no-abre.html) guide is the first in this topic.
+- In healthcare, see [clinical apps in Citrix](citrix-publicar-aplicacion-clinica-y-dar-soporte-en-planta.html).
+""")
+
+g(slug="exchange-online-reenvios-externos-reglas-de-bandeja-reglas-de-transporte-y-conectores-una-revision-de-seguridad", topic="outlook", date="2026-12-04",
+  title_es="Exchange Online: reenvíos a direcciones externas, reglas de bandeja de entrada, reglas de transporte y conectores, una revisión de seguridad con PowerShell y el NDR 5.7.520",
+  title_en="Exchange Online: forwarding to external addresses, inbox rules, transport rules and connectors, a security review with PowerShell and the 5.7.520 NDR",
+  seo_title_en="Exchange Online external forwarding review · Iñigo González",
+  seo_title_es="Exchange Online: reenvíos externos y reglas · Iñigo González",
+  dek_es="Encontrar todos los buzones que reenvían fuera (ForwardingSmtpAddress, reglas de bandeja con ForwardTo y RedirectTo), controlarlo con la directiva de correo no deseado saliente, revisar reglas de transporte y conectores, seguir un mensaje con el seguimiento de mensajes y qué hacer si una regla la creó un atacante.",
+  dek_en="Find every mailbox forwarding outside (ForwardingSmtpAddress, inbox rules with ForwardTo and RedirectTo), control it with the outbound spam policy, review transport rules and connectors, follow a message with message trace and what to do when an attacker created the rule.",
+  seo_desc="Review external forwarding in Exchange Online: mailbox forwarding, inbox rules, AutoForwardingMode, transport rules, connectors, message trace and NDR 5.7.520.",
+  es="""
+## Qué vas a conseguir
+
+Saber qué correo sale de la organización sin que nadie lo haya decidido: buzones con reenvío a cuentas personales, reglas de bandeja de entrada que copian todo a fuera (a veces creadas por un atacante), reglas de transporte que nadie recuerda y conectores que ya no se usan. Con PowerShell y en una tarde.
+
+## Antes de empezar
+
+- El módulo **ExchangeOnlineManagement** y un rol con lectura de la configuración (*Administrador de Exchange* o *Lector global*).
+- Un acuerdo previo con seguridad: qué reenvíos externos están permitidos (casi ninguno) y quién aprueba las excepciones.
+
+:::term PowerShell · equipo de soporte
+$ Connect-ExchangeOnline -UserPrincipalName adm.jruiz@contoso.com
+:::
+
+## 1. Reenvío configurado en el buzón
+
+El reenvío se puede poner en el propio buzón, por el usuario (desde Outlook en la web) o por un administrador:
+
+:::term PowerShell · Exchange Online
+$ Get-Mailbox -ResultSize Unlimited | Where-Object { $_.ForwardingSmtpAddress -or $_.ForwardingAddress } | Select-Object DisplayName, PrimarySmtpAddress, ForwardingSmtpAddress, ForwardingAddress, DeliverToMailboxAndForward
+DisplayName   PrimarySmtpAddress       ForwardingSmtpAddress          DeliverToMailboxAndForward
+-----------   ------------------       ---------------------          --------------------------
+Raúl Ortega   raul.ortega@contoso.com  smtp:raul.personal@ejemplo.com True
+Compras       compras@contoso.com                                     True
+:::
+
+- `ForwardingSmtpAddress` lo pone el usuario y suele ir a direcciones externas.
+- `ForwardingAddress` lo pone un administrador y apunta a un destinatario del directorio (puede ser un contacto externo).
+
+## 2. Reglas de la bandeja de entrada
+
+Las reglas que un usuario crea en Outlook también pueden reenviar. Son lo primero que crea un atacante tras entrar en un buzón, a menudo con un nombre como `.` o `..` para que no se vea:
+
+:::term PowerShell · Exchange Online
+$ Get-Mailbox -ResultSize Unlimited | ForEach-Object { $m = $_.PrimarySmtpAddress; Get-InboxRule -Mailbox $m -ErrorAction SilentlyContinue | Where-Object { $_.ForwardTo -or $_.ForwardAsAttachmentTo -or $_.RedirectTo } | Select-Object @{n='Buzon';e={$m}}, Name, Enabled, ForwardTo, RedirectTo, DeleteMessage, MarkAsRead }
+Buzon                  Name Enabled ForwardTo                       DeleteMessage MarkAsRead
+-----                  ---- ------- ---------                       ------------- ----------
+lucia.vega@contoso.com ..   True    "factura@dominio-raro.example"  True          True
+:::
+
+Reenviar, **borrar** y **marcar como leído** a la vez es la firma de un buzón comprometido. En organizaciones grandes, este recorrido tarda: ejecútalo por la noche o por grupos.
+
+## 3. La directiva que lo controla
+
+Exchange Online bloquea el reenvío automático externo por defecto con la **directiva de correo no deseado saliente**. Comprueba que nadie lo ha abierto:
+
+:::term PowerShell · Exchange Online
+$ Get-HostedOutboundSpamFilterPolicy | Select-Object Name, AutoForwardingMode
+Name     AutoForwardingMode
+----     ------------------
+Default  Automatic
+Finanzas On
+:::
+
+- `Automatic` y `Off` bloquean el reenvío externo; `On` lo permite.
+- Si hace falta para unos pocos usuarios, crea una directiva aparte con `On` aplicada **solo a ellos**, con el motivo documentado. Nunca en la predeterminada.
+- Cuando el reenvío está bloqueado, el usuario recibe un NDR **5.7.520** (*Acceso denegado, su organización no permite el reenvío externo*). Si llega ese ticket, el bloqueo funciona: la respuesta es explicar la norma, no abrirla.
+
+## 4. Reglas de transporte y conectores
+
+Las **reglas de transporte** afectan a todo el correo. Revisa cada cierto tiempo su lista, su estado y quién las cambió:
+
+:::term PowerShell · Exchange Online
+$ Get-TransportRule | Select-Object Priority, Name, State, Mode, WhenChanged | Sort-Object Priority
+$ Get-TransportRule | Where-Object { $_.BlindCopyTo -or $_.RedirectMessageTo -or $_.AddToRecipients } | Select-Object Name, BlindCopyTo, RedirectMessageTo, AddToRecipients
+:::
+
+Una regla que añade una copia oculta a una dirección externa merece una pregunta, aunque tenga un nombre razonable.
+
+Los **conectores** definen por dónde entra y sale el correo (un filtro externo, un servidor local, una aplicación que envía avisos):
+
+:::term PowerShell · Exchange Online
+$ Get-InboundConnector | Select-Object Name, Enabled, SenderIPAddresses, RequireTls
+$ Get-OutboundConnector | Select-Object Name, Enabled, SmartHosts, RecipientDomains, TlsSettings
+:::
+
+Un conector de entrada que acepta correo de un rango de IP amplio sin TLS, o uno de salida hacia un servidor que ya no existe, son tareas para limpiar.
+
+## 5. Seguir un mensaje
+
+Para saber si un correo concreto salió y a quién, el **seguimiento de mensajes**:
+
+:::term PowerShell · Exchange Online
+$ Get-MessageTraceV2 -SenderAddress lucia.vega@contoso.com -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date) | Where-Object RecipientAddress -notlike '*@contoso.com' | Select-Object Received, RecipientAddress, Subject, Status
+:::
+
+## 6. Si la regla la creó un atacante
+
+Un reenvío oculto con borrado es una **incidencia de seguridad**, no un ticket de correo:
+
+1. Deshabilita la regla (sin borrarla todavía: es una prueba) y **revoca las sesiones** del usuario en Entra ID.
+2. Cambia la contraseña y revisa los métodos de MFA registrados: el atacante puede haber añadido el suyo.
+3. Revisa el registro de inicios de sesión y el **registro de auditoría** (`New-InboxRule`, `Set-Mailbox`) para saber desde dónde y cuándo.
+4. Con el seguimiento de mensajes, lista qué salió: es lo que necesitará quien evalúe si hay que notificar.
+5. Avisa a seguridad según vuestro procedimiento de incidentes.
+
+## 7. El ticket: "revisión trimestral de reenvíos"
+
+1. Dos buzones con `ForwardingSmtpAddress` externo: uno es un usuario que reenvía a su correo personal (se quita y se le explica la norma), otro es un proveedor autorizado (excepción documentada con fecha de revisión).
+2. Una regla de bandeja `..` en el buzón de Lucía: reenviar a fuera, borrar y marcar como leído. Se trata como incidente: sesiones revocadas, MFA revisado, 14 mensajes salieron en tres días.
+3. `AutoForwardingMode` en `On` en la directiva *Finanzas*, aplicada a todo el departamento: se limita a las dos personas que lo necesitaban.
+4. Una regla de transporte antigua con copia oculta a una dirección de una auditoría ya terminada: se deshabilita.
+
+## Siguientes pasos
+
+- La guía de [buzón compartido, permisos y respuesta automática](outlook-exchange-online-buzon-compartido-permisos-autorespuesta.html) es la primera de este tema.
+- Para convertir la detección de estas reglas en una alerta, la de [Microsoft Sentinel](microsoft-sentinel-conectores-una-regla-en-kql-y-un-incidente-de-principio-a-fin.html).
+""",
+  en="""
+## What you will achieve
+
+Know which mail leaves the organisation without anyone deciding it should: mailboxes forwarding to personal accounts, inbox rules copying everything outside (sometimes created by an attacker), transport rules nobody remembers and connectors no longer used. With PowerShell, in an afternoon.
+
+## Before you start
+
+- The **ExchangeOnlineManagement** module and a role that can read the configuration (*Exchange Administrator* or *Global Reader*).
+- A prior agreement with security: which external forwarding is allowed (almost none) and who approves exceptions.
+
+:::term PowerShell · support machine
+$ Connect-ExchangeOnline -UserPrincipalName adm.jruiz@contoso.com
+:::
+
+## 1. Forwarding set on the mailbox
+
+Forwarding can be set on the mailbox itself, by the user (from Outlook on the web) or by an administrator:
+
+:::term PowerShell · Exchange Online
+$ Get-Mailbox -ResultSize Unlimited | Where-Object { $_.ForwardingSmtpAddress -or $_.ForwardingAddress } | Select-Object DisplayName, PrimarySmtpAddress, ForwardingSmtpAddress, ForwardingAddress, DeliverToMailboxAndForward
+DisplayName   PrimarySmtpAddress       ForwardingSmtpAddress          DeliverToMailboxAndForward
+-----------   ------------------       ---------------------          --------------------------
+Raúl Ortega   raul.ortega@contoso.com  smtp:raul.personal@example.com True
+Purchasing    purchasing@contoso.com                                  True
+:::
+
+- `ForwardingSmtpAddress` is set by the user and usually points outside.
+- `ForwardingAddress` is set by an administrator and points to a directory recipient (which can be an external contact).
+
+## 2. Inbox rules
+
+Rules a user creates in Outlook can forward too. They are the first thing an attacker creates after getting into a mailbox, often with a name like `.` or `..` so it goes unnoticed:
+
+:::term PowerShell · Exchange Online
+$ Get-Mailbox -ResultSize Unlimited | ForEach-Object { $m = $_.PrimarySmtpAddress; Get-InboxRule -Mailbox $m -ErrorAction SilentlyContinue | Where-Object { $_.ForwardTo -or $_.ForwardAsAttachmentTo -or $_.RedirectTo } | Select-Object @{n='Mailbox';e={$m}}, Name, Enabled, ForwardTo, RedirectTo, DeleteMessage, MarkAsRead }
+Mailbox                Name Enabled ForwardTo                        DeleteMessage MarkAsRead
+-------                ---- ------- ---------                        ------------- ----------
+lucia.vega@contoso.com ..   True    "invoice@odd-domain.example"     True          True
+:::
+
+Forward, **delete** and **mark as read** together is the signature of a compromised mailbox. In large organisations this sweep takes a while: run it overnight or in batches.
+
+## 3. The policy that controls it
+
+Exchange Online blocks external automatic forwarding by default through the **outbound spam filter policy**. Check nobody opened it up:
+
+:::term PowerShell · Exchange Online
+$ Get-HostedOutboundSpamFilterPolicy | Select-Object Name, AutoForwardingMode
+Name     AutoForwardingMode
+----     ------------------
+Default  Automatic
+Finance  On
+:::
+
+- `Automatic` and `Off` block external forwarding; `On` allows it.
+- If a few users need it, create a separate policy with `On` applied **only to them**, with the reason documented. Never in the default one.
+- When forwarding is blocked, the user gets an NDR **5.7.520** (*Access denied, your organisation does not allow external forwarding*). If that ticket arrives, the block works: the answer is to explain the rule, not to open it.
+
+## 4. Transport rules and connectors
+
+**Transport rules** affect all mail. Review their list, state and who changed them from time to time:
+
+:::term PowerShell · Exchange Online
+$ Get-TransportRule | Select-Object Priority, Name, State, Mode, WhenChanged | Sort-Object Priority
+$ Get-TransportRule | Where-Object { $_.BlindCopyTo -or $_.RedirectMessageTo -or $_.AddToRecipients } | Select-Object Name, BlindCopyTo, RedirectMessageTo, AddToRecipients
+:::
+
+A rule that adds a blind copy to an external address deserves a question, even with a sensible name.
+
+**Connectors** define how mail enters and leaves (an external filter, an on-premises server, an app that sends alerts):
+
+:::term PowerShell · Exchange Online
+$ Get-InboundConnector | Select-Object Name, Enabled, SenderIPAddresses, RequireTls
+$ Get-OutboundConnector | Select-Object Name, Enabled, SmartHosts, RecipientDomains, TlsSettings
+:::
+
+An inbound connector accepting mail from a wide IP range without TLS, or an outbound one to a server that no longer exists, are clean-up tasks.
+
+## 5. Follow a message
+
+To know whether a given message left and to whom, use **message trace**:
+
+:::term PowerShell · Exchange Online
+$ Get-MessageTraceV2 -SenderAddress lucia.vega@contoso.com -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date) | Where-Object RecipientAddress -notlike '*@contoso.com' | Select-Object Received, RecipientAddress, Subject, Status
+:::
+
+## 6. When an attacker created the rule
+
+Hidden forwarding with deletion is a **security incident**, not a mail ticket:
+
+1. Disable the rule (do not delete it yet: it is evidence) and **revoke the user's sessions** in Entra ID.
+2. Change the password and review the registered MFA methods: the attacker may have added their own.
+3. Check the sign-in log and the **audit log** (`New-InboxRule`, `Set-Mailbox`) to learn from where and when.
+4. With message trace, list what went out: whoever assesses whether a notification is needed will want it.
+5. Inform security following your incident procedure.
+
+## 7. The ticket: "quarterly forwarding review"
+
+1. Two mailboxes with an external `ForwardingSmtpAddress`: one is a user forwarding to personal mail (removed and the rule explained), the other an authorised supplier (documented exception with a review date).
+2. An inbox rule `..` in Lucía's mailbox: forward outside, delete and mark as read. Handled as an incident: sessions revoked, MFA reviewed, 14 messages left in three days.
+3. `AutoForwardingMode` set to `On` in the *Finance* policy, applied to the whole department: narrowed to the two people who needed it.
+4. An old transport rule with a blind copy to an address from a finished audit: disabled.
+
+## Next steps
+
+- The [shared mailbox, permissions and automatic replies](outlook-exchange-online-buzon-compartido-permisos-autorespuesta.html) guide is the first in this topic.
+- To turn detection of these rules into an alert, see [Microsoft Sentinel](microsoft-sentinel-conectores-una-regla-en-kql-y-un-incidente-de-principio-a-fin.html).
+""")
+
+g(slug="fortigate-revision-de-reglas-contador-de-usos-reglas-sin-uso-any-any-reglas-tapadas-dueno-y-caducidad", topic="fortigate", date="2026-12-04",
+  title_es="FortiGate: revisión de las reglas del cortafuegos, con el contador de usos, reglas sin uso, any-any, reglas tapadas por otras, dueño en el comentario y caducidad con un horario",
+  title_en="FortiGate: firewall policy review, with hit counts, unused policies, any-any, policies shadowed by others, owner in the comment and expiry with a schedule",
+  seo_title_en="FortiGate firewall policy review · Iñigo González",
+  seo_title_es="FortiGate: revisión de reglas del cortafuegos · Iñigo González",
+  dek_es="Una revisión trimestral que se pueda repetir: exportar la tabla de políticas, leer Hit Count y Last Used, desde cuándo cuentan, encontrar any-any y servicios ALL, reglas que nunca se alcanzan, Policy Lookup para comprobar qué regla aplica, comentario con dueño y ticket, horarios de una vez para las reglas temporales y deshabilitar antes de borrar.",
+  dek_en="A quarterly review you can repeat: export the policy table, read Hit Count and Last Used, since when they count, find any-any and ALL services, policies that are never reached, Policy Lookup to check which policy applies, a comment with owner and ticket, one-time schedules for temporary policies and disable before delete.",
+  seo_desc="Review FortiGate policies: hit count and last used, unused and any-any rules, shadowed policies, Policy Lookup, owners and expiring schedules.",
+  es="""
+## Qué vas a conseguir
+
+Una revisión de las reglas de un FortiGate que puedas repetir cada trimestre y enseñar en una auditoría: qué reglas no se usan, cuáles permiten demasiado, cuáles no se alcanzan nunca porque otra las tapa, y que cada regla que quede tenga **dueño**, **motivo** y, si es temporal, **fecha de fin**.
+
+## Antes de empezar
+
+- Acceso de lectura al FortiGate (perfil de administrador de solo lectura para la revisión; de escritura solo para aplicar los cambios aprobados).
+- Una **copia de la configuración** antes de tocar nada: **Menú del usuario › Configuración › Copia de seguridad**.
+- Una ventana de cambio para deshabilitar reglas: aunque parezcan sin uso, algo puede depender de ellas a final de mes.
+- En esta guía, el cortafuegos `FGT-MAD-01` de la sede central.
+
+## 1. La tabla con los contadores
+
+En **Política y objetos › Política de cortafuegos**, pasa a la vista de lista y añade las columnas **Número de usos** (*Hit Count*), **Primer uso**, **Último uso** y **Bytes**. Exporta la tabla a CSV desde el propio menú de la lista.
+
+Desde la CLI, el contador de una regla concreta:
+
+:::term CLI · FGT-MAD-01
+$ diagnose firewall iprope show 100004 27
+idx=27 pkts/bytes=0/0 asic_pkts/asic_bytes=0/0 flag=0x0 hit count:0 (0 0 0 0 0 0 0 0)
+	first:0 last:0
+	established session count:0
+:::
+
+Antes de concluir que una regla no se usa, comprueba **desde cuándo cuenta**: tras un reinicio o una actualización de firmware los contadores pueden empezar de cero. Una regla sin usos en una semana no dice nada; sin usos en 90 días, sí.
+
+## 2. Lo que se busca
+
+| Hallazgo | Cómo verlo | Qué se hace |
+|---|---|---|
+| Sin uso | *Número de usos* 0 o *Último uso* de hace más de 90 días | Preguntar al dueño, deshabilitar, borrar más tarde |
+| Any-any | Origen `all`, destino `all` o servicio `ALL` en una regla que acepta | Cerrar al origen, destino y puertos reales |
+| Tapada | Otra regla más arriba cubre el mismo tráfico | Moverla o borrarla |
+| Sin dueño | Comentario vacío | Buscar dueño o deshabilitar |
+| Temporal olvidada | Comentario dice "temporal" o "prueba" y sigue activa | Quitarla o ponerle horario de fin |
+| Sin registro | *Registrar tráfico permitido* desactivado | Activar al menos *Eventos de seguridad* |
+
+Para los any-any, el contador ayuda: antes de cerrar la regla, activa el registro de todas las sesiones unos días y mira qué orígenes, destinos y puertos pasan de verdad. Con eso escribes la regla nueva, estrecha, por encima; cuando la nueva recoge el tráfico y la vieja deja de contar, se quita la vieja.
+
+## 3. Reglas tapadas y Policy Lookup
+
+El FortiGate aplica la **primera regla que coincide**, de arriba abajo. Una regla que está debajo de otra más amplia no se alcanza nunca (contador a cero aunque el tráfico exista). Para comprobar qué regla se aplicaría a un tráfico concreto, **Búsqueda de política** (*Policy Lookup*) en la misma pantalla:
+
+:::ui Política y objetos › Política de cortafuegos › Búsqueda de política
+= Interfaz de origen: port5 (LAN-Oficina)
+= Protocolo: TCP · Origen: 10.10.20.45 · Destino: 10.10.50.12 · Puerto: 1433
+[Buscar]
+:::
+
+El resultado resalta la regla que coincide. Si no es la que esperabas, ya tienes un hallazgo.
+
+## 4. Dueño, motivo y fecha de fin
+
+Cada regla que queda lleva en el **comentario** el dueño, el ticket y el motivo, siempre con el mismo formato para poder filtrar:
+
+:::term CLI · FGT-MAD-01
+$ config firewall policy
+$     edit 27
+$         set comments "Dueño: Sistemas ERP · CHG-2026-1188 · SQL de la app de nóminas"
+$         set logtraffic all
+$     next
+$ end
+:::
+
+Para las reglas **temporales** (un proveedor que entra dos semanas, una migración), usa un **horario de una vez** con fecha de fin. Al llegar la fecha, la regla deja de aplicarse sola:
+
+:::term CLI · FGT-MAD-01
+$ config firewall schedule onetime
+$     edit "Proveedor-migracion-dic"
+$         set start "08:00 2026/12/09"
+$         set end "20:00 2026/12/20"
+$     next
+$ end
+$ config firewall policy
+$     edit 41
+$         set schedule "Proveedor-migracion-dic"
+$     next
+$ end
+:::
+
+## 5. Aplicar los cambios
+
+1. Lista de reglas a deshabilitar, cada una con su evidencia (contador, último uso) y la respuesta del dueño, en un **cambio aprobado**.
+2. **Deshabilitar**, no borrar (`set status disable`). Si algo se rompe, se vuelve a habilitar en un segundo.
+3. Pasado un ciclo completo (un mes, o un cierre trimestral si hay procesos de fin de periodo), borrar las deshabilitadas.
+4. Guardar la tabla exportada de esta revisión para compararla con la siguiente.
+
+## 6. El ticket: "revisión trimestral de reglas de FGT-MAD-01"
+
+1. 212 reglas. 38 sin usos en 90 días (el equipo lleva 140 días sin reiniciar: los contadores valen).
+2. 6 any-any que aceptan: 4 tienen tráfico real y se estrechan con lo visto en el registro; 2 eran de una prueba de hace un año.
+3. 3 reglas tapadas por una más amplia que se puso arriba "para probar" y se quedó.
+4. 51 reglas sin comentario: 40 encuentran dueño; 11 no, y entran en la lista para deshabilitar.
+5. Se deshabilitan 49 reglas en el cambio del jueves. Una de ellas la reclama Contabilidad a final de mes (un proceso que solo corre una vez al mes): se reactiva con comentario y dueño.
+
+## Siguientes pasos
+
+- La guía de [FortiGate: políticas con mínimo privilegio, VPN y túneles](fortigate-politicas-con-minimo-privilegio-vpn-con-entra-id-tuneles-entre-sedes-y-un-usuario-que-no-llega.html) explica cómo escribir las reglas nuevas.
+- Para el inventario y la conformidad de configuraciones de toda la red, la guía de [switches y routers Cisco](cisco-vlans-troncales-router-de-la-sede-y-un-puerto-que-no-da-red.html).
+""",
+  en="""
+## What you will achieve
+
+A FortiGate policy review you can repeat every quarter and show in an audit: which policies are unused, which allow too much, which are never reached because another one covers them, and every remaining policy with an **owner**, a **reason** and, if temporary, an **end date**.
+
+## Before you start
+
+- Read access to the FortiGate (a read-only admin profile for the review; write access only to apply approved changes).
+- A **configuration backup** before you touch anything: **User menu › Configuration › Backup**.
+- A change window to disable policies: even if they look unused, something may depend on them at month end.
+- In this guide, the head office firewall `FGT-MAD-01`.
+
+## 1. The table with the counters
+
+In **Policy & Objects › Firewall Policy**, switch to the list view and add the **Hit Count**, **First Used**, **Last Used** and **Bytes** columns. Export the table to CSV from the list's own menu.
+
+From the CLI, the counter of a given policy:
+
+:::term CLI · FGT-MAD-01
+$ diagnose firewall iprope show 100004 27
+idx=27 pkts/bytes=0/0 asic_pkts/asic_bytes=0/0 flag=0x0 hit count:0 (0 0 0 0 0 0 0 0)
+	first:0 last:0
+	established session count:0
+:::
+
+Before concluding a policy is unused, check **since when it has been counting**: after a reboot or a firmware upgrade the counters may start from zero. A policy with no hits in a week says nothing; with no hits in 90 days, it does.
+
+## 2. What you are looking for
+
+| Finding | How to see it | What you do |
+|---|---|---|
+| Unused | *Hit Count* 0 or *Last Used* more than 90 days ago | Ask the owner, disable, delete later |
+| Any-any | Source `all`, destination `all` or service `ALL` in an accept policy | Narrow it to the real source, destination and ports |
+| Shadowed | A policy higher up covers the same traffic | Move it or delete it |
+| No owner | Empty comment | Find an owner or disable |
+| Forgotten temporary | The comment says "temporary" or "test" and it is still active | Remove it or give it an end schedule |
+| No logging | *Log Allowed Traffic* off | Turn on at least *Security Events* |
+
+For any-any policies, the counter helps: before narrowing the policy, log all sessions for a few days and see which sources, destinations and ports really pass. With that you write the new, narrow policy above it; when the new one picks up the traffic and the old one stops counting, the old one goes.
+
+## 3. Shadowed policies and Policy Lookup
+
+The FortiGate applies the **first policy that matches**, top to bottom. A policy below a broader one is never reached (zero hits even though the traffic exists). To check which policy would apply to a given flow, use **Policy Lookup** on the same screen:
+
+:::ui Policy & Objects › Firewall Policy › Policy Lookup
+= Source interface: port5 (LAN-Office)
+= Protocol: TCP · Source: 10.10.20.45 · Destination: 10.10.50.12 · Port: 1433
+[Search]
+:::
+
+The result highlights the matching policy. If it is not the one you expected, that is a finding.
+
+## 4. Owner, reason and end date
+
+Every remaining policy carries the owner, the ticket and the reason in its **comment**, always in the same format so you can filter:
+
+:::term CLI · FGT-MAD-01
+$ config firewall policy
+$     edit 27
+$         set comments "Owner: ERP Systems · CHG-2026-1188 · SQL for the payroll app"
+$         set logtraffic all
+$     next
+$ end
+:::
+
+For **temporary** policies (a supplier coming in for two weeks, a migration), use a **one-time schedule** with an end date. When the date arrives, the policy stops applying by itself:
+
+:::term CLI · FGT-MAD-01
+$ config firewall schedule onetime
+$     edit "Supplier-migration-dec"
+$         set start "08:00 2026/12/09"
+$         set end "20:00 2026/12/20"
+$     next
+$ end
+$ config firewall policy
+$     edit 41
+$         set schedule "Supplier-migration-dec"
+$     next
+$ end
+:::
+
+## 5. Apply the changes
+
+1. The list of policies to disable, each with its evidence (counter, last used) and the owner's answer, in an **approved change**.
+2. **Disable**, do not delete (`set status disable`). If something breaks, it is re-enabled in a second.
+3. After a full cycle (a month, or a quarter close if there are period-end processes), delete the disabled ones.
+4. Keep this review's exported table to compare with the next one.
+
+## 6. The ticket: "quarterly policy review of FGT-MAD-01"
+
+1. 212 policies. 38 with no hits in 90 days (the device has been up for 140 days: the counters are valid).
+2. 6 accept any-any policies: 4 carry real traffic and are narrowed using what the log showed; 2 were from a test a year ago.
+3. 3 policies shadowed by a broader one put on top "to test" and left there.
+4. 51 policies with no comment: 40 find an owner; 11 do not and join the disable list.
+5. 49 policies are disabled in Thursday's change. Accounting claims one at month end (a process that runs once a month): re-enabled with a comment and an owner.
+
+## Next steps
+
+- The [FortiGate: least privilege policies, VPN and tunnels](fortigate-politicas-con-minimo-privilegio-vpn-con-entra-id-tuneles-entre-sedes-y-un-usuario-que-no-llega.html) guide explains how to write the new policies.
+- For network configuration inventory and compliance, see the [Cisco switches and routers](cisco-vlans-troncales-router-de-la-sede-y-un-puerto-que-no-da-red.html) guide.
+""")
+
+g(slug="fslogix-contenedores-de-perfil-en-avd-y-citrix-vhdlocations-registros-perfil-bloqueado-y-tamano", topic="avd-w365", date="2026-12-04",
+  title_es="FSLogix: contenedores de perfil en Azure Virtual Desktop y Citrix, con VHDLocations, permisos del recurso, los registros, un perfil bloqueado por otra sesión, el perfil temporal y el tamaño del disco",
+  title_en="FSLogix: profile containers in Azure Virtual Desktop and Citrix, with VHDLocations, share permissions, the logs, a profile locked by another session, the temporary profile and disk size",
+  seo_title_en="FSLogix profile containers: troubleshooting · Iñigo González",
+  seo_title_es="FSLogix: contenedores de perfil y errores · Iñigo González",
+  dek_es="Qué hace FSLogix y por qué monta rápido, la configuración mínima en el registro, los permisos NTFS del recurso compartido, leer los registros de Profile y frx, el contenedor en uso por otra sesión, evitar que el usuario entre con un perfil temporal, el límite de tamaño y la compactación.",
+  dek_en="What FSLogix does and why it mounts fast, the minimum registry configuration, NTFS permissions on the share, reading the Profile logs and frx, the container in use by another session, stopping users signing in with a temporary profile, the size limit and compaction.",
+  seo_desc="FSLogix profile containers for AVD and Citrix: VHDLocations, share permissions, logs, profile locked by another session, temporary profile and VHDX size.",
+  es="""
+## Qué vas a conseguir
+
+Poner en marcha **FSLogix** para que los usuarios tengan su perfil en cualquier host de sesión de Azure Virtual Desktop o de Citrix, y saber resolver los tres tickets que más llegan: "entro con un escritorio vacío", "no me deja entrar porque ya tengo una sesión" y "el disco del perfil está lleno".
+
+## Antes de empezar
+
+- Hosts de sesión con el agente de FSLogix instalado (viene en las imágenes de Windows multisesión del Marketplace de Azure; en Citrix se instala en la imagen).
+- Un **recurso compartido SMB** rápido y cercano a los hosts: Azure Files Premium, Azure NetApp Files o un servidor de ficheros en la misma red. En esta guía: `\\\\perfiles.contoso.local\\fslogix`.
+- Los usuarios en un grupo: `GG-AVD-Usuarios`.
+
+## 1. Qué hace FSLogix
+
+En lugar de copiar el perfil al iniciar sesión y devolverlo al cerrar (como los perfiles móviles), FSLogix guarda el perfil entero en un disco virtual **VHDX** por usuario y lo **monta** en `C:\\Users\\<usuario>` al iniciar sesión. Para Windows y las aplicaciones es un perfil local. Por eso un perfil de 10 GB monta en segundos: no se copia nada.
+
+## 2. La configuración mínima
+
+En cada host (por GPO con las plantillas ADMX de FSLogix, por Intune o en la imagen), la clave `HKLM\\SOFTWARE\\FSLogix\\Profiles`:
+
+| Valor | Tipo | Dato | Para qué |
+|---|---|---|---|
+| Enabled | DWORD | 1 | Activa los contenedores de perfil |
+| VHDLocations | MULTI_SZ | `\\\\perfiles.contoso.local\\fslogix` | Dónde se guardan los discos |
+| VolumeType | SZ | VHDX | Formato del disco |
+| SizeInMBs | DWORD | 30000 | Tamaño máximo (30 GB por defecto) |
+| IsDynamic | DWORD | 1 | El fichero crece según se usa |
+| DeleteLocalProfileWhenVHDShouldApply | DWORD | 1 | Borra un perfil local antiguo que impediría montar el contenedor |
+| FlipFlopProfileDirectoryName | DWORD | 1 | Carpetas `usuario_SID` en lugar de `SID_usuario`, más fáciles de encontrar |
+
+Los usuarios que **no** deben usar FSLogix (administradores locales, cuentas de servicio) se excluyen con el grupo local *FSLogix Profile Exclude List*.
+
+## 3. Permisos del recurso compartido
+
+Cada usuario debe poder crear **su** carpeta y no ver las demás. Los permisos NTFS de la raíz:
+
+- `CREATOR OWNER`: Modificar, **solo subcarpetas y archivos**.
+- `GG-AVD-Usuarios`: Modificar, **solo esta carpeta** (para poder crear la suya).
+- Administradores de perfiles: Control total.
+- Quita `Usuarios` y `Usuarios autenticados` heredados.
+
+En Azure Files con identidades de AD, además, el permiso de recurso compartido *Colaborador con privilegios elevados de recursos compartidos SMB de datos de archivos de almacenamiento* para los administradores y *Colaborador* para los usuarios.
+
+## 4. Los registros
+
+En el host, `C:\\ProgramData\\FSLogix\\Logs\\Profile` tiene un fichero por día. Cada inicio de sesión deja un bloque con el resultado:
+
+:::term PowerShell (administrador) · AVD-HOST-03
+$ Select-String -Path "C:\\ProgramData\\FSLogix\\Logs\\Profile\\Profile-$(Get-Date -Format yyyyMMdd).log" -Pattern 'pmolina|ERROR|WARN' | Select-Object -Last 8 Line
+[08:41:12.204][INFO] ===== Begin Session: Logon  CONTOSO\\pmolina
+[08:41:12.317][INFO] Attaching VHD(X): \\\\perfiles.contoso.local\\fslogix\\pmolina_S-1-5-21-...-2241\\Profile_pmolina.VHDX
+[08:41:12.902][ERROR] Failed to attach VHD(X) (The process cannot access the file because it is being used by another process.)
+[08:41:12.905][INFO] ===== End Session: Logon  CONTOSO\\pmolina
+:::
+
+La consola `frx.exe` (en `C:\\Program Files\\FSLogix\\Apps`) y el icono de bandeja de FSLogix también muestran el estado del contenedor en la sesión actual.
+
+## 5. "Ya tengo una sesión": el contenedor en uso
+
+El error del ejemplo: el VHDX ya está montado en **otro host**, normalmente por una sesión que quedó desconectada y no se cerró. Por defecto, un contenedor solo se puede montar en lectura y escritura en un sitio.
+
+1. Busca la sesión antigua del usuario: en AVD, **Grupos de hosts › Sesiones de usuario**; en Citrix, Director. Ciérrala (cerrar sesión, no desconectar).
+2. Si no hay sesión pero el disco sigue bloqueado, el host que lo tenía se quedó colgado: reinícialo, o mira en el servidor de ficheros qué equipo tiene el fichero abierto (`Get-SmbOpenFile` en un servidor Windows) y cierra ese manejador.
+3. Para evitarlo: límites de tiempo de sesión desconectada (por ejemplo, cerrar tras 2 horas) en la directiva del grupo de hosts o en las directivas de Citrix.
+
+## 6. "Entro con un escritorio vacío": el perfil temporal
+
+Si FSLogix no consigue montar el contenedor, por defecto deja entrar al usuario con un **perfil local temporal**. El usuario ve un escritorio vacío y lo que guarde se pierde. Es mejor que no pueda entrar y avise:
+
+| Valor | Dato | Efecto |
+|---|---|---|
+| PreventLoginWithFailure | 1 | Si FSLogix falla, se cierra la sesión con un mensaje |
+| PreventLoginWithTempProfile | 1 | Si Windows va a dar un perfil temporal, se cierra la sesión |
+
+Con eso, el ticket llega como "no puedo entrar" y con la causa en el registro, en lugar de "me han borrado todo".
+
+## 7. Tamaño: el disco lleno
+
+Si el usuario llega a `SizeInMBs`, las aplicaciones empiezan a fallar al escribir (Outlook, Teams, OneDrive). Mira el tamaño real de los VHDX en el recurso:
+
+:::term PowerShell · servidor de ficheros
+$ Get-ChildItem \\\\perfiles.contoso.local\\fslogix -Recurse -Filter *.VHDX | Sort-Object Length -Descending | Select-Object -First 5 @{n='Carpeta';e={$_.Directory.Name}}, @{n='GB';e={[math]::Round($_.Length/1GB,1)}}
+:::
+
+- Lo que más ocupa suele ser la **caché de OneDrive** y el **.ost de Outlook**. FSLogix puede llevarlos en un contenedor aparte (*ODFC*, Office Container) o se pueden reducir (ventana de sincronización de Outlook, archivos a petición de OneDrive).
+- Al borrar datos dentro del perfil, el VHDX no encoge solo. Las versiones actuales de FSLogix **compactan** el disco al cerrar sesión (valor `VHDCompactDisk`, activado por defecto): comprueba que está activo.
+- Si hay que ampliar a un usuario concreto, sube `SizeInMBs` para todos o amplía su disco con el usuario sin sesión.
+
+## 8. El ticket: "no puedo entrar al escritorio virtual"
+
+1. Pilar recibe un mensaje y se cierra la sesión. En el registro de FSLogix del host: *being used by another process*.
+2. En AVD, Pilar tiene una sesión desconectada desde ayer en `AVD-HOST-01`. Se cierra.
+3. Vuelve a entrar en `AVD-HOST-03`: el contenedor monta y entra con su perfil.
+4. El grupo de hosts no tenía límite para las sesiones desconectadas: se pone a 2 horas.
+
+## Siguientes pasos
+
+- La guía de [Azure Virtual Desktop y Windows 365](azure-virtual-desktop-y-windows-365-host-pool-cloud-pc-y-conexion-que-falla.html) explica el grupo de hosts y la conexión.
+- En Citrix, la de [inicio de sesión lento](citrix-inicio-de-sesion-lento-director-desglose-del-logon-perfiles-gpo-y-scripts.html) muestra cómo medir lo que tarda en montar el perfil.
+""",
+  en="""
+## What you will achieve
+
+Set up **FSLogix** so users have their profile on any Azure Virtual Desktop or Citrix session host, and know how to fix the three tickets that arrive most: "I sign in to an empty desktop", "it won't let me in because I already have a session" and "the profile disk is full".
+
+## Before you start
+
+- Session hosts with the FSLogix agent installed (it comes in the Windows multi-session images on the Azure Marketplace; on Citrix it is installed in the image).
+- A fast **SMB share** close to the hosts: Azure Files Premium, Azure NetApp Files or a file server on the same network. In this guide: `\\\\profiles.contoso.local\\fslogix`.
+- Users in a group: `GG-AVD-Users`.
+
+## 1. What FSLogix does
+
+Instead of copying the profile at sign-in and back at sign-out (like roaming profiles), FSLogix keeps the whole profile in a **VHDX** virtual disk per user and **mounts** it at `C:\\Users\\<user>` at sign-in. To Windows and apps it is a local profile. That is why a 10 GB profile mounts in seconds: nothing is copied.
+
+## 2. The minimum configuration
+
+On each host (by GPO with the FSLogix ADMX templates, by Intune or in the image), the `HKLM\\SOFTWARE\\FSLogix\\Profiles` key:
+
+| Value | Type | Data | Purpose |
+|---|---|---|---|
+| Enabled | DWORD | 1 | Turns profile containers on |
+| VHDLocations | MULTI_SZ | `\\\\profiles.contoso.local\\fslogix` | Where the disks live |
+| VolumeType | SZ | VHDX | Disk format |
+| SizeInMBs | DWORD | 30000 | Maximum size (30 GB by default) |
+| IsDynamic | DWORD | 1 | The file grows as it is used |
+| DeleteLocalProfileWhenVHDShouldApply | DWORD | 1 | Deletes an old local profile that would stop the container mounting |
+| FlipFlopProfileDirectoryName | DWORD | 1 | `user_SID` folders instead of `SID_user`, easier to find |
+
+Users who should **not** use FSLogix (local administrators, service accounts) are excluded with the local *FSLogix Profile Exclude List* group.
+
+## 3. Share permissions
+
+Each user must be able to create **their** folder and not see the others. NTFS permissions at the root:
+
+- `CREATOR OWNER`: Modify, **subfolders and files only**.
+- `GG-AVD-Users`: Modify, **this folder only** (so they can create their own).
+- Profile administrators: Full control.
+- Remove inherited `Users` and `Authenticated Users`.
+
+On Azure Files with AD identities, also the share permission *Storage File Data SMB Share Elevated Contributor* for administrators and *Contributor* for users.
+
+## 4. The logs
+
+On the host, `C:\\ProgramData\\FSLogix\\Logs\\Profile` has one file per day. Each sign-in leaves a block with the result:
+
+:::term PowerShell (administrator) · AVD-HOST-03
+$ Select-String -Path "C:\\ProgramData\\FSLogix\\Logs\\Profile\\Profile-$(Get-Date -Format yyyyMMdd).log" -Pattern 'pmolina|ERROR|WARN' | Select-Object -Last 8 Line
+[08:41:12.204][INFO] ===== Begin Session: Logon  CONTOSO\\pmolina
+[08:41:12.317][INFO] Attaching VHD(X): \\\\profiles.contoso.local\\fslogix\\pmolina_S-1-5-21-...-2241\\Profile_pmolina.VHDX
+[08:41:12.902][ERROR] Failed to attach VHD(X) (The process cannot access the file because it is being used by another process.)
+[08:41:12.905][INFO] ===== End Session: Logon  CONTOSO\\pmolina
+:::
+
+The `frx.exe` console (in `C:\\Program Files\\FSLogix\\Apps`) and the FSLogix tray icon also show the container's state in the current session.
+
+## 5. "I already have a session": the container in use
+
+The error in the example: the VHDX is already mounted on **another host**, usually by a session left disconnected and never signed out. By default, a container can only be mounted read-write in one place.
+
+1. Find the user's old session: in AVD, **Host pools › User sessions**; in Citrix, Director. Sign it out (sign out, not disconnect).
+2. If there is no session but the disk is still locked, the host that had it hung: restart it, or check on the file server which machine has the file open (`Get-SmbOpenFile` on a Windows server) and close that handle.
+3. To prevent it: disconnected session time limits (for example, sign out after 2 hours) in the host pool policy or the Citrix policies.
+
+## 6. "I sign in to an empty desktop": the temporary profile
+
+If FSLogix cannot mount the container, by default it lets the user in with a **temporary local profile**. The user sees an empty desktop and whatever they save is lost. It is better that they cannot sign in and report it:
+
+| Value | Data | Effect |
+|---|---|---|
+| PreventLoginWithFailure | 1 | If FSLogix fails, the session is signed out with a message |
+| PreventLoginWithTempProfile | 1 | If Windows is about to give a temporary profile, the session is signed out |
+
+With that, the ticket comes in as "I can't sign in" with the cause in the log, rather than "everything has been deleted".
+
+## 7. Size: the full disk
+
+If the user reaches `SizeInMBs`, apps start failing to write (Outlook, Teams, OneDrive). Check the real size of the VHDX files on the share:
+
+:::term PowerShell · file server
+$ Get-ChildItem \\\\profiles.contoso.local\\fslogix -Recurse -Filter *.VHDX | Sort-Object Length -Descending | Select-Object -First 5 @{n='Folder';e={$_.Directory.Name}}, @{n='GB';e={[math]::Round($_.Length/1GB,1)}}
+:::
+
+- What takes the most is usually the **OneDrive cache** and the **Outlook .ost**. FSLogix can keep them in a separate container (*ODFC*, Office Container) or they can be reduced (Outlook sync window, OneDrive files on demand).
+- Deleting data inside the profile does not shrink the VHDX by itself. Current FSLogix versions **compact** the disk at sign-out (the `VHDCompactDisk` value, on by default): check it is on.
+- To give one user more room, raise `SizeInMBs` for everyone or expand their disk while they have no session.
+
+## 8. The ticket: "I can't get into the virtual desktop"
+
+1. Pilar gets a message and the session closes. In the host's FSLogix log: *being used by another process*.
+2. In AVD, Pilar has a session disconnected since yesterday on `AVD-HOST-01`. It is signed out.
+3. She signs in again on `AVD-HOST-03`: the container mounts and she gets her profile.
+4. The host pool had no limit for disconnected sessions: it is set to 2 hours.
+
+## Next steps
+
+- The [Azure Virtual Desktop and Windows 365](azure-virtual-desktop-y-windows-365-host-pool-cloud-pc-y-conexion-que-falla.html) guide explains the host pool and the connection.
+- In Citrix, the [slow logon](citrix-inicio-de-sesion-lento-director-desglose-del-logon-perfiles-gpo-y-scripts.html) guide shows how to measure how long the profile takes to mount.
+""")
+
+g(slug="datos-de-mercado-un-precio-congelado-en-la-mesa-aplicacion-permisos-red-o-proveedor-y-como-abrir-el-caso", topic="datos-mercado", date="2026-12-04",
+  title_es="Datos de mercado: un precio congelado en la mesa de trading, cómo saber si es la aplicación, los permisos, la red o el proveedor, y cómo abrir el caso con LSEG o Bloomberg",
+  title_en="Market data: a frozen price on the trading desk, how to tell whether it is the app, entitlements, the network or the vendor, and how to open the case with LSEG or Bloomberg",
+  seo_title_en="Market data feed stale price: troubleshooting · Iñigo González",
+  seo_title_es="Datos de mercado: precio congelado en la mesa · Iñigo González",
+  dek_es="El trader dice que un precio no se mueve: delimitar el alcance (un instrumento, un usuario, una mesa, todo), comparar la hora de la última actualización con otra fuente, permisos en DACS o EMRS, la red y la hora de los servidores, qué datos lleva el caso al proveedor, y el inventario de suscripciones que nadie usa.",
+  dek_en="The trader says a price is not moving: narrowing the scope (one instrument, one user, one desk, everything), comparing the last update time with another source, entitlements in DACS or EMRS, the network and server time, what the vendor case needs, and the inventory of subscriptions nobody uses.",
+  seo_desc="Stale market data price on a trading desk: scope, last update time, DACS or EMRS entitlements, multicast, time sync and the LSEG or Bloomberg case.",
+  es="""
+## Qué vas a conseguir
+
+Responder en minutos, no en una hora, al trader que llama porque "el precio no se mueve". En una sala de trading, un dato congelado puede hacer que alguien opere con información vieja, así que lo primero es **delimitar** el problema y avisar, y después buscar la causa en el orden correcto: aplicación, permisos, red, proveedor.
+
+## Antes de empezar
+
+- Conocer la arquitectura de datos de mercado de la sede: qué llega directo del proveedor al puesto (un terminal) y qué pasa por una **plataforma de distribución** interna (por ejemplo, LSEG Real-Time Distribution System, el antiguo TREP, o Bloomberg B-PIPE con su Server API).
+- Acceso de lectura a la herramienta de permisos de cada proveedor (**DACS** en LSEG, **EMRS** en Bloomberg) o un contacto en el equipo que la administra.
+- Los teléfonos y el número de cliente de soporte de cada proveedor, a mano.
+- En esta guía, la mesa de renta fija de la sede, con seis puestos, y un bono que se queda fijo en la pantalla de precios.
+
+## 1. Primero, el alcance
+
+Cinco preguntas que se contestan en dos minutos y deciden todo lo demás:
+
+1. **¿Un instrumento o todos?** Si solo un bono no se mueve, puede ser que el mercado esté tranquilo o que ese instrumento haya dejado de cotizar en esa fuente. Si nada se mueve, es la plataforma.
+2. **¿Un usuario, una mesa o toda la sede?** Pide al de al lado que abra el mismo instrumento.
+3. **¿En qué aplicación?** El terminal del proveedor, una hoja de Excel con el complemento, la plataforma de ejecución o una aplicación interna.
+4. **¿Desde cuándo?** La hora de la **última actualización** del instrumento es el dato más útil del caso.
+5. **¿Otra fuente lo ve moverse?** Compara con el terminal del otro proveedor o con la web del mercado.
+
+> Si afecta a una mesa entera o a toda la sede, **avisa ya** al responsable de la mesa: que no operen con esos precios hasta que se confirme. Es una incidencia grave aunque los sistemas "estén arriba".
+
+## 2. La aplicación
+
+Si es **un usuario** y el resto de la mesa ve el precio moverse:
+
+- Cierra y abre la aplicación. En Excel, el complemento del proveedor puede haberse desconectado; vuelve a conectarlo desde su pestaña o reinicia Excel.
+- Comprueba que el usuario sigue **conectado** a la sesión del proveedor (el terminal muestra su estado de conexión) y que no ha iniciado sesión en otro puesto: con muchos productos, una segunda sesión cierra la primera.
+- Mira si la aplicación muestra el campo de **estado** del instrumento: muchas plataformas marcan un dato como *stale* (obsoleto) cuando la fuente deja de actualizarlo, en lugar de dejarlo fijo sin más.
+
+## 3. Los permisos
+
+Los datos de mercado se pagan por usuario, por mercado y por tipo de dato. Si el usuario **no tiene permiso** para ese mercado, según la aplicación verá el campo vacío, un error de permiso o, a veces, el último valor que alguien le dejó en una caché.
+
+- En LSEG, el permiso se gestiona en **DACS** (*Data Access Control System*): comprueba que el usuario tiene el servicio y el mercado de ese instrumento.
+- En Bloomberg B-PIPE, en **EMRS**: comprueba el usuario y el permiso de la bolsa o del contribuidor.
+- Un usuario nuevo, alguien que cambió de mesa o un cambio de contrato reciente son las causas habituales.
+
+Los permisos no los cambia soporte por su cuenta: hay que respetar lo que la empresa ha contratado y declarado al proveedor. Pide el cambio a quien gestiona los contratos de datos de mercado.
+
+## 4. La red y la hora
+
+Si es **toda la mesa o toda la sede**:
+
+- **La plataforma interna**: ¿siguen conectados los servidores de distribución con el proveedor? Su consola o su monitorización muestran el estado de cada conexión de entrada y el número de suscripciones activas. Una caída a cero suscripciones en una mesa apunta a un problema entre esa mesa y la plataforma.
+- **La red**: muchas plataformas de distribución usan **multicast** dentro de la sede. Un cambio en un switch (IGMP snooping, un querier que desaparece) puede cortar los datos a una VLAN entera sin que nada más falle. Pregunta qué cambió anoche.
+- **El enlace con el proveedor**: los circuitos dedicados de datos de mercado tienen su propio operador. El inventario de circuitos de la guía de [proveedores de conectividad](proveedores-de-conectividad-inventario-de-circuitos-averias-y-sla.html) dice cuál es y a quién llamar.
+- **La hora**: los servidores que reciben y reparten los datos deben estar sincronizados. Un servidor con la hora desfasada marca los datos con horas falsas, y algunas aplicaciones los descartan por "viejos".
+
+## 5. El caso con el proveedor
+
+Cuando la causa está fuera, el caso avanza mucho más rápido si llevas esto:
+
+- Instrumento con su **código** exacto en ese proveedor (RIC en LSEG, ticker en Bloomberg) y la fuente o el contribuidor.
+- **Hora de la última actualización** que ves y la hora a la que lo comparaste con otra fuente.
+- **Alcance**: usuarios, puestos o servidores afectados, y los que no lo están.
+- Qué has descartado ya: permisos, aplicación, red interna.
+- Si pasa por la plataforma interna: nombre del servidor y del servicio por el que llega.
+
+## 6. Lo que nadie mira: suscripciones sin uso
+
+Los datos de mercado son de los costes más altos de una sede con sala de trading. Una vez al trimestre, cruza:
+
+- Las **licencias** y permisos asignados por usuario (de DACS, EMRS o el informe del proveedor).
+- El **uso real** (los informes de uso que facilitan los proveedores, o las suscripciones que registra la plataforma interna).
+- Las **altas y bajas** de RR. HH.
+
+Usuarios que se fueron con el terminal aún asignado o permisos de mercados que nadie consulta son ahorro directo. Ese análisis va al responsable de la mesa y a quien negocia los contratos.
+
+## 7. El ticket: "el bono no se mueve desde las diez"
+
+1. 10:42. Un trader de renta fija: un bono fijo desde las 10:05. El resto de la mesa ve lo mismo; en la mesa de al lado, en otra VLAN, se mueve.
+2. Se avisa al responsable de la mesa: no operar con ese precio hasta nuevo aviso.
+3. La plataforma interna sigue conectada al proveedor y las otras mesas reciben datos. La consola muestra cero suscripciones activas desde la VLAN de renta fija desde las 10:04.
+4. Red: a las 10:03 se cambió un switch de acceso de esa planta y el nuevo no tenía la configuración de IGMP de los demás. Se corrige; a las 10:58 los precios se mueven.
+5. Cierre: hora de inicio y fin, mesas afectadas, causa, y una comprobación de multicast añadida a la lista de cambios de switches de la planta.
+
+## Siguientes pasos
+
+- La guía de [Cisco en una sede con sala de trading](cisco-salas-de-comunicaciones-de-una-sede-con-sala-de-trading.html) cubre la red que transporta estos datos.
+- Para la voz de la mesa, la de [una línea de voz con un banco caída](linea-de-voz-con-un-banco-caida-private-wire-turrets-y-grabacion.html).
+""",
+  en="""
+## What you will achieve
+
+Answer the trader who calls because "the price isn't moving" in minutes, not an hour. On a trading floor, a frozen price can lead someone to trade on old information, so the first job is to **narrow down** the problem and warn people, then look for the cause in the right order: app, entitlements, network, vendor.
+
+## Before you start
+
+- Know the site's market data architecture: what comes straight from the vendor to the desk (a terminal) and what goes through an internal **distribution platform** (for example, LSEG Real-Time Distribution System, formerly TREP, or Bloomberg B-PIPE with its Server API).
+- Read access to each vendor's entitlement tool (**DACS** for LSEG, **EMRS** for Bloomberg) or a contact in the team that runs it.
+- Each vendor's support numbers and your customer number, at hand.
+- In this guide, the site's fixed income desk, with six seats, and a bond that stays fixed on the pricing screen.
+
+## 1. First, the scope
+
+Five questions answered in two minutes that decide everything else:
+
+1. **One instrument or all of them?** If only one bond is not moving, the market may be quiet or that instrument may have stopped quoting on that source. If nothing moves, it is the platform.
+2. **One user, one desk or the whole site?** Ask the person next to them to open the same instrument.
+3. **In which app?** The vendor terminal, an Excel sheet with the add-in, the execution platform or an in-house app.
+4. **Since when?** The instrument's **last update** time is the most useful fact in the case.
+5. **Does another source see it move?** Compare with the other vendor's terminal or the exchange's website.
+
+> If it affects a whole desk or the whole site, **warn** the desk head **now**: no trading on those prices until it is confirmed. It is a major incident even if the systems "are up".
+
+## 2. The app
+
+If it is **one user** and the rest of the desk sees the price move:
+
+- Close and reopen the app. In Excel, the vendor add-in may have disconnected; reconnect it from its tab or restart Excel.
+- Check the user is still **connected** to the vendor session (the terminal shows its connection state) and has not signed in on another seat: with many products, a second session closes the first.
+- See whether the app shows the instrument's **status** field: many platforms flag data as *stale* when the source stops updating it, instead of just leaving it fixed.
+
+## 3. Entitlements
+
+Market data is paid for per user, per exchange and per data type. If the user is **not entitled** to that market, depending on the app they will see an empty field, a permission error or sometimes the last value someone left in a cache.
+
+- With LSEG, entitlements are managed in **DACS** (*Data Access Control System*): check the user has the service and the exchange for that instrument.
+- With Bloomberg B-PIPE, in **EMRS**: check the user and the exchange or contributor entitlement.
+- A new user, someone who changed desks or a recent contract change are the usual causes.
+
+Support does not change entitlements on its own: they must match what the company has contracted and declared to the vendor. Ask whoever manages market data contracts for the change.
+
+## 4. The network and the clock
+
+If it is **the whole desk or the whole site**:
+
+- **The internal platform**: are the distribution servers still connected to the vendor? Their console or monitoring shows each inbound connection's state and the number of active subscriptions. A drop to zero subscriptions from one desk points to a problem between that desk and the platform.
+- **The network**: many distribution platforms use **multicast** inside the site. A switch change (IGMP snooping, a querier that disappears) can cut data to a whole VLAN without anything else failing. Ask what changed last night.
+- **The vendor link**: dedicated market data circuits have their own carrier. The circuit inventory in the [connectivity providers](proveedores-de-conectividad-inventario-de-circuitos-averias-y-sla.html) guide says which one it is and whom to call.
+- **The clock**: the servers that receive and distribute data must be in sync. A server with a drifting clock stamps data with false times, and some apps drop it as "old".
+
+## 5. The vendor case
+
+When the cause is outside, the case moves much faster if you bring:
+
+- The instrument with its exact **code** at that vendor (RIC at LSEG, ticker at Bloomberg) and the source or contributor.
+- The **last update time** you see and the time you compared it with another source.
+- **Scope**: affected users, seats or servers, and the ones that are fine.
+- What you have already ruled out: entitlements, app, internal network.
+- If it goes through the internal platform: the server and the service it arrives through.
+
+## 6. What nobody looks at: unused subscriptions
+
+Market data is among the highest costs of a site with a trading floor. Once a quarter, cross-check:
+
+- **Licences** and entitlements assigned per user (from DACS, EMRS or the vendor report).
+- **Real usage** (the usage reports vendors provide, or the subscriptions the internal platform logs).
+- HR **joiners and leavers**.
+
+Leavers who still have a terminal assigned, or exchange entitlements nobody queries, are direct savings. That analysis goes to the desk head and whoever negotiates the contracts.
+
+## 7. The ticket: "the bond hasn't moved since ten"
+
+1. 10:42. A fixed income trader: a bond fixed since 10:05. The rest of the desk sees the same; on the next desk, on another VLAN, it moves.
+2. The desk head is warned: do not trade on that price until further notice.
+3. The internal platform is still connected to the vendor and other desks get data. The console shows zero active subscriptions from the fixed income VLAN since 10:04.
+4. Network: at 10:03 an access switch on that floor was replaced and the new one lacked the IGMP settings of the others. Fixed; at 10:58 prices move.
+5. Closure: start and end time, desks affected, cause, and a multicast check added to the switch change checklist for the floor.
+
+## Next steps
+
+- The [Cisco on a site with a trading floor](cisco-salas-de-comunicaciones-de-una-sede-con-sala-de-trading.html) guide covers the network that carries this data.
+- For the desk's voice, see [a voice line to a bank down](linea-de-voz-con-un-banco-caida-private-wire-turrets-y-grabacion.html).
+""")
+
+# ---------------------------------------------------------------- Tanda dic-2026 · ITSM
+g(slug="incidencia-grave-major-incident-declarar-roles-puente-comunicaciones-cronologia-y-revision-posterior", topic="itsm", date="2026-12-04",
+  title_es="Incidencia grave (major incident): cuándo declararla, los roles, el puente, las comunicaciones cada 30 minutos, la cronología y la revisión posterior sin culpables",
+  title_en="Major incident: when to declare it, the roles, the bridge, updates every 30 minutes, the timeline and a blameless review afterwards",
+  seo_title_en="Major incident management: roles, comms, review · Iñigo González",
+  seo_title_es="Gestión de incidencias graves paso a paso · Iñigo González",
+  dek_es="Criterios para declararla sin dudar, un responsable del incidente que coordina y no arregla, el puente técnico, plantillas de comunicación para usuarios y dirección, la cronología mientras pasa, cuándo se da por resuelta y una revisión posterior que deja acciones con dueño y fecha.",
+  dek_en="Criteria to declare it without hesitating, an incident manager who coordinates rather than fixes, the technical bridge, communication templates for users and management, the timeline as it happens, when it counts as resolved and a review that leaves actions with an owner and a date.",
+  seo_desc="Run a major incident: declaration criteria, incident manager and roles, the bridge, update templates every 30 minutes, the timeline and a blameless review.",
+  es="""
+## Qué vas a conseguir
+
+Un procedimiento para cuando algo importante se cae: que alguien lo declare rápido, que una persona coordine mientras los técnicos arreglan, que usuarios y dirección sepan qué pasa sin llamar cada cinco minutos, y que después quede una revisión útil. El objetivo no es solo arreglarlo antes: es que el caos no alargue la caída.
+
+## Antes de empezar
+
+- Una **matriz de prioridades** acordada (impacto por urgencia) donde esté claro qué es P1.
+- Una lista de **guardia** con quién responde de cada servicio, incluida la noche y el fin de semana.
+- Un canal fijo para el puente (una reunión de Teams permanente, un número de conferencia) y un canal de comunicación a usuarios (página de estado, lista de correo, mensaje en la intranet).
+- Las plantillas de este documento, ya copiadas en vuestra herramienta de tickets o en Confluence.
+
+## 1. Cuándo se declara
+
+Una incidencia es grave cuando cumple **cualquiera** de estas condiciones, sin esperar a "ver si se arregla sola":
+
+- Un servicio crítico no funciona o funciona tan mal que no se puede usar (correo, ERP, la plataforma de operaciones, la red de una sede).
+- Afecta a muchos usuarios a la vez o a un grupo crítico (una sala de trading, urgencias, las tiendas antes de abrir).
+- Hay riesgo de seguridad, de datos o de incumplir una obligación legal o un plazo regulatorio.
+- La duración prevista supera lo que el negocio aguanta.
+
+> Ante la duda, se declara. Bajar una incidencia grave a normal cuesta un mensaje; declararla tarde cuesta horas.
+
+## 2. Los roles
+
+| Rol | Qué hace | Qué no hace |
+|---|---|---|
+| Responsable del incidente | Coordina, decide prioridades, pide ayuda, marca los tiempos | Arreglar con sus manos |
+| Líder técnico | Dirige el diagnóstico y la solución en el puente | Escribir a los usuarios |
+| Comunicaciones | Envía los avisos a usuarios y a dirección con la cadencia acordada | Prometer horas que nadie ha dado |
+| Escribiente | Lleva la cronología: hora, qué se vio, qué se decidió, quién | Opinar sobre la causa |
+
+En un equipo pequeño, una persona puede llevar dos roles, pero **nunca** responsable del incidente y líder técnico a la vez: quien está dentro del problema no ve el conjunto.
+
+## 3. Los primeros 15 minutos
+
+1. **Declarar**: ticket P1, aviso al responsable de guardia y apertura del puente.
+2. **Confirmar el impacto**: qué servicio, qué usuarios o sedes, desde cuándo. Una consulta a la monitorización y dos llamadas bastan.
+3. **Primer aviso** a usuarios y a dirección, aunque aún no se sepa la causa.
+4. **Llamar a quien haga falta**: proveedor, equipo de red, fabricante. Mejor sobrar en el puente que faltar.
+5. **Preguntar qué ha cambiado**: el calendario de cambios es la primera pista en la mitad de los casos.
+
+## 4. Las comunicaciones
+
+Cada 30 minutos (o la cadencia acordada), **aunque no haya novedades**. El silencio genera llamadas y escaladas.
+
+:::ui Aviso a usuarios · plantilla
+= Asunto: [Incidencia] Correo no disponible · actualización 10:30
+= Qué pasa: El correo no se puede enviar ni recibir desde las 9:12.
+= A quién afecta: Toda la organización. Teams y el resto de aplicaciones funcionan.
+= Qué hacemos: El equipo técnico y el proveedor están trabajando en la causa.
+= Qué puedes hacer: Para algo urgente, usa Teams o el teléfono.
+= Próxima actualización: 11:00
+:::
+
+A dirección, lo mismo con dos líneas más: **impacto en el negocio** (pedidos que no entran, tiendas sin cobrar) y **decisiones que puedan necesitarse** (activar un plan de contingencia, avisar a clientes).
+
+## 5. La cronología
+
+El escribiente anota en el ticket o en un documento compartido, en el momento:
+
+| Hora | Qué |
+|---|---|
+| 09:12 | Primera alerta de la monitorización: cola de envío de correo creciendo |
+| 09:20 | Service desk recibe 14 llamadas. Se declara incidencia grave |
+| 09:31 | Primer aviso a usuarios |
+| 09:45 | El proveedor confirma un problema en su lado en una región |
+| 10:40 | Servicio restablecido. Se vigila 30 minutos |
+| 11:10 | Se cierra la incidencia grave. Se abre un problema |
+
+Sin cronología, la revisión posterior se hace de memoria y la memoria se equivoca.
+
+## 6. Cuándo se da por resuelta
+
+Cuando el servicio funciona para los usuarios (no solo "el servidor está arriba"), confirmado con alguien del negocio y tras un rato de vigilancia. El **último aviso** dice que está resuelto, si hay algo que el usuario deba hacer (reiniciar Outlook, reenviar un pedido) y que habrá una revisión.
+
+La causa raíz no hace falta conocerla para cerrar la incidencia: para eso se abre un **problema**. La guía de [gestión de problemas](gestion-de-problemas-de-incidencias-repetidas-a-la-causa-raiz-5-porques-ishikawa-errores-conocidos-y-soluciones-temporales.html) sigue desde aquí.
+
+## 7. La revisión posterior
+
+En los cinco días siguientes, una reunión de una hora con quienes estuvieron en el puente:
+
+- **Sin culpables**: se busca qué permitió que pasara y qué retrasó la solución, no quién se equivocó.
+- Cronología repasada y completada.
+- **Qué funcionó y qué no**: la detección, la declaración, el puente, los avisos.
+- **Acciones**: cada una con dueño y fecha, en la herramienta de tickets. Una revisión sin acciones es una charla.
+
+## 8. El ticket: "no sale el correo"
+
+1. 9:20, 14 llamadas en ocho minutos. La persona de guardia lo declara P1 sin esperar a más.
+2. Puente abierto a las 9:22 con correo, red y el proveedor. Responsable del incidente: el jefe de turno del service desk; líder técnico: el administrador de Exchange.
+3. Avisos a las 9:31, 10:00, 10:30 y el de cierre a las 11:10.
+4. Revisión el jueves: la monitorización detectó la cola a las 9:12, pero la alerta iba a un buzón que nadie miraba. Acción: la alerta pasa a la herramienta de guardia, dueño el equipo de monitorización, fecha el día 15.
+
+## Siguientes pasos
+
+- La guía de [monitorización: desplegar alarmas y responder a ellas](monitorizacion-desplegar-alarmas-y-responder-en-plataformas-24x7.html) cubre la detección.
+- Para que un cambio no provoque la siguiente, la de [gestión de cambios y CAB](gestion-de-cambios-y-cab-tipos-de-cambio-riesgo-ventana-vuelta-atras-congelacion-y-cambios-de-emergencia.html).
+""",
+  en="""
+## What you will achieve
+
+A procedure for when something important goes down: someone declares it quickly, one person coordinates while engineers fix, users and management know what is going on without calling every five minutes, and a useful review follows. The aim is not only to fix it sooner: it is to stop chaos from making the outage longer.
+
+## Before you start
+
+- An agreed **priority matrix** (impact by urgency) that makes clear what a P1 is.
+- An **on-call** list of who answers for each service, nights and weekends included.
+- A fixed bridge channel (a permanent Teams meeting, a conference number) and a user communication channel (status page, mailing list, intranet banner).
+- The templates in this document, already copied into your ticketing tool or Confluence.
+
+## 1. When to declare it
+
+An incident is major when it meets **any** of these conditions, without waiting "to see if it sorts itself out":
+
+- A critical service is down or so degraded it cannot be used (mail, ERP, the operations platform, a site's network).
+- It affects many users at once or a critical group (a trading floor, the emergency department, stores before opening).
+- There is a security or data risk, or a risk of breaching a legal obligation or regulatory deadline.
+- The expected duration exceeds what the business can tolerate.
+
+> When in doubt, declare. Downgrading a major incident costs one message; declaring it late costs hours.
+
+## 2. The roles
+
+| Role | What they do | What they do not do |
+|---|---|---|
+| Incident manager | Coordinates, sets priorities, calls for help, keeps time | Fix it with their own hands |
+| Technical lead | Leads diagnosis and the fix on the bridge | Write to users |
+| Communications | Sends updates to users and management at the agreed cadence | Promise times nobody has given |
+| Scribe | Keeps the timeline: time, what was seen, what was decided, by whom | Speculate on the cause |
+
+In a small team one person can hold two roles, but **never** incident manager and technical lead together: whoever is inside the problem cannot see the whole.
+
+## 3. The first 15 minutes
+
+1. **Declare**: P1 ticket, page the on-call manager and open the bridge.
+2. **Confirm the impact**: which service, which users or sites, since when. One look at monitoring and two calls are enough.
+3. **First update** to users and management, even before the cause is known.
+4. **Call whoever is needed**: vendor, network team, manufacturer. Better too many on the bridge than too few.
+5. **Ask what changed**: the change calendar is the first clue in half the cases.
+
+## 4. Communications
+
+Every 30 minutes (or the agreed cadence), **even with no news**. Silence breeds calls and escalations.
+
+:::ui User update · template
+= Subject: [Incident] Email unavailable · update 10:30
+= What is happening: Email cannot be sent or received since 9:12.
+= Who is affected: The whole organisation. Teams and other apps work.
+= What we are doing: The technical team and the vendor are working on the cause.
+= What you can do: For anything urgent, use Teams or the phone.
+= Next update: 11:00
+:::
+
+To management, the same with two more lines: **business impact** (orders not coming in, stores unable to take payments) and **decisions that may be needed** (activating a contingency plan, informing customers).
+
+## 5. The timeline
+
+The scribe writes in the ticket or a shared document, as it happens:
+
+| Time | What |
+|---|---|
+| 09:12 | First monitoring alert: mail send queue growing |
+| 09:20 | Service desk takes 14 calls. Major incident declared |
+| 09:31 | First user update |
+| 09:45 | The vendor confirms an issue on their side in one region |
+| 10:40 | Service restored. Watched for 30 minutes |
+| 11:10 | Major incident closed. A problem record is opened |
+
+Without a timeline, the review is done from memory, and memory is wrong.
+
+## 6. When it counts as resolved
+
+When the service works for users (not just "the server is up"), confirmed with someone from the business and after a period of watching. The **last update** says it is resolved, whether users need to do anything (restart Outlook, resend an order) and that a review will follow.
+
+You do not need the root cause to close the incident: that is what the **problem** record is for. The [problem management](gestion-de-problemas-de-incidencias-repetidas-a-la-causa-raiz-5-porques-ishikawa-errores-conocidos-y-soluciones-temporales.html) guide continues from here.
+
+## 7. The review
+
+Within five days, a one-hour meeting with those who were on the bridge:
+
+- **Blameless**: look for what allowed it to happen and what delayed the fix, not for who got it wrong.
+- The timeline reviewed and completed.
+- **What worked and what did not**: detection, declaration, the bridge, the updates.
+- **Actions**: each with an owner and a date, in the ticketing tool. A review with no actions is just a chat.
+
+## 8. The ticket: "email is not going out"
+
+1. 9:20, 14 calls in eight minutes. The on-call person declares a P1 without waiting.
+2. Bridge open at 9:22 with mail, network and the vendor. Incident manager: the service desk shift lead; technical lead: the Exchange administrator.
+3. Updates at 9:31, 10:00, 10:30 and the closing one at 11:10.
+4. Review on Thursday: monitoring caught the queue at 9:12, but the alert went to a mailbox nobody watched. Action: the alert moves to the on-call tool, owner the monitoring team, due on the 15th.
+
+## Next steps
+
+- The [monitoring: deploy alarms and respond to them](monitorizacion-desplegar-alarmas-y-responder-en-plataformas-24x7.html) guide covers detection.
+- To stop a change causing the next one, see [change management and the CAB](gestion-de-cambios-y-cab-tipos-de-cambio-riesgo-ventana-vuelta-atras-congelacion-y-cambios-de-emergencia.html).
+""")
+
+g(slug="gestion-de-cambios-y-cab-tipos-de-cambio-riesgo-ventana-vuelta-atras-congelacion-y-cambios-de-emergencia", topic="itsm", date="2026-12-04",
+  title_es="Gestión de cambios y CAB: tipos de cambio, una petición con riesgo y vuelta atrás, la ventana, el calendario y la congelación, el CAB de emergencia y la revisión después del cambio",
+  title_en="Change management and the CAB: change types, a request with risk and rollback, the window, the calendar and freezes, the emergency CAB and the post-change review",
+  seo_title_en="Change management and CAB: a practical guide · Iñigo González",
+  seo_title_es="Gestión de cambios y CAB, guía práctica · Iñigo González",
+  dek_es="Cambios estándar, normales y de emergencia, qué tiene que llevar una petición (riesgo, impacto, pruebas, plan de vuelta atrás, comunicación), cómo puntuar el riesgo, un CAB corto que decide, el calendario de cambios y las congelaciones, y medir cuántos cambios acaban en incidencia.",
+  dek_en="Standard, normal and emergency changes, what a request must include (risk, impact, testing, rollback plan, communication), how to score risk, a short CAB that decides, the change calendar and freezes, and measuring how many changes end in an incident.",
+  seo_desc="Practical change management: standard, normal and emergency changes, a request with risk and rollback, CAB, change calendar, freezes and change failure rate.",
+  es="""
+## Qué vas a conseguir
+
+Un proceso de cambios que reduce las caídas sin frenar al equipo: los cambios de rutina no pasan por comité, los arriesgados se revisan de verdad, nadie toca producción en semana de cierre sin que lo sepa el negocio y, cuando algo sale mal, hay un plan para volver atrás.
+
+## Antes de empezar
+
+- Una herramienta donde registrar los cambios (Jira Service Management, ServiceNow o similar) con un **calendario** visible para todo IT.
+- Saber qué servicios son críticos y quién es el dueño de cada uno en el negocio. La CMDB ayuda.
+- Un CAB definido: quién asiste (IT, seguridad, dueños de los servicios afectados) y cuándo se reúne.
+
+## 1. Tres tipos de cambio
+
+| Tipo | Qué es | Aprobación |
+|---|---|---|
+| Estándar | Repetido, de bajo riesgo, con procedimiento probado (alta de un usuario, parche mensual de puestos por anillos) | Preaprobado: se registra y se hace |
+| Normal | Todo lo demás | Según el riesgo: el responsable del servicio o el CAB |
+| Emergencia | Necesario ya para resolver o evitar una incidencia grave | CAB de emergencia (dos o tres personas), revisión después |
+
+La forma de que el proceso no estorbe es **convertir en estándar** todo lo que se repite y sale bien. Un cambio que se ha hecho diez veces sin problemas no necesita comité.
+
+## 2. Qué lleva una petición de cambio
+
+:::ui Petición de cambio · CHG-2026-1188
+= Qué: Actualizar el servidor de bases de datos del ERP a la última actualización acumulativa
+= Por qué: Corrige una vulnerabilidad crítica y un fallo de rendimiento conocido
+= Servicios afectados: ERP (corte de 20 minutos), informes de cierre
+= Ventana: sábado 13, 07:00-09:00
+= Pruebas: aplicada en preproducción el día 9, pruebas del equipo de ERP correctas
+= Plan de vuelta atrás: desinstalar la actualización; copia completa previa; tiempo estimado 30 min
+= Comunicación: aviso a usuarios del ERP el jueves y el sábado a las 06:45
+= Riesgo: medio (ver puntuación)
+:::
+
+Sin **plan de vuelta atrás** con tiempo estimado, el cambio no se aprueba. "Restaurar la copia" no es un plan si nadie sabe cuánto tarda.
+
+## 3. Puntuar el riesgo
+
+Una tabla sencilla que todos usen igual evita discusiones:
+
+| Pregunta | 0 | 1 | 2 |
+|---|---|---|---|
+| ¿Servicio crítico? | No | Secundario | Crítico |
+| ¿Corte para los usuarios? | No | Corto, en ventana | Largo o fuera de ventana |
+| ¿Se ha hecho antes? | Muchas veces | Alguna vez | Nunca |
+| ¿Probado en preproducción? | Sí, igual | Parcialmente | No |
+| ¿Vuelta atrás? | Rápida y probada | Posible | Difícil o imposible |
+
+0 a 3: bajo, lo aprueba el responsable del servicio. 4 a 6: medio, va al CAB. 7 o más: alto, CAB con el dueño del negocio presente.
+
+## 4. Un CAB que decide
+
+- **Corto**: 30 minutos, una vez por semana. Solo se ven los cambios de riesgo medio y alto.
+- Quien pide el cambio lo presenta en dos minutos. Las preguntas van a lo que falta: pruebas, vuelta atrás, coincidencias en el calendario.
+- Tres respuestas posibles: **aprobado**, **aprobado con condiciones** (otra ventana, más pruebas) o **rechazado** con motivo.
+- El acta es la propia herramienta: la decisión queda en cada cambio.
+
+## 5. El calendario y las congelaciones
+
+- Antes de aprobar, se mira el calendario: dos cambios sobre el mismo servicio o la misma red en la misma ventana se separan.
+- **Congelación** en los periodos en que el negocio no puede permitirse una caída: cierre de mes o de año, campaña de ventas, una auditoría, la apertura de una sede. En congelación solo entran cambios de emergencia.
+- Publica las congelaciones con meses de antelación, para que nadie descubra el viernes que no puede hacer su cambio del sábado.
+
+## 6. Cambios de emergencia
+
+Existen para lo urgente de verdad, no para lo que se planificó tarde. Con dos o tres personas de guardia (responsable del servicio, alguien de IT con autoridad y, si hay riesgo de seguridad, seguridad), se aprueban por teléfono o chat y se registran en la herramienta en cuanto se puede. Todos se revisan en el siguiente CAB. Si un equipo tiene muchos, es una señal de mala planificación, no de mala suerte.
+
+## 7. Después del cambio
+
+- El que ejecuta cierra el cambio con el resultado: **correcto**, **correcto con incidencias** o **vuelto atrás**.
+- Cualquier incidencia en las 48 horas siguientes sobre ese servicio se enlaza al cambio.
+- Una vez al mes: **tasa de cambios fallidos** (vueltos atrás o con incidencia), cambios de emergencia y cambios no registrados que se descubrieron después. Son los tres números que dicen si el proceso funciona.
+
+## 8. El ticket: "un cambio de riesgo en semana de cierre"
+
+1. Llega al CAB un cambio para el ERP el miércoles 30, en plena semana de cierre contable.
+2. Puntuación: servicio crítico (2), corte de 20 minutos (1), primera vez con esa versión (2), probado en preproducción (0), vuelta atrás posible (1) = 6, riesgo medio, pero dentro de la congelación de cierre.
+3. El CAB lo aprueba con condiciones: se mueve al sábado 3, fuera de la congelación, con el equipo de ERP disponible para validar.
+4. Se ejecuta el sábado. Cierre: correcto, sin incidencias en 48 horas.
+
+## Siguientes pasos
+
+- Para probar los cambios antes, la guía de [entornos de prueba](entorno-de-pruebas-para-validar-cambios-en-plataformas-criticas.html).
+- Si un cambio acaba en caída, la de [incidencia grave](incidencia-grave-major-incident-declarar-roles-puente-comunicaciones-cronologia-y-revision-posterior.html).
+""",
+  en="""
+## What you will achieve
+
+A change process that reduces outages without slowing the team down: routine changes skip the committee, risky ones are really reviewed, nobody touches production in closing week without the business knowing and, when something goes wrong, there is a plan to roll back.
+
+## Before you start
+
+- A tool to record changes (Jira Service Management, ServiceNow or similar) with a **calendar** visible to all of IT.
+- Know which services are critical and who owns each one in the business. The CMDB helps.
+- A defined CAB: who attends (IT, security, owners of the affected services) and when it meets.
+
+## 1. Three types of change
+
+| Type | What it is | Approval |
+|---|---|---|
+| Standard | Repeated, low risk, with a proven procedure (a new user, monthly device patching in rings) | Pre-approved: record it and do it |
+| Normal | Everything else | By risk: the service owner or the CAB |
+| Emergency | Needed now to resolve or prevent a major incident | Emergency CAB (two or three people), reviewed afterwards |
+
+The way to keep the process out of the way is to **turn into standard** everything that repeats and goes well. A change done ten times without trouble does not need a committee.
+
+## 2. What a change request includes
+
+:::ui Change request · CHG-2026-1188
+= What: Update the ERP database server to the latest cumulative update
+= Why: Fixes a critical vulnerability and a known performance bug
+= Services affected: ERP (20-minute outage), closing reports
+= Window: Saturday 13, 07:00-09:00
+= Testing: applied in pre-production on the 9th, ERP team tests passed
+= Rollback plan: uninstall the update; full backup beforehand; estimated time 30 min
+= Communication: notice to ERP users on Thursday and Saturday at 06:45
+= Risk: medium (see score)
+:::
+
+Without a **rollback plan** with an estimated time, the change is not approved. "Restore the backup" is not a plan if nobody knows how long it takes.
+
+## 3. Score the risk
+
+A simple table everyone uses the same way avoids arguments:
+
+| Question | 0 | 1 | 2 |
+|---|---|---|---|
+| Critical service? | No | Secondary | Critical |
+| Outage for users? | No | Short, in window | Long or out of window |
+| Done before? | Many times | Once or twice | Never |
+| Tested in pre-production? | Yes, identical | Partly | No |
+| Rollback? | Fast and tested | Possible | Hard or impossible |
+
+0 to 3: low, approved by the service owner. 4 to 6: medium, goes to the CAB. 7 or more: high, CAB with the business owner present.
+
+## 4. A CAB that decides
+
+- **Short**: 30 minutes, once a week. Only medium and high risk changes.
+- The requester presents the change in two minutes. Questions go to what is missing: testing, rollback, calendar clashes.
+- Three possible outcomes: **approved**, **approved with conditions** (another window, more testing) or **rejected** with a reason.
+- The minutes are the tool itself: the decision is recorded on each change.
+
+## 5. The calendar and freezes
+
+- Before approving, check the calendar: two changes on the same service or network in the same window get separated.
+- **Freeze** in periods when the business cannot afford an outage: month or year end, a sales campaign, an audit, a site opening. During a freeze, only emergency changes go in.
+- Publish freezes months ahead, so nobody discovers on Friday that their Saturday change cannot happen.
+
+## 6. Emergency changes
+
+They exist for what is truly urgent, not for what was planned late. With two or three people on call (the service owner, someone in IT with authority and, if there is a security risk, security), they are approved by phone or chat and recorded in the tool as soon as possible. All are reviewed at the next CAB. If a team has many, it is a sign of poor planning, not bad luck.
+
+## 7. After the change
+
+- Whoever runs it closes the change with the result: **successful**, **successful with issues** or **rolled back**.
+- Any incident on that service in the following 48 hours is linked to the change.
+- Once a month: **change failure rate** (rolled back or caused an incident), emergency changes, and unrecorded changes discovered afterwards. Those three numbers tell you whether the process works.
+
+## 8. The ticket: "a risky change in closing week"
+
+1. A change for the ERP on Wednesday 30, right in accounting close week, reaches the CAB.
+2. Score: critical service (2), 20-minute outage (1), first time with that version (2), tested in pre-production (0), rollback possible (1) = 6, medium risk, but inside the closing freeze.
+3. The CAB approves it with conditions: moved to Saturday 3, outside the freeze, with the ERP team available to validate.
+4. It runs on Saturday. Closure: successful, no incidents in 48 hours.
+
+## Next steps
+
+- To test changes beforehand, the [test environments](entorno-de-pruebas-para-validar-cambios-en-plataformas-criticas.html) guide.
+- If a change ends in an outage, the [major incident](incidencia-grave-major-incident-declarar-roles-puente-comunicaciones-cronologia-y-revision-posterior.html) guide.
+""")
+
+g(slug="gestion-de-problemas-de-incidencias-repetidas-a-la-causa-raiz-5-porques-ishikawa-errores-conocidos-y-soluciones-temporales", topic="itsm", date="2026-12-04",
+  title_es="Gestión de problemas: de las incidencias que se repiten a la causa raíz, con los 5 porqués, el diagrama de Ishikawa, errores conocidos, soluciones temporales y un cierre que se puede comprobar",
+  title_en="Problem management: from repeating incidents to the root cause, with the 5 whys, the Ishikawa diagram, known errors, workarounds and a closure you can check",
+  seo_title_en="Problem management: root cause and 5 whys · Iñigo González",
+  seo_title_es="Gestión de problemas y causa raíz (RCA) · Iñigo González",
+  dek_es="Cómo encontrar problemas en los datos de incidencias, abrir uno con alcance y dueño, los 5 porqués y el Ishikawa sin convertirlos en un trámite, registrar el error conocido con su solución temporal para el service desk, la corrección definitiva por cambio y comprobar con números que las incidencias han bajado.",
+  dek_en="How to find problems in incident data, open one with scope and owner, the 5 whys and Ishikawa without turning them into paperwork, record the known error with its workaround for the service desk, the permanent fix through a change and prove with numbers that incidents went down.",
+  seo_desc="Problem management: spot repeating incidents, 5 whys and Ishikawa for root cause, known errors and workarounds, a permanent fix and measured closure.",
+  es="""
+## Qué vas a conseguir
+
+Dejar de resolver la misma incidencia cada lunes. La gestión de problemas busca **por qué** se repiten las incidencias y lo arregla una vez. Aquí tienes cómo encontrarlas en los datos, cómo llegar a la causa sin reuniones eternas y cómo demostrar que se ha arreglado.
+
+## Antes de empezar
+
+- Los datos de incidencias de los últimos tres meses con categoría, servicio, configuración afectada (CI) y fecha, exportados de la herramienta de tickets.
+- Un **responsable de problemas** (puede ser una persona a tiempo parcial) que dé seguimiento, aunque no los resuelva todos.
+- En la herramienta, el registro de *problema* y de *error conocido* enlazable con incidencias y cambios.
+
+## 1. Encontrar los problemas
+
+Tres fuentes:
+
+- **Reactiva**: después de cada incidencia grave se abre un problema, siempre.
+- **Tendencias**: agrupa las incidencias por servicio, CI y categoría. Lo que se repite más de unas pocas veces al mes con la misma solución es un candidato.
+- **El service desk**: pregunta qué tickets están hartos de resolver. Saben la respuesta sin mirar ningún informe.
+
+Prioriza por **horas perdidas** (número de incidencias por tiempo de resolución por usuarios afectados), no por número de tickets: veinte tickets de cinco minutos pesan menos que tres de una mañana entera.
+
+## 2. Abrir el problema
+
+:::ui Problema · PRB-2026-0042
+= Título: La aplicación de nóminas no abre los lunes a primera hora
+= Alcance: 9 incidencias en 6 semanas, todas lunes entre 8:00 y 9:30, 40 usuarios
+= Servicio / CI: Nóminas · servidor APP-NOM-01
+= Solución temporal actual: reiniciar el servicio de la aplicación (lo hace el service desk)
+= Dueño: equipo de aplicaciones
+= Incidencias enlazadas: 9
+:::
+
+## 3. Los 5 porqués
+
+Preguntar "¿por qué?" hasta llegar a algo que se pueda **cambiar**. No siempre son cinco; se para cuando la respuesta es una acción:
+
+1. ¿Por qué no abre la aplicación? Porque el servicio no responde.
+2. ¿Por qué no responde? Porque se queda sin memoria.
+3. ¿Por qué se queda sin memoria los lunes? Porque el domingo por la noche se ejecuta un proceso de recálculo que carga todo el histórico.
+4. ¿Por qué carga todo el histórico? Porque el proceso se configuró así en la migración y nadie lo revisó.
+5. ¿Por qué nadie lo revisó? Porque no estaba en la lista de pruebas de la migración.
+
+Causa raíz: **la configuración del proceso de recálculo**. Y una causa del proceso: la lista de pruebas de migraciones no incluye los trabajos programados.
+
+## 4. Ishikawa, cuando hay muchas causas posibles
+
+Si el problema es difuso (la VPN va lenta, a veces, a algunos), el diagrama de espina de pescado ayuda a no quedarse en la primera hipótesis. Se ponen las categorías y, en cada una, las posibles causas:
+
+| Categoría | Posibles causas |
+|---|---|
+| Personas | Usuarios en redes domésticas con wifi saturado |
+| Proceso | Copias de OneDrive en horario laboral por el túnel |
+| Tecnología | Concentrador de VPN al 90 % de CPU en horas punta |
+| Proveedor | Ancho de banda del circuito de internet contratado |
+| Entorno | Zona horaria: dos sedes conectando a la vez |
+| Datos | Rutas de túnel completo cuando podrían ser divididas |
+
+Cada causa se comprueba con un dato, no con una opinión. Las que se confirman pasan a las acciones.
+
+## 5. Error conocido y solución temporal
+
+Mientras llega la solución definitiva, el service desk necesita saber qué hacer. Se registra el **error conocido**:
+
+- **Síntoma**, tal como lo describe el usuario ("nóminas no abre el lunes").
+- **Causa** conocida, en una línea.
+- **Solución temporal** paso a paso, la que funciona hoy.
+- Enlace al problema, para que cada nueva incidencia se asocie y se cuente.
+
+Con eso, el service desk resuelve en minutos y no escala lo que ya se sabe.
+
+## 6. La solución definitiva
+
+La corrección va por **gestión de cambios**: el problema no cambia producción por su cuenta. En el ejemplo, un cambio para que el recálculo procese solo el mes en curso y otro (de proceso, sin tocar sistemas) para añadir los trabajos programados a la lista de pruebas de migraciones. La guía de [gestión de cambios y CAB](gestion-de-cambios-y-cab-tipos-de-cambio-riesgo-ventana-vuelta-atras-congelacion-y-cambios-de-emergencia.html) cubre ese paso.
+
+## 7. Cerrar con números
+
+Un problema se cierra cuando se comprueba, no cuando se aplica el cambio:
+
+- Se fija un periodo de observación (por ejemplo, seis lunes).
+- Se cuentan las incidencias enlazadas en ese periodo. Objetivo: cero, o una reducción acordada.
+- Si vuelven, el problema se reabre: la causa no era esa, o no era la única.
+
+Una vez al mes, al comité de servicio: problemas abiertos, antigüedad, horas ahorradas por los cerrados. Es el argumento para que la gestión de problemas tenga tiempo.
+
+## 8. El ticket: "el mismo incidente cada lunes"
+
+1. El service desk lo saca en la reunión de equipo: nóminas, cada lunes. Se abre PRB-2026-0042 con nueve incidencias enlazadas.
+2. Error conocido publicado el mismo día con la solución temporal (reiniciar el servicio).
+3. 5 porqués con el equipo de aplicaciones en 30 minutos: el recálculo del domingo carga todo el histórico.
+4. Cambio aprobado y aplicado el martes. Seis lunes sin incidencias: problema cerrado. Unas 14 horas de usuarios recuperadas al mes.
+
+## Siguientes pasos
+
+- La guía de [incidencia grave](incidencia-grave-major-incident-declarar-roles-puente-comunicaciones-cronologia-y-revision-posterior.html), de donde salen muchos problemas.
+- Para que el service desk encuentre las soluciones temporales, la de [runbooks en Confluence](confluence-espacio-de-it-y-runbooks-que-se-usan.html).
+""",
+  en="""
+## What you will achieve
+
+Stop fixing the same incident every Monday. Problem management looks for **why** incidents repeat and fixes it once. Here is how to find them in the data, how to reach the cause without endless meetings and how to prove it is fixed.
+
+## Before you start
+
+- The last three months of incident data with category, service, affected configuration item (CI) and date, exported from the ticketing tool.
+- A **problem manager** (it can be a part-time role) who follows up, even if they do not solve every problem.
+- In the tool, *problem* and *known error* records that can be linked to incidents and changes.
+
+## 1. Find the problems
+
+Three sources:
+
+- **Reactive**: after every major incident a problem is opened, always.
+- **Trends**: group incidents by service, CI and category. Whatever repeats more than a few times a month with the same fix is a candidate.
+- **The service desk**: ask which tickets they are sick of fixing. They know the answer without looking at a report.
+
+Prioritise by **hours lost** (number of incidents times resolution time times users affected), not by ticket count: twenty five-minute tickets weigh less than three that take a whole morning.
+
+## 2. Open the problem
+
+:::ui Problem · PRB-2026-0042
+= Title: The payroll app will not open first thing on Mondays
+= Scope: 9 incidents in 6 weeks, all Mondays between 8:00 and 9:30, 40 users
+= Service / CI: Payroll · server APP-PAY-01
+= Current workaround: restart the app service (done by the service desk)
+= Owner: applications team
+= Linked incidents: 9
+:::
+
+## 3. The 5 whys
+
+Ask "why?" until you reach something you can **change**. It is not always five; stop when the answer is an action:
+
+1. Why does the app not open? Because the service does not respond.
+2. Why does it not respond? Because it runs out of memory.
+3. Why does it run out of memory on Mondays? Because a recalculation job runs on Sunday night and loads the whole history.
+4. Why does it load the whole history? Because the job was set up that way during the migration and nobody reviewed it.
+5. Why did nobody review it? Because it was not on the migration test list.
+
+Root cause: **the recalculation job's configuration**. And a process cause: the migration test list does not include scheduled jobs.
+
+## 4. Ishikawa, when there are many possible causes
+
+If the problem is fuzzy (the VPN is slow, sometimes, for some people), the fishbone diagram helps you not stop at the first hypothesis. List the categories and, under each, the possible causes:
+
+| Category | Possible causes |
+|---|---|
+| People | Users on home networks with saturated wifi |
+| Process | OneDrive backups during working hours through the tunnel |
+| Technology | VPN concentrator at 90 % CPU at peak hours |
+| Supplier | Contracted internet circuit bandwidth |
+| Environment | Time zones: two sites connecting at once |
+| Data | Full tunnel routes where split tunnel would do |
+
+Each cause is checked with data, not opinion. The confirmed ones become actions.
+
+## 5. Known error and workaround
+
+Until the permanent fix arrives, the service desk needs to know what to do. Record the **known error**:
+
+- The **symptom**, as the user describes it ("payroll won't open on Monday").
+- The known **cause**, in one line.
+- The **workaround** step by step, the one that works today.
+- A link to the problem, so each new incident is associated and counted.
+
+With that, the service desk resolves in minutes and does not escalate what is already known.
+
+## 6. The permanent fix
+
+The fix goes through **change management**: the problem does not change production on its own. In the example, one change so the recalculation only processes the current month and another (a process change, no systems touched) to add scheduled jobs to the migration test list. The [change management and CAB](gestion-de-cambios-y-cab-tipos-de-cambio-riesgo-ventana-vuelta-atras-congelacion-y-cambios-de-emergencia.html) guide covers that step.
+
+## 7. Close it with numbers
+
+A problem is closed when it is proven, not when the change is applied:
+
+- Set an observation period (for example, six Mondays).
+- Count the linked incidents in that period. Target: zero, or an agreed reduction.
+- If they come back, the problem is reopened: that was not the cause, or not the only one.
+
+Once a month, to the service review: open problems, their age, hours saved by the closed ones. That is the argument for giving problem management time.
+
+## 8. The ticket: "the same incident every Monday"
+
+1. The service desk raises it at the team meeting: payroll, every Monday. PRB-2026-0042 is opened with nine linked incidents.
+2. A known error is published the same day with the workaround (restart the service).
+3. 5 whys with the applications team in 30 minutes: Sunday's recalculation loads the whole history.
+4. A change is approved and applied on Tuesday. Six Mondays with no incidents: problem closed. About 14 user hours a month recovered.
+
+## Next steps
+
+- The [major incident](incidencia-grave-major-incident-declarar-roles-puente-comunicaciones-cronologia-y-revision-posterior.html) guide, where many problems start.
+- So the service desk can find workarounds, see [runbooks in Confluence](confluence-espacio-de-it-y-runbooks-que-se-usan.html).
+""")
+
+g(slug="backlog-del-service-desk-antiguedad-de-los-tickets-rebotes-entre-grupos-reaperturas-y-un-plan-para-reducirlo", topic="itsm", date="2026-12-04",
+  title_es="El backlog del service desk: antigüedad de los tickets, rebotes entre grupos, reaperturas, carga por equipo y un plan de cuatro semanas para reducirlo",
+  title_en="The service desk backlog: ticket age, bouncing between groups, reopens, load per team and a four-week plan to bring it down",
+  seo_title_en="Service desk backlog and ticket ageing: a plan · Iñigo González",
+  seo_title_es="Backlog del service desk: antigüedad y plan · Iñigo González",
+  dek_es="Medir bien el backlog (entradas frente a salidas, tramos de antigüedad, tickets en espera), encontrar dónde se atascan los tickets (rebotes entre grupos, reaperturas, colas sin dueño), limpiar lo que ya no vale, repartir la carga incluidos los equipos externos y sostener el resultado con una revisión semanal.",
+  dek_en="Measure the backlog properly (inflow versus outflow, age bands, tickets on hold), find where tickets get stuck (bouncing between groups, reopens, unowned queues), clean out what is no longer valid, share the load including external teams and keep the result with a weekly review.",
+  seo_desc="Reduce a service desk backlog: inflow vs outflow, age bands, reassignments and reopens, queue clean-up, load per team and a weekly review.",
+  es="""
+## Qué vas a conseguir
+
+Entender por qué crece el backlog del service desk y bajarlo de forma que no vuelva a crecer. No se trata de cerrar tickets a toda prisa un viernes: se trata de saber cuánto entra y cuánto sale, dónde se atasca y quién tiene qué.
+
+## Antes de empezar
+
+- Un informe de la herramienta de tickets con todos los abiertos: grupo asignado, estado, fecha de creación, fecha de la última actualización, número de reasignaciones y reaperturas.
+- Las entradas y salidas de las últimas 12 semanas.
+- Una lista de los grupos de resolución con su dueño, incluidos los de proveedores externos.
+
+## 1. Las cifras que importan
+
+- **Entradas frente a salidas por semana**. Si entran 420 y salen 390, el backlog crece 30 a la semana pase lo que pase. Es la primera gráfica.
+- **Tramos de antigüedad**: menos de 7 días, de 7 a 30, de 30 a 90, más de 90. Un backlog grande pero joven es carga; uno pequeño pero viejo es abandono.
+- **En espera** (del usuario, de un proveedor, de un cambio): cuántos y desde cuándo. Muchos tickets "en espera del usuario" durante semanas son tickets que deberían haberse cerrado.
+- **Por grupo**: dónde está el volumen y dónde la antigüedad.
+
+## 2. Dónde se atascan
+
+| Señal | Qué suele significar |
+|---|---|
+| Tickets con 3 o más reasignaciones | Categorías confusas o grupos que se devuelven el trabajo |
+| Reaperturas altas | Se cierra sin confirmar con el usuario o sin resolver la causa |
+| Una cola sin dueño | Nadie la mira; los tickets envejecen ahí |
+| Muchos tickets del mismo tipo | Un problema sin abrir o una petición que se podría automatizar |
+| Antigüedad alta en un proveedor | El contrato no tiene objetivos o no se revisan |
+
+Para los rebotes, mira los pares de grupos: si Redes devuelve a Puestos de trabajo y Puestos de trabajo a Redes, falta un criterio claro de quién se queda qué. Se arregla con una regla escrita y un ejemplo, no con un correo enfadado.
+
+## 3. Limpiar
+
+Antes de trabajar el backlog, quita lo que no es trabajo:
+
+- **Duplicados** del mismo usuario o de la misma incidencia general.
+- **Peticiones obsoletas**: altas de alguien que ya empezó, accesos que ya tiene, equipos ya entregados.
+- **En espera del usuario** más de 10 días con tres recordatorios: se cierran con un mensaje claro de cómo reabrir.
+
+Hazlo con criterios escritos y que los apruebe el responsable del servicio. La limpieza suele quitar entre el 10 y el 20 % del backlog sin resolver nada, y eso es bueno: eran números falsos.
+
+## 4. El plan de cuatro semanas
+
+1. **Semana 1**: limpieza (punto 3) y reglas de asignación para los pares de grupos que más rebotan.
+2. **Semana 2**: los **más antiguos primero**. Cada grupo revisa sus tickets de más de 90 días en una reunión de una hora: resolver, escalar al dueño o cerrar con explicación.
+3. **Semana 3**: los tipos que más se repiten. Si una petición llega 40 veces al mes, se convierte en un formulario con aprobación automática o en un artículo de autoservicio. Si es una incidencia que se repite, un **problema** (la guía de [gestión de problemas](gestion-de-problemas-de-incidencias-repetidas-a-la-causa-raiz-5-porques-ishikawa-errores-conocidos-y-soluciones-temporales.html) explica cómo).
+4. **Semana 4**: carga por persona y por equipo. Si un grupo tiene el doble de tickets por persona que el resto de forma sostenida, es falta de capacidad o de formación, y se decide con datos.
+
+## 5. Equipos externos
+
+Con un proveedor o un equipo en otro país, el backlog compartido necesita:
+
+- Objetivos en el contrato por **antigüedad**, no solo por tiempo de primera respuesta.
+- Una revisión semanal conjunta de sus tickets más antiguos, con nombres.
+- Un camino de escalado conocido por los dos lados.
+- El mismo criterio de cierre: el usuario confirma o pasan los días acordados sin respuesta.
+
+## 6. Mantenerlo
+
+Una revisión **semanal de 30 minutos** con los responsables de cada grupo:
+
+- Entradas frente a salidas de la semana.
+- Tickets de más de 30 días por grupo, con los cinco más viejos por nombre.
+- Reasignaciones y reaperturas.
+- Una decisión o acción por semana, con dueño.
+
+## 7. El ticket: "el backlog del service desk no para de crecer"
+
+1. 1.140 tickets abiertos. Entradas 420 a la semana, salidas 390.
+2. Limpieza: 160 duplicados, obsoletos y en espera abandonados. Quedan 980.
+3. El par Puestos de trabajo ↔ Aplicaciones concentra el 30 % de las reasignaciones: se escribe quién se queda las incidencias de impresión desde aplicaciones.
+4. Las altas de acceso a carpetas son 60 a la semana: se convierten en un formulario con aprobación del dueño de la carpeta.
+5. A las cuatro semanas: 610 abiertos, salidas por encima de entradas, y la revisión semanal en marcha.
+
+## Siguientes pasos
+
+- La guía de [Jira Service Management: un ticket bien hecho](jira-service-management-un-ticket-bien-hecho.html), porque un buen ticket rebota menos.
+- La de [incidencia grave](incidencia-grave-major-incident-declarar-roles-puente-comunicaciones-cronologia-y-revision-posterior.html), para lo que no puede esperar en la cola.
+""",
+  en="""
+## What you will achieve
+
+Understand why the service desk backlog grows and bring it down so it does not grow back. It is not about closing tickets in a rush on a Friday: it is about knowing how much comes in and goes out, where it gets stuck and who holds what.
+
+## Before you start
+
+- A report from the ticketing tool with every open ticket: assigned group, state, creation date, last update date, number of reassignments and reopens.
+- Inflow and outflow for the last 12 weeks.
+- A list of resolver groups with their owner, including external suppliers' groups.
+
+## 1. The numbers that matter
+
+- **Inflow versus outflow per week**. If 420 come in and 390 go out, the backlog grows by 30 a week whatever else happens. It is the first chart.
+- **Age bands**: under 7 days, 7 to 30, 30 to 90, over 90. A large but young backlog is load; a small but old one is neglect.
+- **On hold** (waiting for the user, a supplier, a change): how many and since when. Many tickets "waiting for user" for weeks are tickets that should have been closed.
+- **By group**: where the volume is and where the age is.
+
+## 2. Where they get stuck
+
+| Signal | What it usually means |
+|---|---|
+| Tickets with 3 or more reassignments | Confusing categories or groups passing work back |
+| High reopens | Closed without confirming with the user or fixing the cause |
+| A queue with no owner | Nobody looks at it; tickets age there |
+| Many tickets of the same type | An unopened problem or a request that could be automated |
+| High age at a supplier | The contract has no targets or nobody reviews them |
+
+For bouncing, look at group pairs: if Network sends back to End User Computing and EUC back to Network, a clear rule of who keeps what is missing. It is fixed with a written rule and an example, not an angry email.
+
+## 3. Clean up
+
+Before working the backlog, remove what is not work:
+
+- **Duplicates** from the same user or the same wider incident.
+- **Stale requests**: accounts for someone who already started, access they already have, devices already delivered.
+- **Waiting for user** over 10 days with three reminders: closed with a clear message on how to reopen.
+
+Do it with written criteria approved by the service owner. Clean-up usually removes 10 to 20 % of the backlog without resolving anything, and that is good: they were false numbers.
+
+## 4. The four-week plan
+
+1. **Week 1**: clean-up (step 3) and assignment rules for the group pairs that bounce most.
+2. **Week 2**: **oldest first**. Each group reviews its tickets over 90 days in a one-hour meeting: resolve, escalate to the owner or close with an explanation.
+3. **Week 3**: the most repeated types. If a request arrives 40 times a month, it becomes a form with automatic approval or a self-service article. If it is a repeating incident, a **problem** (the [problem management](gestion-de-problemas-de-incidencias-repetidas-a-la-causa-raiz-5-porques-ishikawa-errores-conocidos-y-soluciones-temporales.html) guide explains how).
+4. **Week 4**: load per person and per team. If a group consistently has twice the tickets per person of the rest, it is a lack of capacity or training, and it is decided with data.
+
+## 5. External teams
+
+With a supplier or a team in another country, a shared backlog needs:
+
+- Contract targets on **age**, not just on first response time.
+- A weekly joint review of their oldest tickets, by name.
+- An escalation path known on both sides.
+- The same closure rule: the user confirms or the agreed days pass without a reply.
+
+## 6. Keep it there
+
+A **weekly 30-minute review** with each group's lead:
+
+- The week's inflow versus outflow.
+- Tickets over 30 days per group, with the five oldest by name.
+- Reassignments and reopens.
+- One decision or action per week, with an owner.
+
+## 7. The ticket: "the service desk backlog keeps growing"
+
+1. 1,140 open tickets. Inflow 420 a week, outflow 390.
+2. Clean-up: 160 duplicates, stale and abandoned on-hold tickets. 980 left.
+3. The End User Computing ↔ Applications pair accounts for 30 % of reassignments: a rule is written on who keeps printing incidents from applications.
+4. Folder access requests are 60 a week: they become a form approved by the folder owner.
+5. After four weeks: 610 open, outflow above inflow, and the weekly review running.
+
+## Next steps
+
+- The [Jira Service Management: a well-written ticket](jira-service-management-un-ticket-bien-hecho.html) guide, because a good ticket bounces less.
+- The [major incident](incidencia-grave-major-incident-declarar-roles-puente-comunicaciones-cronologia-y-revision-posterior.html) guide, for what cannot wait in the queue.
 """)

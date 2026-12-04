@@ -475,6 +475,9 @@ RELATED = {
     "anyconnect-retail": ["42-retail-store-it-health", "46-problem-management-review"],
     "as400": ["42-retail-store-it-health"],
     "lan-wan-wifi": ["42-retail-store-it-health"],
+    "itsm": ["36-major-incident-command-kit", "40-change-calendar-risk-review", "46-problem-management-review", "04-itsm-kpi-dashboard", "61-change-freeze-oncall-planner"],
+    "datos-mercado": ["59-market-data-entitlement-review", "60-fix-session-health"],
+    "citrix-vdi": ["22-dex-experience-score", "35-private-cloud-capacity-review"],
 }
 from guides import GUIDES as _GR, TOPICS as _TR, LEVELS as _LR
 _POST_BY_REPO = {q["repo"]: q for q in POSTS}
@@ -1558,6 +1561,14 @@ _DESK = {
 
 }
 PRACTICE = {
+    "incidencia-grave-major-incident-declarar-roles-puente-comunicaciones-cronologia-y-revision-posterior": ["major-incident-mail"],
+    "gestion-de-cambios-y-cab-tipos-de-cambio-riesgo-ventana-vuelta-atras-congelacion-y-cambios-de-emergencia": ["risky-change-close"],
+    "gestion-de-problemas-de-incidencias-repetidas-a-la-causa-raiz-5-porques-ishikawa-errores-conocidos-y-soluciones-temporales": ["monday-problem"],
+    "backlog-del-service-desk-antiguedad-de-los-tickets-rebotes-entre-grupos-reaperturas-y-un-plan-para-reducirlo": ["servicedesk-backlog"],
+    "sql-server-mantenimiento-dbcc-checkdb-indices-estadisticas-copias-de-log-y-trabajos-del-agente": ["sql-log-full"],
+    "citrix-inicio-de-sesion-lento-director-desglose-del-logon-perfiles-gpo-y-scripts": ["citrix-session"],
+    "fortigate-revision-de-reglas-contador-de-usos-reglas-sin-uso-any-any-reglas-tapadas-dueno-y-caducidad": ["net-fortigate-branch"],
+    "active-directory-cuentas-inactivas-de-usuarios-y-equipos-informe-deshabilitar-esperar-y-borrar-sin-romper-nada": ["ps-ad-weekly-report"],
     "microsoft-365-copilot-sobreexposicion-piloto-agentes-y-un-documento-que-no-deberia-ver": ["copilot-group-wide"],
     "migracion-de-tenant-microsoft-365-inventario-identidades-buzones-onedrive-y-dia-del-corte": ["divestiture-tenant-split"],
     "consejo-de-administracion-soporte-tecnico-a-la-reunion-sala-consejeros-remotos-y-plan-b": ["three-year-board-plan"],
