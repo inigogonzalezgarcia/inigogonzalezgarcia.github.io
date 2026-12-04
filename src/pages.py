@@ -339,8 +339,10 @@ def _layout(lang, *, R, path, active, title_en, title_es, desc, desc_es, body, h
 '''
 
 SD_URL = "https://sysadmindesksbyigg.pages.dev/"
-# Lab de Inversión and EMSS are hidden from the site while a hiring process is open (24-nov-2026); True shows them again
+# Lab de Inversión and EMSS: links to them go in the footer only (4-dic-2026), never in the pages themselves
+# (home, about, links); SHOW_SIDE_PROJECTS would bring back those page sections, FOOTER_SIDE_PROJECTS the footer links
 SHOW_SIDE_PROJECTS = False
+FOOTER_SIDE_PROJECTS = True
 LAB_URL = "https://fx-trading-lab.pages.dev/"
 EMSS_URL = "https://emss-studio.pages.dev/"
 
@@ -357,7 +359,7 @@ def site_footer(R="", home_link=False, lang=None):
                 + "".join(f"<li>{x}</li>" for x in items) + "</ul></div>")
     site = [f'<a href="{R}{h}">{bi(es, en)}</a>' for k, h, es, en in NAV if k != "links"]
     projects = [f'<a href="{SD_URL}"{ext}>SysAdmin Desks{arrow}</a>']
-    if SHOW_SIDE_PROJECTS:
+    if FOOTER_SIDE_PROJECTS:
         projects += [f'<a href="{LAB_URL}"{ext}>Lab de Inversión{arrow}</a>', f'<a href="{EMSS_URL}"{ext}>EMSS{arrow}</a>']
     projects += [f'<a href="{GITHUB}"{ext}>{bi("Herramientas en GitHub", "Tools on GitHub")}{arrow}</a>']
     free = [f'<a href="{R}guias.html">{bi("Guías IT paso a paso", "Step-by-step IT guides")}</a>',
