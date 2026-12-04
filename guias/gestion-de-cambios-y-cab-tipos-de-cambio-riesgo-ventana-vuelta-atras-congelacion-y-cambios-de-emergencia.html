@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Change management and CAB: a practical guide · Iñigo González</title>
+<meta name="description" content="Practical change management: standard, normal and emergency changes, a request with risk and rollback, CAB, change calendar, freezes and change failure rate.">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/guias/gestion-de-cambios-y-cab-tipos-de-cambio-riesgo-ventana-vuelta-atras-congelacion-y-cambios-de-emergencia.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/guias/gestion-de-cambios-y-cab-tipos-de-cambio-riesgo-ventana-vuelta-atras-congelacion-y-cambios-de-emergencia.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/guias/gestion-de-cambios-y-cab-tipos-de-cambio-riesgo-ventana-vuelta-atras-congelacion-y-cambios-de-emergencia.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/guias/gestion-de-cambios-y-cab-tipos-de-cambio-riesgo-ventana-vuelta-atras-congelacion-y-cambios-de-emergencia.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Change management and CAB: a practical guide · Iñigo González">
+<meta property="og:description" content="Practical change management: standard, normal and emergency changes, a request with risk and rollback, CAB, change calendar, freezes and change failure rate.">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/guias/gestion-de-cambios-y-cab-tipos-de-cambio-riesgo-ventana-vuelta-atras-congelacion-y-cambios-de-emergencia.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/guias-nivel-4.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Change management and CAB: a practical guide · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Change management and the CAB: change types, a request with risk and rollback, the window, the calendar and freezes, the emergency CAB and the post-change review","alternativeHeadline":"Gestión de cambios y CAB: tipos de cambio, una petición con riesgo y vuelta atrás, la ventana, el calendario y la congelación, el CAB de emergencia y la revisión después del cambio","description":"Standard, normal and emergency changes, what a request must include (risk, impact, testing, rollback plan, communication), how to score risk, a short CAB that decides, the change calendar and freezes, and measuring how many changes end in an incident.","datePublished":"2026-12-04","dateModified":"2026-12-04","inLanguage":"en","proficiencyLevel":"Expert","url":"https://inigogonzalezgarcia.github.io/guias/gestion-de-cambios-y-cab-tipos-de-cambio-riesgo-ventana-vuelta-atras-congelacion-y-cambios-de-emergencia.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/guias/gestion-de-cambios-y-cab-tipos-de-cambio-riesgo-ventana-vuelta-atras-congelacion-y-cambios-de-emergencia.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"articleSection":"ITSM: major incidents, changes, problems and backlog"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://inigogonzalezgarcia.github.io/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://inigogonzalezgarcia.github.io/guias.html"},{"@type":"ListItem","position":3,"name":"Level 4","item":"https://inigogonzalezgarcia.github.io/guias/nivel-4.html"},{"@type":"ListItem","position":4,"name":"Change management and the CAB: change types, a request with risk and rollback, the window, the calendar and freezes, the emergency CAB and the post-change review","item":"https://inigogonzalezgarcia.github.io/guias/gestion-de-cambios-y-cab-tipos-de-cambio-riesgo-ventana-vuelta-atras-congelacion-y-cambios-de-emergencia.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="en">Skip to content</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Main"><a href="../journey.html"><span class="en">Journey</span></a><a href="../about.html"><span class="en">About</span></a><a href="../blog/"><span class="en">Blog</span></a><a href="../guias.html" aria-current="page"><span class="en">Guides</span></a><a href="../store.html"><span class="en">Services</span></a><a href="../recursos.html"><span class="en">Resources</span></a><a href="../links.html"><span class="en">Links</span></a></nav>
+    <div class="head-actions">
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="en">Menu</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../es/guias/gestion-de-cambios-y-cab-tipos-de-cambio-riesgo-ventana-vuelta-atras-congelacion-y-cambios-de-emergencia.html" hreflang="es" aria-label="Leer esta página en español" lang="es"><span data-l="es">ES</span> · <span data-l="en" class="on">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="en">Close ×</span></button>
+  </div>
+  <nav aria-label="Menu"><a href="../journey.html"><span class="label">01</span><span class="en">Journey</span></a><a href="../about.html"><span class="label">02</span><span class="en">About</span></a><a href="../blog/"><span class="label">03</span><span class="en">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="en">Guides</span></a><a href="../store.html"><span class="label">05</span><span class="en">Services</span></a><a href="../recursos.html"><span class="label">06</span><span class="en">Resources</span></a><a href="../links.html"><span class="label">07</span><span class="en">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="en">Contact</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="../guias.html"><span class="en">Guides</span></a> · <a href="nivel-4.html"><span class="en">Level 4</span></a></p>
+    <h1><span class="en">Change management and the CAB: change types, a request with risk and rollback, the window, the calendar and freezes, the emergency CAB and the post-change review</span></h1>
+    <p class="lede"><span class="en">Standard, normal and emergency changes, what a request must include (risk, impact, testing, rollback plan, communication), how to score risk, a short CAB that decides, the change calendar and freezes, and measuring how many changes end in an incident.</span></p><p class="label post-meta"><span class="en">Level 4</span> · <span class="en">ITSM: major incidents, changes, problems and backlog</span> · <span class="en">4 min read</span> · <span class="en">Updated</span> <span class="en">4 Dec 2026</span></p>
+  </div>
+</section>
+
+<section class="section post">
+  <div class="wrap post-grid">
+    <article class="prose guide">
+      
+      <div class="en" lang="en">
+<a class="practice-strip" href="https://sysadmindesksbyigg.pages.dev/?lang=en#/desk/risky-change-close" target="_blank" rel="noopener noreferrer"><b>Rather practise it?</b><span>Solve the simulated ticket "A risky change in closing week" in SysAdmin Desks ↗</span></a>
+<h2>What you will achieve</h2>
+<p>A change process that reduces outages without slowing the team down: routine changes skip the committee, risky ones are really reviewed, nobody touches production in closing week without the business knowing and, when something goes wrong, there is a plan to roll back.</p>
+<h2>Before you start</h2>
+<ul><li>A tool to record changes (Jira Service Management, ServiceNow or similar) with a <strong>calendar</strong> visible to all of IT.</li><li>Know which services are critical and who owns each one in the business. The CMDB helps.</li><li>A defined CAB: who attends (IT, security, owners of the affected services) and when it meets.</li></ul>
+<h2>1. Three types of change</h2>
+<div class="g-table"><table><thead><tr><th>Type</th><th>What it is</th><th>Approval</th></tr></thead><tbody><tr><td>Standard</td><td>Repeated, low risk, with a proven procedure (a new user, monthly device patching in rings)</td><td>Pre-approved: record it and do it</td></tr><tr><td>Normal</td><td>Everything else</td><td>By risk: the service owner or the CAB</td></tr><tr><td>Emergency</td><td>Needed now to resolve or prevent a major incident</td><td>Emergency CAB (two or three people), reviewed afterwards</td></tr></tbody></table></div>
+<p>The way to keep the process out of the way is to <strong>turn into standard</strong> everything that repeats and goes well. A change done ten times without trouble does not need a committee.</p>
+<h2>2. What a change request includes</h2>
+<figure class="ui"><figcaption class="ui-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">Change request · CHG-2026-1188</span></figcaption><div class="ui-body"><div class="ui-field"><span class="ui-k">What</span><span class="ui-v">Update the ERP database server to the latest cumulative update</span></div><div class="ui-field"><span class="ui-k">Why</span><span class="ui-v">Fixes a critical vulnerability and a known performance bug</span></div><div class="ui-field"><span class="ui-k">Services affected</span><span class="ui-v">ERP (20-minute outage), closing reports</span></div><div class="ui-field"><span class="ui-k">Window</span><span class="ui-v">Saturday 13, 07:00-09:00</span></div><div class="ui-field"><span class="ui-k">Testing</span><span class="ui-v">applied in pre-production on the 9th, ERP team tests passed</span></div><div class="ui-field"><span class="ui-k">Rollback plan</span><span class="ui-v">uninstall the update; full backup beforehand; estimated time 30 min</span></div><div class="ui-field"><span class="ui-k">Communication</span><span class="ui-v">notice to ERP users on Thursday and Saturday at 06:45</span></div><div class="ui-field"><span class="ui-k">Risk</span><span class="ui-v">medium (see score)</span></div></div></figure>
+<p>Without a <strong>rollback plan</strong> with an estimated time, the change is not approved. &quot;Restore the backup&quot; is not a plan if nobody knows how long it takes.</p>
+<h2>3. Score the risk</h2>
+<p>A simple table everyone uses the same way avoids arguments:</p>
+<div class="g-table"><table><thead><tr><th>Question</th><th>0</th><th>1</th><th>2</th></tr></thead><tbody><tr><td>Critical service?</td><td>No</td><td>Secondary</td><td>Critical</td></tr><tr><td>Outage for users?</td><td>No</td><td>Short, in window</td><td>Long or out of window</td></tr><tr><td>Done before?</td><td>Many times</td><td>Once or twice</td><td>Never</td></tr><tr><td>Tested in pre-production?</td><td>Yes, identical</td><td>Partly</td><td>No</td></tr><tr><td>Rollback?</td><td>Fast and tested</td><td>Possible</td><td>Hard or impossible</td></tr></tbody></table></div>
+<p>0 to 3: low, approved by the service owner. 4 to 6: medium, goes to the CAB. 7 or more: high, CAB with the business owner present.</p>
+<h2>4. A CAB that decides</h2>
+<ul><li><strong>Short</strong>: 30 minutes, once a week. Only medium and high risk changes.</li><li>The requester presents the change in two minutes. Questions go to what is missing: testing, rollback, calendar clashes.</li><li>Three possible outcomes: <strong>approved</strong>, <strong>approved with conditions</strong> (another window, more testing) or <strong>rejected</strong> with a reason.</li><li>The minutes are the tool itself: the decision is recorded on each change.</li></ul>
+<h2>5. The calendar and freezes</h2>
+<ul><li>Before approving, check the calendar: two changes on the same service or network in the same window get separated.</li><li><strong>Freeze</strong> in periods when the business cannot afford an outage: month or year end, a sales campaign, an audit, a site opening. During a freeze, only emergency changes go in.</li><li>Publish freezes months ahead, so nobody discovers on Friday that their Saturday change cannot happen.</li></ul>
+<h2>6. Emergency changes</h2>
+<p>They exist for what is truly urgent, not for what was planned late. With two or three people on call (the service owner, someone in IT with authority and, if there is a security risk, security), they are approved by phone or chat and recorded in the tool as soon as possible. All are reviewed at the next CAB. If a team has many, it is a sign of poor planning, not bad luck.</p>
+<h2>7. After the change</h2>
+<ul><li>Whoever runs it closes the change with the result: <strong>successful</strong>, <strong>successful with issues</strong> or <strong>rolled back</strong>.</li><li>Any incident on that service in the following 48 hours is linked to the change.</li><li>Once a month: <strong>change failure rate</strong> (rolled back or caused an incident), emergency changes, and unrecorded changes discovered afterwards. Those three numbers tell you whether the process works.</li></ul>
+<h2>8. The ticket: &quot;a risky change in closing week&quot;</h2>
+<ol><li>A change for the ERP on Wednesday 30, right in accounting close week, reaches the CAB.</li><li>Score: critical service (2), 20-minute outage (1), first time with that version (2), tested in pre-production (0), rollback possible (1) = 6, medium risk, but inside the closing freeze.</li><li>The CAB approves it with conditions: moved to Saturday 3, outside the freeze, with the ERP team available to validate.</li><li>It runs on Saturday. Closure: successful, no incidents in 48 hours.</li></ol>
+<h2>Next steps</h2>
+<ul><li>To test changes beforehand, the <a href="entorno-de-pruebas-para-validar-cambios-en-plataformas-criticas.html">test environments</a> guide.</li><li>If a change ends in an outage, the <a href="incidencia-grave-major-incident-declarar-roles-puente-comunicaciones-cronologia-y-revision-posterior.html">major incident</a> guide.</li></ul>
+<p class="practica">Want to practise it? Solve the ticket <a href="https://sysadmindesksbyigg.pages.dev/tickets/risky-change-close#en">“A risky change in closing week”</a> in SysAdmin Desks, free and in your browser.</p>
+<p>Is something missing, or different in your environment? <a href="../about.html#contacto">Get in touch</a> and I'll fix it.</p>
+      </div>
+      <div class="news-box">
+        <p class="label kicker">Tech Career Lab · newsletter</p>
+        <p class="news-box-t"><span class="en">Found this useful? Every two weeks I send one practical idea for IT professionals: LinkedIn, projects, networking and hiring processes.</span></p>
+        <a class="btn" href="../recursos.html"><span class="en">Sign up and get the 33 ideas</span> →</a>
+      </div>
+    </article>
+    <aside class="post-aside">
+      <p class="label muted"><span class="en">This guide</span></p>
+      <p class="repo-name"><span class="en">Level 4</span> · <span class="en">ITSM: major incidents, changes, problems and backlog</span></p>
+      <p class="muted small"><span class="en">The examples (domains, users, names) are fictional. The windows and terminals are simulated for the guide.</span></p>
+      <a class="arrow-link" href="nivel-4.html"><span class="en">All Level 4 guides</span> →</a>
+      <div class="practice"><div class="practice-bar" aria-hidden="true"><i></i><i></i><i></i><b>sysadmin-desks</b></div><div class="practice-body"><p class="practice-kicker"><span class="en">Practise it</span></p><p class="practice-h"><span class="en">Solve this ticket in a simulated console</span></p><p class="practice-cmd" aria-hidden="true">PS C:\&gt; </p><p class="practice-t"><span class="en">Investigate, fix the cause and write the work note: it is scored when you close the ticket. Free, with your own account.</span></p><a class="practice-desk en" href="https://sysadmindesksbyigg.pages.dev/?lang=en#/desk/risky-change-close" target="_blank" rel="noopener noreferrer"><span>A risky change in closing week</span><span aria-hidden="true">↗</span></a><p class="practice-t practice-more"><span class="en">More about the simulator: <a href="https://sysadmindesksbyigg.pages.dev/help#en" target="_blank" rel="noopener noreferrer">how it works</a> · <a href="https://sysadmindesksbyigg.pages.dev/faq#en" target="_blank" rel="noopener noreferrer">FAQ</a> · <a href="https://sysadmindesksbyigg.pages.dev/tickets/#en" target="_blank" rel="noopener noreferrer">all the tickets</a></span></p></div></div>
+      <p class="share-msg small muted" role="status" aria-live="polite"></p>
+    </aside>
+  </div>
+  
+  <div class="wrap related">
+    <h2 class="label kicker related-h"><span class="en">Related</span></h2>
+    <div class="related-grid"><a class="related-link" href="../blog/36-major-incident-command-kit.html"><span class="label muted"><span class="en">Blog · 36</span></span><span class="related-t"><span class="en">Users reported an outage 40 minutes before monitoring did, the kind of gap a major incident kit measures</span></span></a><a class="related-link" href="../blog/40-change-calendar-risk-review.html"><span class="label muted"><span class="en">Blog · 40</span></span><span class="related-t"><span class="en">Two teams booked changes on the trading platform&#x27;s path the same night and a patch inside the month-end freeze</span></span></a><a class="related-link" href="../blog/46-problem-management-review.html"><span class="label muted"><span class="en">Blog · 46</span></span><span class="related-t"><span class="en">Forty-six VPN certificate incidents were closed one by one since August and nobody opened a problem record</span></span></a><a class="related-link" href="../blog/04-itsm-kpi-dashboard.html"><span class="label muted"><span class="en">Blog · 04</span></span><span class="related-t"><span class="en">A service desk report pulls SLA by priority and the open tickets already out of SLA from a CSV export</span></span></a><a class="related-link" href="../blog/61-change-freeze-oncall-planner.html"><span class="label muted"><span class="en">Blog · 61</span></span><span class="related-t"><span class="en">Three weeks before the freeze, the rota had nobody on call for the network on the weekend after Christmas</span></span></a></div>
+  </div>
+  <div class="wrap post-nav">
+    <a class="post-nav-link prev" href="backlog-del-service-desk-antiguedad-de-los-tickets-rebotes-entre-grupos-reaperturas-y-un-plan-para-reducirlo.html"><span class="label muted"><span class="en">Previous</span></span><span><span class="en">The service desk backlog: ticket age, bouncing between groups, reopens, load per team and a four-week plan to bring it down</span></span></a>
+    <a class="post-nav-link next" href="gestion-de-problemas-de-incidencias-repetidas-a-la-causa-raiz-5-porques-ishikawa-errores-conocidos-y-soluciones-temporales.html"><span class="label muted"><span class="en">Next</span></span><span><span class="en">Problem management: from repeating incidents to the root cause, with the 5 whys, the Ishikawa diagram, known errors, workarounds and a closure you can check</span></span></a>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="en">IT operations, Modern Workplace and infrastructure from Madrid. Open tools, guides and a free simulator to practise.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="en">Get in touch</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="en">Tools</span></dt><dd>71</dd></div><div><dt><span class="en">Guides</span></dt><dd>208</dd></div><div><dt><span class="en">In IT since</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div class="foot-col"><p class="foot-h label"><span class="en">The site</span></p><ul><li><a href="../journey.html"><span class="en">Journey</span></a></li><li><a href="../about.html"><span class="en">About</span></a></li><li><a href="../blog/"><span class="en">Blog</span></a></li><li><a href="../guias.html"><span class="en">Guides</span></a></li><li><a href="../store.html"><span class="en">Services</span></a></li><li><a href="../recursos.html"><span class="en">Resources</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="en">Projects</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://fx-trading-lab.pages.dev/" target="_blank" rel="noopener noreferrer">Lab de Inversión <span aria-hidden="true">↗</span></a></li><li><a href="https://emss-studio.pages.dev/" target="_blank" rel="noopener noreferrer">EMSS <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="en">Tools on GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="en">Free</span></p><ul><li><a href="../guias.html"><span class="en">Step-by-step IT guides</span></a></li><li><a href="../recursos.html"><span class="en">33 ideas and newsletter</span></a></li><li><span class="en"><a href="https://sysadmindesksbyigg.pages.dev/about#en" target="_blank" rel="noopener noreferrer">SysAdmin Desks: about <span aria-hidden="true">↗</span></a></span></li><li><span class="en"><a href="https://sysadmindesksbyigg.pages.dev/faq#en" target="_blank" rel="noopener noreferrer">Questions and answers <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="en">Legal notice</span></a></li><li><a href="../privacidad.html"><span class="en">Privacy and cookies</span></a></li><li><a href="../condiciones.html"><span class="en">Terms</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="en">Cookie settings</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="en">Hand-built in HTML, CSS and Python · Analytics only if you accept</span></span>
+      <a class="foot-up" href="#top"><span class="en">Back to top</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/consent.js"></script>
+<script src="../assets/xmas.js" defer></script>
+</body>
+</html>

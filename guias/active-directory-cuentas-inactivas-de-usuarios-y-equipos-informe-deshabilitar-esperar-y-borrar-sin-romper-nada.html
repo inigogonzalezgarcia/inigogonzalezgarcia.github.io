@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Clean up inactive AD users and computers · Iñigo González</title>
+<meta name="description" content="Clean up inactive AD users and computers: lastLogonTimestamp, Search-ADAccount, Entra sign-ins, a disable-then-delete process and a -WhatIf script.">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/guias/active-directory-cuentas-inactivas-de-usuarios-y-equipos-informe-deshabilitar-esperar-y-borrar-sin-romper-nada.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/guias/active-directory-cuentas-inactivas-de-usuarios-y-equipos-informe-deshabilitar-esperar-y-borrar-sin-romper-nada.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/guias/active-directory-cuentas-inactivas-de-usuarios-y-equipos-informe-deshabilitar-esperar-y-borrar-sin-romper-nada.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/guias/active-directory-cuentas-inactivas-de-usuarios-y-equipos-informe-deshabilitar-esperar-y-borrar-sin-romper-nada.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Clean up inactive AD users and computers · Iñigo González">
+<meta property="og:description" content="Clean up inactive AD users and computers: lastLogonTimestamp, Search-ADAccount, Entra sign-ins, a disable-then-delete process and a -WhatIf script.">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/guias/active-directory-cuentas-inactivas-de-usuarios-y-equipos-informe-deshabilitar-esperar-y-borrar-sin-romper-nada.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/guias-nivel-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Clean up inactive AD users and computers · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Active Directory: inactive user and computer accounts, from the report to disable, wait and delete without breaking anything","alternativeHeadline":"Active Directory: cuentas inactivas de usuarios y equipos, del informe a deshabilitar, esperar y borrar sin romper nada","description":"lastLogonTimestamp and why it lags, Search-ADAccount, computers by PasswordLastSet, users who only work in the cloud, exceptions, a quarantine OU with date and ticket, the BitLocker key before deleting a computer and a script that runs with -WhatIf first.","datePublished":"2026-12-04","dateModified":"2026-12-04","inLanguage":"en","proficiencyLevel":"Expert","url":"https://inigogonzalezgarcia.github.io/guias/active-directory-cuentas-inactivas-de-usuarios-y-equipos-informe-deshabilitar-esperar-y-borrar-sin-romper-nada.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/guias/active-directory-cuentas-inactivas-de-usuarios-y-equipos-informe-deshabilitar-esperar-y-borrar-sin-romper-nada.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"articleSection":"Active Directory: delegation and auditing"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://inigogonzalezgarcia.github.io/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://inigogonzalezgarcia.github.io/guias.html"},{"@type":"ListItem","position":3,"name":"Level 2","item":"https://inigogonzalezgarcia.github.io/guias/nivel-2.html"},{"@type":"ListItem","position":4,"name":"Active Directory: inactive user and computer accounts, from the report to disable, wait and delete without breaking anything","item":"https://inigogonzalezgarcia.github.io/guias/active-directory-cuentas-inactivas-de-usuarios-y-equipos-informe-deshabilitar-esperar-y-borrar-sin-romper-nada.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="en">Skip to content</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Main"><a href="../journey.html"><span class="en">Journey</span></a><a href="../about.html"><span class="en">About</span></a><a href="../blog/"><span class="en">Blog</span></a><a href="../guias.html" aria-current="page"><span class="en">Guides</span></a><a href="../store.html"><span class="en">Services</span></a><a href="../recursos.html"><span class="en">Resources</span></a><a href="../links.html"><span class="en">Links</span></a></nav>
+    <div class="head-actions">
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="en">Menu</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../es/guias/active-directory-cuentas-inactivas-de-usuarios-y-equipos-informe-deshabilitar-esperar-y-borrar-sin-romper-nada.html" hreflang="es" aria-label="Leer esta página en español" lang="es"><span data-l="es">ES</span> · <span data-l="en" class="on">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="en">Close ×</span></button>
+  </div>
+  <nav aria-label="Menu"><a href="../journey.html"><span class="label">01</span><span class="en">Journey</span></a><a href="../about.html"><span class="label">02</span><span class="en">About</span></a><a href="../blog/"><span class="label">03</span><span class="en">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="en">Guides</span></a><a href="../store.html"><span class="label">05</span><span class="en">Services</span></a><a href="../recursos.html"><span class="label">06</span><span class="en">Resources</span></a><a href="../links.html"><span class="label">07</span><span class="en">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="en">Contact</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="../guias.html"><span class="en">Guides</span></a> · <a href="nivel-2.html"><span class="en">Level 2</span></a></p>
+    <h1><span class="en">Active Directory: inactive user and computer accounts, from the report to disable, wait and delete without breaking anything</span></h1>
+    <p class="lede"><span class="en">lastLogonTimestamp and why it lags, Search-ADAccount, computers by PasswordLastSet, users who only work in the cloud, exceptions, a quarantine OU with date and ticket, the BitLocker key before deleting a computer and a script that runs with -WhatIf first.</span></p><p class="label post-meta"><span class="en">Level 2</span> · <span class="en">Active Directory: delegation and auditing</span> · <span class="en">5 min read</span> · <span class="en">Updated</span> <span class="en">4 Dec 2026</span></p>
+  </div>
+</section>
+
+<section class="section post">
+  <div class="wrap post-grid">
+    <article class="prose guide">
+      
+      <div class="en" lang="en">
+<a class="practice-strip" href="https://sysadmindesksbyigg.pages.dev/?lang=en#/desk/ps-ad-weekly-report" target="_blank" rel="noopener noreferrer"><b>Rather practise it?</b><span>Solve the simulated ticket "The weekly AD report lists no inactive accounts" in SysAdmin Desks ↗</span></a>
+<h2>What you will achieve</h2>
+<p>A process for the accounts nobody uses any more: find them without false positives, disable them with a trail, wait an agreed period and delete them without taking a service account, a shared mailbox or the BitLocker key of a laptop coming back from long leave with them. It is one of the first things an audit asks for.</p>
+<h2>Before you start</h2>
+<ul><li>The <strong>ActiveDirectory</strong> module (RSAT) and an account with rights over the user and computer OUs.</li><li>The <strong>AD Recycle Bin</strong> enabled. If it is not, enable it before you delete anything: the <a href="active-directory-delegar-permisos-papelera-y-quien-ha-cambiado-este-usuario.html">delegation, recycle bin and auditing</a> guide explains how.</li><li>A period agreed with security and HR. In this guide: <strong>90 days</strong> without activity to disable and <strong>60 more days</strong> to delete.</li></ul>
+<h2>1. How AD knows an account is not used</h2>
+<ul><li><strong>lastLogon</strong> is kept on each domain controller separately and does not replicate. Useful for one account, querying every DC.</li><li><strong>lastLogonTimestamp</strong> does replicate, but is only updated when the previous value is older than about 9 to 14 days. Perfect to find accounts with 90 days of inactivity, not to know whether someone signed in yesterday.</li><li>On <strong>computers</strong>, <strong>PasswordLastSet</strong> is even more reliable: a device that is switched on changes its password every 30 days. If it is older than 90 days, it has not talked to the domain for at least two months.</li></ul>
+<h2>2. The report</h2>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell · support machine</span><button class="t-copy" type="button" data-copy="$limit = (Get-Date).AddDays(-90)&#10;Search-ADAccount -AccountInactive -UsersOnly -TimeSpan 90.00:00:00 | Where-Object Enabled | Get-ADUser -Properties lastLogonTimestamp, whenCreated, Description, Manager | Select-Object SamAccountName, Name, @{n=&#x27;LastLogon&#x27;;e={[datetime]::FromFileTime($_.lastLogonTimestamp)}}, whenCreated, Description | Sort-Object LastLogon | Export-Csv C:\Reports\inactive-users.csv -NoTypeInformation -Encoding UTF8&#10;Get-ADComputer -Filter &#x27;Enabled -eq $true&#x27; -Properties PasswordLastSet, lastLogonTimestamp, OperatingSystem | Where-Object PasswordLastSet -lt $limit | Select-Object Name, OperatingSystem, PasswordLastSet, @{n=&#x27;LastLogon&#x27;;e={[datetime]::FromFileTime($_.lastLogonTimestamp)}}, DistinguishedName | Export-Csv C:\Reports\inactive-computers.csv -NoTypeInformation -Encoding UTF8" data-copied="Commands copied">Copy commands</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>$limit = (Get-Date).AddDays(-90)</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Search-ADAccount -AccountInactive -UsersOnly -TimeSpan 90.00:00:00 | Where-Object Enabled | Get-ADUser -Properties lastLogonTimestamp, whenCreated, Description, Manager | Select-Object SamAccountName, Name, @{n=&#x27;LastLogon&#x27;;e={[datetime]::FromFileTime($_.lastLogonTimestamp)}}, whenCreated, Description | Sort-Object LastLogon | Export-Csv C:\Reports\inactive-users.csv -NoTypeInformation -Encoding UTF8</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Get-ADComputer -Filter &#x27;Enabled -eq $true&#x27; -Properties PasswordLastSet, lastLogonTimestamp, OperatingSystem | Where-Object PasswordLastSet -lt $limit | Select-Object Name, OperatingSystem, PasswordLastSet, @{n=&#x27;LastLogon&#x27;;e={[datetime]::FromFileTime($_.lastLogonTimestamp)}}, DistinguishedName | Export-Csv C:\Reports\inactive-computers.csv -NoTypeInformation -Encoding UTF8</span></code></pre></figure>
+<p><code>Search-ADAccount -AccountInactive</code> also includes accounts that have <strong>never</strong> signed in. The one created two days ago for someone starting on Monday shows up: that is why the report carries <code>whenCreated</code>.</p>
+<h2>3. Remove the false positives</h2>
+<p>Before disabling anything, check these cases:</p>
+<ul><li><strong>Users who only work in the cloud.</strong> Someone using Outlook, Teams and SharePoint from a phone or an Entra-only joined device may not touch AD for months and still work every day. Cross the list with the last Entra ID sign-in (<code>signInActivity</code> in Microsoft Graph). The <a href="microsoft-graph-primeras-consultas-con-powershell-y-un-informe-que-no-existe-en-el-portal.html">Microsoft Graph with PowerShell</a> guide has the query.</li><li><strong>Service accounts.</strong> Many never sign in interactively and look inactive. If they follow a naming convention, exclude them by name (<code>svc-*</code>) or by OU. Better still, move them to gMSA.</li><li><strong>Shared mailbox and room accounts</strong> in a hybrid setup: disabled on purpose and must not be deleted.</li><li><strong>Long leave, sabbaticals and secondments.</strong> Ask HR for the list and record the exception with a review date.</li><li><strong>Emergency accounts.</strong> By design they are almost never used.</li></ul>
+<p>Keep the exceptions in a CSV that the script reads, not in the head of whoever runs it.</p>
+<h2>4. Disable with a trail</h2>
+<p>Create a quarantine OU, for example <code>OU=Disabled,DC=contoso,DC=local</code>, with no policies that grant access. For each account: disable it, write the date and ticket in the description and move it.</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell · Disable-Inactive.ps1</span><button class="t-copy" type="button" data-copy="$exceptions = (Import-Csv C:\Reports\exceptions.csv).SamAccountName&#10;$ticket = &#x27;CHG-2026-1204&#x27;&#10;$today = Get-Date -Format &#x27;yyyy-MM-dd&#x27;&#10;Import-Csv C:\Reports\inactive-users.csv | Where-Object { $_.SamAccountName -notin $exceptions } | ForEach-Object {&#10;  $u = Get-ADUser $_.SamAccountName -Properties Description&#10;  Disable-ADAccount $u -WhatIf&#10;  Set-ADUser $u -Description &quot;Disabled $today for inactivity ($ticket). Before: $($u.Description)&quot; -WhatIf&#10;  Move-ADObject $u -TargetPath &#x27;OU=Disabled,DC=contoso,DC=local&#x27; -WhatIf&#10;}" data-copied="Commands copied">Copy commands</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>$exceptions = (Import-Csv C:\Reports\exceptions.csv).SamAccountName</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>$ticket = &#x27;CHG-2026-1204&#x27;</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>$today = Get-Date -Format &#x27;yyyy-MM-dd&#x27;</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Import-Csv C:\Reports\inactive-users.csv | Where-Object { $_.SamAccountName -notin $exceptions } | ForEach-Object {</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>  $u = Get-ADUser $_.SamAccountName -Properties Description</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>  Disable-ADAccount $u -WhatIf</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>  Set-ADUser $u -Description &quot;Disabled $today for inactivity ($ticket). Before: $($u.Description)&quot; -WhatIf</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>  Move-ADObject $u -TargetPath &#x27;OU=Disabled,DC=contoso,DC=local&#x27; -WhatIf</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>}</span></code></pre></figure>
+<p>Run it <strong>with <code>-WhatIf</code></strong> first: it shows what it would do without doing it. Check the output, remove <code>-WhatIf</code> and run it again. Keep the day&#x27;s CSV with the ticket.</p>
+<h2>5. Before deleting a computer: BitLocker</h2>
+<p>A device&#x27;s BitLocker recovery key is stored <strong>inside the computer object</strong> in AD. If you delete it and the laptop later turns up in a drawer asking for the key, there is no way to get it back (except from the recycle bin, while it lasts). Export the keys before deleting:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell · support machine</span><button class="t-copy" type="button" data-copy="Get-ADComputer -SearchBase &#x27;OU=Disabled-Computers,DC=contoso,DC=local&#x27; -Filter * | ForEach-Object { $pc = $_.Name; Get-ADObject -SearchBase $_.DistinguishedName -Filter &#x27;objectClass -eq &quot;msFVE-RecoveryInformation&quot;&#x27; -Properties msFVE-RecoveryPassword | Select-Object @{n=&#x27;Computer&#x27;;e={$pc}}, Name, msFVE-RecoveryPassword } | Export-Csv C:\Vault\bitlocker-before-delete.csv -NoTypeInformation" data-copied="Commands copied">Copy commands</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Get-ADComputer -SearchBase &#x27;OU=Disabled-Computers,DC=contoso,DC=local&#x27; -Filter * | ForEach-Object { $pc = $_.Name; Get-ADObject -SearchBase $_.DistinguishedName -Filter &#x27;objectClass -eq &quot;msFVE-RecoveryInformation&quot;&#x27; -Properties msFVE-RecoveryPassword | Select-Object @{n=&#x27;Computer&#x27;;e={$pc}}, Name, msFVE-RecoveryPassword } | Export-Csv C:\Vault\bitlocker-before-delete.csv -NoTypeInformation</span></code></pre></figure>
+<p>Keep that file where you keep other secrets, not on a file share. If the key is also in Entra ID or Intune, check it is still there.</p>
+<h2>6. Delete, once the period is over</h2>
+<p>After 60 days, delete what has been in quarantine that long and nobody has claimed:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell · support machine</span><button class="t-copy" type="button" data-copy="Get-ADUser -SearchBase &#x27;OU=Disabled,DC=contoso,DC=local&#x27; -Filter &#x27;Enabled -eq $false&#x27; -Properties whenChanged | Where-Object whenChanged -lt (Get-Date).AddDays(-60) | Remove-ADUser -WhatIf" data-copied="Commands copied">Copy commands</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Get-ADUser -SearchBase &#x27;OU=Disabled,DC=contoso,DC=local&#x27; -Filter &#x27;Enabled -eq $false&#x27; -Properties whenChanged | Where-Object whenChanged -lt (Get-Date).AddDays(-60) | Remove-ADUser -WhatIf</span></code></pre></figure>
+<p>Same pattern: <code>-WhatIf</code> first. Deleted objects stay in the recycle bin for their lifetime (180 days by default) and can be restored with their groups.</p>
+<h2>7. Every month, not once a year</h2>
+<ul><li>Schedule the report as a task with a gMSA, as in the <a href="powershell-scripts-en-produccion-tarea-programada-firma-de-codigo-registro-avisos-y-una-tarea-que-no-termina.html">PowerShell in production</a> guide.</li><li>Send the list to each owner before disabling, with a week to reply.</li><li>Keep count: how many were disabled, how many were re-enabled (a sign the period is too short) and how many were deleted.</li></ul>
+<h2>8. The ticket: &quot;the audit wants the list of unused accounts&quot;</h2>
+<ol><li>The report finds 74 users and 112 computers with more than 90 days.</li><li>21 users show as active in Entra ID this week (they work from their phones): out. 6 service accounts and 9 shared mailboxes: out. 3 long leaves confirmed by HR: exception until March.</li><li>35 users and 112 computers are disabled under the change ticket. Two users call in the first week: re-enabled, with the reason recorded.</li><li>After 60 days the BitLocker keys are exported and whatever is still in quarantine is deleted.</li></ol>
+<h2>Next steps</h2>
+<ul><li>The <a href="powershell-informe-semanal-de-active-directory-inactivos-contrasenas-y-cuentas-deshabilitadas.html">weekly Active Directory report</a> in PowerShell is the starting point for this process.</li><li>The <a href="bitlocker-estado-y-clave-de-recuperacion.html">BitLocker</a> guide explains what to do when a device asks for the key.</li></ul>
+<p class="practica">Want to practise it? Solve the ticket <a href="https://sysadmindesksbyigg.pages.dev/tickets/ps-ad-weekly-report#en">“The weekly AD report lists no inactive accounts”</a> in SysAdmin Desks, free and in your browser.</p>
+<p>Is something missing, or different in your environment? <a href="../about.html#contacto">Get in touch</a> and I'll fix it.</p>
+      </div>
+      <div class="news-box">
+        <p class="label kicker">Tech Career Lab · newsletter</p>
+        <p class="news-box-t"><span class="en">Found this useful? Every two weeks I send one practical idea for IT professionals: LinkedIn, projects, networking and hiring processes.</span></p>
+        <a class="btn" href="../recursos.html"><span class="en">Sign up and get the 33 ideas</span> →</a>
+      </div>
+    </article>
+    <aside class="post-aside">
+      <p class="label muted"><span class="en">This guide</span></p>
+      <p class="repo-name"><span class="en">Level 2</span> · <span class="en">Active Directory: delegation and auditing</span></p>
+      <p class="muted small"><span class="en">The examples (domains, users, names) are fictional. The windows and terminals are simulated for the guide.</span></p>
+      <a class="arrow-link" href="nivel-2.html"><span class="en">All Level 2 guides</span> →</a>
+      <div class="practice"><div class="practice-bar" aria-hidden="true"><i></i><i></i><i></i><b>sysadmin-desks</b></div><div class="practice-body"><p class="practice-kicker"><span class="en">Practise it</span></p><p class="practice-h"><span class="en">Solve this ticket in a simulated console</span></p><p class="practice-cmd" aria-hidden="true">PS C:\&gt; </p><p class="practice-t"><span class="en">Investigate, fix the cause and write the work note: it is scored when you close the ticket. Free, with your own account.</span></p><a class="practice-desk en" href="https://sysadmindesksbyigg.pages.dev/?lang=en#/desk/ps-ad-weekly-report" target="_blank" rel="noopener noreferrer"><span>The weekly AD report lists no inactive accounts</span><span aria-hidden="true">↗</span></a><p class="practice-t practice-more"><span class="en">More about the simulator: <a href="https://sysadmindesksbyigg.pages.dev/help#en" target="_blank" rel="noopener noreferrer">how it works</a> · <a href="https://sysadmindesksbyigg.pages.dev/faq#en" target="_blank" rel="noopener noreferrer">FAQ</a> · <a href="https://sysadmindesksbyigg.pages.dev/tickets/#en" target="_blank" rel="noopener noreferrer">all the tickets</a></span></p></div></div>
+      <p class="share-msg small muted" role="status" aria-live="polite"></p>
+    </aside>
+  </div>
+  
+  <div class="wrap related">
+    <h2 class="label kicker related-h"><span class="en">Related</span></h2>
+    <div class="related-grid"><a class="related-link" href="../blog/19-ad-infra-health-check.html"><span class="label muted"><span class="en">Blog · 19</span></span><span class="related-t"><span class="en">A read-only Active Directory check puts on one Monday page what has to be fixed before 09:00</span></span></a><a class="related-link" href="../blog/37-iam-access-review.html"><span class="label muted"><span class="en">Blog · 37</span></span><span class="related-t"><span class="en">An administrator who left three weeks ago is still in Domain Admins and a trader signed in after his last day</span></span></a><a class="related-link" href="../blog/64-linux-ad-integration-health.html"><span class="label muted"><span class="en">Blog · 64</span></span><span class="related-t"><span class="en">Two Linux servers shared one AD computer account because of the 15-character limit, and took turns losing the trust</span></span></a></div>
+  </div>
+  <div class="wrap post-nav">
+    <a class="post-nav-link prev" href="active-directory-comprobar-la-salud-dcdiag-repadmin-dns-sysvol-y-un-dc-que-no-replica.html"><span class="label muted"><span class="en">Previous</span></span><span><span class="en">Active Directory health check commands: dcdiag, repadmin, DNS, SYSVOL and a DC not replicating</span></span></a>
+    <a class="post-nav-link next" href="active-directory-delegar-permisos-papelera-y-quien-ha-cambiado-este-usuario.html"><span class="label muted"><span class="en">Next</span></span><span><span class="en">Active Directory day to day: delegating permissions on an OU, the Recycle Bin and who changed this user</span></span></a>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="en">IT operations, Modern Workplace and infrastructure from Madrid. Open tools, guides and a free simulator to practise.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="en">Get in touch</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="en">Tools</span></dt><dd>71</dd></div><div><dt><span class="en">Guides</span></dt><dd>208</dd></div><div><dt><span class="en">In IT since</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div class="foot-col"><p class="foot-h label"><span class="en">The site</span></p><ul><li><a href="../journey.html"><span class="en">Journey</span></a></li><li><a href="../about.html"><span class="en">About</span></a></li><li><a href="../blog/"><span class="en">Blog</span></a></li><li><a href="../guias.html"><span class="en">Guides</span></a></li><li><a href="../store.html"><span class="en">Services</span></a></li><li><a href="../recursos.html"><span class="en">Resources</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="en">Projects</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://fx-trading-lab.pages.dev/" target="_blank" rel="noopener noreferrer">Lab de Inversión <span aria-hidden="true">↗</span></a></li><li><a href="https://emss-studio.pages.dev/" target="_blank" rel="noopener noreferrer">EMSS <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="en">Tools on GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="en">Free</span></p><ul><li><a href="../guias.html"><span class="en">Step-by-step IT guides</span></a></li><li><a href="../recursos.html"><span class="en">33 ideas and newsletter</span></a></li><li><span class="en"><a href="https://sysadmindesksbyigg.pages.dev/about#en" target="_blank" rel="noopener noreferrer">SysAdmin Desks: about <span aria-hidden="true">↗</span></a></span></li><li><span class="en"><a href="https://sysadmindesksbyigg.pages.dev/faq#en" target="_blank" rel="noopener noreferrer">Questions and answers <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="en">Legal notice</span></a></li><li><a href="../privacidad.html"><span class="en">Privacy and cookies</span></a></li><li><a href="../condiciones.html"><span class="en">Terms</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="en">Cookie settings</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="en">Hand-built in HTML, CSS and Python · Analytics only if you accept</span></span>
+      <a class="foot-up" href="#top"><span class="en">Back to top</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/consent.js"></script>
+<script src="../assets/xmas.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="es" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Intune: aplicación Win32 paso a paso · Iñigo González</title>
+<meta name="description" content="Empaquetar con IntuneWinAppUtil, instalar en silencio en el contexto correcto, códigos de retorno, una regla de detección que no mienta, requisitos, asignar…">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/es/guias/intune-aplicacion-win32-empaquetar-intunewin-reglas-de-deteccion-supersedencia-y-registros-del-ime.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/guias/intune-aplicacion-win32-empaquetar-intunewin-reglas-de-deteccion-supersedencia-y-registros-del-ime.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/guias/intune-aplicacion-win32-empaquetar-intunewin-reglas-de-deteccion-supersedencia-y-registros-del-ime.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/guias/intune-aplicacion-win32-empaquetar-intunewin-reglas-de-deteccion-supersedencia-y-registros-del-ime.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Intune: aplicación Win32 paso a paso · Iñigo González">
+<meta property="og:description" content="Empaquetar con IntuneWinAppUtil, instalar en silencio en el contexto correcto, códigos de retorno, una regla de detección que no mienta, requisitos, asignar…">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/es/guias/intune-aplicacion-win32-empaquetar-intunewin-reglas-de-deteccion-supersedencia-y-registros-del-ime.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/guias-nivel-3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Intune: aplicación Win32 paso a paso · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="../../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Intune: una aplicación Win32 de principio a fin, con el paquete .intunewin, comandos y códigos de retorno, reglas de detección, supersedencia, los registros del IME y el error 0x87D1041C","alternativeHeadline":"Intune: a Win32 app from start to finish, with the .intunewin package, commands and return codes, detection rules, supersedence, the IME logs and error 0x87D1041C","description":"Empaquetar con IntuneWinAppUtil, instalar en silencio en el contexto correcto, códigos de retorno, una regla de detección que no mienta, requisitos, asignar a grupos de dispositivos con anillos, reemplazar la versión anterior con supersedencia y leer IntuneManagementExtension.log cuando la instalación «termina bien» pero Intune dice que ha fallado.","datePublished":"2026-12-04","dateModified":"2026-12-04","inLanguage":"es","proficiencyLevel":"Expert","url":"https://inigogonzalezgarcia.github.io/es/guias/intune-aplicacion-win32-empaquetar-intunewin-reglas-de-deteccion-supersedencia-y-registros-del-ime.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/es/guias/intune-aplicacion-win32-empaquetar-intunewin-reglas-de-deteccion-supersedencia-y-registros-del-ime.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"articleSection":"Intune: Windows, macOS, iOS y Android"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://inigogonzalezgarcia.github.io/es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://inigogonzalezgarcia.github.io/es/guias.html"},{"@type":"ListItem","position":3,"name":"Nivel 3","item":"https://inigogonzalezgarcia.github.io/es/guias/nivel-3.html"},{"@type":"ListItem","position":4,"name":"Intune: una aplicación Win32 de principio a fin, con el paquete .intunewin, comandos y códigos de retorno, reglas de detección, supersedencia, los registros del IME y el error 0x87D1041C","item":"https://inigogonzalezgarcia.github.io/es/guias/intune-aplicacion-win32-empaquetar-intunewin-reglas-de-deteccion-supersedencia-y-registros-del-ime.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="es">Saltar al contenido</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Principal"><a href="../journey.html"><span class="es">Viaje</span></a><a href="../about.html"><span class="es">Sobre mí</span></a><a href="../blog/"><span class="es">Blog</span></a><a href="../guias.html" aria-current="page"><span class="es">Guías</span></a><a href="../store.html"><span class="es">Servicios</span></a><a href="../recursos.html"><span class="es">Recursos</span></a><a href="../links.html"><span class="es">Links</span></a></nav>
+    <div class="head-actions">
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="es">Menú</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../../guias/intune-aplicacion-win32-empaquetar-intunewin-reglas-de-deteccion-supersedencia-y-registros-del-ime.html" hreflang="en" aria-label="Read this page in English" lang="en"><span data-l="es" class="on">ES</span> · <span data-l="en">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="es">Cerrar ×</span></button>
+  </div>
+  <nav aria-label="Menú"><a href="../journey.html"><span class="label">01</span><span class="es">Viaje</span></a><a href="../about.html"><span class="label">02</span><span class="es">Sobre mí</span></a><a href="../blog/"><span class="label">03</span><span class="es">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="es">Guías</span></a><a href="../store.html"><span class="label">05</span><span class="es">Servicios</span></a><a href="../recursos.html"><span class="label">06</span><span class="es">Recursos</span></a><a href="../links.html"><span class="label">07</span><span class="es">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="es">Contacto</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="../guias.html"><span class="es">Guías</span></a> · <a href="nivel-3.html"><span class="es">Nivel 3</span></a></p>
+    <h1><span class="es">Intune: una aplicación Win32 de principio a fin, con el paquete .intunewin, comandos y códigos de retorno, reglas de detección, supersedencia, los registros del IME y el error 0x87D1041C</span></h1>
+    <p class="lede"><span class="es">Empaquetar con IntuneWinAppUtil, instalar en silencio en el contexto correcto, códigos de retorno, una regla de detección que no mienta, requisitos, asignar a grupos de dispositivos con anillos, reemplazar la versión anterior con supersedencia y leer IntuneManagementExtension.log cuando la instalación «termina bien» pero Intune dice que ha fallado.</span></p><p class="label post-meta"><span class="es">Nivel 3</span> · <span class="es">Intune: Windows, macOS, iOS y Android</span> · <span class="es">6 min</span> · <span class="es">Actualizado</span> <span class="es">4 dic 2026</span></p>
+  </div>
+</section>
+
+<section class="section post">
+  <div class="wrap post-grid">
+    <article class="prose guide">
+      <div class="es" lang="es">
+<h2>Qué vas a conseguir</h2>
+<p>Publicar una aplicación de escritorio en Intune como <strong>Win32</strong>, que es el tipo que sirve para casi todo: instaladores <code>.exe</code>, <code>.msi</code> con transformaciones, scripts y dependencias. Y saber diagnosticarla cuando un equipo dice que ha fallado, que es donde se va el tiempo de verdad.</p>
+<h2>Antes de empezar</h2>
+<ul><li>Rol de <em>Administrador de aplicaciones de Intune</em> o superior.</li><li>El instalador de la aplicación y su comando silencioso. En esta guía, un visor de PDF ficticio: <code>VisorPDF-24.3.msi</code>.</li><li>Un grupo de <strong>dispositivos</strong> piloto (<code>GD-Piloto-Apps</code>) con tres o cuatro equipos de IT.</li><li>Un equipo de pruebas limpio, mejor una máquina virtual con punto de control.</li></ul>
+<h2>1. Probar el instalador en local</h2>
+<p>Antes de Intune, en el equipo de pruebas y como <strong>SYSTEM</strong> (que es como instalará Intune por defecto). PsExec de Sysinternals abre una consola así: <code>psexec -s -i cmd</code>.</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">Símbolo del sistema (SYSTEM) · equipo de pruebas</span><button class="t-copy" type="button" data-copy="msiexec /i &quot;VisorPDF-24.3.msi&quot; /qn /norestart /l*v C:\Temp\visorpdf-install.log&#10;echo %errorlevel%" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>msiexec /i &quot;VisorPDF-24.3.msi&quot; /qn /norestart /l*v C:\Temp\visorpdf-install.log</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>echo %errorlevel%</span><span class="t-out">0</span></code></pre></figure>
+<p>Apunta tres cosas: el comando que funciona, el código de retorno y <strong>qué deja en el equipo</strong> que demuestre que está instalada (código de producto MSI, un fichero con su versión o una clave de registro). Eso será la regla de detección.</p>
+<h2>2. Empaquetar</h2>
+<p><code>IntuneWinAppUtil.exe</code> (la <em>Microsoft Win32 Content Prep Tool</em>) comprime la carpeta del instalador en un <code>.intunewin</code>:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell · equipo de empaquetado</span><button class="t-copy" type="button" data-copy=".\IntuneWinAppUtil.exe -c C:\Paquetes\VisorPDF\origen -s VisorPDF-24.3.msi -o C:\Paquetes\VisorPDF\salida -q" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>.\IntuneWinAppUtil.exe -c C:\Paquetes\VisorPDF\origen -s VisorPDF-24.3.msi -o C:\Paquetes\VisorPDF\salida -q</span><span class="t-out">INFO   Validating parameters</span><span class="t-out">INFO   Compressing the source folder &#x27;C:\Paquetes\VisorPDF\origen&#x27; to &#x27;IntunePackage.intunewin&#x27;</span><span class="t-out">INFO   Done!!!</span></code></pre></figure>
+<p>Todo lo que haya en la carpeta de origen va dentro: deja solo lo necesario (instalador, transformación <code>.mst</code>, ficheros de configuración).</p>
+<h2>3. Crear la aplicación</h2>
+<figure class="ui"><figcaption class="ui-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">Centro de administración de Microsoft Intune</span></figcaption><div class="ui-body"><div class="ui-path"><span>Aplicaciones</span><span class="ui-sep" aria-hidden="true">›</span><span>Windows</span><span class="ui-sep" aria-hidden="true">›</span><span>Agregar</span><span class="ui-sep" aria-hidden="true">›</span><span>Aplicación de Windows (Win32)</span></div><div class="ui-field"><span class="ui-k">Archivo del paquete</span><span class="ui-v">VisorPDF-24.3.intunewin</span></div><div class="ui-field"><span class="ui-k">Nombre</span><span class="ui-v">Visor PDF · Editor: (el fabricante) · Versión: 24.3</span></div><div class="ui-field"><span class="ui-k">Comando de instalación</span><span class="ui-v">msiexec /i &quot;VisorPDF-24.3.msi&quot; /qn /norestart</span></div><div class="ui-field"><span class="ui-k">Comando de desinstalación</span><span class="ui-v">msiexec /x {5A7C1E2B-0000-4000-8000-0000000000A1} /qn</span></div><div class="ui-field"><span class="ui-k">Comportamiento de instalación</span><span class="ui-v">Sistema</span></div><div class="ui-field"><span class="ui-k">Comportamiento de reinicio del dispositivo</span><span class="ui-v">Determinar el comportamiento en función de los códigos de retorno</span></div></div></figure>
+<p><strong>Códigos de retorno.</strong> Los que vienen por defecto: <code>0</code> correcto, <code>1707</code> correcto, <code>3010</code> reinicio suave, <code>1641</code> reinicio forzado y <code>1618</code> reintentar (otra instalación en curso). Si el fabricante usa otros, añádelos aquí: un <code>.exe</code> que devuelve <code>2</code> cuando todo fue bien acabará como fallo si no lo declaras.</p>
+<p><strong>Requisitos.</strong> Arquitectura (x64), versión mínima de Windows y, si hace falta, espacio en disco. Un equipo que no cumple los requisitos aparece como <em>No aplicable</em>, no como fallido.</p>
+<h2>4. La regla de detección</h2>
+<p>Es lo que Intune comprueba <strong>después</strong> de instalar para decidir si funcionó, y <strong>antes</strong>, para no reinstalar lo que ya está. Una regla mal hecha es la causa número uno de fallos falsos.</p>
+<ul><li><strong>MSI</strong>: el código de producto. Simple, pero cambia en cada versión: perfecto para detectar <em>esta</em> versión.</li><li><strong>Archivo</strong>: ruta y <strong>versión mínima</strong> del ejecutable, por ejemplo <code>C:\Program Files\VisorPDF\visorpdf.exe</code> con versión mayor o igual que <code>24.3.0.0</code>. Cuidado con <code>C:\Program Files</code> frente a <code>C:\Program Files (x86)</code> y con la casilla <em>Asociado con una aplicación de 32 bits en clientes de 64 bits</em>.</li><li><strong>Registro</strong>: la clave de desinstalación de la aplicación con el valor <code>DisplayVersion</code>.</li><li><strong>Script personalizado</strong>: para casos raros. Debe terminar con código <code>0</code> <strong>y</strong> escribir algo en la salida estándar para contar como detectada.</li></ul>
+<h2>5. Asignar con anillos</h2>
+<ul><li><strong>Obligatorio</strong> a <code>GD-Piloto-Apps</code>. Dispositivos mejor que usuarios para aplicaciones que se instalan como SYSTEM: así no depende de quién inicie sesión.</li><li>Notificaciones al usuario: <em>Mostrar solo reinicios</em> para no llenarle la pantalla.</li><li>Cuando el piloto lleve unos días bien, añade el grupo del siguiente anillo. Para que la tengan disponible en el Portal de empresa sin forzarla, asigna como <strong>Disponible</strong> a un grupo de usuarios.</li></ul>
+<h2>6. Reemplazar la versión anterior</h2>
+<p>Cuando sale la 24.4, crea una aplicación nueva y en <strong>Supersedencia</strong> añade la 24.3:</p>
+<ul><li><strong>Desinstalar la versión anterior: Sí</strong> cuando la nueva no se instala encima (algunos <code>.exe</code>).</li><li><strong>No</strong> cuando el instalador nuevo actualiza encima, que es lo normal en un <code>.msi</code> bien hecho.</li></ul>
+<p>Las <strong>dependencias</strong> son otra cosa: aplicaciones que deben estar antes (un runtime de .NET o de Visual C++). Intune las instala primero si marcas <em>Instalar automáticamente</em>.</p>
+<h2>7. Cuando falla: el IME y sus registros</h2>
+<p>En el equipo, las aplicaciones Win32 las instala la <strong>Intune Management Extension</strong> (IME). Sus registros están en <code>C:\ProgramData\Microsoft\IntuneManagementExtension\Logs</code>. Los que importan son <code>IntuneManagementExtension.log</code> y <code>AppWorkload.log</code>. Ábrelos con CMTrace o busca el nombre de la aplicación:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell (administrador) · PC-0388</span><button class="t-copy" type="button" data-copy="Select-String -Path C:\ProgramData\Microsoft\IntuneManagementExtension\Logs\AppWorkload*.log -Pattern &#x27;VisorPDF|detect|exit code&#x27; | Select-Object -Last 6 Line" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Select-String -Path C:\ProgramData\Microsoft\IntuneManagementExtension\Logs\AppWorkload*.log -Pattern &#x27;VisorPDF|detect|exit code&#x27; | Select-Object -Last 6 Line</span><span class="t-out">[Win32App] Launch Win32AppInstaller in machine session</span><span class="t-out">[Win32App] lpExitCode 0</span><span class="t-out">[Win32App] Admin did NOT set mapping for lpExitCode: 0 of app: ... Defaulting to Success</span><span class="t-out">[Win32App][DetectionActionHandler] Detection for policy ... resulted in IsInstalled: False</span><span class="t-out">[Win32App] app result (id = ..., name = Visor PDF, version = 24.3) is not detected after installation</span></code></pre></figure>
+<p>Ese es el <strong>0x87D1041C</strong>: <em>la aplicación no se detectó después de que la instalación terminara correctamente</em>. El instalador devolvió <code>0</code>, pero la regla de detección no encuentra lo que espera. Casi siempre: ruta de 32 bits frente a 64, versión del fichero distinta a la anunciada, o un código de producto de otra versión. Compara la regla con lo que hay realmente en el equipo.</p>
+<p>Otros que verás:</p>
+<ul><li><strong>1603</strong>: error grave del MSI. La causa está en el registro detallado <code>/l*v</code> (busca <code>Return value 3</code>).</li><li><strong>1618</strong>: otra instalación en marcha. Intune reintenta solo.</li><li><strong>Pendiente</strong> durante horas: el IME comprueba las aplicaciones Win32 cada hora. Para acelerarlo, <strong>Portal de empresa › Configuración › Sincronizar</strong>, o reinicia el servicio <em>Microsoft Intune Management Extension</em>.</li></ul>
+<p>Tras un fallo, Intune no reintenta enseguida: vuelve a evaluar la aplicación pasadas unas 24 horas. Arregla la causa y sincroniza.</p>
+<h2>8. El ticket: &quot;el visor de PDF sale como fallido en 40 equipos&quot;</h2>
+<ol><li>En Intune, el estado de instalación muestra <em>0x87D1041C</em> en todos.</li><li>En <code>AppWorkload.log</code> de uno de ellos: código de salida <code>0</code> y <code>IsInstalled: False</code>.</li><li>La regla de detección busca <code>visorpdf.exe</code> en <code>C:\Program Files</code>, pero el MSI de 24.3 instala en <code>C:\Program Files (x86)</code>.</li><li>Se corrige la regla (ruta y casilla de 32 bits) y se sincroniza el piloto. Los 40 pasan a <em>Instalado</em> sin reinstalar nada.</li></ol>
+<p>En el ticket: código de error, extracto del registro, qué tenía la regla y qué tiene ahora.</p>
+<h2>Siguientes pasos</h2>
+<ul><li>La guía de <a href="intune-perfiles-y-cumplimiento-en-windows-macos-ios-android-y-dispositivo-que-no-cumple.html">Intune en Windows, macOS, iOS y Android</a> cubre perfiles y cumplimiento.</li><li>Si vienes de Configuration Manager, la de <a href="mecm-sccm-empaquetar-una-aplicacion-y-desplegarla.html">MECM / SCCM: empaquetar y desplegar</a> usa la misma lógica de detección.</li></ul>
+<p>¿Falta algo o en tu entorno es distinto? <a href="../about.html#contacto">Escríbeme</a> y lo corrijo.</p>
+      </div>
+      
+      <div class="news-box">
+        <p class="label kicker">Tech Career Lab · newsletter</p>
+        <p class="news-box-t"><span class="es">¿Te ha servido? Cada dos semanas envío una idea práctica para perfiles IT: LinkedIn, proyectos, networking y procesos de selección.</span></p>
+        <a class="btn" href="../recursos.html"><span class="es">Apúntate y llévate las 33 ideas</span> →</a>
+      </div>
+    </article>
+    <aside class="post-aside">
+      <p class="label muted"><span class="es">Esta guía</span></p>
+      <p class="repo-name"><span class="es">Nivel 3</span> · <span class="es">Intune: Windows, macOS, iOS y Android</span></p>
+      <p class="muted small"><span class="es">Los ejemplos (dominios, usuarios, nombres) son ficticios. Las ventanas y terminales están simuladas para la guía.</span></p>
+      <a class="arrow-link" href="nivel-3.html"><span class="es">Todas las guías del Nivel 3</span> →</a>
+      
+      <p class="share-msg small muted" role="status" aria-live="polite"></p>
+    </aside>
+  </div>
+  
+  <div class="wrap related">
+    <h2 class="label kicker related-h"><span class="es">Relacionado</span></h2>
+    <div class="related-grid"><a class="related-link" href="../blog/02-intune-compliance-report.html"><span class="label muted"><span class="es">Blog · 02</span></span><span class="related-t"><span class="es">Un informe de Intune resume en una página los equipos que no cumplen y lista los que hay que arreglar</span></span></a><a class="related-link" href="../blog/68-intune-app-deployment-health.html"><span class="label muted"><span class="es">Blog · 68</span></span><span class="related-t"><span class="es">El cliente de VPN falló en 172 portátiles, y la mayoría lo tenía instalado</span></span></a><a class="related-link" href="../blog/67-bitlocker-recovery-key-audit.html"><span class="label muted"><span class="es">Blog · 67</span></span><span class="related-t"><span class="es">Una actualización de BIOS hizo que siete ThinkPad pidieran su clave de BitLocker en cuatro días</span></span></a><a class="related-link" href="../blog/18-mecm-intune-comanagement-tracker.html"><span class="label muted"><span class="es">Blog · 18</span></span><span class="related-t"><span class="es">Una revisión de co-management dice NO-GO al siguiente workload: solo el 91,9 % de 260 equipos está co-gestionado</span></span></a><a class="related-link" href="../blog/29-tenant-separation-cutover-planner.html"><span class="label muted"><span class="es">Blog · 29</span></span><span class="related-t"><span class="es">La ola 3 es el día 30 y el inventario dice que no: un tercio de los equipos de la planta no tiene TPM</span></span></a><a class="related-link" href="../blog/41-windows-update-ring-tracker.html"><span class="label muted"><span class="es">Blog · 41</span></span><span class="related-t"><span class="es">Un anillo de actualización pausado y olvidado dejó a la sala de trading dos meses por detrás en Windows Update</span></span></a><a class="related-link" href="../blog/47-multi-site-it-scorecard.html"><span class="label muted"><span class="es">Blog · 47</span></span><span class="related-t"><span class="es">Una oficina se quedó sin su único técnico local y la resolución en el primer contacto cayó del 79% al 56%</span></span></a><a class="related-link" href="../blog/48-new-starter-day-one-readiness.html"><span class="label muted"><span class="es">Blog · 48</span></span><span class="related-t"><span class="es">Cuatro de 25 altas están bloqueadas antes del primer día, una con un grupo de administrador copiado de un compañero</span></span></a><a class="related-link" href="../blog/52-endpoint-security-coverage.html"><span class="label muted"><span class="es">Blog · 52</span></span><span class="related-t"><span class="es">Solo el 76,9 % de los equipos está protegido del todo, y los huecos están entre Intune, Defender y la CMDB</span></span></a></div>
+  </div>
+  <div class="wrap post-nav">
+    <a class="post-nav-link prev" href="hyper-v-crear-vm-conmutador-virtual-puntos-de-control-y-exportar.html"><span class="label muted"><span class="es">Anterior</span></span><span><span class="es">Hyper-V: crear una máquina virtual, el conmutador virtual, puntos de control y exportación</span></span></a>
+    <a class="post-nav-link next" href="intune-perfiles-y-cumplimiento-en-windows-macos-ios-android-y-dispositivo-que-no-cumple.html"><span class="label muted"><span class="es">Siguiente</span></span><span><span class="es">Intune en Windows, macOS, iOS y Android: perfiles de configuración, cumplimiento y un dispositivo que no cumple</span></span></a>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="es">Operaciones IT, Modern Workplace e infraestructura desde Madrid. Herramientas abiertas, guías y un simulador gratis para practicar.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="es">Escríbeme</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="es">Herramientas</span></dt><dd>71</dd></div><div><dt><span class="es">Guías</span></dt><dd>208</dd></div><div><dt><span class="es">En IT desde</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Pie de página">
+      <div class="foot-col"><p class="foot-h label"><span class="es">La web</span></p><ul><li><a href="../journey.html"><span class="es">Viaje</span></a></li><li><a href="../about.html"><span class="es">Sobre mí</span></a></li><li><a href="../blog/"><span class="es">Blog</span></a></li><li><a href="../guias.html"><span class="es">Guías</span></a></li><li><a href="../store.html"><span class="es">Servicios</span></a></li><li><a href="../recursos.html"><span class="es">Recursos</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Proyectos</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://fx-trading-lab.pages.dev/" target="_blank" rel="noopener noreferrer">Lab de Inversión <span aria-hidden="true">↗</span></a></li><li><a href="https://emss-studio.pages.dev/" target="_blank" rel="noopener noreferrer">EMSS <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="es">Herramientas en GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Gratis</span></p><ul><li><a href="../guias.html"><span class="es">Guías IT paso a paso</span></a></li><li><a href="../recursos.html"><span class="es">33 ideas y newsletter</span></a></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/about" target="_blank" rel="noopener noreferrer">SysAdmin Desks: qué es <span aria-hidden="true">↗</span></a></span></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/faq" target="_blank" rel="noopener noreferrer">Preguntas frecuentes <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="es">Aviso legal</span></a></li><li><a href="../privacidad.html"><span class="es">Privacidad y cookies</span></a></li><li><a href="../condiciones.html"><span class="es">Condiciones</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="es">Preferencias de cookies</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="es">Hecha a mano en HTML, CSS y Python · Analítica solo si la aceptas</span></span>
+      <a class="foot-up" href="#top"><span class="es">Volver arriba</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../../assets/data.js"></script>
+<script src="../../assets/app.js"></script>
+<script src="../../assets/consent.js"></script>
+<script src="../../assets/xmas.js" defer></script>
+</body>
+</html>

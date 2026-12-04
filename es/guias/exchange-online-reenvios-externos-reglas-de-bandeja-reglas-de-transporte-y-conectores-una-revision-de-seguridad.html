@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Exchange Online: reenvíos externos y reglas · Iñigo González</title>
+<meta name="description" content="Encontrar todos los buzones que reenvían fuera (ForwardingSmtpAddress, reglas de bandeja con ForwardTo y RedirectTo), controlarlo con la directiva de correo…">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/es/guias/exchange-online-reenvios-externos-reglas-de-bandeja-reglas-de-transporte-y-conectores-una-revision-de-seguridad.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/guias/exchange-online-reenvios-externos-reglas-de-bandeja-reglas-de-transporte-y-conectores-una-revision-de-seguridad.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/guias/exchange-online-reenvios-externos-reglas-de-bandeja-reglas-de-transporte-y-conectores-una-revision-de-seguridad.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/guias/exchange-online-reenvios-externos-reglas-de-bandeja-reglas-de-transporte-y-conectores-una-revision-de-seguridad.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exchange Online: reenvíos externos y reglas · Iñigo González">
+<meta property="og:description" content="Encontrar todos los buzones que reenvían fuera (ForwardingSmtpAddress, reglas de bandeja con ForwardTo y RedirectTo), controlarlo con la directiva de correo…">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/es/guias/exchange-online-reenvios-externos-reglas-de-bandeja-reglas-de-transporte-y-conectores-una-revision-de-seguridad.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/guias-nivel-1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Exchange Online: reenvíos externos y reglas · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="../../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Exchange Online: reenvíos a direcciones externas, reglas de bandeja de entrada, reglas de transporte y conectores, una revisión de seguridad con PowerShell y el NDR 5.7.520","alternativeHeadline":"Exchange Online: forwarding to external addresses, inbox rules, transport rules and connectors, a security review with PowerShell and the 5.7.520 NDR","description":"Encontrar todos los buzones que reenvían fuera (ForwardingSmtpAddress, reglas de bandeja con ForwardTo y RedirectTo), controlarlo con la directiva de correo no deseado saliente, revisar reglas de transporte y conectores, seguir un mensaje con el seguimiento de mensajes y qué hacer si una regla la creó un atacante.","datePublished":"2026-12-04","dateModified":"2026-12-04","inLanguage":"es","proficiencyLevel":"Beginner","url":"https://inigogonzalezgarcia.github.io/es/guias/exchange-online-reenvios-externos-reglas-de-bandeja-reglas-de-transporte-y-conectores-una-revision-de-seguridad.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/es/guias/exchange-online-reenvios-externos-reglas-de-bandeja-reglas-de-transporte-y-conectores-una-revision-de-seguridad.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"articleSection":"Outlook y Exchange Online"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://inigogonzalezgarcia.github.io/es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://inigogonzalezgarcia.github.io/es/guias.html"},{"@type":"ListItem","position":3,"name":"Nivel 1","item":"https://inigogonzalezgarcia.github.io/es/guias/nivel-1.html"},{"@type":"ListItem","position":4,"name":"Exchange Online: reenvíos a direcciones externas, reglas de bandeja de entrada, reglas de transporte y conectores, una revisión de seguridad con PowerShell y el NDR 5.7.520","item":"https://inigogonzalezgarcia.github.io/es/guias/exchange-online-reenvios-externos-reglas-de-bandeja-reglas-de-transporte-y-conectores-una-revision-de-seguridad.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="es">Saltar al contenido</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Principal"><a href="../journey.html"><span class="es">Viaje</span></a><a href="../about.html"><span class="es">Sobre mí</span></a><a href="../blog/"><span class="es">Blog</span></a><a href="../guias.html" aria-current="page"><span class="es">Guías</span></a><a href="../store.html"><span class="es">Servicios</span></a><a href="../recursos.html"><span class="es">Recursos</span></a><a href="../links.html"><span class="es">Links</span></a></nav>
+    <div class="head-actions">
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="es">Menú</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../../guias/exchange-online-reenvios-externos-reglas-de-bandeja-reglas-de-transporte-y-conectores-una-revision-de-seguridad.html" hreflang="en" aria-label="Read this page in English" lang="en"><span data-l="es" class="on">ES</span> · <span data-l="en">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="es">Cerrar ×</span></button>
+  </div>
+  <nav aria-label="Menú"><a href="../journey.html"><span class="label">01</span><span class="es">Viaje</span></a><a href="../about.html"><span class="label">02</span><span class="es">Sobre mí</span></a><a href="../blog/"><span class="label">03</span><span class="es">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="es">Guías</span></a><a href="../store.html"><span class="label">05</span><span class="es">Servicios</span></a><a href="../recursos.html"><span class="label">06</span><span class="es">Recursos</span></a><a href="../links.html"><span class="label">07</span><span class="es">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="es">Contacto</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="../guias.html"><span class="es">Guías</span></a> · <a href="nivel-1.html"><span class="es">Nivel 1</span></a></p>
+    <h1><span class="es">Exchange Online: reenvíos a direcciones externas, reglas de bandeja de entrada, reglas de transporte y conectores, una revisión de seguridad con PowerShell y el NDR 5.7.520</span></h1>
+    <p class="lede"><span class="es">Encontrar todos los buzones que reenvían fuera (ForwardingSmtpAddress, reglas de bandeja con ForwardTo y RedirectTo), controlarlo con la directiva de correo no deseado saliente, revisar reglas de transporte y conectores, seguir un mensaje con el seguimiento de mensajes y qué hacer si una regla la creó un atacante.</span></p><p class="label post-meta"><span class="es">Nivel 1</span> · <span class="es">Outlook y Exchange Online</span> · <span class="es">5 min</span> · <span class="es">Actualizado</span> <span class="es">4 dic 2026</span></p>
+  </div>
+</section>
+
+<section class="section post">
+  <div class="wrap post-grid">
+    <article class="prose guide">
+      <div class="es" lang="es">
+<h2>Qué vas a conseguir</h2>
+<p>Saber qué correo sale de la organización sin que nadie lo haya decidido: buzones con reenvío a cuentas personales, reglas de bandeja de entrada que copian todo a fuera (a veces creadas por un atacante), reglas de transporte que nadie recuerda y conectores que ya no se usan. Con PowerShell y en una tarde.</p>
+<h2>Antes de empezar</h2>
+<ul><li>El módulo <strong>ExchangeOnlineManagement</strong> y un rol con lectura de la configuración (<em>Administrador de Exchange</em> o <em>Lector global</em>).</li><li>Un acuerdo previo con seguridad: qué reenvíos externos están permitidos (casi ninguno) y quién aprueba las excepciones.</li></ul>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell · equipo de soporte</span><button class="t-copy" type="button" data-copy="Connect-ExchangeOnline -UserPrincipalName adm.jruiz@contoso.com" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Connect-ExchangeOnline -UserPrincipalName adm.jruiz@contoso.com</span></code></pre></figure>
+<h2>1. Reenvío configurado en el buzón</h2>
+<p>El reenvío se puede poner en el propio buzón, por el usuario (desde Outlook en la web) o por un administrador:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell · Exchange Online</span><button class="t-copy" type="button" data-copy="Get-Mailbox -ResultSize Unlimited | Where-Object { $_.ForwardingSmtpAddress -or $_.ForwardingAddress } | Select-Object DisplayName, PrimarySmtpAddress, ForwardingSmtpAddress, ForwardingAddress, DeliverToMailboxAndForward" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Get-Mailbox -ResultSize Unlimited | Where-Object { $_.ForwardingSmtpAddress -or $_.ForwardingAddress } | Select-Object DisplayName, PrimarySmtpAddress, ForwardingSmtpAddress, ForwardingAddress, DeliverToMailboxAndForward</span><span class="t-out">DisplayName   PrimarySmtpAddress       ForwardingSmtpAddress          DeliverToMailboxAndForward</span><span class="t-out">-----------   ------------------       ---------------------          --------------------------</span><span class="t-out">Raúl Ortega   raul.ortega@contoso.com  smtp:raul.personal@ejemplo.com True</span><span class="t-out">Compras       compras@contoso.com                                     True</span></code></pre></figure>
+<ul><li><code>ForwardingSmtpAddress</code> lo pone el usuario y suele ir a direcciones externas.</li><li><code>ForwardingAddress</code> lo pone un administrador y apunta a un destinatario del directorio (puede ser un contacto externo).</li></ul>
+<h2>2. Reglas de la bandeja de entrada</h2>
+<p>Las reglas que un usuario crea en Outlook también pueden reenviar. Son lo primero que crea un atacante tras entrar en un buzón, a menudo con un nombre como <code>.</code> o <code>..</code> para que no se vea:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell · Exchange Online</span><button class="t-copy" type="button" data-copy="Get-Mailbox -ResultSize Unlimited | ForEach-Object { $m = $_.PrimarySmtpAddress; Get-InboxRule -Mailbox $m -ErrorAction SilentlyContinue | Where-Object { $_.ForwardTo -or $_.ForwardAsAttachmentTo -or $_.RedirectTo } | Select-Object @{n=&#x27;Buzon&#x27;;e={$m}}, Name, Enabled, ForwardTo, RedirectTo, DeleteMessage, MarkAsRead }" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Get-Mailbox -ResultSize Unlimited | ForEach-Object { $m = $_.PrimarySmtpAddress; Get-InboxRule -Mailbox $m -ErrorAction SilentlyContinue | Where-Object { $_.ForwardTo -or $_.ForwardAsAttachmentTo -or $_.RedirectTo } | Select-Object @{n=&#x27;Buzon&#x27;;e={$m}}, Name, Enabled, ForwardTo, RedirectTo, DeleteMessage, MarkAsRead }</span><span class="t-out">Buzon                  Name Enabled ForwardTo                       DeleteMessage MarkAsRead</span><span class="t-out">-----                  ---- ------- ---------                       ------------- ----------</span><span class="t-out">lucia.vega@contoso.com ..   True    &quot;factura@dominio-raro.example&quot;  True          True</span></code></pre></figure>
+<p>Reenviar, <strong>borrar</strong> y <strong>marcar como leído</strong> a la vez es la firma de un buzón comprometido. En organizaciones grandes, este recorrido tarda: ejecútalo por la noche o por grupos.</p>
+<h2>3. La directiva que lo controla</h2>
+<p>Exchange Online bloquea el reenvío automático externo por defecto con la <strong>directiva de correo no deseado saliente</strong>. Comprueba que nadie lo ha abierto:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell · Exchange Online</span><button class="t-copy" type="button" data-copy="Get-HostedOutboundSpamFilterPolicy | Select-Object Name, AutoForwardingMode" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Get-HostedOutboundSpamFilterPolicy | Select-Object Name, AutoForwardingMode</span><span class="t-out">Name     AutoForwardingMode</span><span class="t-out">----     ------------------</span><span class="t-out">Default  Automatic</span><span class="t-out">Finanzas On</span></code></pre></figure>
+<ul><li><code>Automatic</code> y <code>Off</code> bloquean el reenvío externo; <code>On</code> lo permite.</li><li>Si hace falta para unos pocos usuarios, crea una directiva aparte con <code>On</code> aplicada <strong>solo a ellos</strong>, con el motivo documentado. Nunca en la predeterminada.</li><li>Cuando el reenvío está bloqueado, el usuario recibe un NDR <strong>5.7.520</strong> (<em>Acceso denegado, su organización no permite el reenvío externo</em>). Si llega ese ticket, el bloqueo funciona: la respuesta es explicar la norma, no abrirla.</li></ul>
+<h2>4. Reglas de transporte y conectores</h2>
+<p>Las <strong>reglas de transporte</strong> afectan a todo el correo. Revisa cada cierto tiempo su lista, su estado y quién las cambió:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell · Exchange Online</span><button class="t-copy" type="button" data-copy="Get-TransportRule | Select-Object Priority, Name, State, Mode, WhenChanged | Sort-Object Priority&#10;Get-TransportRule | Where-Object { $_.BlindCopyTo -or $_.RedirectMessageTo -or $_.AddToRecipients } | Select-Object Name, BlindCopyTo, RedirectMessageTo, AddToRecipients" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Get-TransportRule | Select-Object Priority, Name, State, Mode, WhenChanged | Sort-Object Priority</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Get-TransportRule | Where-Object { $_.BlindCopyTo -or $_.RedirectMessageTo -or $_.AddToRecipients } | Select-Object Name, BlindCopyTo, RedirectMessageTo, AddToRecipients</span></code></pre></figure>
+<p>Una regla que añade una copia oculta a una dirección externa merece una pregunta, aunque tenga un nombre razonable.</p>
+<p>Los <strong>conectores</strong> definen por dónde entra y sale el correo (un filtro externo, un servidor local, una aplicación que envía avisos):</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell · Exchange Online</span><button class="t-copy" type="button" data-copy="Get-InboundConnector | Select-Object Name, Enabled, SenderIPAddresses, RequireTls&#10;Get-OutboundConnector | Select-Object Name, Enabled, SmartHosts, RecipientDomains, TlsSettings" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Get-InboundConnector | Select-Object Name, Enabled, SenderIPAddresses, RequireTls</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Get-OutboundConnector | Select-Object Name, Enabled, SmartHosts, RecipientDomains, TlsSettings</span></code></pre></figure>
+<p>Un conector de entrada que acepta correo de un rango de IP amplio sin TLS, o uno de salida hacia un servidor que ya no existe, son tareas para limpiar.</p>
+<h2>5. Seguir un mensaje</h2>
+<p>Para saber si un correo concreto salió y a quién, el <strong>seguimiento de mensajes</strong>:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell · Exchange Online</span><button class="t-copy" type="button" data-copy="Get-MessageTraceV2 -SenderAddress lucia.vega@contoso.com -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date) | Where-Object RecipientAddress -notlike &#x27;*@contoso.com&#x27; | Select-Object Received, RecipientAddress, Subject, Status" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Get-MessageTraceV2 -SenderAddress lucia.vega@contoso.com -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date) | Where-Object RecipientAddress -notlike &#x27;*@contoso.com&#x27; | Select-Object Received, RecipientAddress, Subject, Status</span></code></pre></figure>
+<h2>6. Si la regla la creó un atacante</h2>
+<p>Un reenvío oculto con borrado es una <strong>incidencia de seguridad</strong>, no un ticket de correo:</p>
+<ol><li>Deshabilita la regla (sin borrarla todavía: es una prueba) y <strong>revoca las sesiones</strong> del usuario en Entra ID.</li><li>Cambia la contraseña y revisa los métodos de MFA registrados: el atacante puede haber añadido el suyo.</li><li>Revisa el registro de inicios de sesión y el <strong>registro de auditoría</strong> (<code>New-InboxRule</code>, <code>Set-Mailbox</code>) para saber desde dónde y cuándo.</li><li>Con el seguimiento de mensajes, lista qué salió: es lo que necesitará quien evalúe si hay que notificar.</li><li>Avisa a seguridad según vuestro procedimiento de incidentes.</li></ol>
+<h2>7. El ticket: &quot;revisión trimestral de reenvíos&quot;</h2>
+<ol><li>Dos buzones con <code>ForwardingSmtpAddress</code> externo: uno es un usuario que reenvía a su correo personal (se quita y se le explica la norma), otro es un proveedor autorizado (excepción documentada con fecha de revisión).</li><li>Una regla de bandeja <code>..</code> en el buzón de Lucía: reenviar a fuera, borrar y marcar como leído. Se trata como incidente: sesiones revocadas, MFA revisado, 14 mensajes salieron en tres días.</li><li><code>AutoForwardingMode</code> en <code>On</code> en la directiva <em>Finanzas</em>, aplicada a todo el departamento: se limita a las dos personas que lo necesitaban.</li><li>Una regla de transporte antigua con copia oculta a una dirección de una auditoría ya terminada: se deshabilita.</li></ol>
+<h2>Siguientes pasos</h2>
+<ul><li>La guía de <a href="outlook-exchange-online-buzon-compartido-permisos-autorespuesta.html">buzón compartido, permisos y respuesta automática</a> es la primera de este tema.</li><li>Para convertir la detección de estas reglas en una alerta, la de <a href="microsoft-sentinel-conectores-una-regla-en-kql-y-un-incidente-de-principio-a-fin.html">Microsoft Sentinel</a>.</li></ul>
+<p>¿Falta algo o en tu entorno es distinto? <a href="../about.html#contacto">Escríbeme</a> y lo corrijo.</p>
+      </div>
+      
+      <div class="news-box">
+        <p class="label kicker">Tech Career Lab · newsletter</p>
+        <p class="news-box-t"><span class="es">¿Te ha servido? Cada dos semanas envío una idea práctica para perfiles IT: LinkedIn, proyectos, networking y procesos de selección.</span></p>
+        <a class="btn" href="../recursos.html"><span class="es">Apúntate y llévate las 33 ideas</span> →</a>
+      </div>
+    </article>
+    <aside class="post-aside">
+      <p class="label muted"><span class="es">Esta guía</span></p>
+      <p class="repo-name"><span class="es">Nivel 1</span> · <span class="es">Outlook y Exchange Online</span></p>
+      <p class="muted small"><span class="es">Los ejemplos (dominios, usuarios, nombres) son ficticios. Las ventanas y terminales están simuladas para la guía.</span></p>
+      <a class="arrow-link" href="nivel-1.html"><span class="es">Todas las guías del Nivel 1</span> →</a>
+      
+      <p class="share-msg small muted" role="status" aria-live="polite"></p>
+    </aside>
+  </div>
+  
+  <div class="wrap related">
+    <h2 class="label kicker related-h"><span class="es">Relacionado</span></h2>
+    <div class="related-grid"><a class="related-link" href="../blog/27-m365-tenant-governance-review.html"><span class="label muted"><span class="es">Blog · 27</span></span><span class="related-t"><span class="es">Un Global Admin activo dos años y un cambio rechazado hecho igualmente: así deriva un tenant de Microsoft 365</span></span></a><a class="related-link" href="../blog/sysadmindesksbyigg.html"><span class="label muted"><span class="es">Blog · SD</span></span><span class="related-t"><span class="es">El arreglo que parece bueno y no cierra el ticket: SysAdmin Desks, un simulador gratuito para practicar soporte IT</span></span></a></div>
+  </div>
+  <div class="wrap post-nav">
+    <a class="post-nav-link prev" href="teams-los-problemas-mas-comunes.html"><span class="label muted"><span class="es">Anterior</span></span><span><span class="es">Microsoft Teams: los cinco problemas que más llegan y cómo resolverlos</span></span></a>
+    <a class="post-nav-link next" href="outlook-exchange-online-buzon-compartido-permisos-autorespuesta.html"><span class="label muted"><span class="es">Siguiente</span></span><span><span class="es">Outlook y Exchange Online: buzón compartido, permisos y respuesta automática</span></span></a>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="es">Operaciones IT, Modern Workplace e infraestructura desde Madrid. Herramientas abiertas, guías y un simulador gratis para practicar.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="es">Escríbeme</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="es">Herramientas</span></dt><dd>71</dd></div><div><dt><span class="es">Guías</span></dt><dd>208</dd></div><div><dt><span class="es">En IT desde</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Pie de página">
+      <div class="foot-col"><p class="foot-h label"><span class="es">La web</span></p><ul><li><a href="../journey.html"><span class="es">Viaje</span></a></li><li><a href="../about.html"><span class="es">Sobre mí</span></a></li><li><a href="../blog/"><span class="es">Blog</span></a></li><li><a href="../guias.html"><span class="es">Guías</span></a></li><li><a href="../store.html"><span class="es">Servicios</span></a></li><li><a href="../recursos.html"><span class="es">Recursos</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Proyectos</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://fx-trading-lab.pages.dev/" target="_blank" rel="noopener noreferrer">Lab de Inversión <span aria-hidden="true">↗</span></a></li><li><a href="https://emss-studio.pages.dev/" target="_blank" rel="noopener noreferrer">EMSS <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="es">Herramientas en GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Gratis</span></p><ul><li><a href="../guias.html"><span class="es">Guías IT paso a paso</span></a></li><li><a href="../recursos.html"><span class="es">33 ideas y newsletter</span></a></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/about" target="_blank" rel="noopener noreferrer">SysAdmin Desks: qué es <span aria-hidden="true">↗</span></a></span></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/faq" target="_blank" rel="noopener noreferrer">Preguntas frecuentes <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="es">Aviso legal</span></a></li><li><a href="../privacidad.html"><span class="es">Privacidad y cookies</span></a></li><li><a href="../condiciones.html"><span class="es">Condiciones</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="es">Preferencias de cookies</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="es">Hecha a mano en HTML, CSS y Python · Analítica solo si la aceptas</span></span>
+      <a class="foot-up" href="#top"><span class="es">Volver arriba</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../../assets/data.js"></script>
+<script src="../../assets/app.js"></script>
+<script src="../../assets/consent.js"></script>
+<script src="../../assets/xmas.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>FSLogix profile containers: troubleshooting · Iñigo González</title>
+<meta name="description" content="FSLogix profile containers for AVD and Citrix: VHDLocations, share permissions, logs, profile locked by another session, temporary profile and VHDX size.">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/guias/fslogix-contenedores-de-perfil-en-avd-y-citrix-vhdlocations-registros-perfil-bloqueado-y-tamano.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/guias/fslogix-contenedores-de-perfil-en-avd-y-citrix-vhdlocations-registros-perfil-bloqueado-y-tamano.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/guias/fslogix-contenedores-de-perfil-en-avd-y-citrix-vhdlocations-registros-perfil-bloqueado-y-tamano.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/guias/fslogix-contenedores-de-perfil-en-avd-y-citrix-vhdlocations-registros-perfil-bloqueado-y-tamano.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FSLogix profile containers: troubleshooting · Iñigo González">
+<meta property="og:description" content="FSLogix profile containers for AVD and Citrix: VHDLocations, share permissions, logs, profile locked by another session, temporary profile and VHDX size.">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/guias/fslogix-contenedores-de-perfil-en-avd-y-citrix-vhdlocations-registros-perfil-bloqueado-y-tamano.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/guias-nivel-4.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FSLogix profile containers: troubleshooting · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"FSLogix: profile containers in Azure Virtual Desktop and Citrix, with VHDLocations, share permissions, the logs, a profile locked by another session, the temporary profile and disk size","alternativeHeadline":"FSLogix: contenedores de perfil en Azure Virtual Desktop y Citrix, con VHDLocations, permisos del recurso, los registros, un perfil bloqueado por otra sesión, el perfil temporal y el tamaño del disco","description":"What FSLogix does and why it mounts fast, the minimum registry configuration, NTFS permissions on the share, reading the Profile logs and frx, the container in use by another session, stopping users signing in with a temporary profile, the size limit and compaction.","datePublished":"2026-12-04","dateModified":"2026-12-04","inLanguage":"en","proficiencyLevel":"Expert","url":"https://inigogonzalezgarcia.github.io/guias/fslogix-contenedores-de-perfil-en-avd-y-citrix-vhdlocations-registros-perfil-bloqueado-y-tamano.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/guias/fslogix-contenedores-de-perfil-en-avd-y-citrix-vhdlocations-registros-perfil-bloqueado-y-tamano.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"articleSection":"Azure Virtual Desktop and Windows 365"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://inigogonzalezgarcia.github.io/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://inigogonzalezgarcia.github.io/guias.html"},{"@type":"ListItem","position":3,"name":"Level 4","item":"https://inigogonzalezgarcia.github.io/guias/nivel-4.html"},{"@type":"ListItem","position":4,"name":"FSLogix: profile containers in Azure Virtual Desktop and Citrix, with VHDLocations, share permissions, the logs, a profile locked by another session, the temporary profile and disk size","item":"https://inigogonzalezgarcia.github.io/guias/fslogix-contenedores-de-perfil-en-avd-y-citrix-vhdlocations-registros-perfil-bloqueado-y-tamano.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="en">Skip to content</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Main"><a href="../journey.html"><span class="en">Journey</span></a><a href="../about.html"><span class="en">About</span></a><a href="../blog/"><span class="en">Blog</span></a><a href="../guias.html" aria-current="page"><span class="en">Guides</span></a><a href="../store.html"><span class="en">Services</span></a><a href="../recursos.html"><span class="en">Resources</span></a><a href="../links.html"><span class="en">Links</span></a></nav>
+    <div class="head-actions">
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="en">Menu</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../es/guias/fslogix-contenedores-de-perfil-en-avd-y-citrix-vhdlocations-registros-perfil-bloqueado-y-tamano.html" hreflang="es" aria-label="Leer esta página en español" lang="es"><span data-l="es">ES</span> · <span data-l="en" class="on">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="en">Close ×</span></button>
+  </div>
+  <nav aria-label="Menu"><a href="../journey.html"><span class="label">01</span><span class="en">Journey</span></a><a href="../about.html"><span class="label">02</span><span class="en">About</span></a><a href="../blog/"><span class="label">03</span><span class="en">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="en">Guides</span></a><a href="../store.html"><span class="label">05</span><span class="en">Services</span></a><a href="../recursos.html"><span class="label">06</span><span class="en">Resources</span></a><a href="../links.html"><span class="label">07</span><span class="en">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="en">Contact</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="../guias.html"><span class="en">Guides</span></a> · <a href="nivel-4.html"><span class="en">Level 4</span></a></p>
+    <h1><span class="en">FSLogix: profile containers in Azure Virtual Desktop and Citrix, with VHDLocations, share permissions, the logs, a profile locked by another session, the temporary profile and disk size</span></h1>
+    <p class="lede"><span class="en">What FSLogix does and why it mounts fast, the minimum registry configuration, NTFS permissions on the share, reading the Profile logs and frx, the container in use by another session, stopping users signing in with a temporary profile, the size limit and compaction.</span></p><p class="label post-meta"><span class="en">Level 4</span> · <span class="en">Azure Virtual Desktop and Windows 365</span> · <span class="en">5 min read</span> · <span class="en">Updated</span> <span class="en">4 Dec 2026</span></p>
+  </div>
+</section>
+
+<section class="section post">
+  <div class="wrap post-grid">
+    <article class="prose guide">
+      
+      <div class="en" lang="en">
+<h2>What you will achieve</h2>
+<p>Set up <strong>FSLogix</strong> so users have their profile on any Azure Virtual Desktop or Citrix session host, and know how to fix the three tickets that arrive most: &quot;I sign in to an empty desktop&quot;, &quot;it won&#x27;t let me in because I already have a session&quot; and &quot;the profile disk is full&quot;.</p>
+<h2>Before you start</h2>
+<ul><li>Session hosts with the FSLogix agent installed (it comes in the Windows multi-session images on the Azure Marketplace; on Citrix it is installed in the image).</li><li>A fast <strong>SMB share</strong> close to the hosts: Azure Files Premium, Azure NetApp Files or a file server on the same network. In this guide: <code>\\profiles.contoso.local\fslogix</code>.</li><li>Users in a group: <code>GG-AVD-Users</code>.</li></ul>
+<h2>1. What FSLogix does</h2>
+<p>Instead of copying the profile at sign-in and back at sign-out (like roaming profiles), FSLogix keeps the whole profile in a <strong>VHDX</strong> virtual disk per user and <strong>mounts</strong> it at <code>C:\Users\&lt;user&gt;</code> at sign-in. To Windows and apps it is a local profile. That is why a 10 GB profile mounts in seconds: nothing is copied.</p>
+<h2>2. The minimum configuration</h2>
+<p>On each host (by GPO with the FSLogix ADMX templates, by Intune or in the image), the <code>HKLM\SOFTWARE\FSLogix\Profiles</code> key:</p>
+<div class="g-table"><table><thead><tr><th>Value</th><th>Type</th><th>Data</th><th>Purpose</th></tr></thead><tbody><tr><td>Enabled</td><td>DWORD</td><td>1</td><td>Turns profile containers on</td></tr><tr><td>VHDLocations</td><td>MULTI_SZ</td><td><code>\\profiles.contoso.local\fslogix</code></td><td>Where the disks live</td></tr><tr><td>VolumeType</td><td>SZ</td><td>VHDX</td><td>Disk format</td></tr><tr><td>SizeInMBs</td><td>DWORD</td><td>30000</td><td>Maximum size (30 GB by default)</td></tr><tr><td>IsDynamic</td><td>DWORD</td><td>1</td><td>The file grows as it is used</td></tr><tr><td>DeleteLocalProfileWhenVHDShouldApply</td><td>DWORD</td><td>1</td><td>Deletes an old local profile that would stop the container mounting</td></tr><tr><td>FlipFlopProfileDirectoryName</td><td>DWORD</td><td>1</td><td><code>user_SID</code> folders instead of <code>SID_user</code>, easier to find</td></tr></tbody></table></div>
+<p>Users who should <strong>not</strong> use FSLogix (local administrators, service accounts) are excluded with the local <em>FSLogix Profile Exclude List</em> group.</p>
+<h2>3. Share permissions</h2>
+<p>Each user must be able to create <strong>their</strong> folder and not see the others. NTFS permissions at the root:</p>
+<ul><li><code>CREATOR OWNER</code>: Modify, <strong>subfolders and files only</strong>.</li><li><code>GG-AVD-Users</code>: Modify, <strong>this folder only</strong> (so they can create their own).</li><li>Profile administrators: Full control.</li><li>Remove inherited <code>Users</code> and <code>Authenticated Users</code>.</li></ul>
+<p>On Azure Files with AD identities, also the share permission <em>Storage File Data SMB Share Elevated Contributor</em> for administrators and <em>Contributor</em> for users.</p>
+<h2>4. The logs</h2>
+<p>On the host, <code>C:\ProgramData\FSLogix\Logs\Profile</code> has one file per day. Each sign-in leaves a block with the result:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell (administrator) · AVD-HOST-03</span><button class="t-copy" type="button" data-copy="Select-String -Path &quot;C:\ProgramData\FSLogix\Logs\Profile\Profile-$(Get-Date -Format yyyyMMdd).log&quot; -Pattern &#x27;pmolina|ERROR|WARN&#x27; | Select-Object -Last 8 Line" data-copied="Commands copied">Copy commands</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Select-String -Path &quot;C:\ProgramData\FSLogix\Logs\Profile\Profile-$(Get-Date -Format yyyyMMdd).log&quot; -Pattern &#x27;pmolina|ERROR|WARN&#x27; | Select-Object -Last 8 Line</span><span class="t-out">[08:41:12.204][INFO] ===== Begin Session: Logon  CONTOSO\pmolina</span><span class="t-out">[08:41:12.317][INFO] Attaching VHD(X): \\profiles.contoso.local\fslogix\pmolina_S-1-5-21-...-2241\Profile_pmolina.VHDX</span><span class="t-out">[08:41:12.902][ERROR] Failed to attach VHD(X) (The process cannot access the file because it is being used by another process.)</span><span class="t-out">[08:41:12.905][INFO] ===== End Session: Logon  CONTOSO\pmolina</span></code></pre></figure>
+<p>The <code>frx.exe</code> console (in <code>C:\Program Files\FSLogix\Apps</code>) and the FSLogix tray icon also show the container&#x27;s state in the current session.</p>
+<h2>5. &quot;I already have a session&quot;: the container in use</h2>
+<p>The error in the example: the VHDX is already mounted on <strong>another host</strong>, usually by a session left disconnected and never signed out. By default, a container can only be mounted read-write in one place.</p>
+<ol><li>Find the user&#x27;s old session: in AVD, <strong>Host pools › User sessions</strong>; in Citrix, Director. Sign it out (sign out, not disconnect).</li><li>If there is no session but the disk is still locked, the host that had it hung: restart it, or check on the file server which machine has the file open (<code>Get-SmbOpenFile</code> on a Windows server) and close that handle.</li><li>To prevent it: disconnected session time limits (for example, sign out after 2 hours) in the host pool policy or the Citrix policies.</li></ol>
+<h2>6. &quot;I sign in to an empty desktop&quot;: the temporary profile</h2>
+<p>If FSLogix cannot mount the container, by default it lets the user in with a <strong>temporary local profile</strong>. The user sees an empty desktop and whatever they save is lost. It is better that they cannot sign in and report it:</p>
+<div class="g-table"><table><thead><tr><th>Value</th><th>Data</th><th>Effect</th></tr></thead><tbody><tr><td>PreventLoginWithFailure</td><td>1</td><td>If FSLogix fails, the session is signed out with a message</td></tr><tr><td>PreventLoginWithTempProfile</td><td>1</td><td>If Windows is about to give a temporary profile, the session is signed out</td></tr></tbody></table></div>
+<p>With that, the ticket comes in as &quot;I can&#x27;t sign in&quot; with the cause in the log, rather than &quot;everything has been deleted&quot;.</p>
+<h2>7. Size: the full disk</h2>
+<p>If the user reaches <code>SizeInMBs</code>, apps start failing to write (Outlook, Teams, OneDrive). Check the real size of the VHDX files on the share:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell · file server</span><button class="t-copy" type="button" data-copy="Get-ChildItem \\profiles.contoso.local\fslogix -Recurse -Filter *.VHDX | Sort-Object Length -Descending | Select-Object -First 5 @{n=&#x27;Folder&#x27;;e={$_.Directory.Name}}, @{n=&#x27;GB&#x27;;e={[math]::Round($_.Length/1GB,1)}}" data-copied="Commands copied">Copy commands</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Get-ChildItem \\profiles.contoso.local\fslogix -Recurse -Filter *.VHDX | Sort-Object Length -Descending | Select-Object -First 5 @{n=&#x27;Folder&#x27;;e={$_.Directory.Name}}, @{n=&#x27;GB&#x27;;e={[math]::Round($_.Length/1GB,1)}}</span></code></pre></figure>
+<ul><li>What takes the most is usually the <strong>OneDrive cache</strong> and the <strong>Outlook .ost</strong>. FSLogix can keep them in a separate container (<em>ODFC</em>, Office Container) or they can be reduced (Outlook sync window, OneDrive files on demand).</li><li>Deleting data inside the profile does not shrink the VHDX by itself. Current FSLogix versions <strong>compact</strong> the disk at sign-out (the <code>VHDCompactDisk</code> value, on by default): check it is on.</li><li>To give one user more room, raise <code>SizeInMBs</code> for everyone or expand their disk while they have no session.</li></ul>
+<h2>8. The ticket: &quot;I can&#x27;t get into the virtual desktop&quot;</h2>
+<ol><li>Pilar gets a message and the session closes. In the host&#x27;s FSLogix log: <em>being used by another process</em>.</li><li>In AVD, Pilar has a session disconnected since yesterday on <code>AVD-HOST-01</code>. It is signed out.</li><li>She signs in again on <code>AVD-HOST-03</code>: the container mounts and she gets her profile.</li><li>The host pool had no limit for disconnected sessions: it is set to 2 hours.</li></ol>
+<h2>Next steps</h2>
+<ul><li>The <a href="azure-virtual-desktop-y-windows-365-host-pool-cloud-pc-y-conexion-que-falla.html">Azure Virtual Desktop and Windows 365</a> guide explains the host pool and the connection.</li><li>In Citrix, the <a href="citrix-inicio-de-sesion-lento-director-desglose-del-logon-perfiles-gpo-y-scripts.html">slow logon</a> guide shows how to measure how long the profile takes to mount.</li></ul>
+<p>Is something missing, or different in your environment? <a href="../about.html#contacto">Get in touch</a> and I'll fix it.</p>
+      </div>
+      <div class="news-box">
+        <p class="label kicker">Tech Career Lab · newsletter</p>
+        <p class="news-box-t"><span class="en">Found this useful? Every two weeks I send one practical idea for IT professionals: LinkedIn, projects, networking and hiring processes.</span></p>
+        <a class="btn" href="../recursos.html"><span class="en">Sign up and get the 33 ideas</span> →</a>
+      </div>
+    </article>
+    <aside class="post-aside">
+      <p class="label muted"><span class="en">This guide</span></p>
+      <p class="repo-name"><span class="en">Level 4</span> · <span class="en">Azure Virtual Desktop and Windows 365</span></p>
+      <p class="muted small"><span class="en">The examples (domains, users, names) are fictional. The windows and terminals are simulated for the guide.</span></p>
+      <a class="arrow-link" href="nivel-4.html"><span class="en">All Level 4 guides</span> →</a>
+      
+      <p class="share-msg small muted" role="status" aria-live="polite"></p>
+    </aside>
+  </div>
+  
+  <div class="wrap related">
+    <h2 class="label kicker related-h"><span class="en">Related</span></h2>
+    <div class="related-grid"><a class="related-link" href="../blog/43-azure-cost-rightsizing.html"><span class="label muted"><span class="en">Blog · 43</span></span><span class="related-t"><span class="en">Azure review finds 11,101 euros a month of savings and a reservation at 55% that was set to renew itself</span></span></a></div>
+  </div>
+  <div class="wrap post-nav">
+    <a class="post-nav-link prev" href="azure-virtual-desktop-y-windows-365-host-pool-cloud-pc-y-conexion-que-falla.html"><span class="label muted"><span class="en">Previous</span></span><span><span class="en">Azure Virtual Desktop and Windows 365: which one to choose, a host pool with FSLogix and a connection that fails</span></span></a>
+    <a class="post-nav-link next" href="dr-bcp-rpo-y-rto-por-servicio-plan-de-recuperacion-y-prueba-completa.html"><span class="label muted"><span class="en">Next</span></span><span><span class="en">DR/BCP: RPO and RTO per service, the recovery plan and a full test</span></span></a>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="en">IT operations, Modern Workplace and infrastructure from Madrid. Open tools, guides and a free simulator to practise.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="en">Get in touch</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="en">Tools</span></dt><dd>71</dd></div><div><dt><span class="en">Guides</span></dt><dd>208</dd></div><div><dt><span class="en">In IT since</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div class="foot-col"><p class="foot-h label"><span class="en">The site</span></p><ul><li><a href="../journey.html"><span class="en">Journey</span></a></li><li><a href="../about.html"><span class="en">About</span></a></li><li><a href="../blog/"><span class="en">Blog</span></a></li><li><a href="../guias.html"><span class="en">Guides</span></a></li><li><a href="../store.html"><span class="en">Services</span></a></li><li><a href="../recursos.html"><span class="en">Resources</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="en">Projects</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://fx-trading-lab.pages.dev/" target="_blank" rel="noopener noreferrer">Lab de Inversión <span aria-hidden="true">↗</span></a></li><li><a href="https://emss-studio.pages.dev/" target="_blank" rel="noopener noreferrer">EMSS <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="en">Tools on GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="en">Free</span></p><ul><li><a href="../guias.html"><span class="en">Step-by-step IT guides</span></a></li><li><a href="../recursos.html"><span class="en">33 ideas and newsletter</span></a></li><li><span class="en"><a href="https://sysadmindesksbyigg.pages.dev/about#en" target="_blank" rel="noopener noreferrer">SysAdmin Desks: about <span aria-hidden="true">↗</span></a></span></li><li><span class="en"><a href="https://sysadmindesksbyigg.pages.dev/faq#en" target="_blank" rel="noopener noreferrer">Questions and answers <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="en">Legal notice</span></a></li><li><a href="../privacidad.html"><span class="en">Privacy and cookies</span></a></li><li><a href="../condiciones.html"><span class="en">Terms</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="en">Cookie settings</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="en">Hand-built in HTML, CSS and Python · Analytics only if you accept</span></span>
+      <a class="foot-up" href="#top"><span class="en">Back to top</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/consent.js"></script>
+<script src="../assets/xmas.js" defer></script>
+</body>
+</html>

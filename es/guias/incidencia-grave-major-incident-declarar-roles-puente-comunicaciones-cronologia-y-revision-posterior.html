@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Gestión de incidencias graves paso a paso · Iñigo González</title>
+<meta name="description" content="Criterios para declararla sin dudar, un responsable del incidente que coordina y no arregla, el puente técnico, plantillas de comunicación para usuarios…">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/es/guias/incidencia-grave-major-incident-declarar-roles-puente-comunicaciones-cronologia-y-revision-posterior.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/guias/incidencia-grave-major-incident-declarar-roles-puente-comunicaciones-cronologia-y-revision-posterior.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/guias/incidencia-grave-major-incident-declarar-roles-puente-comunicaciones-cronologia-y-revision-posterior.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/guias/incidencia-grave-major-incident-declarar-roles-puente-comunicaciones-cronologia-y-revision-posterior.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Gestión de incidencias graves paso a paso · Iñigo González">
+<meta property="og:description" content="Criterios para declararla sin dudar, un responsable del incidente que coordina y no arregla, el puente técnico, plantillas de comunicación para usuarios…">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/es/guias/incidencia-grave-major-incident-declarar-roles-puente-comunicaciones-cronologia-y-revision-posterior.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/guias-nivel-4.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gestión de incidencias graves paso a paso · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="../../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Incidencia grave (major incident): cuándo declararla, los roles, el puente, las comunicaciones cada 30 minutos, la cronología y la revisión posterior sin culpables","alternativeHeadline":"Major incident: when to declare it, the roles, the bridge, updates every 30 minutes, the timeline and a blameless review afterwards","description":"Criterios para declararla sin dudar, un responsable del incidente que coordina y no arregla, el puente técnico, plantillas de comunicación para usuarios y dirección, la cronología mientras pasa, cuándo se da por resuelta y una revisión posterior que deja acciones con dueño y fecha.","datePublished":"2026-12-04","dateModified":"2026-12-04","inLanguage":"es","proficiencyLevel":"Expert","url":"https://inigogonzalezgarcia.github.io/es/guias/incidencia-grave-major-incident-declarar-roles-puente-comunicaciones-cronologia-y-revision-posterior.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/es/guias/incidencia-grave-major-incident-declarar-roles-puente-comunicaciones-cronologia-y-revision-posterior.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"articleSection":"ITSM: incidencias graves, cambios, problemas y backlog"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://inigogonzalezgarcia.github.io/es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://inigogonzalezgarcia.github.io/es/guias.html"},{"@type":"ListItem","position":3,"name":"Nivel 4","item":"https://inigogonzalezgarcia.github.io/es/guias/nivel-4.html"},{"@type":"ListItem","position":4,"name":"Incidencia grave (major incident): cuándo declararla, los roles, el puente, las comunicaciones cada 30 minutos, la cronología y la revisión posterior sin culpables","item":"https://inigogonzalezgarcia.github.io/es/guias/incidencia-grave-major-incident-declarar-roles-puente-comunicaciones-cronologia-y-revision-posterior.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="es">Saltar al contenido</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Principal"><a href="../journey.html"><span class="es">Viaje</span></a><a href="../about.html"><span class="es">Sobre mí</span></a><a href="../blog/"><span class="es">Blog</span></a><a href="../guias.html" aria-current="page"><span class="es">Guías</span></a><a href="../store.html"><span class="es">Servicios</span></a><a href="../recursos.html"><span class="es">Recursos</span></a><a href="../links.html"><span class="es">Links</span></a></nav>
+    <div class="head-actions">
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="es">Menú</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../../guias/incidencia-grave-major-incident-declarar-roles-puente-comunicaciones-cronologia-y-revision-posterior.html" hreflang="en" aria-label="Read this page in English" lang="en"><span data-l="es" class="on">ES</span> · <span data-l="en">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="es">Cerrar ×</span></button>
+  </div>
+  <nav aria-label="Menú"><a href="../journey.html"><span class="label">01</span><span class="es">Viaje</span></a><a href="../about.html"><span class="label">02</span><span class="es">Sobre mí</span></a><a href="../blog/"><span class="label">03</span><span class="es">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="es">Guías</span></a><a href="../store.html"><span class="label">05</span><span class="es">Servicios</span></a><a href="../recursos.html"><span class="label">06</span><span class="es">Recursos</span></a><a href="../links.html"><span class="label">07</span><span class="es">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="es">Contacto</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="../guias.html"><span class="es">Guías</span></a> · <a href="nivel-4.html"><span class="es">Nivel 4</span></a></p>
+    <h1><span class="es">Incidencia grave (major incident): cuándo declararla, los roles, el puente, las comunicaciones cada 30 minutos, la cronología y la revisión posterior sin culpables</span></h1>
+    <p class="lede"><span class="es">Criterios para declararla sin dudar, un responsable del incidente que coordina y no arregla, el puente técnico, plantillas de comunicación para usuarios y dirección, la cronología mientras pasa, cuándo se da por resuelta y una revisión posterior que deja acciones con dueño y fecha.</span></p><p class="label post-meta"><span class="es">Nivel 4</span> · <span class="es">ITSM: incidencias graves, cambios, problemas y backlog</span> · <span class="es">5 min</span> · <span class="es">Actualizado</span> <span class="es">4 dic 2026</span></p>
+  </div>
+</section>
+
+<section class="section post">
+  <div class="wrap post-grid">
+    <article class="prose guide">
+      <div class="es" lang="es">
+<a class="practice-strip" href="https://sysadmindesksbyigg.pages.dev/?lang=es#/desk/major-incident-mail" target="_blank" rel="noopener noreferrer"><b>¿Prefieres practicarlo?</b><span>Resuelve el ticket simulado «Cae el correo: lideras el incidente grave» en SysAdmin Desks ↗</span></a>
+<h2>Qué vas a conseguir</h2>
+<p>Un procedimiento para cuando algo importante se cae: que alguien lo declare rápido, que una persona coordine mientras los técnicos arreglan, que usuarios y dirección sepan qué pasa sin llamar cada cinco minutos, y que después quede una revisión útil. El objetivo no es solo arreglarlo antes: es que el caos no alargue la caída.</p>
+<h2>Antes de empezar</h2>
+<ul><li>Una <strong>matriz de prioridades</strong> acordada (impacto por urgencia) donde esté claro qué es P1.</li><li>Una lista de <strong>guardia</strong> con quién responde de cada servicio, incluida la noche y el fin de semana.</li><li>Un canal fijo para el puente (una reunión de Teams permanente, un número de conferencia) y un canal de comunicación a usuarios (página de estado, lista de correo, mensaje en la intranet).</li><li>Las plantillas de este documento, ya copiadas en vuestra herramienta de tickets o en Confluence.</li></ul>
+<h2>1. Cuándo se declara</h2>
+<p>Una incidencia es grave cuando cumple <strong>cualquiera</strong> de estas condiciones, sin esperar a &quot;ver si se arregla sola&quot;:</p>
+<ul><li>Un servicio crítico no funciona o funciona tan mal que no se puede usar (correo, ERP, la plataforma de operaciones, la red de una sede).</li><li>Afecta a muchos usuarios a la vez o a un grupo crítico (una sala de trading, urgencias, las tiendas antes de abrir).</li><li>Hay riesgo de seguridad, de datos o de incumplir una obligación legal o un plazo regulatorio.</li><li>La duración prevista supera lo que el negocio aguanta.</li></ul>
+<p class="g-tip">Ante la duda, se declara. Bajar una incidencia grave a normal cuesta un mensaje; declararla tarde cuesta horas.</p>
+<h2>2. Los roles</h2>
+<div class="g-table"><table><thead><tr><th>Rol</th><th>Qué hace</th><th>Qué no hace</th></tr></thead><tbody><tr><td>Responsable del incidente</td><td>Coordina, decide prioridades, pide ayuda, marca los tiempos</td><td>Arreglar con sus manos</td></tr><tr><td>Líder técnico</td><td>Dirige el diagnóstico y la solución en el puente</td><td>Escribir a los usuarios</td></tr><tr><td>Comunicaciones</td><td>Envía los avisos a usuarios y a dirección con la cadencia acordada</td><td>Prometer horas que nadie ha dado</td></tr><tr><td>Escribiente</td><td>Lleva la cronología: hora, qué se vio, qué se decidió, quién</td><td>Opinar sobre la causa</td></tr></tbody></table></div>
+<p>En un equipo pequeño, una persona puede llevar dos roles, pero <strong>nunca</strong> responsable del incidente y líder técnico a la vez: quien está dentro del problema no ve el conjunto.</p>
+<h2>3. Los primeros 15 minutos</h2>
+<ol><li><strong>Declarar</strong>: ticket P1, aviso al responsable de guardia y apertura del puente.</li><li><strong>Confirmar el impacto</strong>: qué servicio, qué usuarios o sedes, desde cuándo. Una consulta a la monitorización y dos llamadas bastan.</li><li><strong>Primer aviso</strong> a usuarios y a dirección, aunque aún no se sepa la causa.</li><li><strong>Llamar a quien haga falta</strong>: proveedor, equipo de red, fabricante. Mejor sobrar en el puente que faltar.</li><li><strong>Preguntar qué ha cambiado</strong>: el calendario de cambios es la primera pista en la mitad de los casos.</li></ol>
+<h2>4. Las comunicaciones</h2>
+<p>Cada 30 minutos (o la cadencia acordada), <strong>aunque no haya novedades</strong>. El silencio genera llamadas y escaladas.</p>
+<figure class="ui"><figcaption class="ui-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">Aviso a usuarios · plantilla</span></figcaption><div class="ui-body"><div class="ui-field"><span class="ui-k">Asunto</span><span class="ui-v">[Incidencia] Correo no disponible · actualización 10:30</span></div><div class="ui-field"><span class="ui-k">Qué pasa</span><span class="ui-v">El correo no se puede enviar ni recibir desde las 9:12.</span></div><div class="ui-field"><span class="ui-k">A quién afecta</span><span class="ui-v">Toda la organización. Teams y el resto de aplicaciones funcionan.</span></div><div class="ui-field"><span class="ui-k">Qué hacemos</span><span class="ui-v">El equipo técnico y el proveedor están trabajando en la causa.</span></div><div class="ui-field"><span class="ui-k">Qué puedes hacer</span><span class="ui-v">Para algo urgente, usa Teams o el teléfono.</span></div><div class="ui-field"><span class="ui-k">Próxima actualización</span><span class="ui-v">11:00</span></div></div></figure>
+<p>A dirección, lo mismo con dos líneas más: <strong>impacto en el negocio</strong> (pedidos que no entran, tiendas sin cobrar) y <strong>decisiones que puedan necesitarse</strong> (activar un plan de contingencia, avisar a clientes).</p>
+<h2>5. La cronología</h2>
+<p>El escribiente anota en el ticket o en un documento compartido, en el momento:</p>
+<div class="g-table"><table><thead><tr><th>Hora</th><th>Qué</th></tr></thead><tbody><tr><td>09:12</td><td>Primera alerta de la monitorización: cola de envío de correo creciendo</td></tr><tr><td>09:20</td><td>Service desk recibe 14 llamadas. Se declara incidencia grave</td></tr><tr><td>09:31</td><td>Primer aviso a usuarios</td></tr><tr><td>09:45</td><td>El proveedor confirma un problema en su lado en una región</td></tr><tr><td>10:40</td><td>Servicio restablecido. Se vigila 30 minutos</td></tr><tr><td>11:10</td><td>Se cierra la incidencia grave. Se abre un problema</td></tr></tbody></table></div>
+<p>Sin cronología, la revisión posterior se hace de memoria y la memoria se equivoca.</p>
+<h2>6. Cuándo se da por resuelta</h2>
+<p>Cuando el servicio funciona para los usuarios (no solo &quot;el servidor está arriba&quot;), confirmado con alguien del negocio y tras un rato de vigilancia. El <strong>último aviso</strong> dice que está resuelto, si hay algo que el usuario deba hacer (reiniciar Outlook, reenviar un pedido) y que habrá una revisión.</p>
+<p>La causa raíz no hace falta conocerla para cerrar la incidencia: para eso se abre un <strong>problema</strong>. La guía de <a href="gestion-de-problemas-de-incidencias-repetidas-a-la-causa-raiz-5-porques-ishikawa-errores-conocidos-y-soluciones-temporales.html">gestión de problemas</a> sigue desde aquí.</p>
+<h2>7. La revisión posterior</h2>
+<p>En los cinco días siguientes, una reunión de una hora con quienes estuvieron en el puente:</p>
+<ul><li><strong>Sin culpables</strong>: se busca qué permitió que pasara y qué retrasó la solución, no quién se equivocó.</li><li>Cronología repasada y completada.</li><li><strong>Qué funcionó y qué no</strong>: la detección, la declaración, el puente, los avisos.</li><li><strong>Acciones</strong>: cada una con dueño y fecha, en la herramienta de tickets. Una revisión sin acciones es una charla.</li></ul>
+<h2>8. El ticket: &quot;no sale el correo&quot;</h2>
+<ol><li>9:20, 14 llamadas en ocho minutos. La persona de guardia lo declara P1 sin esperar a más.</li><li>Puente abierto a las 9:22 con correo, red y el proveedor. Responsable del incidente: el jefe de turno del service desk; líder técnico: el administrador de Exchange.</li><li>Avisos a las 9:31, 10:00, 10:30 y el de cierre a las 11:10.</li><li>Revisión el jueves: la monitorización detectó la cola a las 9:12, pero la alerta iba a un buzón que nadie miraba. Acción: la alerta pasa a la herramienta de guardia, dueño el equipo de monitorización, fecha el día 15.</li></ol>
+<h2>Siguientes pasos</h2>
+<ul><li>La guía de <a href="monitorizacion-desplegar-alarmas-y-responder-en-plataformas-24x7.html">monitorización: desplegar alarmas y responder a ellas</a> cubre la detección.</li><li>Para que un cambio no provoque la siguiente, la de <a href="gestion-de-cambios-y-cab-tipos-de-cambio-riesgo-ventana-vuelta-atras-congelacion-y-cambios-de-emergencia.html">gestión de cambios y CAB</a>.</li></ul>
+<p class="practica">¿Quieres practicarlo? Resuelve el ticket <a href="https://sysadmindesksbyigg.pages.dev/tickets/major-incident-mail">«Cae el correo: lideras el incidente grave»</a> en SysAdmin Desks, gratis y en el navegador.</p>
+<p>¿Falta algo o en tu entorno es distinto? <a href="../about.html#contacto">Escríbeme</a> y lo corrijo.</p>
+      </div>
+      
+      <div class="news-box">
+        <p class="label kicker">Tech Career Lab · newsletter</p>
+        <p class="news-box-t"><span class="es">¿Te ha servido? Cada dos semanas envío una idea práctica para perfiles IT: LinkedIn, proyectos, networking y procesos de selección.</span></p>
+        <a class="btn" href="../recursos.html"><span class="es">Apúntate y llévate las 33 ideas</span> →</a>
+      </div>
+    </article>
+    <aside class="post-aside">
+      <p class="label muted"><span class="es">Esta guía</span></p>
+      <p class="repo-name"><span class="es">Nivel 4</span> · <span class="es">ITSM: incidencias graves, cambios, problemas y backlog</span></p>
+      <p class="muted small"><span class="es">Los ejemplos (dominios, usuarios, nombres) son ficticios. Las ventanas y terminales están simuladas para la guía.</span></p>
+      <a class="arrow-link" href="nivel-4.html"><span class="es">Todas las guías del Nivel 4</span> →</a>
+      <div class="practice"><div class="practice-bar" aria-hidden="true"><i></i><i></i><i></i><b>sysadmin-desks</b></div><div class="practice-body"><p class="practice-kicker"><span class="es">Practícalo</span></p><p class="practice-h"><span class="es">Resuelve este ticket en una consola simulada</span></p><p class="practice-cmd" aria-hidden="true">PS C:\&gt; </p><p class="practice-t"><span class="es">Investiga, arregla la causa y escribe la nota de trabajo: te puntúa al cerrar. Gratis, con tu propia cuenta.</span></p><a class="practice-desk es" href="https://sysadmindesksbyigg.pages.dev/?lang=es#/desk/major-incident-mail" target="_blank" rel="noopener noreferrer"><span>Cae el correo: lideras el incidente grave</span><span aria-hidden="true">↗</span></a><p class="practice-t practice-more"><span class="es">Más sobre el simulador: <a href="https://sysadmindesksbyigg.pages.dev/help" target="_blank" rel="noopener noreferrer">cómo funciona</a> · <a href="https://sysadmindesksbyigg.pages.dev/faq" target="_blank" rel="noopener noreferrer">preguntas frecuentes</a> · <a href="https://sysadmindesksbyigg.pages.dev/tickets/" target="_blank" rel="noopener noreferrer">todos los tickets</a></span></p></div></div>
+      <p class="share-msg small muted" role="status" aria-live="polite"></p>
+    </aside>
+  </div>
+  
+  <div class="wrap related">
+    <h2 class="label kicker related-h"><span class="es">Relacionado</span></h2>
+    <div class="related-grid"><a class="related-link" href="../blog/36-major-incident-command-kit.html"><span class="label muted"><span class="es">Blog · 36</span></span><span class="related-t"><span class="es">Los usuarios avisaron 40 minutos antes que la monitorización: el hueco que mide un kit de incidentes mayores</span></span></a><a class="related-link" href="../blog/40-change-calendar-risk-review.html"><span class="label muted"><span class="es">Blog · 40</span></span><span class="related-t"><span class="es">Dos equipos programan cambios en la ruta de la plataforma de trading la misma noche y un parche en el cierre de mes</span></span></a><a class="related-link" href="../blog/46-problem-management-review.html"><span class="label muted"><span class="es">Blog · 46</span></span><span class="related-t"><span class="es">Cuarenta y seis incidencias de certificado de la VPN se cerraron una a una desde agosto sin abrir ningún problema</span></span></a><a class="related-link" href="../blog/04-itsm-kpi-dashboard.html"><span class="label muted"><span class="es">Blog · 04</span></span><span class="related-t"><span class="es">Un informe de service desk saca el SLA por prioridad y los tickets abiertos ya fuera de SLA de una exportación CSV</span></span></a><a class="related-link" href="../blog/61-change-freeze-oncall-planner.html"><span class="label muted"><span class="es">Blog · 61</span></span><span class="related-t"><span class="es">A tres semanas de la congelación, la guardia no tenía a nadie de redes el fin de semana después de Navidad</span></span></a></div>
+  </div>
+  <div class="wrap post-nav">
+    <a class="post-nav-link prev" href="gestion-de-problemas-de-incidencias-repetidas-a-la-causa-raiz-5-porques-ishikawa-errores-conocidos-y-soluciones-temporales.html"><span class="label muted"><span class="es">Anterior</span></span><span><span class="es">Gestión de problemas: de las incidencias que se repiten a la causa raíz, con los 5 porqués, el diagrama de Ishikawa, errores conocidos, soluciones temporales y un cierre que se puede comprobar</span></span></a>
+    <span></span>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="es">Operaciones IT, Modern Workplace e infraestructura desde Madrid. Herramientas abiertas, guías y un simulador gratis para practicar.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="es">Escríbeme</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="es">Herramientas</span></dt><dd>71</dd></div><div><dt><span class="es">Guías</span></dt><dd>208</dd></div><div><dt><span class="es">En IT desde</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Pie de página">
+      <div class="foot-col"><p class="foot-h label"><span class="es">La web</span></p><ul><li><a href="../journey.html"><span class="es">Viaje</span></a></li><li><a href="../about.html"><span class="es">Sobre mí</span></a></li><li><a href="../blog/"><span class="es">Blog</span></a></li><li><a href="../guias.html"><span class="es">Guías</span></a></li><li><a href="../store.html"><span class="es">Servicios</span></a></li><li><a href="../recursos.html"><span class="es">Recursos</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Proyectos</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://fx-trading-lab.pages.dev/" target="_blank" rel="noopener noreferrer">Lab de Inversión <span aria-hidden="true">↗</span></a></li><li><a href="https://emss-studio.pages.dev/" target="_blank" rel="noopener noreferrer">EMSS <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="es">Herramientas en GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Gratis</span></p><ul><li><a href="../guias.html"><span class="es">Guías IT paso a paso</span></a></li><li><a href="../recursos.html"><span class="es">33 ideas y newsletter</span></a></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/about" target="_blank" rel="noopener noreferrer">SysAdmin Desks: qué es <span aria-hidden="true">↗</span></a></span></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/faq" target="_blank" rel="noopener noreferrer">Preguntas frecuentes <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="es">Aviso legal</span></a></li><li><a href="../privacidad.html"><span class="es">Privacidad y cookies</span></a></li><li><a href="../condiciones.html"><span class="es">Condiciones</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="es">Preferencias de cookies</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="es">Hecha a mano en HTML, CSS y Python · Analítica solo si la aceptas</span></span>
+      <a class="foot-up" href="#top"><span class="es">Volver arriba</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../../assets/data.js"></script>
+<script src="../../assets/app.js"></script>
+<script src="../../assets/consent.js"></script>
+<script src="../../assets/xmas.js" defer></script>
+</body>
+</html>

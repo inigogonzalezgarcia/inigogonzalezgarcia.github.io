@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Nuevo Teams no arranca o se queda en blanco · Iñigo González</title>
+<meta name="description" content="Dónde vive el nuevo Teams, cerrar ms-teams de verdad, borrar la caché sin perder nada, Restablecer desde Configuración, comprobar WebView2, recoger…">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/es/guias/nuevo-microsoft-teams-no-arranca-pantalla-en-blanco-o-bucle-de-inicio-de-sesion-cache-restablecer-webview2-y-reinstalar.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/guias/nuevo-microsoft-teams-no-arranca-pantalla-en-blanco-o-bucle-de-inicio-de-sesion-cache-restablecer-webview2-y-reinstalar.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/guias/nuevo-microsoft-teams-no-arranca-pantalla-en-blanco-o-bucle-de-inicio-de-sesion-cache-restablecer-webview2-y-reinstalar.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/guias/nuevo-microsoft-teams-no-arranca-pantalla-en-blanco-o-bucle-de-inicio-de-sesion-cache-restablecer-webview2-y-reinstalar.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Nuevo Teams no arranca o se queda en blanco · Iñigo González">
+<meta property="og:description" content="Dónde vive el nuevo Teams, cerrar ms-teams de verdad, borrar la caché sin perder nada, Restablecer desde Configuración, comprobar WebView2, recoger…">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/es/guias/nuevo-microsoft-teams-no-arranca-pantalla-en-blanco-o-bucle-de-inicio-de-sesion-cache-restablecer-webview2-y-reinstalar.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/guias-nivel-1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nuevo Teams no arranca o se queda en blanco · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="../../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"El nuevo Microsoft Teams no arranca, se queda en blanco o vuelve a pedir el inicio de sesión: caché, restablecer la aplicación, WebView2 y reinstalar para todos los usuarios","alternativeHeadline":"New Microsoft Teams will not start, shows a blank window or keeps asking to sign in: cache, resetting the app, WebView2 and reinstalling for every user","description":"Dónde vive el nuevo Teams, cerrar ms-teams de verdad, borrar la caché sin perder nada, Restablecer desde Configuración, comprobar WebView2, recoger los registros, reinstalar con teamsbootstrapper para todo el equipo y quitar los restos del Teams clásico.","datePublished":"2026-12-04","dateModified":"2026-12-04","inLanguage":"es","proficiencyLevel":"Beginner","url":"https://inigogonzalezgarcia.github.io/es/guias/nuevo-microsoft-teams-no-arranca-pantalla-en-blanco-o-bucle-de-inicio-de-sesion-cache-restablecer-webview2-y-reinstalar.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/es/guias/nuevo-microsoft-teams-no-arranca-pantalla-en-blanco-o-bucle-de-inicio-de-sesion-cache-restablecer-webview2-y-reinstalar.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"articleSection":"Microsoft Teams"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://inigogonzalezgarcia.github.io/es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://inigogonzalezgarcia.github.io/es/guias.html"},{"@type":"ListItem","position":3,"name":"Nivel 1","item":"https://inigogonzalezgarcia.github.io/es/guias/nivel-1.html"},{"@type":"ListItem","position":4,"name":"El nuevo Microsoft Teams no arranca, se queda en blanco o vuelve a pedir el inicio de sesión: caché, restablecer la aplicación, WebView2 y reinstalar para todos los usuarios","item":"https://inigogonzalezgarcia.github.io/es/guias/nuevo-microsoft-teams-no-arranca-pantalla-en-blanco-o-bucle-de-inicio-de-sesion-cache-restablecer-webview2-y-reinstalar.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="es">Saltar al contenido</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Principal"><a href="../journey.html"><span class="es">Viaje</span></a><a href="../about.html"><span class="es">Sobre mí</span></a><a href="../blog/"><span class="es">Blog</span></a><a href="../guias.html" aria-current="page"><span class="es">Guías</span></a><a href="../store.html"><span class="es">Servicios</span></a><a href="../recursos.html"><span class="es">Recursos</span></a><a href="../links.html"><span class="es">Links</span></a></nav>
+    <div class="head-actions">
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="es">Menú</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../../guias/nuevo-microsoft-teams-no-arranca-pantalla-en-blanco-o-bucle-de-inicio-de-sesion-cache-restablecer-webview2-y-reinstalar.html" hreflang="en" aria-label="Read this page in English" lang="en"><span data-l="es" class="on">ES</span> · <span data-l="en">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="es">Cerrar ×</span></button>
+  </div>
+  <nav aria-label="Menú"><a href="../journey.html"><span class="label">01</span><span class="es">Viaje</span></a><a href="../about.html"><span class="label">02</span><span class="es">Sobre mí</span></a><a href="../blog/"><span class="label">03</span><span class="es">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="es">Guías</span></a><a href="../store.html"><span class="label">05</span><span class="es">Servicios</span></a><a href="../recursos.html"><span class="label">06</span><span class="es">Recursos</span></a><a href="../links.html"><span class="label">07</span><span class="es">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="es">Contacto</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="../guias.html"><span class="es">Guías</span></a> · <a href="nivel-1.html"><span class="es">Nivel 1</span></a></p>
+    <h1><span class="es">El nuevo Microsoft Teams no arranca, se queda en blanco o vuelve a pedir el inicio de sesión: caché, restablecer la aplicación, WebView2 y reinstalar para todos los usuarios</span></h1>
+    <p class="lede"><span class="es">Dónde vive el nuevo Teams, cerrar ms-teams de verdad, borrar la caché sin perder nada, Restablecer desde Configuración, comprobar WebView2, recoger los registros, reinstalar con teamsbootstrapper para todo el equipo y quitar los restos del Teams clásico.</span></p><p class="label post-meta"><span class="es">Nivel 1</span> · <span class="es">Microsoft Teams</span> · <span class="es">4 min</span> · <span class="es">Actualizado</span> <span class="es">4 dic 2026</span></p>
+  </div>
+</section>
+
+<section class="section post">
+  <div class="wrap post-grid">
+    <article class="prose guide">
+      <div class="es" lang="es">
+<h2>Qué vas a conseguir</h2>
+<p>Arreglar el nuevo Teams cuando no abre, se queda con la ventana en blanco o morada, o pide iniciar sesión una y otra vez. El nuevo Teams es una aplicación de la tienda (MSIX) que se instala para todo el equipo, así que muchos trucos del Teams clásico ya no sirven: aquí tienes los que sí.</p>
+<h2>Antes de empezar</h2>
+<ul><li>Sesión remota en el equipo y la sesión del usuario abierta.</li><li>Para reinstalar: permisos de administrador local y el instalador <code>teamsbootstrapper.exe</code> que descargas del sitio de Microsoft o tienes en tu herramienta de despliegue.</li><li>En esta guía, el equipo <code>PC-0219</code> y el usuario <code>CONTOSO\dlopez</code>.</li></ul>
+<h2>1. Comprobar qué Teams tiene y si está vivo</h2>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell · sesión del usuario</span><button class="t-copy" type="button" data-copy="Get-AppxPackage -Name MSTeams | Select-Object Name, Version, InstallLocation&#10;Get-Process ms-teams -ErrorAction SilentlyContinue | Select-Object Id, StartTime" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Get-AppxPackage -Name MSTeams | Select-Object Name, Version, InstallLocation</span><span class="t-out">Name    Version         InstallLocation</span><span class="t-out">----    -------         ---------------</span><span class="t-out">MSTeams 25290.205.3961.6 C:\Program Files\WindowsApps\MSTeams_25290.205.3961.6_x64__8wekyb3d8bbwe</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Get-Process ms-teams -ErrorAction SilentlyContinue | Select-Object Id, StartTime</span><span class="t-out">   Id StartTime</span><span class="t-out">   -- ---------</span><span class="t-out"> 9124 04/12/2026 8:02:11</span></code></pre></figure>
+<ul><li>Si <code>Get-AppxPackage</code> no devuelve nada, el nuevo Teams no está instalado para este usuario: salta al punto 5.</li><li>Si hay un proceso <code>ms-teams</code> pero no se ve ninguna ventana, se ha quedado colgado. Ciérralo de verdad: el botón <strong>Salir</strong> del icono junto al reloj, o <code>Get-Process ms-teams | Stop-Process -Force</code>. Cerrar la ventana con la X solo lo minimiza.</li></ul>
+<h2>2. Borrar la caché</h2>
+<p>La caché del nuevo Teams está en la carpeta del paquete. Borrarla no toca chats, archivos ni reuniones, que viven en Microsoft 365. Sí se pierden ajustes locales como el idioma o el tema, que vuelven al iniciar sesión.</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell · sesión del usuario</span><button class="t-copy" type="button" data-copy="Get-Process ms-teams -ErrorAction SilentlyContinue | Stop-Process -Force&#10;$cache = &quot;$env:LOCALAPPDATA\Packages\MSTeams_8wekyb3d8bbwe\LocalCache\Microsoft\MSTeams&quot;&#10;Rename-Item $cache &quot;$cache.old-$(Get-Date -Format yyyyMMdd)&quot;&#10;Start-Process &quot;ms-teams:&quot;" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Get-Process ms-teams -ErrorAction SilentlyContinue | Stop-Process -Force</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>$cache = &quot;$env:LOCALAPPDATA\Packages\MSTeams_8wekyb3d8bbwe\LocalCache\Microsoft\MSTeams&quot;</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Rename-Item $cache &quot;$cache.old-$(Get-Date -Format yyyyMMdd)&quot;</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Start-Process &quot;ms-teams:&quot;</span></code></pre></figure>
+<p>Renombrar en lugar de borrar deja una vuelta atrás. Cuando Teams funcione, borra la carpeta <code>.old</code>.</p>
+<h2>3. Restablecer la aplicación</h2>
+<p>Si la caché no basta, Windows puede restablecer el paquete entero para ese usuario:</p>
+<figure class="ui"><figcaption class="ui-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">Configuración de Windows</span></figcaption><div class="ui-body"><div class="ui-path"><span>Configuración</span><span class="ui-sep" aria-hidden="true">›</span><span>Aplicaciones</span><span class="ui-sep" aria-hidden="true">›</span><span>Aplicaciones instaladas</span><span class="ui-sep" aria-hidden="true">›</span><span>Microsoft Teams</span><span class="ui-sep" aria-hidden="true">›</span><span>···</span><span class="ui-sep" aria-hidden="true">›</span><span>Opciones avanzadas</span></div><div class="ui-btn">Terminar</div><div class="ui-btn">Restablecer</div></div></figure>
+<p><strong>Terminar</strong> cierra todos sus procesos. <strong>Restablecer</strong> borra todos los datos locales de la aplicación (es como el punto 2, pero completo). El usuario tendrá que iniciar sesión otra vez.</p>
+<h2>4. WebView2 y el inicio de sesión</h2>
+<p>El nuevo Teams dibuja su interfaz con <strong>Microsoft Edge WebView2</strong>. Si falta o está dañado, la ventana sale en blanco. Compruébalo:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell · sesión del usuario</span><button class="t-copy" type="button" data-copy="Get-ItemProperty &#x27;HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}&#x27; -ErrorAction SilentlyContinue | Select-Object pv" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Get-ItemProperty &#x27;HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}&#x27; -ErrorAction SilentlyContinue | Select-Object pv</span><span class="t-out">pv</span><span class="t-out">--</span><span class="t-out">142.0.3595.53</span></code></pre></figure>
+<p>Si no devuelve versión, instala el <em>Evergreen Runtime</em> de WebView2 con tu herramienta de despliegue.</p>
+<p>Si el problema es que <strong>pide iniciar sesión sin parar</strong>, no es Teams: es la cuenta de trabajo de Windows. Los pasos son los mismos que en la guía de <a href="outlook-pide-la-contrasena-en-bucle-o-no-conecta-con-microsoft-365-credenciales-wam-y-perfil-nuevo.html">Outlook que pide la contraseña en bucle</a>: <code>dsregcmd /status</code>, el registro de inicios de sesión y el componente <code>AAD.BrokerPlugin</code>.</p>
+<p>Para abrir un caso con Microsoft o mirar con calma, recoge los registros con <strong>Ctrl + Alt + Mayús + 1</strong> con Teams abierto. Se guardan en <em>Descargas</em> como un <code>.zip</code>.</p>
+<h2>5. Reinstalar para todo el equipo</h2>
+<p>El nuevo Teams se aprovisiona para el equipo y cada usuario lo recibe al iniciar sesión. Para reinstalarlo, desde una consola de administrador:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell (administrador) · PC-0219</span><button class="t-copy" type="button" data-copy=".\teamsbootstrapper.exe -x&#10;.\teamsbootstrapper.exe -p" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>.\teamsbootstrapper.exe -x</span><span class="t-out">{&quot;success&quot;:true}</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>.\teamsbootstrapper.exe -p</span><span class="t-out">{&quot;success&quot;:true}</span></code></pre></figure>
+<ul><li><code>-x</code> quita el aprovisionamiento del equipo.</li><li><code>-p</code> lo vuelve a aprovisionar con la última versión. Se puede añadir <code>-o &quot;C:\Ruta\MSTeams-x64.msix&quot;</code> para instalar desde un fichero local cuando el equipo no tiene salida a internet.</li></ul>
+<p>Después, el usuario cierra sesión y vuelve a entrar.</p>
+<p class="g-warn">Si el equipo todavía tiene <strong>Teams clásico</strong> o el <strong>complemento de reuniones de Teams</strong> antiguo en Outlook, desinstálalos. Conviven mal con el nuevo y el botón de reunión de Outlook puede seguir apuntando al clásico.</p>
+<h2>6. El ticket: &quot;Teams se abre en blanco desde esta mañana&quot;</h2>
+<ol><li><code>MSTeams</code> está instalado y hay un proceso <code>ms-teams</code> desde las 8:02, pero no hay ventana.</li><li>Se cierra el proceso y se renombra la caché. Teams abre, pero sigue en blanco.</li><li>WebView2 no aparece en el registro: una limpieza de software de ayer lo desinstaló.</li><li>Se instala el runtime de WebView2. Teams abre con normalidad.</li></ol>
+<p>En el ticket: versión de Teams, estado de WebView2, qué se probó y en qué orden. Y un aviso a quien hizo la limpieza para excluir WebView2.</p>
+<h2>Siguientes pasos</h2>
+<ul><li>La guía de <a href="teams-los-problemas-mas-comunes.html">los cinco problemas que más llegan de Teams</a> cubre audio, cámara, notificaciones y uso compartido de pantalla.</li><li>Para las salas, la de <a href="teams-rooms-poner-en-marcha-una-sala.html">Microsoft Teams Rooms</a>.</li></ul>
+<p>¿Falta algo o en tu entorno es distinto? <a href="../about.html#contacto">Escríbeme</a> y lo corrijo.</p>
+      </div>
+      
+      <div class="news-box">
+        <p class="label kicker">Tech Career Lab · newsletter</p>
+        <p class="news-box-t"><span class="es">¿Te ha servido? Cada dos semanas envío una idea práctica para perfiles IT: LinkedIn, proyectos, networking y procesos de selección.</span></p>
+        <a class="btn" href="../recursos.html"><span class="es">Apúntate y llévate las 33 ideas</span> →</a>
+      </div>
+    </article>
+    <aside class="post-aside">
+      <p class="label muted"><span class="es">Esta guía</span></p>
+      <p class="repo-name"><span class="es">Nivel 1</span> · <span class="es">Microsoft Teams</span></p>
+      <p class="muted small"><span class="es">Los ejemplos (dominios, usuarios, nombres) son ficticios. Las ventanas y terminales están simuladas para la guía.</span></p>
+      <a class="arrow-link" href="nivel-1.html"><span class="es">Todas las guías del Nivel 1</span> →</a>
+      
+      <p class="share-msg small muted" role="status" aria-live="polite"></p>
+    </aside>
+  </div>
+  
+  <div class="wrap related">
+    <h2 class="label kicker related-h"><span class="es">Relacionado</span></h2>
+    <div class="related-grid"><a class="related-link" href="../blog/22-dex-experience-score.html"><span class="label muted"><span class="es">Blog · 22</span></span><span class="related-t"><span class="es">Un laboratorio pone nota de 0 a 10 a cada portátil y sitúa el primer problema en pantallazos azules tras un driver</span></span></a></div>
+  </div>
+  <div class="wrap post-nav">
+    <a class="post-nav-link prev" href="microsoft-365-asignar-y-retirar-licencias.html"><span class="label muted"><span class="es">Anterior</span></span><span><span class="es">Microsoft 365: asignar y retirar licencias, y saber qué incluye cada una</span></span></a>
+    <a class="post-nav-link next" href="teams-los-problemas-mas-comunes.html"><span class="label muted"><span class="es">Siguiente</span></span><span><span class="es">Microsoft Teams: los cinco problemas que más llegan y cómo resolverlos</span></span></a>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="es">Operaciones IT, Modern Workplace e infraestructura desde Madrid. Herramientas abiertas, guías y un simulador gratis para practicar.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="es">Escríbeme</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="es">Herramientas</span></dt><dd>71</dd></div><div><dt><span class="es">Guías</span></dt><dd>208</dd></div><div><dt><span class="es">En IT desde</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Pie de página">
+      <div class="foot-col"><p class="foot-h label"><span class="es">La web</span></p><ul><li><a href="../journey.html"><span class="es">Viaje</span></a></li><li><a href="../about.html"><span class="es">Sobre mí</span></a></li><li><a href="../blog/"><span class="es">Blog</span></a></li><li><a href="../guias.html"><span class="es">Guías</span></a></li><li><a href="../store.html"><span class="es">Servicios</span></a></li><li><a href="../recursos.html"><span class="es">Recursos</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Proyectos</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://fx-trading-lab.pages.dev/" target="_blank" rel="noopener noreferrer">Lab de Inversión <span aria-hidden="true">↗</span></a></li><li><a href="https://emss-studio.pages.dev/" target="_blank" rel="noopener noreferrer">EMSS <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="es">Herramientas en GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Gratis</span></p><ul><li><a href="../guias.html"><span class="es">Guías IT paso a paso</span></a></li><li><a href="../recursos.html"><span class="es">33 ideas y newsletter</span></a></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/about" target="_blank" rel="noopener noreferrer">SysAdmin Desks: qué es <span aria-hidden="true">↗</span></a></span></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/faq" target="_blank" rel="noopener noreferrer">Preguntas frecuentes <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="es">Aviso legal</span></a></li><li><a href="../privacidad.html"><span class="es">Privacidad y cookies</span></a></li><li><a href="../condiciones.html"><span class="es">Condiciones</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="es">Preferencias de cookies</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="es">Hecha a mano en HTML, CSS y Python · Analítica solo si la aceptas</span></span>
+      <a class="foot-up" href="#top"><span class="es">Volver arriba</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../../assets/data.js"></script>
+<script src="../../assets/app.js"></script>
+<script src="../../assets/consent.js"></script>
+<script src="../../assets/xmas.js" defer></script>
+</body>
+</html>

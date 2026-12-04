@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Problem management: root cause and 5 whys · Iñigo González</title>
+<meta name="description" content="Problem management: spot repeating incidents, 5 whys and Ishikawa for root cause, known errors and workarounds, a permanent fix and measured closure.">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/guias/gestion-de-problemas-de-incidencias-repetidas-a-la-causa-raiz-5-porques-ishikawa-errores-conocidos-y-soluciones-temporales.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/guias/gestion-de-problemas-de-incidencias-repetidas-a-la-causa-raiz-5-porques-ishikawa-errores-conocidos-y-soluciones-temporales.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/guias/gestion-de-problemas-de-incidencias-repetidas-a-la-causa-raiz-5-porques-ishikawa-errores-conocidos-y-soluciones-temporales.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/guias/gestion-de-problemas-de-incidencias-repetidas-a-la-causa-raiz-5-porques-ishikawa-errores-conocidos-y-soluciones-temporales.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Problem management: root cause and 5 whys · Iñigo González">
+<meta property="og:description" content="Problem management: spot repeating incidents, 5 whys and Ishikawa for root cause, known errors and workarounds, a permanent fix and measured closure.">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/guias/gestion-de-problemas-de-incidencias-repetidas-a-la-causa-raiz-5-porques-ishikawa-errores-conocidos-y-soluciones-temporales.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/guias-nivel-4.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Problem management: root cause and 5 whys · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Problem management: from repeating incidents to the root cause, with the 5 whys, the Ishikawa diagram, known errors, workarounds and a closure you can check","alternativeHeadline":"Gestión de problemas: de las incidencias que se repiten a la causa raíz, con los 5 porqués, el diagrama de Ishikawa, errores conocidos, soluciones temporales y un cierre que se puede comprobar","description":"How to find problems in incident data, open one with scope and owner, the 5 whys and Ishikawa without turning them into paperwork, record the known error with its workaround for the service desk, the permanent fix through a change and prove with numbers that incidents went down.","datePublished":"2026-12-04","dateModified":"2026-12-04","inLanguage":"en","proficiencyLevel":"Expert","url":"https://inigogonzalezgarcia.github.io/guias/gestion-de-problemas-de-incidencias-repetidas-a-la-causa-raiz-5-porques-ishikawa-errores-conocidos-y-soluciones-temporales.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/guias/gestion-de-problemas-de-incidencias-repetidas-a-la-causa-raiz-5-porques-ishikawa-errores-conocidos-y-soluciones-temporales.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"articleSection":"ITSM: major incidents, changes, problems and backlog"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://inigogonzalezgarcia.github.io/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://inigogonzalezgarcia.github.io/guias.html"},{"@type":"ListItem","position":3,"name":"Level 4","item":"https://inigogonzalezgarcia.github.io/guias/nivel-4.html"},{"@type":"ListItem","position":4,"name":"Problem management: from repeating incidents to the root cause, with the 5 whys, the Ishikawa diagram, known errors, workarounds and a closure you can check","item":"https://inigogonzalezgarcia.github.io/guias/gestion-de-problemas-de-incidencias-repetidas-a-la-causa-raiz-5-porques-ishikawa-errores-conocidos-y-soluciones-temporales.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="en">Skip to content</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Main"><a href="../journey.html"><span class="en">Journey</span></a><a href="../about.html"><span class="en">About</span></a><a href="../blog/"><span class="en">Blog</span></a><a href="../guias.html" aria-current="page"><span class="en">Guides</span></a><a href="../store.html"><span class="en">Services</span></a><a href="../recursos.html"><span class="en">Resources</span></a><a href="../links.html"><span class="en">Links</span></a></nav>
+    <div class="head-actions">
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="en">Menu</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../es/guias/gestion-de-problemas-de-incidencias-repetidas-a-la-causa-raiz-5-porques-ishikawa-errores-conocidos-y-soluciones-temporales.html" hreflang="es" aria-label="Leer esta página en español" lang="es"><span data-l="es">ES</span> · <span data-l="en" class="on">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="en">Close ×</span></button>
+  </div>
+  <nav aria-label="Menu"><a href="../journey.html"><span class="label">01</span><span class="en">Journey</span></a><a href="../about.html"><span class="label">02</span><span class="en">About</span></a><a href="../blog/"><span class="label">03</span><span class="en">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="en">Guides</span></a><a href="../store.html"><span class="label">05</span><span class="en">Services</span></a><a href="../recursos.html"><span class="label">06</span><span class="en">Resources</span></a><a href="../links.html"><span class="label">07</span><span class="en">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="en">Contact</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="../guias.html"><span class="en">Guides</span></a> · <a href="nivel-4.html"><span class="en">Level 4</span></a></p>
+    <h1><span class="en">Problem management: from repeating incidents to the root cause, with the 5 whys, the Ishikawa diagram, known errors, workarounds and a closure you can check</span></h1>
+    <p class="lede"><span class="en">How to find problems in incident data, open one with scope and owner, the 5 whys and Ishikawa without turning them into paperwork, record the known error with its workaround for the service desk, the permanent fix through a change and prove with numbers that incidents went down.</span></p><p class="label post-meta"><span class="en">Level 4</span> · <span class="en">ITSM: major incidents, changes, problems and backlog</span> · <span class="en">4 min read</span> · <span class="en">Updated</span> <span class="en">4 Dec 2026</span></p>
+  </div>
+</section>
+
+<section class="section post">
+  <div class="wrap post-grid">
+    <article class="prose guide">
+      
+      <div class="en" lang="en">
+<a class="practice-strip" href="https://sysadmindesksbyigg.pages.dev/?lang=en#/desk/monday-problem" target="_blank" rel="noopener noreferrer"><b>Rather practise it?</b><span>Solve the simulated ticket "The same incident every Monday" in SysAdmin Desks ↗</span></a>
+<h2>What you will achieve</h2>
+<p>Stop fixing the same incident every Monday. Problem management looks for <strong>why</strong> incidents repeat and fixes it once. Here is how to find them in the data, how to reach the cause without endless meetings and how to prove it is fixed.</p>
+<h2>Before you start</h2>
+<ul><li>The last three months of incident data with category, service, affected configuration item (CI) and date, exported from the ticketing tool.</li><li>A <strong>problem manager</strong> (it can be a part-time role) who follows up, even if they do not solve every problem.</li><li>In the tool, <em>problem</em> and <em>known error</em> records that can be linked to incidents and changes.</li></ul>
+<h2>1. Find the problems</h2>
+<p>Three sources:</p>
+<ul><li><strong>Reactive</strong>: after every major incident a problem is opened, always.</li><li><strong>Trends</strong>: group incidents by service, CI and category. Whatever repeats more than a few times a month with the same fix is a candidate.</li><li><strong>The service desk</strong>: ask which tickets they are sick of fixing. They know the answer without looking at a report.</li></ul>
+<p>Prioritise by <strong>hours lost</strong> (number of incidents times resolution time times users affected), not by ticket count: twenty five-minute tickets weigh less than three that take a whole morning.</p>
+<h2>2. Open the problem</h2>
+<figure class="ui"><figcaption class="ui-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">Problem · PRB-2026-0042</span></figcaption><div class="ui-body"><div class="ui-field"><span class="ui-k">Title</span><span class="ui-v">The payroll app will not open first thing on Mondays</span></div><div class="ui-field"><span class="ui-k">Scope</span><span class="ui-v">9 incidents in 6 weeks, all Mondays between 8:00 and 9:30, 40 users</span></div><div class="ui-field"><span class="ui-k">Service / CI</span><span class="ui-v">Payroll · server APP-PAY-01</span></div><div class="ui-field"><span class="ui-k">Current workaround</span><span class="ui-v">restart the app service (done by the service desk)</span></div><div class="ui-field"><span class="ui-k">Owner</span><span class="ui-v">applications team</span></div><div class="ui-field"><span class="ui-k">Linked incidents</span><span class="ui-v">9</span></div></div></figure>
+<h2>3. The 5 whys</h2>
+<p>Ask &quot;why?&quot; until you reach something you can <strong>change</strong>. It is not always five; stop when the answer is an action:</p>
+<ol><li>Why does the app not open? Because the service does not respond.</li><li>Why does it not respond? Because it runs out of memory.</li><li>Why does it run out of memory on Mondays? Because a recalculation job runs on Sunday night and loads the whole history.</li><li>Why does it load the whole history? Because the job was set up that way during the migration and nobody reviewed it.</li><li>Why did nobody review it? Because it was not on the migration test list.</li></ol>
+<p>Root cause: <strong>the recalculation job&#x27;s configuration</strong>. And a process cause: the migration test list does not include scheduled jobs.</p>
+<h2>4. Ishikawa, when there are many possible causes</h2>
+<p>If the problem is fuzzy (the VPN is slow, sometimes, for some people), the fishbone diagram helps you not stop at the first hypothesis. List the categories and, under each, the possible causes:</p>
+<div class="g-table"><table><thead><tr><th>Category</th><th>Possible causes</th></tr></thead><tbody><tr><td>People</td><td>Users on home networks with saturated wifi</td></tr><tr><td>Process</td><td>OneDrive backups during working hours through the tunnel</td></tr><tr><td>Technology</td><td>VPN concentrator at 90 % CPU at peak hours</td></tr><tr><td>Supplier</td><td>Contracted internet circuit bandwidth</td></tr><tr><td>Environment</td><td>Time zones: two sites connecting at once</td></tr><tr><td>Data</td><td>Full tunnel routes where split tunnel would do</td></tr></tbody></table></div>
+<p>Each cause is checked with data, not opinion. The confirmed ones become actions.</p>
+<h2>5. Known error and workaround</h2>
+<p>Until the permanent fix arrives, the service desk needs to know what to do. Record the <strong>known error</strong>:</p>
+<ul><li>The <strong>symptom</strong>, as the user describes it (&quot;payroll won&#x27;t open on Monday&quot;).</li><li>The known <strong>cause</strong>, in one line.</li><li>The <strong>workaround</strong> step by step, the one that works today.</li><li>A link to the problem, so each new incident is associated and counted.</li></ul>
+<p>With that, the service desk resolves in minutes and does not escalate what is already known.</p>
+<h2>6. The permanent fix</h2>
+<p>The fix goes through <strong>change management</strong>: the problem does not change production on its own. In the example, one change so the recalculation only processes the current month and another (a process change, no systems touched) to add scheduled jobs to the migration test list. The <a href="gestion-de-cambios-y-cab-tipos-de-cambio-riesgo-ventana-vuelta-atras-congelacion-y-cambios-de-emergencia.html">change management and CAB</a> guide covers that step.</p>
+<h2>7. Close it with numbers</h2>
+<p>A problem is closed when it is proven, not when the change is applied:</p>
+<ul><li>Set an observation period (for example, six Mondays).</li><li>Count the linked incidents in that period. Target: zero, or an agreed reduction.</li><li>If they come back, the problem is reopened: that was not the cause, or not the only one.</li></ul>
+<p>Once a month, to the service review: open problems, their age, hours saved by the closed ones. That is the argument for giving problem management time.</p>
+<h2>8. The ticket: &quot;the same incident every Monday&quot;</h2>
+<ol><li>The service desk raises it at the team meeting: payroll, every Monday. PRB-2026-0042 is opened with nine linked incidents.</li><li>A known error is published the same day with the workaround (restart the service).</li><li>5 whys with the applications team in 30 minutes: Sunday&#x27;s recalculation loads the whole history.</li><li>A change is approved and applied on Tuesday. Six Mondays with no incidents: problem closed. About 14 user hours a month recovered.</li></ol>
+<h2>Next steps</h2>
+<ul><li>The <a href="incidencia-grave-major-incident-declarar-roles-puente-comunicaciones-cronologia-y-revision-posterior.html">major incident</a> guide, where many problems start.</li><li>So the service desk can find workarounds, see <a href="confluence-espacio-de-it-y-runbooks-que-se-usan.html">runbooks in Confluence</a>.</li></ul>
+<p class="practica">Want to practise it? Solve the ticket <a href="https://sysadmindesksbyigg.pages.dev/tickets/monday-problem#en">“The same incident every Monday”</a> in SysAdmin Desks, free and in your browser.</p>
+<p>Is something missing, or different in your environment? <a href="../about.html#contacto">Get in touch</a> and I'll fix it.</p>
+      </div>
+      <div class="news-box">
+        <p class="label kicker">Tech Career Lab · newsletter</p>
+        <p class="news-box-t"><span class="en">Found this useful? Every two weeks I send one practical idea for IT professionals: LinkedIn, projects, networking and hiring processes.</span></p>
+        <a class="btn" href="../recursos.html"><span class="en">Sign up and get the 33 ideas</span> →</a>
+      </div>
+    </article>
+    <aside class="post-aside">
+      <p class="label muted"><span class="en">This guide</span></p>
+      <p class="repo-name"><span class="en">Level 4</span> · <span class="en">ITSM: major incidents, changes, problems and backlog</span></p>
+      <p class="muted small"><span class="en">The examples (domains, users, names) are fictional. The windows and terminals are simulated for the guide.</span></p>
+      <a class="arrow-link" href="nivel-4.html"><span class="en">All Level 4 guides</span> →</a>
+      <div class="practice"><div class="practice-bar" aria-hidden="true"><i></i><i></i><i></i><b>sysadmin-desks</b></div><div class="practice-body"><p class="practice-kicker"><span class="en">Practise it</span></p><p class="practice-h"><span class="en">Solve this ticket in a simulated console</span></p><p class="practice-cmd" aria-hidden="true">PS C:\&gt; </p><p class="practice-t"><span class="en">Investigate, fix the cause and write the work note: it is scored when you close the ticket. Free, with your own account.</span></p><a class="practice-desk en" href="https://sysadmindesksbyigg.pages.dev/?lang=en#/desk/monday-problem" target="_blank" rel="noopener noreferrer"><span>The same incident every Monday</span><span aria-hidden="true">↗</span></a><p class="practice-t practice-more"><span class="en">More about the simulator: <a href="https://sysadmindesksbyigg.pages.dev/help#en" target="_blank" rel="noopener noreferrer">how it works</a> · <a href="https://sysadmindesksbyigg.pages.dev/faq#en" target="_blank" rel="noopener noreferrer">FAQ</a> · <a href="https://sysadmindesksbyigg.pages.dev/tickets/#en" target="_blank" rel="noopener noreferrer">all the tickets</a></span></p></div></div>
+      <p class="share-msg small muted" role="status" aria-live="polite"></p>
+    </aside>
+  </div>
+  
+  <div class="wrap related">
+    <h2 class="label kicker related-h"><span class="en">Related</span></h2>
+    <div class="related-grid"><a class="related-link" href="../blog/36-major-incident-command-kit.html"><span class="label muted"><span class="en">Blog · 36</span></span><span class="related-t"><span class="en">Users reported an outage 40 minutes before monitoring did, the kind of gap a major incident kit measures</span></span></a><a class="related-link" href="../blog/40-change-calendar-risk-review.html"><span class="label muted"><span class="en">Blog · 40</span></span><span class="related-t"><span class="en">Two teams booked changes on the trading platform&#x27;s path the same night and a patch inside the month-end freeze</span></span></a><a class="related-link" href="../blog/46-problem-management-review.html"><span class="label muted"><span class="en">Blog · 46</span></span><span class="related-t"><span class="en">Forty-six VPN certificate incidents were closed one by one since August and nobody opened a problem record</span></span></a><a class="related-link" href="../blog/04-itsm-kpi-dashboard.html"><span class="label muted"><span class="en">Blog · 04</span></span><span class="related-t"><span class="en">A service desk report pulls SLA by priority and the open tickets already out of SLA from a CSV export</span></span></a><a class="related-link" href="../blog/61-change-freeze-oncall-planner.html"><span class="label muted"><span class="en">Blog · 61</span></span><span class="related-t"><span class="en">Three weeks before the freeze, the rota had nobody on call for the network on the weekend after Christmas</span></span></a></div>
+  </div>
+  <div class="wrap post-nav">
+    <a class="post-nav-link prev" href="gestion-de-cambios-y-cab-tipos-de-cambio-riesgo-ventana-vuelta-atras-congelacion-y-cambios-de-emergencia.html"><span class="label muted"><span class="en">Previous</span></span><span><span class="en">Change management and the CAB: change types, a request with risk and rollback, the window, the calendar and freezes, the emergency CAB and the post-change review</span></span></a>
+    <a class="post-nav-link next" href="incidencia-grave-major-incident-declarar-roles-puente-comunicaciones-cronologia-y-revision-posterior.html"><span class="label muted"><span class="en">Next</span></span><span><span class="en">Major incident: when to declare it, the roles, the bridge, updates every 30 minutes, the timeline and a blameless review afterwards</span></span></a>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="en">IT operations, Modern Workplace and infrastructure from Madrid. Open tools, guides and a free simulator to practise.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="en">Get in touch</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="en">Tools</span></dt><dd>71</dd></div><div><dt><span class="en">Guides</span></dt><dd>208</dd></div><div><dt><span class="en">In IT since</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div class="foot-col"><p class="foot-h label"><span class="en">The site</span></p><ul><li><a href="../journey.html"><span class="en">Journey</span></a></li><li><a href="../about.html"><span class="en">About</span></a></li><li><a href="../blog/"><span class="en">Blog</span></a></li><li><a href="../guias.html"><span class="en">Guides</span></a></li><li><a href="../store.html"><span class="en">Services</span></a></li><li><a href="../recursos.html"><span class="en">Resources</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="en">Projects</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://fx-trading-lab.pages.dev/" target="_blank" rel="noopener noreferrer">Lab de Inversión <span aria-hidden="true">↗</span></a></li><li><a href="https://emss-studio.pages.dev/" target="_blank" rel="noopener noreferrer">EMSS <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="en">Tools on GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="en">Free</span></p><ul><li><a href="../guias.html"><span class="en">Step-by-step IT guides</span></a></li><li><a href="../recursos.html"><span class="en">33 ideas and newsletter</span></a></li><li><span class="en"><a href="https://sysadmindesksbyigg.pages.dev/about#en" target="_blank" rel="noopener noreferrer">SysAdmin Desks: about <span aria-hidden="true">↗</span></a></span></li><li><span class="en"><a href="https://sysadmindesksbyigg.pages.dev/faq#en" target="_blank" rel="noopener noreferrer">Questions and answers <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="en">Legal notice</span></a></li><li><a href="../privacidad.html"><span class="en">Privacy and cookies</span></a></li><li><a href="../condiciones.html"><span class="en">Terms</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="en">Cookie settings</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="en">Hand-built in HTML, CSS and Python · Analytics only if you accept</span></span>
+      <a class="foot-up" href="#top"><span class="en">Back to top</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/consent.js"></script>
+<script src="../assets/xmas.js" defer></script>
+</body>
+</html>

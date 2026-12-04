@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Datos de mercado: precio congelado en la mesa · Iñigo González</title>
+<meta name="description" content="El trader dice que un precio no se mueve: delimitar el alcance (un instrumento, un usuario, una mesa, todo), comparar la hora de la última actualización…">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/es/guias/datos-de-mercado-un-precio-congelado-en-la-mesa-aplicacion-permisos-red-o-proveedor-y-como-abrir-el-caso.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/guias/datos-de-mercado-un-precio-congelado-en-la-mesa-aplicacion-permisos-red-o-proveedor-y-como-abrir-el-caso.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/guias/datos-de-mercado-un-precio-congelado-en-la-mesa-aplicacion-permisos-red-o-proveedor-y-como-abrir-el-caso.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/guias/datos-de-mercado-un-precio-congelado-en-la-mesa-aplicacion-permisos-red-o-proveedor-y-como-abrir-el-caso.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Datos de mercado: precio congelado en la mesa · Iñigo González">
+<meta property="og:description" content="El trader dice que un precio no se mueve: delimitar el alcance (un instrumento, un usuario, una mesa, todo), comparar la hora de la última actualización…">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/es/guias/datos-de-mercado-un-precio-congelado-en-la-mesa-aplicacion-permisos-red-o-proveedor-y-como-abrir-el-caso.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/guias-sector-5.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Datos de mercado: precio congelado en la mesa · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="../../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Datos de mercado: un precio congelado en la mesa de trading, cómo saber si es la aplicación, los permisos, la red o el proveedor, y cómo abrir el caso con LSEG o Bloomberg","alternativeHeadline":"Market data: a frozen price on the trading desk, how to tell whether it is the app, entitlements, the network or the vendor, and how to open the case with LSEG or Bloomberg","description":"El trader dice que un precio no se mueve: delimitar el alcance (un instrumento, un usuario, una mesa, todo), comparar la hora de la última actualización con otra fuente, permisos en DACS o EMRS, la red y la hora de los servidores, qué datos lleva el caso al proveedor, y el inventario de suscripciones que nadie usa.","datePublished":"2026-12-04","dateModified":"2026-12-04","inLanguage":"es","proficiencyLevel":"Expert","url":"https://inigogonzalezgarcia.github.io/es/guias/datos-de-mercado-un-precio-congelado-en-la-mesa-aplicacion-permisos-red-o-proveedor-y-como-abrir-el-caso.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/es/guias/datos-de-mercado-un-precio-congelado-en-la-mesa-aplicacion-permisos-red-o-proveedor-y-como-abrir-el-caso.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"articleSection":"Datos de mercado - Un precio congelado en la mesa"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://inigogonzalezgarcia.github.io/es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://inigogonzalezgarcia.github.io/es/guias.html"},{"@type":"ListItem","position":3,"name":"Sector 5","item":"https://inigogonzalezgarcia.github.io/es/guias/sector-5.html"},{"@type":"ListItem","position":4,"name":"Datos de mercado: un precio congelado en la mesa de trading, cómo saber si es la aplicación, los permisos, la red o el proveedor, y cómo abrir el caso con LSEG o Bloomberg","item":"https://inigogonzalezgarcia.github.io/es/guias/datos-de-mercado-un-precio-congelado-en-la-mesa-aplicacion-permisos-red-o-proveedor-y-como-abrir-el-caso.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="es">Saltar al contenido</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Principal"><a href="../journey.html"><span class="es">Viaje</span></a><a href="../about.html"><span class="es">Sobre mí</span></a><a href="../blog/"><span class="es">Blog</span></a><a href="../guias.html" aria-current="page"><span class="es">Guías</span></a><a href="../store.html"><span class="es">Servicios</span></a><a href="../recursos.html"><span class="es">Recursos</span></a><a href="../links.html"><span class="es">Links</span></a></nav>
+    <div class="head-actions">
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="es">Menú</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../../guias/datos-de-mercado-un-precio-congelado-en-la-mesa-aplicacion-permisos-red-o-proveedor-y-como-abrir-el-caso.html" hreflang="en" aria-label="Read this page in English" lang="en"><span data-l="es" class="on">ES</span> · <span data-l="en">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="es">Cerrar ×</span></button>
+  </div>
+  <nav aria-label="Menú"><a href="../journey.html"><span class="label">01</span><span class="es">Viaje</span></a><a href="../about.html"><span class="label">02</span><span class="es">Sobre mí</span></a><a href="../blog/"><span class="label">03</span><span class="es">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="es">Guías</span></a><a href="../store.html"><span class="label">05</span><span class="es">Servicios</span></a><a href="../recursos.html"><span class="label">06</span><span class="es">Recursos</span></a><a href="../links.html"><span class="label">07</span><span class="es">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="es">Contacto</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="../guias.html"><span class="es">Guías</span></a> · <a href="sector-5.html"><span class="es">Sector 5</span></a></p>
+    <h1><span class="es">Datos de mercado: un precio congelado en la mesa de trading, cómo saber si es la aplicación, los permisos, la red o el proveedor, y cómo abrir el caso con LSEG o Bloomberg</span></h1>
+    <p class="lede"><span class="es">El trader dice que un precio no se mueve: delimitar el alcance (un instrumento, un usuario, una mesa, todo), comparar la hora de la última actualización con otra fuente, permisos en DACS o EMRS, la red y la hora de los servidores, qué datos lleva el caso al proveedor, y el inventario de suscripciones que nadie usa.</span></p><p class="label post-meta"><span class="es">Sector 5</span> · <span class="es">Datos de mercado - Un precio congelado en la mesa</span> · <span class="es">6 min</span> · <span class="es">Actualizado</span> <span class="es">4 dic 2026</span></p>
+  </div>
+</section>
+
+<section class="section post">
+  <div class="wrap post-grid">
+    <article class="prose guide">
+      <div class="es" lang="es">
+<h2>Qué vas a conseguir</h2>
+<p>Responder en minutos, no en una hora, al trader que llama porque &quot;el precio no se mueve&quot;. En una sala de trading, un dato congelado puede hacer que alguien opere con información vieja, así que lo primero es <strong>delimitar</strong> el problema y avisar, y después buscar la causa en el orden correcto: aplicación, permisos, red, proveedor.</p>
+<h2>Antes de empezar</h2>
+<ul><li>Conocer la arquitectura de datos de mercado de la sede: qué llega directo del proveedor al puesto (un terminal) y qué pasa por una <strong>plataforma de distribución</strong> interna (por ejemplo, LSEG Real-Time Distribution System, el antiguo TREP, o Bloomberg B-PIPE con su Server API).</li><li>Acceso de lectura a la herramienta de permisos de cada proveedor (<strong>DACS</strong> en LSEG, <strong>EMRS</strong> en Bloomberg) o un contacto en el equipo que la administra.</li><li>Los teléfonos y el número de cliente de soporte de cada proveedor, a mano.</li><li>En esta guía, la mesa de renta fija de la sede, con seis puestos, y un bono que se queda fijo en la pantalla de precios.</li></ul>
+<h2>1. Primero, el alcance</h2>
+<p>Cinco preguntas que se contestan en dos minutos y deciden todo lo demás:</p>
+<ol><li><strong>¿Un instrumento o todos?</strong> Si solo un bono no se mueve, puede ser que el mercado esté tranquilo o que ese instrumento haya dejado de cotizar en esa fuente. Si nada se mueve, es la plataforma.</li><li><strong>¿Un usuario, una mesa o toda la sede?</strong> Pide al de al lado que abra el mismo instrumento.</li><li><strong>¿En qué aplicación?</strong> El terminal del proveedor, una hoja de Excel con el complemento, la plataforma de ejecución o una aplicación interna.</li><li><strong>¿Desde cuándo?</strong> La hora de la <strong>última actualización</strong> del instrumento es el dato más útil del caso.</li><li><strong>¿Otra fuente lo ve moverse?</strong> Compara con el terminal del otro proveedor o con la web del mercado.</li></ol>
+<p class="g-tip">Si afecta a una mesa entera o a toda la sede, <strong>avisa ya</strong> al responsable de la mesa: que no operen con esos precios hasta que se confirme. Es una incidencia grave aunque los sistemas &quot;estén arriba&quot;.</p>
+<h2>2. La aplicación</h2>
+<p>Si es <strong>un usuario</strong> y el resto de la mesa ve el precio moverse:</p>
+<ul><li>Cierra y abre la aplicación. En Excel, el complemento del proveedor puede haberse desconectado; vuelve a conectarlo desde su pestaña o reinicia Excel.</li><li>Comprueba que el usuario sigue <strong>conectado</strong> a la sesión del proveedor (el terminal muestra su estado de conexión) y que no ha iniciado sesión en otro puesto: con muchos productos, una segunda sesión cierra la primera.</li><li>Mira si la aplicación muestra el campo de <strong>estado</strong> del instrumento: muchas plataformas marcan un dato como <em>stale</em> (obsoleto) cuando la fuente deja de actualizarlo, en lugar de dejarlo fijo sin más.</li></ul>
+<h2>3. Los permisos</h2>
+<p>Los datos de mercado se pagan por usuario, por mercado y por tipo de dato. Si el usuario <strong>no tiene permiso</strong> para ese mercado, según la aplicación verá el campo vacío, un error de permiso o, a veces, el último valor que alguien le dejó en una caché.</p>
+<ul><li>En LSEG, el permiso se gestiona en <strong>DACS</strong> (<em>Data Access Control System</em>): comprueba que el usuario tiene el servicio y el mercado de ese instrumento.</li><li>En Bloomberg B-PIPE, en <strong>EMRS</strong>: comprueba el usuario y el permiso de la bolsa o del contribuidor.</li><li>Un usuario nuevo, alguien que cambió de mesa o un cambio de contrato reciente son las causas habituales.</li></ul>
+<p>Los permisos no los cambia soporte por su cuenta: hay que respetar lo que la empresa ha contratado y declarado al proveedor. Pide el cambio a quien gestiona los contratos de datos de mercado.</p>
+<h2>4. La red y la hora</h2>
+<p>Si es <strong>toda la mesa o toda la sede</strong>:</p>
+<ul><li><strong>La plataforma interna</strong>: ¿siguen conectados los servidores de distribución con el proveedor? Su consola o su monitorización muestran el estado de cada conexión de entrada y el número de suscripciones activas. Una caída a cero suscripciones en una mesa apunta a un problema entre esa mesa y la plataforma.</li><li><strong>La red</strong>: muchas plataformas de distribución usan <strong>multicast</strong> dentro de la sede. Un cambio en un switch (IGMP snooping, un querier que desaparece) puede cortar los datos a una VLAN entera sin que nada más falle. Pregunta qué cambió anoche.</li><li><strong>El enlace con el proveedor</strong>: los circuitos dedicados de datos de mercado tienen su propio operador. El inventario de circuitos de la guía de <a href="proveedores-de-conectividad-inventario-de-circuitos-averias-y-sla.html">proveedores de conectividad</a> dice cuál es y a quién llamar.</li><li><strong>La hora</strong>: los servidores que reciben y reparten los datos deben estar sincronizados. Un servidor con la hora desfasada marca los datos con horas falsas, y algunas aplicaciones los descartan por &quot;viejos&quot;.</li></ul>
+<h2>5. El caso con el proveedor</h2>
+<p>Cuando la causa está fuera, el caso avanza mucho más rápido si llevas esto:</p>
+<ul><li>Instrumento con su <strong>código</strong> exacto en ese proveedor (RIC en LSEG, ticker en Bloomberg) y la fuente o el contribuidor.</li><li><strong>Hora de la última actualización</strong> que ves y la hora a la que lo comparaste con otra fuente.</li><li><strong>Alcance</strong>: usuarios, puestos o servidores afectados, y los que no lo están.</li><li>Qué has descartado ya: permisos, aplicación, red interna.</li><li>Si pasa por la plataforma interna: nombre del servidor y del servicio por el que llega.</li></ul>
+<h2>6. Lo que nadie mira: suscripciones sin uso</h2>
+<p>Los datos de mercado son de los costes más altos de una sede con sala de trading. Una vez al trimestre, cruza:</p>
+<ul><li>Las <strong>licencias</strong> y permisos asignados por usuario (de DACS, EMRS o el informe del proveedor).</li><li>El <strong>uso real</strong> (los informes de uso que facilitan los proveedores, o las suscripciones que registra la plataforma interna).</li><li>Las <strong>altas y bajas</strong> de RR. HH.</li></ul>
+<p>Usuarios que se fueron con el terminal aún asignado o permisos de mercados que nadie consulta son ahorro directo. Ese análisis va al responsable de la mesa y a quien negocia los contratos.</p>
+<h2>7. El ticket: &quot;el bono no se mueve desde las diez&quot;</h2>
+<ol><li>10:42. Un trader de renta fija: un bono fijo desde las 10:05. El resto de la mesa ve lo mismo; en la mesa de al lado, en otra VLAN, se mueve.</li><li>Se avisa al responsable de la mesa: no operar con ese precio hasta nuevo aviso.</li><li>La plataforma interna sigue conectada al proveedor y las otras mesas reciben datos. La consola muestra cero suscripciones activas desde la VLAN de renta fija desde las 10:04.</li><li>Red: a las 10:03 se cambió un switch de acceso de esa planta y el nuevo no tenía la configuración de IGMP de los demás. Se corrige; a las 10:58 los precios se mueven.</li><li>Cierre: hora de inicio y fin, mesas afectadas, causa, y una comprobación de multicast añadida a la lista de cambios de switches de la planta.</li></ol>
+<h2>Siguientes pasos</h2>
+<ul><li>La guía de <a href="cisco-salas-de-comunicaciones-de-una-sede-con-sala-de-trading.html">Cisco en una sede con sala de trading</a> cubre la red que transporta estos datos.</li><li>Para la voz de la mesa, la de <a href="linea-de-voz-con-un-banco-caida-private-wire-turrets-y-grabacion.html">una línea de voz con un banco caída</a>.</li></ul>
+<p>¿Falta algo o en tu entorno es distinto? <a href="../about.html#contacto">Escríbeme</a> y lo corrijo.</p>
+      </div>
+      
+      <div class="news-box">
+        <p class="label kicker">Tech Career Lab · newsletter</p>
+        <p class="news-box-t"><span class="es">¿Te ha servido? Cada dos semanas envío una idea práctica para perfiles IT: LinkedIn, proyectos, networking y procesos de selección.</span></p>
+        <a class="btn" href="../recursos.html"><span class="es">Apúntate y llévate las 33 ideas</span> →</a>
+      </div>
+    </article>
+    <aside class="post-aside">
+      <p class="label muted"><span class="es">Esta guía</span></p>
+      <p class="repo-name"><span class="es">Sector 5</span> · <span class="es">Datos de mercado - Un precio congelado en la mesa</span></p>
+      <p class="muted small"><span class="es">Los ejemplos (dominios, usuarios, nombres) son ficticios. Las ventanas y terminales están simuladas para la guía.</span></p>
+      <a class="arrow-link" href="sector-5.html"><span class="es">Todas las guías del Sector 5</span> →</a>
+      
+      <p class="share-msg small muted" role="status" aria-live="polite"></p>
+    </aside>
+  </div>
+  
+  <div class="wrap related">
+    <h2 class="label kicker related-h"><span class="es">Relacionado</span></h2>
+    <div class="related-grid"><a class="related-link" href="../blog/59-market-data-entitlement-review.html"><span class="label muted"><span class="es">Blog · 59</span></span><span class="related-t"><span class="es">Un trader que se fue en octubre seguía con cuatro paquetes de datos de mercado, y nadie abría los futuros de materias primas desde julio</span></span></a><a class="related-link" href="../blog/60-fix-session-health.html"><span class="label muted"><span class="es">Blog · 60</span></span><span class="related-t"><span class="es">Un logon rechazado a las diez menos diez del viernes habría dejado una sesión de órdenes caída en la apertura del lunes</span></span></a></div>
+  </div>
+  <div class="wrap post-nav">
+    <a class="post-nav-link prev" href="consejo-de-administracion-soporte-tecnico-a-la-reunion-sala-consejeros-remotos-y-plan-b.html"><span class="label muted"><span class="es">Anterior</span></span><span><span class="es">Consejo de administración: soporte técnico a la reunión, de la preparación con secretaría a un consejero que no oye la sala</span></span></a>
+    <span></span>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="es">Operaciones IT, Modern Workplace e infraestructura desde Madrid. Herramientas abiertas, guías y un simulador gratis para practicar.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="es">Escríbeme</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="es">Herramientas</span></dt><dd>71</dd></div><div><dt><span class="es">Guías</span></dt><dd>208</dd></div><div><dt><span class="es">En IT desde</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Pie de página">
+      <div class="foot-col"><p class="foot-h label"><span class="es">La web</span></p><ul><li><a href="../journey.html"><span class="es">Viaje</span></a></li><li><a href="../about.html"><span class="es">Sobre mí</span></a></li><li><a href="../blog/"><span class="es">Blog</span></a></li><li><a href="../guias.html"><span class="es">Guías</span></a></li><li><a href="../store.html"><span class="es">Servicios</span></a></li><li><a href="../recursos.html"><span class="es">Recursos</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Proyectos</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://fx-trading-lab.pages.dev/" target="_blank" rel="noopener noreferrer">Lab de Inversión <span aria-hidden="true">↗</span></a></li><li><a href="https://emss-studio.pages.dev/" target="_blank" rel="noopener noreferrer">EMSS <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="es">Herramientas en GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Gratis</span></p><ul><li><a href="../guias.html"><span class="es">Guías IT paso a paso</span></a></li><li><a href="../recursos.html"><span class="es">33 ideas y newsletter</span></a></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/about" target="_blank" rel="noopener noreferrer">SysAdmin Desks: qué es <span aria-hidden="true">↗</span></a></span></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/faq" target="_blank" rel="noopener noreferrer">Preguntas frecuentes <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="es">Aviso legal</span></a></li><li><a href="../privacidad.html"><span class="es">Privacidad y cookies</span></a></li><li><a href="../condiciones.html"><span class="es">Condiciones</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="es">Preferencias de cookies</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="es">Hecha a mano en HTML, CSS y Python · Analítica solo si la aceptas</span></span>
+      <a class="foot-up" href="#top"><span class="es">Volver arriba</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../../assets/data.js"></script>
+<script src="../../assets/app.js"></script>
+<script src="../../assets/consent.js"></script>
+<script src="../../assets/xmas.js" defer></script>
+</body>
+</html>

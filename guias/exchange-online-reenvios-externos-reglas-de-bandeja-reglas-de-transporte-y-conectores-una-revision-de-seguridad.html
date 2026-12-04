@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Exchange Online external forwarding review · Iñigo González</title>
+<meta name="description" content="Review external forwarding in Exchange Online: mailbox forwarding, inbox rules, AutoForwardingMode, transport rules, connectors, message trace and NDR 5.7.520.">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/guias/exchange-online-reenvios-externos-reglas-de-bandeja-reglas-de-transporte-y-conectores-una-revision-de-seguridad.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/guias/exchange-online-reenvios-externos-reglas-de-bandeja-reglas-de-transporte-y-conectores-una-revision-de-seguridad.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/guias/exchange-online-reenvios-externos-reglas-de-bandeja-reglas-de-transporte-y-conectores-una-revision-de-seguridad.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/guias/exchange-online-reenvios-externos-reglas-de-bandeja-reglas-de-transporte-y-conectores-una-revision-de-seguridad.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exchange Online external forwarding review · Iñigo González">
+<meta property="og:description" content="Review external forwarding in Exchange Online: mailbox forwarding, inbox rules, AutoForwardingMode, transport rules, connectors, message trace and NDR 5.7.520.">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/guias/exchange-online-reenvios-externos-reglas-de-bandeja-reglas-de-transporte-y-conectores-una-revision-de-seguridad.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/guias-nivel-1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Exchange Online external forwarding review · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Exchange Online: forwarding to external addresses, inbox rules, transport rules and connectors, a security review with PowerShell and the 5.7.520 NDR","alternativeHeadline":"Exchange Online: reenvíos a direcciones externas, reglas de bandeja de entrada, reglas de transporte y conectores, una revisión de seguridad con PowerShell y el NDR 5.7.520","description":"Find every mailbox forwarding outside (ForwardingSmtpAddress, inbox rules with ForwardTo and RedirectTo), control it with the outbound spam policy, review transport rules and connectors, follow a message with message trace and what to do when an attacker created the rule.","datePublished":"2026-12-04","dateModified":"2026-12-04","inLanguage":"en","proficiencyLevel":"Beginner","url":"https://inigogonzalezgarcia.github.io/guias/exchange-online-reenvios-externos-reglas-de-bandeja-reglas-de-transporte-y-conectores-una-revision-de-seguridad.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/guias/exchange-online-reenvios-externos-reglas-de-bandeja-reglas-de-transporte-y-conectores-una-revision-de-seguridad.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"articleSection":"Outlook and Exchange Online"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://inigogonzalezgarcia.github.io/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://inigogonzalezgarcia.github.io/guias.html"},{"@type":"ListItem","position":3,"name":"Level 1","item":"https://inigogonzalezgarcia.github.io/guias/nivel-1.html"},{"@type":"ListItem","position":4,"name":"Exchange Online: forwarding to external addresses, inbox rules, transport rules and connectors, a security review with PowerShell and the 5.7.520 NDR","item":"https://inigogonzalezgarcia.github.io/guias/exchange-online-reenvios-externos-reglas-de-bandeja-reglas-de-transporte-y-conectores-una-revision-de-seguridad.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="en">Skip to content</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Main"><a href="../journey.html"><span class="en">Journey</span></a><a href="../about.html"><span class="en">About</span></a><a href="../blog/"><span class="en">Blog</span></a><a href="../guias.html" aria-current="page"><span class="en">Guides</span></a><a href="../store.html"><span class="en">Services</span></a><a href="../recursos.html"><span class="en">Resources</span></a><a href="../links.html"><span class="en">Links</span></a></nav>
+    <div class="head-actions">
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="en">Menu</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../es/guias/exchange-online-reenvios-externos-reglas-de-bandeja-reglas-de-transporte-y-conectores-una-revision-de-seguridad.html" hreflang="es" aria-label="Leer esta página en español" lang="es"><span data-l="es">ES</span> · <span data-l="en" class="on">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="en">Close ×</span></button>
+  </div>
+  <nav aria-label="Menu"><a href="../journey.html"><span class="label">01</span><span class="en">Journey</span></a><a href="../about.html"><span class="label">02</span><span class="en">About</span></a><a href="../blog/"><span class="label">03</span><span class="en">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="en">Guides</span></a><a href="../store.html"><span class="label">05</span><span class="en">Services</span></a><a href="../recursos.html"><span class="label">06</span><span class="en">Resources</span></a><a href="../links.html"><span class="label">07</span><span class="en">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="en">Contact</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="../guias.html"><span class="en">Guides</span></a> · <a href="nivel-1.html"><span class="en">Level 1</span></a></p>
+    <h1><span class="en">Exchange Online: forwarding to external addresses, inbox rules, transport rules and connectors, a security review with PowerShell and the 5.7.520 NDR</span></h1>
+    <p class="lede"><span class="en">Find every mailbox forwarding outside (ForwardingSmtpAddress, inbox rules with ForwardTo and RedirectTo), control it with the outbound spam policy, review transport rules and connectors, follow a message with message trace and what to do when an attacker created the rule.</span></p><p class="label post-meta"><span class="en">Level 1</span> · <span class="en">Outlook and Exchange Online</span> · <span class="en">4 min read</span> · <span class="en">Updated</span> <span class="en">4 Dec 2026</span></p>
+  </div>
+</section>
+
+<section class="section post">
+  <div class="wrap post-grid">
+    <article class="prose guide">
+      
+      <div class="en" lang="en">
+<h2>What you will achieve</h2>
+<p>Know which mail leaves the organisation without anyone deciding it should: mailboxes forwarding to personal accounts, inbox rules copying everything outside (sometimes created by an attacker), transport rules nobody remembers and connectors no longer used. With PowerShell, in an afternoon.</p>
+<h2>Before you start</h2>
+<ul><li>The <strong>ExchangeOnlineManagement</strong> module and a role that can read the configuration (<em>Exchange Administrator</em> or <em>Global Reader</em>).</li><li>A prior agreement with security: which external forwarding is allowed (almost none) and who approves exceptions.</li></ul>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell · support machine</span><button class="t-copy" type="button" data-copy="Connect-ExchangeOnline -UserPrincipalName adm.jruiz@contoso.com" data-copied="Commands copied">Copy commands</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Connect-ExchangeOnline -UserPrincipalName adm.jruiz@contoso.com</span></code></pre></figure>
+<h2>1. Forwarding set on the mailbox</h2>
+<p>Forwarding can be set on the mailbox itself, by the user (from Outlook on the web) or by an administrator:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell · Exchange Online</span><button class="t-copy" type="button" data-copy="Get-Mailbox -ResultSize Unlimited | Where-Object { $_.ForwardingSmtpAddress -or $_.ForwardingAddress } | Select-Object DisplayName, PrimarySmtpAddress, ForwardingSmtpAddress, ForwardingAddress, DeliverToMailboxAndForward" data-copied="Commands copied">Copy commands</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Get-Mailbox -ResultSize Unlimited | Where-Object { $_.ForwardingSmtpAddress -or $_.ForwardingAddress } | Select-Object DisplayName, PrimarySmtpAddress, ForwardingSmtpAddress, ForwardingAddress, DeliverToMailboxAndForward</span><span class="t-out">DisplayName   PrimarySmtpAddress       ForwardingSmtpAddress          DeliverToMailboxAndForward</span><span class="t-out">-----------   ------------------       ---------------------          --------------------------</span><span class="t-out">Raúl Ortega   raul.ortega@contoso.com  smtp:raul.personal@example.com True</span><span class="t-out">Purchasing    purchasing@contoso.com                                  True</span></code></pre></figure>
+<ul><li><code>ForwardingSmtpAddress</code> is set by the user and usually points outside.</li><li><code>ForwardingAddress</code> is set by an administrator and points to a directory recipient (which can be an external contact).</li></ul>
+<h2>2. Inbox rules</h2>
+<p>Rules a user creates in Outlook can forward too. They are the first thing an attacker creates after getting into a mailbox, often with a name like <code>.</code> or <code>..</code> so it goes unnoticed:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell · Exchange Online</span><button class="t-copy" type="button" data-copy="Get-Mailbox -ResultSize Unlimited | ForEach-Object { $m = $_.PrimarySmtpAddress; Get-InboxRule -Mailbox $m -ErrorAction SilentlyContinue | Where-Object { $_.ForwardTo -or $_.ForwardAsAttachmentTo -or $_.RedirectTo } | Select-Object @{n=&#x27;Mailbox&#x27;;e={$m}}, Name, Enabled, ForwardTo, RedirectTo, DeleteMessage, MarkAsRead }" data-copied="Commands copied">Copy commands</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Get-Mailbox -ResultSize Unlimited | ForEach-Object { $m = $_.PrimarySmtpAddress; Get-InboxRule -Mailbox $m -ErrorAction SilentlyContinue | Where-Object { $_.ForwardTo -or $_.ForwardAsAttachmentTo -or $_.RedirectTo } | Select-Object @{n=&#x27;Mailbox&#x27;;e={$m}}, Name, Enabled, ForwardTo, RedirectTo, DeleteMessage, MarkAsRead }</span><span class="t-out">Mailbox                Name Enabled ForwardTo                        DeleteMessage MarkAsRead</span><span class="t-out">-------                ---- ------- ---------                        ------------- ----------</span><span class="t-out">lucia.vega@contoso.com ..   True    &quot;invoice@odd-domain.example&quot;     True          True</span></code></pre></figure>
+<p>Forward, <strong>delete</strong> and <strong>mark as read</strong> together is the signature of a compromised mailbox. In large organisations this sweep takes a while: run it overnight or in batches.</p>
+<h2>3. The policy that controls it</h2>
+<p>Exchange Online blocks external automatic forwarding by default through the <strong>outbound spam filter policy</strong>. Check nobody opened it up:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell · Exchange Online</span><button class="t-copy" type="button" data-copy="Get-HostedOutboundSpamFilterPolicy | Select-Object Name, AutoForwardingMode" data-copied="Commands copied">Copy commands</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Get-HostedOutboundSpamFilterPolicy | Select-Object Name, AutoForwardingMode</span><span class="t-out">Name     AutoForwardingMode</span><span class="t-out">----     ------------------</span><span class="t-out">Default  Automatic</span><span class="t-out">Finance  On</span></code></pre></figure>
+<ul><li><code>Automatic</code> and <code>Off</code> block external forwarding; <code>On</code> allows it.</li><li>If a few users need it, create a separate policy with <code>On</code> applied <strong>only to them</strong>, with the reason documented. Never in the default one.</li><li>When forwarding is blocked, the user gets an NDR <strong>5.7.520</strong> (<em>Access denied, your organisation does not allow external forwarding</em>). If that ticket arrives, the block works: the answer is to explain the rule, not to open it.</li></ul>
+<h2>4. Transport rules and connectors</h2>
+<p><strong>Transport rules</strong> affect all mail. Review their list, state and who changed them from time to time:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell · Exchange Online</span><button class="t-copy" type="button" data-copy="Get-TransportRule | Select-Object Priority, Name, State, Mode, WhenChanged | Sort-Object Priority&#10;Get-TransportRule | Where-Object { $_.BlindCopyTo -or $_.RedirectMessageTo -or $_.AddToRecipients } | Select-Object Name, BlindCopyTo, RedirectMessageTo, AddToRecipients" data-copied="Commands copied">Copy commands</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Get-TransportRule | Select-Object Priority, Name, State, Mode, WhenChanged | Sort-Object Priority</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Get-TransportRule | Where-Object { $_.BlindCopyTo -or $_.RedirectMessageTo -or $_.AddToRecipients } | Select-Object Name, BlindCopyTo, RedirectMessageTo, AddToRecipients</span></code></pre></figure>
+<p>A rule that adds a blind copy to an external address deserves a question, even with a sensible name.</p>
+<p><strong>Connectors</strong> define how mail enters and leaves (an external filter, an on-premises server, an app that sends alerts):</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell · Exchange Online</span><button class="t-copy" type="button" data-copy="Get-InboundConnector | Select-Object Name, Enabled, SenderIPAddresses, RequireTls&#10;Get-OutboundConnector | Select-Object Name, Enabled, SmartHosts, RecipientDomains, TlsSettings" data-copied="Commands copied">Copy commands</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Get-InboundConnector | Select-Object Name, Enabled, SenderIPAddresses, RequireTls</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Get-OutboundConnector | Select-Object Name, Enabled, SmartHosts, RecipientDomains, TlsSettings</span></code></pre></figure>
+<p>An inbound connector accepting mail from a wide IP range without TLS, or an outbound one to a server that no longer exists, are clean-up tasks.</p>
+<h2>5. Follow a message</h2>
+<p>To know whether a given message left and to whom, use <strong>message trace</strong>:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell · Exchange Online</span><button class="t-copy" type="button" data-copy="Get-MessageTraceV2 -SenderAddress lucia.vega@contoso.com -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date) | Where-Object RecipientAddress -notlike &#x27;*@contoso.com&#x27; | Select-Object Received, RecipientAddress, Subject, Status" data-copied="Commands copied">Copy commands</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Get-MessageTraceV2 -SenderAddress lucia.vega@contoso.com -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date) | Where-Object RecipientAddress -notlike &#x27;*@contoso.com&#x27; | Select-Object Received, RecipientAddress, Subject, Status</span></code></pre></figure>
+<h2>6. When an attacker created the rule</h2>
+<p>Hidden forwarding with deletion is a <strong>security incident</strong>, not a mail ticket:</p>
+<ol><li>Disable the rule (do not delete it yet: it is evidence) and <strong>revoke the user&#x27;s sessions</strong> in Entra ID.</li><li>Change the password and review the registered MFA methods: the attacker may have added their own.</li><li>Check the sign-in log and the <strong>audit log</strong> (<code>New-InboxRule</code>, <code>Set-Mailbox</code>) to learn from where and when.</li><li>With message trace, list what went out: whoever assesses whether a notification is needed will want it.</li><li>Inform security following your incident procedure.</li></ol>
+<h2>7. The ticket: &quot;quarterly forwarding review&quot;</h2>
+<ol><li>Two mailboxes with an external <code>ForwardingSmtpAddress</code>: one is a user forwarding to personal mail (removed and the rule explained), the other an authorised supplier (documented exception with a review date).</li><li>An inbox rule <code>..</code> in Lucía&#x27;s mailbox: forward outside, delete and mark as read. Handled as an incident: sessions revoked, MFA reviewed, 14 messages left in three days.</li><li><code>AutoForwardingMode</code> set to <code>On</code> in the <em>Finance</em> policy, applied to the whole department: narrowed to the two people who needed it.</li><li>An old transport rule with a blind copy to an address from a finished audit: disabled.</li></ol>
+<h2>Next steps</h2>
+<ul><li>The <a href="outlook-exchange-online-buzon-compartido-permisos-autorespuesta.html">shared mailbox, permissions and automatic replies</a> guide is the first in this topic.</li><li>To turn detection of these rules into an alert, see <a href="microsoft-sentinel-conectores-una-regla-en-kql-y-un-incidente-de-principio-a-fin.html">Microsoft Sentinel</a>.</li></ul>
+<p>Is something missing, or different in your environment? <a href="../about.html#contacto">Get in touch</a> and I'll fix it.</p>
+      </div>
+      <div class="news-box">
+        <p class="label kicker">Tech Career Lab · newsletter</p>
+        <p class="news-box-t"><span class="en">Found this useful? Every two weeks I send one practical idea for IT professionals: LinkedIn, projects, networking and hiring processes.</span></p>
+        <a class="btn" href="../recursos.html"><span class="en">Sign up and get the 33 ideas</span> →</a>
+      </div>
+    </article>
+    <aside class="post-aside">
+      <p class="label muted"><span class="en">This guide</span></p>
+      <p class="repo-name"><span class="en">Level 1</span> · <span class="en">Outlook and Exchange Online</span></p>
+      <p class="muted small"><span class="en">The examples (domains, users, names) are fictional. The windows and terminals are simulated for the guide.</span></p>
+      <a class="arrow-link" href="nivel-1.html"><span class="en">All Level 1 guides</span> →</a>
+      
+      <p class="share-msg small muted" role="status" aria-live="polite"></p>
+    </aside>
+  </div>
+  
+  <div class="wrap related">
+    <h2 class="label kicker related-h"><span class="en">Related</span></h2>
+    <div class="related-grid"><a class="related-link" href="../blog/27-m365-tenant-governance-review.html"><span class="label muted"><span class="en">Blog · 27</span></span><span class="related-t"><span class="en">A Global Admin left on for two years and a rejected change made anyway show how a Microsoft 365 tenant drifts</span></span></a><a class="related-link" href="../blog/sysadmindesksbyigg.html"><span class="label muted"><span class="en">Blog · SD</span></span><span class="related-t"><span class="en">The fix that looks right and does not close the ticket: SysAdmin Desks, a free simulator to practise IT support</span></span></a></div>
+  </div>
+  <div class="wrap post-nav">
+    <a class="post-nav-link prev" href="teams-los-problemas-mas-comunes.html"><span class="label muted"><span class="en">Previous</span></span><span><span class="en">Microsoft Teams: the five issues that come up most and how to fix them</span></span></a>
+    <a class="post-nav-link next" href="outlook-exchange-online-buzon-compartido-permisos-autorespuesta.html"><span class="label muted"><span class="en">Next</span></span><span><span class="en">Outlook and Exchange Online: shared mailbox, permissions and automatic replies</span></span></a>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="en">IT operations, Modern Workplace and infrastructure from Madrid. Open tools, guides and a free simulator to practise.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="en">Get in touch</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="en">Tools</span></dt><dd>71</dd></div><div><dt><span class="en">Guides</span></dt><dd>208</dd></div><div><dt><span class="en">In IT since</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div class="foot-col"><p class="foot-h label"><span class="en">The site</span></p><ul><li><a href="../journey.html"><span class="en">Journey</span></a></li><li><a href="../about.html"><span class="en">About</span></a></li><li><a href="../blog/"><span class="en">Blog</span></a></li><li><a href="../guias.html"><span class="en">Guides</span></a></li><li><a href="../store.html"><span class="en">Services</span></a></li><li><a href="../recursos.html"><span class="en">Resources</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="en">Projects</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://fx-trading-lab.pages.dev/" target="_blank" rel="noopener noreferrer">Lab de Inversión <span aria-hidden="true">↗</span></a></li><li><a href="https://emss-studio.pages.dev/" target="_blank" rel="noopener noreferrer">EMSS <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="en">Tools on GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="en">Free</span></p><ul><li><a href="../guias.html"><span class="en">Step-by-step IT guides</span></a></li><li><a href="../recursos.html"><span class="en">33 ideas and newsletter</span></a></li><li><span class="en"><a href="https://sysadmindesksbyigg.pages.dev/about#en" target="_blank" rel="noopener noreferrer">SysAdmin Desks: about <span aria-hidden="true">↗</span></a></span></li><li><span class="en"><a href="https://sysadmindesksbyigg.pages.dev/faq#en" target="_blank" rel="noopener noreferrer">Questions and answers <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="en">Legal notice</span></a></li><li><a href="../privacidad.html"><span class="en">Privacy and cookies</span></a></li><li><a href="../condiciones.html"><span class="en">Terms</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="en">Cookie settings</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="en">Hand-built in HTML, CSS and Python · Analytics only if you accept</span></span>
+      <a class="foot-up" href="#top"><span class="en">Back to top</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/consent.js"></script>
+<script src="../assets/xmas.js" defer></script>
+</body>
+</html>

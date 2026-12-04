@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Relación de confianza con el dominio rota · Iñigo González</title>
+<meta name="description" content="El usuario no puede iniciar sesión y Windows culpa a la relación de confianza: qué es la contraseña de la cuenta de equipo, cómo confirmarlo…">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/es/guias/active-directory-relacion-de-confianza-con-el-dominio-rota-diagnostico-y-reparacion-sin-sacar-el-equipo.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/guias/active-directory-relacion-de-confianza-con-el-dominio-rota-diagnostico-y-reparacion-sin-sacar-el-equipo.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/guias/active-directory-relacion-de-confianza-con-el-dominio-rota-diagnostico-y-reparacion-sin-sacar-el-equipo.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/guias/active-directory-relacion-de-confianza-con-el-dominio-rota-diagnostico-y-reparacion-sin-sacar-el-equipo.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Relación de confianza con el dominio rota · Iñigo González">
+<meta property="og:description" content="El usuario no puede iniciar sesión y Windows culpa a la relación de confianza: qué es la contraseña de la cuenta de equipo, cómo confirmarlo…">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/es/guias/active-directory-relacion-de-confianza-con-el-dominio-rota-diagnostico-y-reparacion-sin-sacar-el-equipo.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/guias-nivel-1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Relación de confianza con el dominio rota · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="../../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Active Directory: «la relación de confianza entre esta estación de trabajo y el dominio principal falló», diagnóstico y reparación sin sacar el equipo del dominio","alternativeHeadline":"Active Directory: \"the trust relationship between this workstation and the primary domain failed\", diagnosis and a fix without leaving the domain","description":"El usuario no puede iniciar sesión y Windows culpa a la relación de confianza: qué es la contraseña de la cuenta de equipo, cómo confirmarlo con Test-ComputerSecureChannel y nltest, los eventos 3210 y 5722, la reparación en un minuto y cuándo sí hay que volver a unir el equipo sin perder la clave de BitLocker.","datePublished":"2026-12-04","dateModified":"2026-12-04","inLanguage":"es","proficiencyLevel":"Beginner","url":"https://inigogonzalezgarcia.github.io/es/guias/active-directory-relacion-de-confianza-con-el-dominio-rota-diagnostico-y-reparacion-sin-sacar-el-equipo.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/es/guias/active-directory-relacion-de-confianza-con-el-dominio-rota-diagnostico-y-reparacion-sin-sacar-el-equipo.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"articleSection":"Active Directory: usuarios y grupos"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://inigogonzalezgarcia.github.io/es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://inigogonzalezgarcia.github.io/es/guias.html"},{"@type":"ListItem","position":3,"name":"Nivel 1","item":"https://inigogonzalezgarcia.github.io/es/guias/nivel-1.html"},{"@type":"ListItem","position":4,"name":"Active Directory: «la relación de confianza entre esta estación de trabajo y el dominio principal falló», diagnóstico y reparación sin sacar el equipo del dominio","item":"https://inigogonzalezgarcia.github.io/es/guias/active-directory-relacion-de-confianza-con-el-dominio-rota-diagnostico-y-reparacion-sin-sacar-el-equipo.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="es">Saltar al contenido</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Principal"><a href="../journey.html"><span class="es">Viaje</span></a><a href="../about.html"><span class="es">Sobre mí</span></a><a href="../blog/"><span class="es">Blog</span></a><a href="../guias.html" aria-current="page"><span class="es">Guías</span></a><a href="../store.html"><span class="es">Servicios</span></a><a href="../recursos.html"><span class="es">Recursos</span></a><a href="../links.html"><span class="es">Links</span></a></nav>
+    <div class="head-actions">
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="es">Menú</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../../guias/active-directory-relacion-de-confianza-con-el-dominio-rota-diagnostico-y-reparacion-sin-sacar-el-equipo.html" hreflang="en" aria-label="Read this page in English" lang="en"><span data-l="es" class="on">ES</span> · <span data-l="en">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="es">Cerrar ×</span></button>
+  </div>
+  <nav aria-label="Menú"><a href="../journey.html"><span class="label">01</span><span class="es">Viaje</span></a><a href="../about.html"><span class="label">02</span><span class="es">Sobre mí</span></a><a href="../blog/"><span class="label">03</span><span class="es">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="es">Guías</span></a><a href="../store.html"><span class="label">05</span><span class="es">Servicios</span></a><a href="../recursos.html"><span class="label">06</span><span class="es">Recursos</span></a><a href="../links.html"><span class="label">07</span><span class="es">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="es">Contacto</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="../guias.html"><span class="es">Guías</span></a> · <a href="nivel-1.html"><span class="es">Nivel 1</span></a></p>
+    <h1><span class="es">Active Directory: «la relación de confianza entre esta estación de trabajo y el dominio principal falló», diagnóstico y reparación sin sacar el equipo del dominio</span></h1>
+    <p class="lede"><span class="es">El usuario no puede iniciar sesión y Windows culpa a la relación de confianza: qué es la contraseña de la cuenta de equipo, cómo confirmarlo con Test-ComputerSecureChannel y nltest, los eventos 3210 y 5722, la reparación en un minuto y cuándo sí hay que volver a unir el equipo sin perder la clave de BitLocker.</span></p><p class="label post-meta"><span class="es">Nivel 1</span> · <span class="es">Active Directory: usuarios y grupos</span> · <span class="es">6 min</span> · <span class="es">Actualizado</span> <span class="es">4 dic 2026</span></p>
+  </div>
+</section>
+
+<section class="section post">
+  <div class="wrap post-grid">
+    <article class="prose guide">
+      <div class="es" lang="es">
+<h2>Qué vas a conseguir</h2>
+<p>Resolver el ticket de la pantalla de inicio de sesión que dice <strong>&quot;Error en la relación de confianza entre esta estación de trabajo y el dominio principal&quot;</strong> sin sacar el equipo del dominio ni borrar su cuenta en Active Directory. Sabrás por qué pasa, cómo confirmarlo en dos comandos y qué hacer en el caso raro en que no basta con repararlo.</p>
+<h2>Antes de empezar</h2>
+<ul><li>La contraseña del <strong>administrador local</strong> del equipo (LAPS) o, si el usuario ya había iniciado sesión antes en ese equipo, un rato con el cable de red quitado (luego verás por qué).</li><li>Una cuenta de dominio con permiso para restablecer cuentas de equipo en su OU. En esta guía, <code>CONTOSO\adm-jruiz</code>.</li><li>El nombre del equipo (<code>PC-0412</code>) y un controlador de dominio (<code>DC01</code>).</li></ul>
+<h2>1. Qué se ha roto en realidad</h2>
+<p>Cada equipo del dominio tiene una cuenta en Active Directory con su propia <strong>contraseña</strong>, que el equipo cambia solo cada 30 días y guarda en local. Con ella abre el <strong>canal seguro</strong> con un controlador de dominio cada vez que alguien inicia sesión. Si la contraseña que guarda el equipo y la que tiene AD no coinciden, el canal no se abre y Windows muestra el error de la relación de confianza.</p>
+<p>Las causas que vas a ver:</p>
+<ul><li>Una <strong>máquina virtual o un equipo restaurado</strong> desde un punto de control o una imagen antigua: vuelve con una contraseña de hace semanas.</li><li>Alguien <strong>restableció o borró</strong> la cuenta del equipo en <em>Usuarios y equipos de Active Directory</em>.</li><li>Se instaló otro equipo <strong>con el mismo nombre</strong> y se unió al dominio: la cuenta ahora es suya.</li><li>Un equipo que estuvo meses guardado <strong>no</strong> es una causa: el equipo inicia el cambio de contraseña y AD no la caduca.</li></ul>
+<h2>2. Entrar en el equipo</h2>
+<p>Dos caminos:</p>
+<ol><li><strong>Administrador local</strong>: en la pantalla de inicio de sesión, usuario <code>.\Administrador</code> (o el nombre de la cuenta de LAPS) y su contraseña.</li><li><strong>Credenciales en caché</strong>: si el usuario ya había entrado antes, quita el cable de red y desactiva el wifi. Sin red, Windows no intenta hablar con el dominio y deja entrar con las credenciales guardadas. Conecta la red cuando ya estés en el escritorio.</li></ol>
+<h2>3. Confirmarlo</h2>
+<p>Desde una consola de PowerShell como administrador en el equipo:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell (administrador) · PC-0412</span><button class="t-copy" type="button" data-copy="Test-ComputerSecureChannel -Verbose&#10;nltest /sc_verify:contoso.local" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Test-ComputerSecureChannel -Verbose</span><span class="t-out">VERBOSE: Performing the operation &quot;Test-ComputerSecureChannel&quot; on target &quot;PC-0412&quot;.</span><span class="t-out">VERBOSE: The secure channel between the local computer and the domain contoso.local is broken.</span><span class="t-out">False</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>nltest /sc_verify:contoso.local</span><span class="t-out">Flags: 0</span><span class="t-out">Trusted DC Name</span><span class="t-out">Trusted DC Connection Status Status = 5 0x5 ERROR_ACCESS_DENIED</span><span class="t-out">Trust Verification Status = 1787 0x6fb ERROR_NO_TRUST_SAM_ACCOUNT</span><span class="t-out">The command completed successfully</span></code></pre></figure>
+<p><code>False</code> y <code>ERROR_ACCESS_DENIED</code> confirman el canal roto. Si en vez de eso sale que no encuentra un controlador de dominio, el problema es de red o de DNS, no de la cuenta: revisa con la guía de <a href="windows-11-diagnostico-de-red-ipconfig-test-netconnection-dns-puertos-proxy-wifi-e-internet-si-intranet-no.html">diagnóstico de red de Windows 11</a>.</p>
+<p>Los eventos lo cuentan desde los dos lados:</p>
+<ul><li>En el equipo, registro <strong>Sistema</strong>, origen <strong>NETLOGON</strong>, evento <strong>3210</strong>: <em>&quot;Este equipo no pudo autenticarse con \\DC01.contoso.local...&quot;</em>.</li><li>En el controlador de dominio, evento <strong>5722</strong>: <em>&quot;No se pudo autenticar la configuración de sesión del equipo PC-0412...&quot;</em>.</li></ul>
+<p>Mira también la cuenta en AD, desde cualquier equipo con las herramientas RSAT:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell · equipo de soporte</span><button class="t-copy" type="button" data-copy="Get-ADComputer PC-0412 -Properties Enabled, PasswordLastSet, whenChanged, DistinguishedName | Format-List Enabled, PasswordLastSet, whenChanged, DistinguishedName" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Get-ADComputer PC-0412 -Properties Enabled, PasswordLastSet, whenChanged, DistinguishedName | Format-List Enabled, PasswordLastSet, whenChanged, DistinguishedName</span><span class="t-out">Enabled           : True</span><span class="t-out">PasswordLastSet   : 14/11/2026 9:12:40</span><span class="t-out">whenChanged       : 02/12/2026 17:03:11</span><span class="t-out">DistinguishedName : CN=PC-0412,OU=Portatiles,OU=Madrid,DC=contoso,DC=local</span></code></pre></figure>
+<p>Si la cuenta existe y está habilitada, la reparación del punto 4 basta. Si no existe, salta al punto 5.</p>
+<h2>4. Repararlo sin sacar el equipo del dominio</h2>
+<p>Con la red conectada y la sesión de administrador local:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell (administrador) · PC-0412</span><button class="t-copy" type="button" data-copy="Test-ComputerSecureChannel -Repair -Server DC01.contoso.local -Credential CONTOSO\adm-jruiz&#10;Test-ComputerSecureChannel" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Test-ComputerSecureChannel -Repair -Server DC01.contoso.local -Credential CONTOSO\adm-jruiz</span><span class="t-out">True</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Test-ComputerSecureChannel</span><span class="t-out">True</span></code></pre></figure>
+<p><code>-Repair</code> pone una contraseña nueva en el equipo y en AD a la vez. Una alternativa que hace lo mismo es <code>Reset-ComputerMachinePassword -Server DC01 -Credential CONTOSO\adm-jruiz</code>.</p>
+<p>Reinicia el equipo y pide al usuario que inicie sesión con su cuenta. Comprueba que se aplican las directivas:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">Símbolo del sistema · sesión del usuario</span><button class="t-copy" type="button" data-copy="gpupdate /force" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>gpupdate /force</span><span class="t-out">Actualizando directiva...</span><span class="t-out">La actualización de la directiva de equipo se completó correctamente.</span><span class="t-out">La actualización de la directiva de usuario se completó correctamente.</span></code></pre></figure>
+<p class="g-tip">Usa siempre <code>-Server</code> con el controlador de dominio de la sede del usuario. Si reparas contra un DC lejano, los demás tardarán en enterarse por la replicación y el siguiente inicio de sesión puede volver a fallar unos minutos.</p>
+<h2>5. Cuando la cuenta ya no está</h2>
+<p>Si <code>Get-ADComputer</code> dice que no encuentra el objeto, alguien lo borró. Antes de volver a unir el equipo:</p>
+<ol><li><strong>Recupéralo de la papelera de reciclaje de AD</strong>, si está activada. Así vuelven sus grupos, su OU y, sobre todo, <strong>la clave de recuperación de BitLocker</strong>, que se guarda dentro del objeto del equipo. La guía de <a href="active-directory-delegar-permisos-papelera-y-quien-ha-cambiado-este-usuario.html">delegación, papelera y auditoría</a> lo explica paso a paso. Después, repara con el punto 4.</li><li>Si no hay papelera, <strong>guarda la clave de BitLocker</strong> del propio equipo antes de tocar nada:</li></ol>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell (administrador) · PC-0412</span><button class="t-copy" type="button" data-copy="(Get-BitLockerVolume -MountPoint C:).KeyProtector | Where-Object KeyProtectorType -eq RecoveryPassword | Select-Object KeyProtectorId, RecoveryPassword" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>(Get-BitLockerVolume -MountPoint C:).KeyProtector | Where-Object KeyProtectorType -eq RecoveryPassword | Select-Object KeyProtectorId, RecoveryPassword</span></code></pre></figure>
+<ol><li>Saca el equipo del dominio y vuelve a unirlo. Créalo antes en su OU para que reciba las directivas correctas desde el primer reinicio:</li></ol>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell (administrador) · PC-0412</span><button class="t-copy" type="button" data-copy="Remove-Computer -WorkgroupName TEMPORAL -Force&#10;Restart-Computer&#10;Add-Computer -DomainName contoso.local -OUPath &quot;OU=Portatiles,OU=Madrid,DC=contoso,DC=local&quot; -Credential CONTOSO\adm-jruiz -Restart" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Remove-Computer -WorkgroupName TEMPORAL -Force</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Restart-Computer</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Add-Computer -DomainName contoso.local -OUPath &quot;OU=Portatiles,OU=Madrid,DC=contoso,DC=local&quot; -Credential CONTOSO\adm-jruiz -Restart</span></code></pre></figure>
+<ol><li>Tras el reinicio, sube otra vez la clave a AD con <code>manage-bde -protectors -adbackup C: -id {&lt;KeyProtectorId&gt;}</code> y comprueba que aparece en la pestaña de BitLocker del objeto.</li></ol>
+<p class="g-warn">Si el equipo está unido de forma híbrida a Entra ID, la cuenta nueva genera un dispositivo nuevo en Entra al sincronizarse. Hasta que eso pase, el acceso condicional que pide un dispositivo unido o conforme puede bloquear Outlook y Teams un rato. Borra el dispositivo antiguo de Entra cuando el nuevo aparezca.</p>
+<h2>6. Que no se repita</h2>
+<ul><li><strong>Máquinas virtuales</strong>: no restaures puntos de control de equipos del dominio. Si tienes que hacerlo, repara el canal justo después.</li><li><strong>Reinstalaciones</strong>: si reutilizas el nombre, en AD usa <strong>Restablecer cuenta</strong> sobre el objeto antes de unir el equipo nuevo, en lugar de borrarlo.</li><li><strong>Bajas de equipos</strong>: deshabilita y mueve a una OU de equipos retirados, no borres. La guía de <a href="active-directory-cuentas-inactivas-de-usuarios-y-equipos-informe-deshabilitar-esperar-y-borrar-sin-romper-nada.html">cuentas inactivas</a> tiene el proceso.</li></ul>
+<h2>7. El ticket: &quot;no me deja entrar en el portátil&quot;</h2>
+<p>Martes, 8:40. Laura Prado no puede iniciar sesión en <code>PC-0412</code>. Ayer le restauraron el portátil desde una imagen porque no arrancaba.</p>
+<ol><li>Entras con LAPS. <code>Test-ComputerSecureChannel</code> devuelve <code>False</code> y el evento 3210 está ahí desde el primer arranque tras la restauración.</li><li>La cuenta existe en AD, habilitada, con <code>PasswordLastSet</code> del 14 de noviembre: la imagen era más antigua.</li><li><code>Test-ComputerSecureChannel -Repair -Server DC01 -Credential CONTOSO\adm-jruiz</code> devuelve <code>True</code>. Reinicio.</li><li>Laura entra, <code>gpupdate /force</code> correcto, Outlook abre.</li></ol>
+<p>En el ticket: causa (imagen anterior al último cambio de contraseña de la cuenta), comando usado, DC y comprobación final.</p>
+<h2>Siguientes pasos</h2>
+<ul><li>La guía de <a href="active-directory-alta-usuario-grupos.html">alta de usuario y grupos</a> es la primera de este tema.</li><li>Para ver si los controladores de dominio replican bien entre sí, la de <a href="active-directory-comprobar-la-salud-dcdiag-repadmin-dns-sysvol-y-un-dc-que-no-replica.html">comandos de salud de Active Directory</a>.</li></ul>
+<p>¿Falta algo o en tu entorno es distinto? <a href="../about.html#contacto">Escríbeme</a> y lo corrijo.</p>
+      </div>
+      
+      <div class="news-box">
+        <p class="label kicker">Tech Career Lab · newsletter</p>
+        <p class="news-box-t"><span class="es">¿Te ha servido? Cada dos semanas envío una idea práctica para perfiles IT: LinkedIn, proyectos, networking y procesos de selección.</span></p>
+        <a class="btn" href="../recursos.html"><span class="es">Apúntate y llévate las 33 ideas</span> →</a>
+      </div>
+    </article>
+    <aside class="post-aside">
+      <p class="label muted"><span class="es">Esta guía</span></p>
+      <p class="repo-name"><span class="es">Nivel 1</span> · <span class="es">Active Directory: usuarios y grupos</span></p>
+      <p class="muted small"><span class="es">Los ejemplos (dominios, usuarios, nombres) son ficticios. Las ventanas y terminales están simuladas para la guía.</span></p>
+      <a class="arrow-link" href="nivel-1.html"><span class="es">Todas las guías del Nivel 1</span> →</a>
+      
+      <p class="share-msg small muted" role="status" aria-live="polite"></p>
+    </aside>
+  </div>
+  
+  <div class="wrap related">
+    <h2 class="label kicker related-h"><span class="es">Relacionado</span></h2>
+    <div class="related-grid"><a class="related-link" href="../blog/19-ad-infra-health-check.html"><span class="label muted"><span class="es">Blog · 19</span></span><span class="related-t"><span class="es">Un chequeo de Active Directory reúne en una página del lunes lo que hay que arreglar antes de las 9:00</span></span></a><a class="related-link" href="../blog/sysadmindesksbyigg.html"><span class="label muted"><span class="es">Blog · SD</span></span><span class="related-t"><span class="es">El arreglo que parece bueno y no cierra el ticket: SysAdmin Desks, un simulador gratuito para practicar soporte IT</span></span></a><a class="related-link" href="../blog/48-new-starter-day-one-readiness.html"><span class="label muted"><span class="es">Blog · 48</span></span><span class="related-t"><span class="es">Cuatro de 25 altas están bloqueadas antes del primer día, una con un grupo de administrador copiado de un compañero</span></span></a></div>
+  </div>
+  <div class="wrap post-nav">
+    <a class="post-nav-link prev" href="active-directory-directiva-de-contrasenas-pso-bloqueos-y-la-cuenta-que-se-bloquea-cada-manana.html"><span class="label muted"><span class="es">Anterior</span></span><span><span class="es">Active Directory: directiva de contraseñas y de bloqueo, PSO para administradores y cuentas de servicio, y la cuenta que se bloquea cada mañana</span></span></a>
+    <a class="post-nav-link next" href="android-perfil-de-trabajo-intune.html"><span class="label muted"><span class="es">Siguiente</span></span><span><span class="es">Enrolar un Android con perfil de trabajo en Intune</span></span></a>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="es">Operaciones IT, Modern Workplace e infraestructura desde Madrid. Herramientas abiertas, guías y un simulador gratis para practicar.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="es">Escríbeme</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="es">Herramientas</span></dt><dd>71</dd></div><div><dt><span class="es">Guías</span></dt><dd>208</dd></div><div><dt><span class="es">En IT desde</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Pie de página">
+      <div class="foot-col"><p class="foot-h label"><span class="es">La web</span></p><ul><li><a href="../journey.html"><span class="es">Viaje</span></a></li><li><a href="../about.html"><span class="es">Sobre mí</span></a></li><li><a href="../blog/"><span class="es">Blog</span></a></li><li><a href="../guias.html"><span class="es">Guías</span></a></li><li><a href="../store.html"><span class="es">Servicios</span></a></li><li><a href="../recursos.html"><span class="es">Recursos</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Proyectos</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://fx-trading-lab.pages.dev/" target="_blank" rel="noopener noreferrer">Lab de Inversión <span aria-hidden="true">↗</span></a></li><li><a href="https://emss-studio.pages.dev/" target="_blank" rel="noopener noreferrer">EMSS <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="es">Herramientas en GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Gratis</span></p><ul><li><a href="../guias.html"><span class="es">Guías IT paso a paso</span></a></li><li><a href="../recursos.html"><span class="es">33 ideas y newsletter</span></a></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/about" target="_blank" rel="noopener noreferrer">SysAdmin Desks: qué es <span aria-hidden="true">↗</span></a></span></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/faq" target="_blank" rel="noopener noreferrer">Preguntas frecuentes <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="es">Aviso legal</span></a></li><li><a href="../privacidad.html"><span class="es">Privacidad y cookies</span></a></li><li><a href="../condiciones.html"><span class="es">Condiciones</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="es">Preferencias de cookies</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="es">Hecha a mano en HTML, CSS y Python · Analítica solo si la aceptas</span></span>
+      <a class="foot-up" href="#top"><span class="es">Volver arriba</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../../assets/data.js"></script>
+<script src="../../assets/app.js"></script>
+<script src="../../assets/consent.js"></script>
+<script src="../../assets/xmas.js" defer></script>
+</body>
+</html>

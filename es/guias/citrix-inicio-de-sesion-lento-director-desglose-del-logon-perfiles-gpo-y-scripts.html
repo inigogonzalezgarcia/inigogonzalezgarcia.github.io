@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Citrix: inicio de sesión lento, la causa · Iñigo González</title>
+<meta name="description" content="Leer las fases del logon en Citrix Director…">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/es/guias/citrix-inicio-de-sesion-lento-director-desglose-del-logon-perfiles-gpo-y-scripts.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/guias/citrix-inicio-de-sesion-lento-director-desglose-del-logon-perfiles-gpo-y-scripts.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/guias/citrix-inicio-de-sesion-lento-director-desglose-del-logon-perfiles-gpo-y-scripts.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/guias/citrix-inicio-de-sesion-lento-director-desglose-del-logon-perfiles-gpo-y-scripts.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Citrix: inicio de sesión lento, la causa · Iñigo González">
+<meta property="og:description" content="Leer las fases del logon en Citrix Director…">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/es/guias/citrix-inicio-de-sesion-lento-director-desglose-del-logon-perfiles-gpo-y-scripts.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/guias-nivel-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Citrix: inicio de sesión lento, la causa · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="../../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Citrix: inicio de sesión lento en los escritorios y aplicaciones publicadas, con el desglose de Director, el perfil, las GPO, los scripts y la sesión interactiva","alternativeHeadline":"Citrix: slow logon to virtual desktops and published apps, with Director's breakdown, the profile, GPOs, scripts and the interactive session","description":"Leer las fases del logon en Citrix Director (intermediación, arranque de la VM, conexión HDX, autenticación, GPO, scripts, carga del perfil, sesión interactiva), qué causa cada una, el perfil como sospechoso habitual con Citrix Profile Management o FSLogix, y cómo comparar un usuario con la media del grupo de entrega.","datePublished":"2026-12-04","dateModified":"2026-12-04","inLanguage":"es","proficiencyLevel":"Expert","url":"https://inigogonzalezgarcia.github.io/es/guias/citrix-inicio-de-sesion-lento-director-desglose-del-logon-perfiles-gpo-y-scripts.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/es/guias/citrix-inicio-de-sesion-lento-director-desglose-del-logon-perfiles-gpo-y-scripts.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"articleSection":"Citrix VDI"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://inigogonzalezgarcia.github.io/es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://inigogonzalezgarcia.github.io/es/guias.html"},{"@type":"ListItem","position":3,"name":"Nivel 2","item":"https://inigogonzalezgarcia.github.io/es/guias/nivel-2.html"},{"@type":"ListItem","position":4,"name":"Citrix: inicio de sesión lento en los escritorios y aplicaciones publicadas, con el desglose de Director, el perfil, las GPO, los scripts y la sesión interactiva","item":"https://inigogonzalezgarcia.github.io/es/guias/citrix-inicio-de-sesion-lento-director-desglose-del-logon-perfiles-gpo-y-scripts.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="es">Saltar al contenido</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Principal"><a href="../journey.html"><span class="es">Viaje</span></a><a href="../about.html"><span class="es">Sobre mí</span></a><a href="../blog/"><span class="es">Blog</span></a><a href="../guias.html" aria-current="page"><span class="es">Guías</span></a><a href="../store.html"><span class="es">Servicios</span></a><a href="../recursos.html"><span class="es">Recursos</span></a><a href="../links.html"><span class="es">Links</span></a></nav>
+    <div class="head-actions">
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="es">Menú</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../../guias/citrix-inicio-de-sesion-lento-director-desglose-del-logon-perfiles-gpo-y-scripts.html" hreflang="en" aria-label="Read this page in English" lang="en"><span data-l="es" class="on">ES</span> · <span data-l="en">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="es">Cerrar ×</span></button>
+  </div>
+  <nav aria-label="Menú"><a href="../journey.html"><span class="label">01</span><span class="es">Viaje</span></a><a href="../about.html"><span class="label">02</span><span class="es">Sobre mí</span></a><a href="../blog/"><span class="label">03</span><span class="es">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="es">Guías</span></a><a href="../store.html"><span class="label">05</span><span class="es">Servicios</span></a><a href="../recursos.html"><span class="label">06</span><span class="es">Recursos</span></a><a href="../links.html"><span class="label">07</span><span class="es">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="es">Contacto</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="../guias.html"><span class="es">Guías</span></a> · <a href="nivel-2.html"><span class="es">Nivel 2</span></a></p>
+    <h1><span class="es">Citrix: inicio de sesión lento en los escritorios y aplicaciones publicadas, con el desglose de Director, el perfil, las GPO, los scripts y la sesión interactiva</span></h1>
+    <p class="lede"><span class="es">Leer las fases del logon en Citrix Director (intermediación, arranque de la VM, conexión HDX, autenticación, GPO, scripts, carga del perfil, sesión interactiva), qué causa cada una, el perfil como sospechoso habitual con Citrix Profile Management o FSLogix, y cómo comparar un usuario con la media del grupo de entrega.</span></p><p class="label post-meta"><span class="es">Nivel 2</span> · <span class="es">Citrix VDI</span> · <span class="es">5 min</span> · <span class="es">Actualizado</span> <span class="es">4 dic 2026</span></p>
+  </div>
+</section>
+
+<section class="section post">
+  <div class="wrap post-grid">
+    <article class="prose guide">
+      <div class="es" lang="es">
+<a class="practice-strip" href="https://sysadmindesksbyigg.pages.dev/?lang=es#/desk/citrix-session" target="_blank" rel="noopener noreferrer"><b>¿Prefieres practicarlo?</b><span>Resuelve el ticket simulado «El CRM de Citrix se queda en &#x27;Iniciando...&#x27;» en SysAdmin Desks ↗</span></a>
+<h2>Qué vas a conseguir</h2>
+<p>Saber en cinco minutos por qué un usuario tarda dos minutos en ver su escritorio de Citrix o su aplicación publicada, sin probar cambios a ciegas. <strong>Citrix Director</strong> mide cada fase del inicio de sesión: aquí verás cómo leer ese desglose y qué hacer con cada fase lenta.</p>
+<h2>Antes de empezar</h2>
+<ul><li>Acceso a <strong>Citrix Director</strong> con, al menos, el rol de <em>Help Desk Administrator</em>.</li><li>Saber si es un usuario, un grupo de entrega o todos. En esta guía: la usuaria <code>CONTOSO\pmolina</code>, que entra al escritorio publicado <code>Escritorio-Oficina</code> en el grupo de entrega <code>DG-Oficina-W11</code>.</li></ul>
+<h2>1. El desglose en Director</h2>
+<p>En Director, busca al usuario y abre su sesión (o la última si ya la cerró). El panel <strong>Duración del inicio de sesión</strong> muestra la barra del usuario y, al lado, la <strong>media del grupo de entrega</strong>. Esa comparación es lo primero: si todos tardan lo mismo, el problema es de la imagen o de la plataforma; si solo ella, es su perfil o sus directivas.</p>
+<p>Las fases y lo que suele haber detrás:</p>
+<div class="g-table"><table><thead><tr><th>Fase</th><th>Qué es</th><th>Lento cuando...</th></tr></thead><tbody><tr><td>Intermediación</td><td>El Delivery Controller elige una máquina</td><td>Controladores sobrecargados o base de datos de sitio lenta</td></tr><tr><td>Arranque de la VM</td><td>Encender una máquina apagada</td><td>Gestión de energía con pocas máquinas encendidas a esa hora</td></tr><tr><td>Conexión HDX</td><td>Establecer el canal entre el cliente y el VDA</td><td>Red, Gateway o una versión antigua de la aplicación Citrix Workspace</td></tr><tr><td>Autenticación</td><td>Inicio de sesión de Windows</td><td>Un DC lejano o lento</td></tr><tr><td>GPO</td><td>Procesar las directivas de grupo</td><td>Unidades a servidores que no existen, demasiadas GPO</td></tr><tr><td>Scripts de inicio de sesión</td><td>Ejecutar los scripts</td><td>Un script que espera o copia ficheros</td></tr><tr><td>Carga del perfil</td><td>Montar el perfil del usuario</td><td>Perfil grande o almacenamiento de perfiles lento</td></tr><tr><td>Sesión interactiva</td><td>Desde que se carga el perfil hasta el escritorio</td><td>Aplicaciones de inicio, Active Setup, el shell</td></tr></tbody></table></div>
+<p>En el ejemplo, la media del grupo es de 28 segundos y Pilar tarda 96: 61 de ellos en <strong>carga del perfil</strong>.</p>
+<h2>2. El perfil, el sospechoso habitual</h2>
+<p>Mira cuánto ocupa su perfil y qué hay dentro.</p>
+<ul><li>Con <strong>Citrix Profile Management</strong>, el perfil se copia de un recurso de red al VDA en cada inicio de sesión. Un perfil de 4 GB por culpa de una caché de navegador o de una carpeta de <em>Descargas</em> llena tarda lo que tarda en copiarse. Las soluciones son las <strong>exclusiones</strong> (cachés, <code>AppData\Local</code> casi entero) y el <strong>streaming de perfiles</strong>, que solo trae los ficheros cuando se usan.</li><li>Con <strong>FSLogix</strong>, el perfil es un disco VHDX que se monta en red. Monta rápido aunque sea grande, pero se vuelve lento si el recurso compartido es lento o si el disco está bloqueado por otra sesión. La guía de <a href="fslogix-contenedores-de-perfil-en-avd-y-citrix-vhdlocations-registros-perfil-bloqueado-y-tamano.html">FSLogix</a> tiene los pasos.</li></ul>
+<p>En el VDA, el registro de eventos <strong>Aplicación</strong> con el origen <em>Citrix Profile Management</em> (o los registros de FSLogix) dice qué tardó.</p>
+<h2>3. GPO y scripts</h2>
+<p>Si la fase lenta es <strong>GPO</strong>, el problema y el diagnóstico son los mismos que en un equipo físico: en el VDA, el evento <strong>8001</strong> de <em>GroupPolicy/Operational</em> y los <strong>5016</strong> por extensión. La guía de <a href="windows-11-inicio-de-sesion-lento-eventos-de-directiva-de-grupo-scripts-unidades-perfil-y-aplicaciones-de-inicio.html">inicio de sesión lento en Windows 11</a> explica cómo leerlos.</p>
+<p>Dos cosas propias de Citrix:</p>
+<ul><li>Las GPO de <strong>usuario</strong> se aplican a cada sesión. Si tienes GPO pensadas para portátiles (unidades, impresoras locales, software), filtra para que no lleguen a los VDA, por ejemplo con el procesamiento de bucle invertido en la OU de los VDA.</li><li>La <strong>asignación de impresoras</strong> de cliente puede alargar el inicio de sesión. Limítala a la impresora predeterminada del cliente con una directiva de Citrix.</li></ul>
+<h2>4. La sesión interactiva</h2>
+<p>Si todo lo anterior es rápido pero la fase <strong>interactiva</strong> se lleva medio minuto, el culpable está en lo que arranca cuando se carga el perfil: aplicaciones de inicio, <em>Active Setup</em> de cada aplicación instalada en la imagen, agentes de seguridad o de inventario. Prueba con un usuario nuevo (perfil limpio): si es rápido, es el perfil; si es igual de lento, es la imagen.</p>
+<h2>5. Arreglar y comparar</h2>
+<p>En el ejemplo:</p>
+<ol><li>El perfil de Pilar pesa 6,2 GB: 5 GB son la caché de un navegador y un <code>.pst</code> antiguo en <em>Documentos</em>.</li><li>Se añade la caché del navegador a las exclusiones de Profile Management (para todo el grupo) y se mueve el <code>.pst</code> a OneDrive con ella.</li><li>Siguiente inicio de sesión: 31 segundos, en línea con la media.</li></ol>
+<h2>6. El ticket: &quot;el escritorio de Citrix tarda dos minutos en abrir&quot;</h2>
+<ol><li>En Director, Pilar: 96 s; media de <code>DG-Oficina-W11</code>: 28 s. Fase lenta: carga del perfil, 61 s.</li><li>Perfil de 6,2 GB. Caché del navegador sin excluir y un <code>.pst</code> en <em>Documentos</em>.</li><li>Exclusión añadida en la directiva de Profile Management (cambio con aprobación porque afecta a todo el grupo) y <code>.pst</code> movido.</li><li>31 s en el siguiente inicio de sesión. Se revisan los diez perfiles más grandes del grupo.</li></ol>
+<h2>Siguientes pasos</h2>
+<ul><li>La guía de <a href="citrix-vdi-publicar-aplicacion-y-sesion-que-no-abre.html">Citrix: publicar una aplicación y una sesión que no abre</a> es la primera de este tema.</li><li>En el sector sanitario, la de <a href="citrix-publicar-aplicacion-clinica-y-dar-soporte-en-planta.html">aplicaciones clínicas en Citrix</a>.</li></ul>
+<p class="practica">¿Quieres practicarlo? Resuelve el ticket <a href="https://sysadmindesksbyigg.pages.dev/tickets/citrix-session">«El CRM de Citrix se queda en &#x27;Iniciando...&#x27;»</a> en SysAdmin Desks, gratis y en el navegador.</p>
+<p>¿Falta algo o en tu entorno es distinto? <a href="../about.html#contacto">Escríbeme</a> y lo corrijo.</p>
+      </div>
+      
+      <div class="news-box">
+        <p class="label kicker">Tech Career Lab · newsletter</p>
+        <p class="news-box-t"><span class="es">¿Te ha servido? Cada dos semanas envío una idea práctica para perfiles IT: LinkedIn, proyectos, networking y procesos de selección.</span></p>
+        <a class="btn" href="../recursos.html"><span class="es">Apúntate y llévate las 33 ideas</span> →</a>
+      </div>
+    </article>
+    <aside class="post-aside">
+      <p class="label muted"><span class="es">Esta guía</span></p>
+      <p class="repo-name"><span class="es">Nivel 2</span> · <span class="es">Citrix VDI</span></p>
+      <p class="muted small"><span class="es">Los ejemplos (dominios, usuarios, nombres) son ficticios. Las ventanas y terminales están simuladas para la guía.</span></p>
+      <a class="arrow-link" href="nivel-2.html"><span class="es">Todas las guías del Nivel 2</span> →</a>
+      <div class="practice"><div class="practice-bar" aria-hidden="true"><i></i><i></i><i></i><b>sysadmin-desks</b></div><div class="practice-body"><p class="practice-kicker"><span class="es">Practícalo</span></p><p class="practice-h"><span class="es">Resuelve este ticket en una consola simulada</span></p><p class="practice-cmd" aria-hidden="true">PS C:\&gt; </p><p class="practice-t"><span class="es">Investiga, arregla la causa y escribe la nota de trabajo: te puntúa al cerrar. Gratis, con tu propia cuenta.</span></p><a class="practice-desk es" href="https://sysadmindesksbyigg.pages.dev/?lang=es#/desk/citrix-session" target="_blank" rel="noopener noreferrer"><span>El CRM de Citrix se queda en &#x27;Iniciando...&#x27;</span><span aria-hidden="true">↗</span></a><p class="practice-t practice-more"><span class="es">Más sobre el simulador: <a href="https://sysadmindesksbyigg.pages.dev/help" target="_blank" rel="noopener noreferrer">cómo funciona</a> · <a href="https://sysadmindesksbyigg.pages.dev/faq" target="_blank" rel="noopener noreferrer">preguntas frecuentes</a> · <a href="https://sysadmindesksbyigg.pages.dev/tickets/" target="_blank" rel="noopener noreferrer">todos los tickets</a></span></p></div></div>
+      <p class="share-msg small muted" role="status" aria-live="polite"></p>
+    </aside>
+  </div>
+  
+  <div class="wrap related">
+    <h2 class="label kicker related-h"><span class="es">Relacionado</span></h2>
+    <div class="related-grid"><a class="related-link" href="../blog/22-dex-experience-score.html"><span class="label muted"><span class="es">Blog · 22</span></span><span class="related-t"><span class="es">Un laboratorio pone nota de 0 a 10 a cada portátil y sitúa el primer problema en pantallazos azules tras un driver</span></span></a><a class="related-link" href="../blog/35-private-cloud-capacity-review.html"><span class="label muted"><span class="es">Blog · 35</span></span><span class="related-t"><span class="es">Un clúster de nube privada al 74% de su RAM cruza su límite N+1 en enero al contar los proyectos aprobados</span></span></a></div>
+  </div>
+  <div class="wrap post-nav">
+    <a class="post-nav-link prev" href="bash-primer-script-de-comprobacion-de-un-servidor.html"><span class="label muted"><span class="es">Anterior</span></span><span><span class="es">Bash: tu primer script de comprobación de un servidor Linux</span></span></a>
+    <a class="post-nav-link next" href="citrix-vdi-publicar-aplicacion-y-sesion-que-no-abre.html"><span class="label muted"><span class="es">Siguiente</span></span><span><span class="es">Citrix VDI: publicar una aplicación y diagnosticar una sesión que no abre</span></span></a>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="es">Operaciones IT, Modern Workplace e infraestructura desde Madrid. Herramientas abiertas, guías y un simulador gratis para practicar.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="es">Escríbeme</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="es">Herramientas</span></dt><dd>71</dd></div><div><dt><span class="es">Guías</span></dt><dd>208</dd></div><div><dt><span class="es">En IT desde</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Pie de página">
+      <div class="foot-col"><p class="foot-h label"><span class="es">La web</span></p><ul><li><a href="../journey.html"><span class="es">Viaje</span></a></li><li><a href="../about.html"><span class="es">Sobre mí</span></a></li><li><a href="../blog/"><span class="es">Blog</span></a></li><li><a href="../guias.html"><span class="es">Guías</span></a></li><li><a href="../store.html"><span class="es">Servicios</span></a></li><li><a href="../recursos.html"><span class="es">Recursos</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Proyectos</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://fx-trading-lab.pages.dev/" target="_blank" rel="noopener noreferrer">Lab de Inversión <span aria-hidden="true">↗</span></a></li><li><a href="https://emss-studio.pages.dev/" target="_blank" rel="noopener noreferrer">EMSS <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="es">Herramientas en GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Gratis</span></p><ul><li><a href="../guias.html"><span class="es">Guías IT paso a paso</span></a></li><li><a href="../recursos.html"><span class="es">33 ideas y newsletter</span></a></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/about" target="_blank" rel="noopener noreferrer">SysAdmin Desks: qué es <span aria-hidden="true">↗</span></a></span></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/faq" target="_blank" rel="noopener noreferrer">Preguntas frecuentes <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="es">Aviso legal</span></a></li><li><a href="../privacidad.html"><span class="es">Privacidad y cookies</span></a></li><li><a href="../condiciones.html"><span class="es">Condiciones</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="es">Preferencias de cookies</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="es">Hecha a mano en HTML, CSS y Python · Analítica solo si la aceptas</span></span>
+      <a class="foot-up" href="#top"><span class="es">Volver arriba</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../../assets/data.js"></script>
+<script src="../../assets/app.js"></script>
+<script src="../../assets/consent.js"></script>
+<script src="../../assets/xmas.js" defer></script>
+</body>
+</html>

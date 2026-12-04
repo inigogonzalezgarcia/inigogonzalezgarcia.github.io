@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Backlog del service desk: antigüedad y plan · Iñigo González</title>
+<meta name="description" content="Medir bien el backlog (entradas frente a salidas, tramos de antigüedad, tickets en espera), encontrar dónde se atascan los tickets…">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/es/guias/backlog-del-service-desk-antiguedad-de-los-tickets-rebotes-entre-grupos-reaperturas-y-un-plan-para-reducirlo.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/guias/backlog-del-service-desk-antiguedad-de-los-tickets-rebotes-entre-grupos-reaperturas-y-un-plan-para-reducirlo.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/guias/backlog-del-service-desk-antiguedad-de-los-tickets-rebotes-entre-grupos-reaperturas-y-un-plan-para-reducirlo.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/guias/backlog-del-service-desk-antiguedad-de-los-tickets-rebotes-entre-grupos-reaperturas-y-un-plan-para-reducirlo.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Backlog del service desk: antigüedad y plan · Iñigo González">
+<meta property="og:description" content="Medir bien el backlog (entradas frente a salidas, tramos de antigüedad, tickets en espera), encontrar dónde se atascan los tickets…">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/es/guias/backlog-del-service-desk-antiguedad-de-los-tickets-rebotes-entre-grupos-reaperturas-y-un-plan-para-reducirlo.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/guias-nivel-4.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Backlog del service desk: antigüedad y plan · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="../../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"El backlog del service desk: antigüedad de los tickets, rebotes entre grupos, reaperturas, carga por equipo y un plan de cuatro semanas para reducirlo","alternativeHeadline":"The service desk backlog: ticket age, bouncing between groups, reopens, load per team and a four-week plan to bring it down","description":"Medir bien el backlog (entradas frente a salidas, tramos de antigüedad, tickets en espera), encontrar dónde se atascan los tickets (rebotes entre grupos, reaperturas, colas sin dueño), limpiar lo que ya no vale, repartir la carga incluidos los equipos externos y sostener el resultado con una revisión semanal.","datePublished":"2026-12-04","dateModified":"2026-12-04","inLanguage":"es","proficiencyLevel":"Expert","url":"https://inigogonzalezgarcia.github.io/es/guias/backlog-del-service-desk-antiguedad-de-los-tickets-rebotes-entre-grupos-reaperturas-y-un-plan-para-reducirlo.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/es/guias/backlog-del-service-desk-antiguedad-de-los-tickets-rebotes-entre-grupos-reaperturas-y-un-plan-para-reducirlo.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"articleSection":"ITSM: incidencias graves, cambios, problemas y backlog"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://inigogonzalezgarcia.github.io/es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://inigogonzalezgarcia.github.io/es/guias.html"},{"@type":"ListItem","position":3,"name":"Nivel 4","item":"https://inigogonzalezgarcia.github.io/es/guias/nivel-4.html"},{"@type":"ListItem","position":4,"name":"El backlog del service desk: antigüedad de los tickets, rebotes entre grupos, reaperturas, carga por equipo y un plan de cuatro semanas para reducirlo","item":"https://inigogonzalezgarcia.github.io/es/guias/backlog-del-service-desk-antiguedad-de-los-tickets-rebotes-entre-grupos-reaperturas-y-un-plan-para-reducirlo.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="es">Saltar al contenido</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Principal"><a href="../journey.html"><span class="es">Viaje</span></a><a href="../about.html"><span class="es">Sobre mí</span></a><a href="../blog/"><span class="es">Blog</span></a><a href="../guias.html" aria-current="page"><span class="es">Guías</span></a><a href="../store.html"><span class="es">Servicios</span></a><a href="../recursos.html"><span class="es">Recursos</span></a><a href="../links.html"><span class="es">Links</span></a></nav>
+    <div class="head-actions">
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="es">Menú</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../../guias/backlog-del-service-desk-antiguedad-de-los-tickets-rebotes-entre-grupos-reaperturas-y-un-plan-para-reducirlo.html" hreflang="en" aria-label="Read this page in English" lang="en"><span data-l="es" class="on">ES</span> · <span data-l="en">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="es">Cerrar ×</span></button>
+  </div>
+  <nav aria-label="Menú"><a href="../journey.html"><span class="label">01</span><span class="es">Viaje</span></a><a href="../about.html"><span class="label">02</span><span class="es">Sobre mí</span></a><a href="../blog/"><span class="label">03</span><span class="es">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="es">Guías</span></a><a href="../store.html"><span class="label">05</span><span class="es">Servicios</span></a><a href="../recursos.html"><span class="label">06</span><span class="es">Recursos</span></a><a href="../links.html"><span class="label">07</span><span class="es">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="es">Contacto</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="../guias.html"><span class="es">Guías</span></a> · <a href="nivel-4.html"><span class="es">Nivel 4</span></a></p>
+    <h1><span class="es">El backlog del service desk: antigüedad de los tickets, rebotes entre grupos, reaperturas, carga por equipo y un plan de cuatro semanas para reducirlo</span></h1>
+    <p class="lede"><span class="es">Medir bien el backlog (entradas frente a salidas, tramos de antigüedad, tickets en espera), encontrar dónde se atascan los tickets (rebotes entre grupos, reaperturas, colas sin dueño), limpiar lo que ya no vale, repartir la carga incluidos los equipos externos y sostener el resultado con una revisión semanal.</span></p><p class="label post-meta"><span class="es">Nivel 4</span> · <span class="es">ITSM: incidencias graves, cambios, problemas y backlog</span> · <span class="es">4 min</span> · <span class="es">Actualizado</span> <span class="es">4 dic 2026</span></p>
+  </div>
+</section>
+
+<section class="section post">
+  <div class="wrap post-grid">
+    <article class="prose guide">
+      <div class="es" lang="es">
+<a class="practice-strip" href="https://sysadmindesksbyigg.pages.dev/?lang=es#/desk/servicedesk-backlog" target="_blank" rel="noopener noreferrer"><b>¿Prefieres practicarlo?</b><span>Resuelve el ticket simulado «El backlog del service desk no para de crecer» en SysAdmin Desks ↗</span></a>
+<h2>Qué vas a conseguir</h2>
+<p>Entender por qué crece el backlog del service desk y bajarlo de forma que no vuelva a crecer. No se trata de cerrar tickets a toda prisa un viernes: se trata de saber cuánto entra y cuánto sale, dónde se atasca y quién tiene qué.</p>
+<h2>Antes de empezar</h2>
+<ul><li>Un informe de la herramienta de tickets con todos los abiertos: grupo asignado, estado, fecha de creación, fecha de la última actualización, número de reasignaciones y reaperturas.</li><li>Las entradas y salidas de las últimas 12 semanas.</li><li>Una lista de los grupos de resolución con su dueño, incluidos los de proveedores externos.</li></ul>
+<h2>1. Las cifras que importan</h2>
+<ul><li><strong>Entradas frente a salidas por semana</strong>. Si entran 420 y salen 390, el backlog crece 30 a la semana pase lo que pase. Es la primera gráfica.</li><li><strong>Tramos de antigüedad</strong>: menos de 7 días, de 7 a 30, de 30 a 90, más de 90. Un backlog grande pero joven es carga; uno pequeño pero viejo es abandono.</li><li><strong>En espera</strong> (del usuario, de un proveedor, de un cambio): cuántos y desde cuándo. Muchos tickets &quot;en espera del usuario&quot; durante semanas son tickets que deberían haberse cerrado.</li><li><strong>Por grupo</strong>: dónde está el volumen y dónde la antigüedad.</li></ul>
+<h2>2. Dónde se atascan</h2>
+<div class="g-table"><table><thead><tr><th>Señal</th><th>Qué suele significar</th></tr></thead><tbody><tr><td>Tickets con 3 o más reasignaciones</td><td>Categorías confusas o grupos que se devuelven el trabajo</td></tr><tr><td>Reaperturas altas</td><td>Se cierra sin confirmar con el usuario o sin resolver la causa</td></tr><tr><td>Una cola sin dueño</td><td>Nadie la mira; los tickets envejecen ahí</td></tr><tr><td>Muchos tickets del mismo tipo</td><td>Un problema sin abrir o una petición que se podría automatizar</td></tr><tr><td>Antigüedad alta en un proveedor</td><td>El contrato no tiene objetivos o no se revisan</td></tr></tbody></table></div>
+<p>Para los rebotes, mira los pares de grupos: si Redes devuelve a Puestos de trabajo y Puestos de trabajo a Redes, falta un criterio claro de quién se queda qué. Se arregla con una regla escrita y un ejemplo, no con un correo enfadado.</p>
+<h2>3. Limpiar</h2>
+<p>Antes de trabajar el backlog, quita lo que no es trabajo:</p>
+<ul><li><strong>Duplicados</strong> del mismo usuario o de la misma incidencia general.</li><li><strong>Peticiones obsoletas</strong>: altas de alguien que ya empezó, accesos que ya tiene, equipos ya entregados.</li><li><strong>En espera del usuario</strong> más de 10 días con tres recordatorios: se cierran con un mensaje claro de cómo reabrir.</li></ul>
+<p>Hazlo con criterios escritos y que los apruebe el responsable del servicio. La limpieza suele quitar entre el 10 y el 20 % del backlog sin resolver nada, y eso es bueno: eran números falsos.</p>
+<h2>4. El plan de cuatro semanas</h2>
+<ol><li><strong>Semana 1</strong>: limpieza (punto 3) y reglas de asignación para los pares de grupos que más rebotan.</li><li><strong>Semana 2</strong>: los <strong>más antiguos primero</strong>. Cada grupo revisa sus tickets de más de 90 días en una reunión de una hora: resolver, escalar al dueño o cerrar con explicación.</li><li><strong>Semana 3</strong>: los tipos que más se repiten. Si una petición llega 40 veces al mes, se convierte en un formulario con aprobación automática o en un artículo de autoservicio. Si es una incidencia que se repite, un <strong>problema</strong> (la guía de <a href="gestion-de-problemas-de-incidencias-repetidas-a-la-causa-raiz-5-porques-ishikawa-errores-conocidos-y-soluciones-temporales.html">gestión de problemas</a> explica cómo).</li><li><strong>Semana 4</strong>: carga por persona y por equipo. Si un grupo tiene el doble de tickets por persona que el resto de forma sostenida, es falta de capacidad o de formación, y se decide con datos.</li></ol>
+<h2>5. Equipos externos</h2>
+<p>Con un proveedor o un equipo en otro país, el backlog compartido necesita:</p>
+<ul><li>Objetivos en el contrato por <strong>antigüedad</strong>, no solo por tiempo de primera respuesta.</li><li>Una revisión semanal conjunta de sus tickets más antiguos, con nombres.</li><li>Un camino de escalado conocido por los dos lados.</li><li>El mismo criterio de cierre: el usuario confirma o pasan los días acordados sin respuesta.</li></ul>
+<h2>6. Mantenerlo</h2>
+<p>Una revisión <strong>semanal de 30 minutos</strong> con los responsables de cada grupo:</p>
+<ul><li>Entradas frente a salidas de la semana.</li><li>Tickets de más de 30 días por grupo, con los cinco más viejos por nombre.</li><li>Reasignaciones y reaperturas.</li><li>Una decisión o acción por semana, con dueño.</li></ul>
+<h2>7. El ticket: &quot;el backlog del service desk no para de crecer&quot;</h2>
+<ol><li>1.140 tickets abiertos. Entradas 420 a la semana, salidas 390.</li><li>Limpieza: 160 duplicados, obsoletos y en espera abandonados. Quedan 980.</li><li>El par Puestos de trabajo ↔ Aplicaciones concentra el 30 % de las reasignaciones: se escribe quién se queda las incidencias de impresión desde aplicaciones.</li><li>Las altas de acceso a carpetas son 60 a la semana: se convierten en un formulario con aprobación del dueño de la carpeta.</li><li>A las cuatro semanas: 610 abiertos, salidas por encima de entradas, y la revisión semanal en marcha.</li></ol>
+<h2>Siguientes pasos</h2>
+<ul><li>La guía de <a href="jira-service-management-un-ticket-bien-hecho.html">Jira Service Management: un ticket bien hecho</a>, porque un buen ticket rebota menos.</li><li>La de <a href="incidencia-grave-major-incident-declarar-roles-puente-comunicaciones-cronologia-y-revision-posterior.html">incidencia grave</a>, para lo que no puede esperar en la cola.</li></ul>
+<p class="practica">¿Quieres practicarlo? Resuelve el ticket <a href="https://sysadmindesksbyigg.pages.dev/tickets/servicedesk-backlog">«El backlog del service desk no para de crecer»</a> en SysAdmin Desks, gratis y en el navegador.</p>
+<p>¿Falta algo o en tu entorno es distinto? <a href="../about.html#contacto">Escríbeme</a> y lo corrijo.</p>
+      </div>
+      
+      <div class="news-box">
+        <p class="label kicker">Tech Career Lab · newsletter</p>
+        <p class="news-box-t"><span class="es">¿Te ha servido? Cada dos semanas envío una idea práctica para perfiles IT: LinkedIn, proyectos, networking y procesos de selección.</span></p>
+        <a class="btn" href="../recursos.html"><span class="es">Apúntate y llévate las 33 ideas</span> →</a>
+      </div>
+    </article>
+    <aside class="post-aside">
+      <p class="label muted"><span class="es">Esta guía</span></p>
+      <p class="repo-name"><span class="es">Nivel 4</span> · <span class="es">ITSM: incidencias graves, cambios, problemas y backlog</span></p>
+      <p class="muted small"><span class="es">Los ejemplos (dominios, usuarios, nombres) son ficticios. Las ventanas y terminales están simuladas para la guía.</span></p>
+      <a class="arrow-link" href="nivel-4.html"><span class="es">Todas las guías del Nivel 4</span> →</a>
+      <div class="practice"><div class="practice-bar" aria-hidden="true"><i></i><i></i><i></i><b>sysadmin-desks</b></div><div class="practice-body"><p class="practice-kicker"><span class="es">Practícalo</span></p><p class="practice-h"><span class="es">Resuelve este ticket en una consola simulada</span></p><p class="practice-cmd" aria-hidden="true">PS C:\&gt; </p><p class="practice-t"><span class="es">Investiga, arregla la causa y escribe la nota de trabajo: te puntúa al cerrar. Gratis, con tu propia cuenta.</span></p><a class="practice-desk es" href="https://sysadmindesksbyigg.pages.dev/?lang=es#/desk/servicedesk-backlog" target="_blank" rel="noopener noreferrer"><span>El backlog del service desk no para de crecer</span><span aria-hidden="true">↗</span></a><p class="practice-t practice-more"><span class="es">Más sobre el simulador: <a href="https://sysadmindesksbyigg.pages.dev/help" target="_blank" rel="noopener noreferrer">cómo funciona</a> · <a href="https://sysadmindesksbyigg.pages.dev/faq" target="_blank" rel="noopener noreferrer">preguntas frecuentes</a> · <a href="https://sysadmindesksbyigg.pages.dev/tickets/" target="_blank" rel="noopener noreferrer">todos los tickets</a></span></p></div></div>
+      <p class="share-msg small muted" role="status" aria-live="polite"></p>
+    </aside>
+  </div>
+  
+  <div class="wrap related">
+    <h2 class="label kicker related-h"><span class="es">Relacionado</span></h2>
+    <div class="related-grid"><a class="related-link" href="../blog/36-major-incident-command-kit.html"><span class="label muted"><span class="es">Blog · 36</span></span><span class="related-t"><span class="es">Los usuarios avisaron 40 minutos antes que la monitorización: el hueco que mide un kit de incidentes mayores</span></span></a><a class="related-link" href="../blog/40-change-calendar-risk-review.html"><span class="label muted"><span class="es">Blog · 40</span></span><span class="related-t"><span class="es">Dos equipos programan cambios en la ruta de la plataforma de trading la misma noche y un parche en el cierre de mes</span></span></a><a class="related-link" href="../blog/46-problem-management-review.html"><span class="label muted"><span class="es">Blog · 46</span></span><span class="related-t"><span class="es">Cuarenta y seis incidencias de certificado de la VPN se cerraron una a una desde agosto sin abrir ningún problema</span></span></a><a class="related-link" href="../blog/04-itsm-kpi-dashboard.html"><span class="label muted"><span class="es">Blog · 04</span></span><span class="related-t"><span class="es">Un informe de service desk saca el SLA por prioridad y los tickets abiertos ya fuera de SLA de una exportación CSV</span></span></a><a class="related-link" href="../blog/61-change-freeze-oncall-planner.html"><span class="label muted"><span class="es">Blog · 61</span></span><span class="related-t"><span class="es">A tres semanas de la congelación, la guardia no tenía a nadie de redes el fin de semana después de Navidad</span></span></a></div>
+  </div>
+  <div class="wrap post-nav">
+    <a class="post-nav-link prev" href="z-os-para-quien-viene-de-windows-lpar-ipl-jes2-sdsf-racf-cics-y-un-batch-que-no-termina.html"><span class="label muted"><span class="es">Anterior</span></span><span><span class="es">z/OS para quien viene de Windows: LPAR, IPL, JES2 y SDSF, datasets, RACF, CICS e IMS, SMF, REXX y un batch nocturno que no termina</span></span></a>
+    <a class="post-nav-link next" href="gestion-de-cambios-y-cab-tipos-de-cambio-riesgo-ventana-vuelta-atras-congelacion-y-cambios-de-emergencia.html"><span class="label muted"><span class="es">Siguiente</span></span><span><span class="es">Gestión de cambios y CAB: tipos de cambio, una petición con riesgo y vuelta atrás, la ventana, el calendario y la congelación, el CAB de emergencia y la revisión después del cambio</span></span></a>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="es">Operaciones IT, Modern Workplace e infraestructura desde Madrid. Herramientas abiertas, guías y un simulador gratis para practicar.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="es">Escríbeme</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="es">Herramientas</span></dt><dd>71</dd></div><div><dt><span class="es">Guías</span></dt><dd>208</dd></div><div><dt><span class="es">En IT desde</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Pie de página">
+      <div class="foot-col"><p class="foot-h label"><span class="es">La web</span></p><ul><li><a href="../journey.html"><span class="es">Viaje</span></a></li><li><a href="../about.html"><span class="es">Sobre mí</span></a></li><li><a href="../blog/"><span class="es">Blog</span></a></li><li><a href="../guias.html"><span class="es">Guías</span></a></li><li><a href="../store.html"><span class="es">Servicios</span></a></li><li><a href="../recursos.html"><span class="es">Recursos</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Proyectos</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://fx-trading-lab.pages.dev/" target="_blank" rel="noopener noreferrer">Lab de Inversión <span aria-hidden="true">↗</span></a></li><li><a href="https://emss-studio.pages.dev/" target="_blank" rel="noopener noreferrer">EMSS <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="es">Herramientas en GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Gratis</span></p><ul><li><a href="../guias.html"><span class="es">Guías IT paso a paso</span></a></li><li><a href="../recursos.html"><span class="es">33 ideas y newsletter</span></a></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/about" target="_blank" rel="noopener noreferrer">SysAdmin Desks: qué es <span aria-hidden="true">↗</span></a></span></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/faq" target="_blank" rel="noopener noreferrer">Preguntas frecuentes <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="es">Aviso legal</span></a></li><li><a href="../privacidad.html"><span class="es">Privacidad y cookies</span></a></li><li><a href="../condiciones.html"><span class="es">Condiciones</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="es">Preferencias de cookies</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="es">Hecha a mano en HTML, CSS y Python · Analítica solo si la aceptas</span></span>
+      <a class="foot-up" href="#top"><span class="es">Volver arriba</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../../assets/data.js"></script>
+<script src="../../assets/app.js"></script>
+<script src="../../assets/consent.js"></script>
+<script src="../../assets/xmas.js" defer></script>
+</body>
+</html>

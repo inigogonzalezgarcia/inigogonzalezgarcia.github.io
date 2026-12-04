@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Outlook pide la contraseña en bucle · Iñigo González</title>
+<meta name="description" content="Separar un problema de la cuenta de uno del equipo con Outlook en la web y el registro de inicios de sesión de Entra ID, los códigos 50126, 50076 y 53003…">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/es/guias/outlook-pide-la-contrasena-en-bucle-o-no-conecta-con-microsoft-365-credenciales-wam-y-perfil-nuevo.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/guias/outlook-pide-la-contrasena-en-bucle-o-no-conecta-con-microsoft-365-credenciales-wam-y-perfil-nuevo.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/guias/outlook-pide-la-contrasena-en-bucle-o-no-conecta-con-microsoft-365-credenciales-wam-y-perfil-nuevo.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/guias/outlook-pide-la-contrasena-en-bucle-o-no-conecta-con-microsoft-365-credenciales-wam-y-perfil-nuevo.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Outlook pide la contraseña en bucle · Iñigo González">
+<meta property="og:description" content="Separar un problema de la cuenta de uno del equipo con Outlook en la web y el registro de inicios de sesión de Entra ID, los códigos 50126, 50076 y 53003…">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/es/guias/outlook-pide-la-contrasena-en-bucle-o-no-conecta-con-microsoft-365-credenciales-wam-y-perfil-nuevo.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/guias-nivel-1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Outlook pide la contraseña en bucle · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="../../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Outlook pide la contraseña en bucle o se queda en «Desconectado» con Microsoft 365: registro de inicios de sesión, credenciales guardadas, el agente de cuentas de Windows y un perfil nuevo","alternativeHeadline":"Outlook keeps asking for the password or stays \"Disconnected\" with Microsoft 365: sign-in logs, saved credentials, the Windows account broker and a new profile","description":"Separar un problema de la cuenta de uno del equipo con Outlook en la web y el registro de inicios de sesión de Entra ID, los códigos 50126, 50076 y 53003, dsregcmd, el Administrador de credenciales, el componente AAD.BrokerPlugin, un perfil de Outlook nuevo y lo que no hay que tocar en el registro.","datePublished":"2026-12-04","dateModified":"2026-12-04","inLanguage":"es","proficiencyLevel":"Beginner","url":"https://inigogonzalezgarcia.github.io/es/guias/outlook-pide-la-contrasena-en-bucle-o-no-conecta-con-microsoft-365-credenciales-wam-y-perfil-nuevo.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/es/guias/outlook-pide-la-contrasena-en-bucle-o-no-conecta-con-microsoft-365-credenciales-wam-y-perfil-nuevo.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"articleSection":"Outlook y Exchange Online"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://inigogonzalezgarcia.github.io/es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://inigogonzalezgarcia.github.io/es/guias.html"},{"@type":"ListItem","position":3,"name":"Nivel 1","item":"https://inigogonzalezgarcia.github.io/es/guias/nivel-1.html"},{"@type":"ListItem","position":4,"name":"Outlook pide la contraseña en bucle o se queda en «Desconectado» con Microsoft 365: registro de inicios de sesión, credenciales guardadas, el agente de cuentas de Windows y un perfil nuevo","item":"https://inigogonzalezgarcia.github.io/es/guias/outlook-pide-la-contrasena-en-bucle-o-no-conecta-con-microsoft-365-credenciales-wam-y-perfil-nuevo.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="es">Saltar al contenido</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Principal"><a href="../journey.html"><span class="es">Viaje</span></a><a href="../about.html"><span class="es">Sobre mí</span></a><a href="../blog/"><span class="es">Blog</span></a><a href="../guias.html" aria-current="page"><span class="es">Guías</span></a><a href="../store.html"><span class="es">Servicios</span></a><a href="../recursos.html"><span class="es">Recursos</span></a><a href="../links.html"><span class="es">Links</span></a></nav>
+    <div class="head-actions">
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="es">Menú</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../../guias/outlook-pide-la-contrasena-en-bucle-o-no-conecta-con-microsoft-365-credenciales-wam-y-perfil-nuevo.html" hreflang="en" aria-label="Read this page in English" lang="en"><span data-l="es" class="on">ES</span> · <span data-l="en">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="es">Cerrar ×</span></button>
+  </div>
+  <nav aria-label="Menú"><a href="../journey.html"><span class="label">01</span><span class="es">Viaje</span></a><a href="../about.html"><span class="label">02</span><span class="es">Sobre mí</span></a><a href="../blog/"><span class="label">03</span><span class="es">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="es">Guías</span></a><a href="../store.html"><span class="label">05</span><span class="es">Servicios</span></a><a href="../recursos.html"><span class="label">06</span><span class="es">Recursos</span></a><a href="../links.html"><span class="label">07</span><span class="es">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="es">Contacto</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="../guias.html"><span class="es">Guías</span></a> · <a href="nivel-1.html"><span class="es">Nivel 1</span></a></p>
+    <h1><span class="es">Outlook pide la contraseña en bucle o se queda en «Desconectado» con Microsoft 365: registro de inicios de sesión, credenciales guardadas, el agente de cuentas de Windows y un perfil nuevo</span></h1>
+    <p class="lede"><span class="es">Separar un problema de la cuenta de uno del equipo con Outlook en la web y el registro de inicios de sesión de Entra ID, los códigos 50126, 50076 y 53003, dsregcmd, el Administrador de credenciales, el componente AAD.BrokerPlugin, un perfil de Outlook nuevo y lo que no hay que tocar en el registro.</span></p><p class="label post-meta"><span class="es">Nivel 1</span> · <span class="es">Outlook y Exchange Online</span> · <span class="es">5 min</span> · <span class="es">Actualizado</span> <span class="es">4 dic 2026</span></p>
+  </div>
+</section>
+
+<section class="section post">
+  <div class="wrap post-grid">
+    <article class="prose guide">
+      <div class="es" lang="es">
+<h2>Qué vas a conseguir</h2>
+<p>Cerrar el ticket de &quot;Outlook me pide la contraseña cada cinco minutos&quot; o &quot;pone Desconectado abajo&quot; en un puesto con Microsoft 365. Primero separarás si el problema es de la <strong>cuenta</strong> o del <strong>equipo</strong>, que es lo que más tiempo ahorra, y después aplicarás el arreglo en orden, del más suave al más drástico.</p>
+<h2>Antes de empezar</h2>
+<ul><li>Acceso de lectura al <strong>registro de inicios de sesión</strong> de Entra ID (rol <em>Lector de informes</em> o <em>Lector global</em>).</li><li>Sesión remota en el equipo del usuario. En esta guía, <code>PC-0731</code> y la usuaria <code>marta.ibanez@contoso.com</code>.</li><li>Outlook clásico para Windows (Microsoft 365 Apps). El nuevo Outlook usa otro sistema de cuentas.</li></ul>
+<h2>1. ¿La cuenta o el equipo?</h2>
+<p>Pide al usuario que abra <strong>Outlook en la web</strong> (<code>outlook.office.com</code>) en el navegador, en una ventana privada:</p>
+<ul><li><strong>Si tampoco entra</strong>, el problema es de la cuenta: contraseña caducada, MFA sin registrar, cuenta bloqueada o una directiva de acceso condicional. Ve al punto 2.</li><li><strong>Si entra sin problema</strong>, la cuenta está bien y el problema está en el equipo: salta al punto 3.</li></ul>
+<h2>2. El registro de inicios de sesión</h2>
+<p>En el <strong>Centro de administración de Microsoft Entra › Identidad › Supervisión y estado › Registros de inicio de sesión</strong>, filtra por el usuario y la aplicación <strong>Microsoft Office</strong>. Cada intento fallido tiene un código:</p>
+<div class="g-table"><table><thead><tr><th>Código</th><th>Qué significa</th><th>Qué haces</th></tr></thead><tbody><tr><td>50126</td><td>Usuario o contraseña incorrectos</td><td>Contraseña cambiada en otro sitio y antigua en el equipo: punto 4</td></tr><tr><td>50053</td><td>Cuenta bloqueada por demasiados intentos</td><td>Busca el dispositivo que sigue probando la contraseña antigua (a menudo un móvil)</td></tr><tr><td>50076 / 50079</td><td>Hace falta MFA o registrarlo</td><td>El usuario debe completar el registro en <code>aka.ms/mysecurityinfo</code></td></tr><tr><td>53003</td><td>Bloqueado por acceso condicional</td><td>Abre la pestaña <em>Acceso condicional</em> del intento: dice qué directiva y por qué</td></tr><tr><td>50173</td><td>El token caducó tras un cambio de contraseña</td><td>Cerrar sesión en Office y volver a entrar (punto 4)</td></tr></tbody></table></div>
+<p>El 53003 es frecuente cuando una directiva pide <strong>dispositivo conforme</strong> y el equipo ha dejado de serlo en Intune. La guía de <a href="entra-conditional-access-politicas-base-y-usuario-bloqueado.html">acceso condicional</a> explica cómo leerlo.</p>
+<h2>3. El estado del equipo</h2>
+<p>En el equipo, desde la sesión del usuario:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">Símbolo del sistema · sesión del usuario</span><button class="t-copy" type="button" data-copy="dsregcmd /status | findstr /i &quot;AzureAdJoined DomainJoined AzureAdPrt WorkplaceJoined&quot;" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>dsregcmd /status | findstr /i &quot;AzureAdJoined DomainJoined AzureAdPrt WorkplaceJoined&quot;</span><span class="t-out">             AzureAdJoined : YES</span><span class="t-out">              DomainJoined : YES</span><span class="t-out">                AzureAdPrt : NO</span><span class="t-out">           WorkplaceJoined : NO</span></code></pre></figure>
+<p><strong>AzureAdPrt : NO</strong> es la pista: el equipo no tiene el token principal de Entra ID con el que Office inicia sesión sin pedir contraseña. Suele pasar tras un cambio de contraseña o cuando el componente que gestiona las cuentas en Windows está dañado. En un equipo sano debe salir <code>YES</code>. Más abajo, en la salida completa de <code>dsregcmd /status</code>, el apartado <em>Diagnostic Data</em> da el error concreto.</p>
+<h2>4. El arreglo, en orden</h2>
+<p>Ve paso a paso y prueba Outlook después de cada uno.</p>
+<ol><li><strong>Cerrar sesión en Office.</strong> En Outlook: <strong>Archivo › Cuenta de Office › Cerrar sesión</strong>. Cierra todas las aplicaciones de Office, ábrelas y vuelve a entrar.</li><li><strong>Borrar las credenciales guardadas.</strong> En <strong>Panel de control › Administrador de credenciales › Credenciales de Windows</strong>, elimina las que empiezan por <code>MicrosoftOffice16_Data</code> y las de <code>SSO_POP_Device</code> o <code>virtualapp/didlogical</code> si las hay. Desde la consola:</li></ol>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">Símbolo del sistema · sesión del usuario</span><button class="t-copy" type="button" data-copy="cmdkey /list | findstr /i &quot;MicrosoftOffice&quot;&#10;cmdkey /delete:&quot;LegacyGeneric:target=MicrosoftOffice16_Data:SSPI:marta.ibanez@contoso.com&quot;" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>cmdkey /list | findstr /i &quot;MicrosoftOffice&quot;</span><span class="t-out">    Destino: LegacyGeneric:target=MicrosoftOffice16_Data:SSPI:marta.ibanez@contoso.com</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>cmdkey /delete:&quot;LegacyGeneric:target=MicrosoftOffice16_Data:SSPI:marta.ibanez@contoso.com&quot;</span><span class="t-out">CMDKEY: La credencial se eliminó correctamente.</span></code></pre></figure>
+<ol><li><strong>Reparar el agente de cuentas de Windows</strong> (<code>AAD.BrokerPlugin</code>). Es el componente que guarda las cuentas de trabajo. Si está dañado, Office no consigue el token y pide contraseña sin fin. Se vuelve a registrar desde la sesión del usuario, sin permisos de administrador:</li></ol>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell · sesión del usuario</span><button class="t-copy" type="button" data-copy="Get-Process outlook, winword, excel, teams, ms-teams -ErrorAction SilentlyContinue | Stop-Process&#10;Add-AppxPackage -Register &quot;$env:windir\SystemApps\Microsoft.AAD.BrokerPlugin_cw5n1h2txyewy\Appxmanifest.xml&quot; -DisableDevelopmentMode -ForceApplicationShutdown" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Get-Process outlook, winword, excel, teams, ms-teams -ErrorAction SilentlyContinue | Stop-Process</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Add-AppxPackage -Register &quot;$env:windir\SystemApps\Microsoft.AAD.BrokerPlugin_cw5n1h2txyewy\Appxmanifest.xml&quot; -DisableDevelopmentMode -ForceApplicationShutdown</span></code></pre></figure>
+<p>Después, <strong>cierra sesión en Windows y vuelve a entrar</strong>. Comprueba que <code>dsregcmd /status</code> muestra <code>AzureAdPrt : YES</code>.</p>
+<ol><li><strong>Un perfil de Outlook nuevo.</strong> Si Outlook ya autentica pero sigue <em>Desconectado</em> o sin actualizar carpetas, el perfil está dañado. <strong>Panel de control › Correo (Microsoft Outlook) › Mostrar perfiles › Agregar</strong>, crea <code>Marta-2026</code> y marca <strong>Solicitar un perfil</strong>. Abre Outlook con el nuevo y, cuando todo funcione, elimina el antiguo. El fichero <code>.ost</code> se descarga de nuevo: avisa al usuario de que tardará un rato.</li></ol>
+<p class="g-warn">No apliques claves de registro antiguas como <code>EnableADAL</code> o <code>DisableADALatopWAMOverride</code>, que circulan por foros. Ya no tienen efecto en Microsoft 365 o rompen el inicio de sesión único. Si alguien las puso en el pasado, quítalas.</p>
+<h2>5. Si sigue fallando</h2>
+<ul><li><strong>Hora del equipo</strong>: con más de cinco minutos de desfase, los tokens se rechazan. La guía de <a href="active-directory-la-hora-del-dominio-emulador-de-pdc-ntp-dc-virtuales-y-un-equipo-con-seis-minutos-de-desfase.html">la hora del dominio</a> lo explica.</li><li><strong>Proxy o inspección TLS</strong> que corta <code>login.microsoftonline.com</code>: prueba desde otra red.</li><li><strong>Asistente de soporte</strong>: la aplicación <em>Obtener ayuda</em> de Windows tiene un solucionador de problemas de Outlook que recoge registros.</li></ul>
+<h2>6. El ticket: &quot;Outlook me pide la contraseña cada vez que lo abro&quot;</h2>
+<ol><li>Marta entra en Outlook en la web sin problemas: la cuenta está bien.</li><li>En el registro de inicios de sesión, intentos con 50173 justo después de su cambio de contraseña de ayer.</li><li>En el equipo, <code>AzureAdPrt : NO</code>. Cerrar sesión en Office no basta.</li><li>Se borran las credenciales <code>MicrosoftOffice16_Data</code>, se vuelve a registrar <code>AAD.BrokerPlugin</code> y Marta cierra sesión en Windows. Al volver: <code>AzureAdPrt : YES</code> y Outlook abre sin pedir nada.</li></ol>
+<p>En el ticket: resultado de Outlook en la web, código del registro de inicios de sesión, estado de <code>dsregcmd</code> antes y después, y los pasos aplicados.</p>
+<h2>Siguientes pasos</h2>
+<ul><li>Para buzones compartidos, permisos y respuestas automáticas, la guía de <a href="outlook-exchange-online-buzon-compartido-permisos-autorespuesta.html">Outlook y Exchange Online</a>.</li><li>Para un buzón lleno o un NDR 5.2.2, la de <a href="outlook-exchange-online-buzon-lleno-cuotas-archivo-en-linea-y-ndr-5-2-2.html">buzón lleno, cuotas y archivo en línea</a>.</li></ul>
+<p>¿Falta algo o en tu entorno es distinto? <a href="../about.html#contacto">Escríbeme</a> y lo corrijo.</p>
+      </div>
+      
+      <div class="news-box">
+        <p class="label kicker">Tech Career Lab · newsletter</p>
+        <p class="news-box-t"><span class="es">¿Te ha servido? Cada dos semanas envío una idea práctica para perfiles IT: LinkedIn, proyectos, networking y procesos de selección.</span></p>
+        <a class="btn" href="../recursos.html"><span class="es">Apúntate y llévate las 33 ideas</span> →</a>
+      </div>
+    </article>
+    <aside class="post-aside">
+      <p class="label muted"><span class="es">Esta guía</span></p>
+      <p class="repo-name"><span class="es">Nivel 1</span> · <span class="es">Outlook y Exchange Online</span></p>
+      <p class="muted small"><span class="es">Los ejemplos (dominios, usuarios, nombres) son ficticios. Las ventanas y terminales están simuladas para la guía.</span></p>
+      <a class="arrow-link" href="nivel-1.html"><span class="es">Todas las guías del Nivel 1</span> →</a>
+      
+      <p class="share-msg small muted" role="status" aria-live="polite"></p>
+    </aside>
+  </div>
+  
+  <div class="wrap related">
+    <h2 class="label kicker related-h"><span class="es">Relacionado</span></h2>
+    <div class="related-grid"><a class="related-link" href="../blog/27-m365-tenant-governance-review.html"><span class="label muted"><span class="es">Blog · 27</span></span><span class="related-t"><span class="es">Un Global Admin activo dos años y un cambio rechazado hecho igualmente: así deriva un tenant de Microsoft 365</span></span></a><a class="related-link" href="../blog/sysadmindesksbyigg.html"><span class="label muted"><span class="es">Blog · SD</span></span><span class="related-t"><span class="es">El arreglo que parece bueno y no cierra el ticket: SysAdmin Desks, un simulador gratuito para practicar soporte IT</span></span></a></div>
+  </div>
+  <div class="wrap post-nav">
+    <a class="post-nav-link prev" href="outlook-exchange-online-buzon-lleno-cuotas-archivo-en-linea-y-ndr-5-2-2.html"><span class="label muted"><span class="es">Anterior</span></span><span><span class="es">Exchange Online: buzón lleno, cuotas, archivo en línea, directiva de retención y el NDR 5.2.2</span></span></a>
+    <a class="post-nav-link next" href="windows-11-actualizaciones-que-fallan-o-se-deshacen-historial-registros-dism-sfc-y-reinicio-de-componentes.html"><span class="label muted"><span class="es">Siguiente</span></span><span><span class="es">Windows 11: actualizaciones que fallan o se deshacen, historial y códigos de error, registros, DISM, SFC y reinicio de componentes</span></span></a>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="es">Operaciones IT, Modern Workplace e infraestructura desde Madrid. Herramientas abiertas, guías y un simulador gratis para practicar.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="es">Escríbeme</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="es">Herramientas</span></dt><dd>71</dd></div><div><dt><span class="es">Guías</span></dt><dd>208</dd></div><div><dt><span class="es">En IT desde</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Pie de página">
+      <div class="foot-col"><p class="foot-h label"><span class="es">La web</span></p><ul><li><a href="../journey.html"><span class="es">Viaje</span></a></li><li><a href="../about.html"><span class="es">Sobre mí</span></a></li><li><a href="../blog/"><span class="es">Blog</span></a></li><li><a href="../guias.html"><span class="es">Guías</span></a></li><li><a href="../store.html"><span class="es">Servicios</span></a></li><li><a href="../recursos.html"><span class="es">Recursos</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Proyectos</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://fx-trading-lab.pages.dev/" target="_blank" rel="noopener noreferrer">Lab de Inversión <span aria-hidden="true">↗</span></a></li><li><a href="https://emss-studio.pages.dev/" target="_blank" rel="noopener noreferrer">EMSS <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="es">Herramientas en GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Gratis</span></p><ul><li><a href="../guias.html"><span class="es">Guías IT paso a paso</span></a></li><li><a href="../recursos.html"><span class="es">33 ideas y newsletter</span></a></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/about" target="_blank" rel="noopener noreferrer">SysAdmin Desks: qué es <span aria-hidden="true">↗</span></a></span></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/faq" target="_blank" rel="noopener noreferrer">Preguntas frecuentes <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="es">Aviso legal</span></a></li><li><a href="../privacidad.html"><span class="es">Privacidad y cookies</span></a></li><li><a href="../condiciones.html"><span class="es">Condiciones</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="es">Preferencias de cookies</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="es">Hecha a mano en HTML, CSS y Python · Analítica solo si la aceptas</span></span>
+      <a class="foot-up" href="#top"><span class="es">Volver arriba</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../../assets/data.js"></script>
+<script src="../../assets/app.js"></script>
+<script src="../../assets/consent.js"></script>
+<script src="../../assets/xmas.js" defer></script>
+</body>
+</html>

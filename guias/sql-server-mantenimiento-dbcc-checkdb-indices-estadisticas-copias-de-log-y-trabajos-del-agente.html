@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>SQL Server maintenance: CHECKDB, indexes, stats · Iñigo González</title>
+<meta name="description" content="SQL Server maintenance plan: DBCC CHECKDB, index and statistics jobs, log backups WITH CHECKSUM, log_reuse_wait_desc, failing Agent jobs and restore tests.">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/guias/sql-server-mantenimiento-dbcc-checkdb-indices-estadisticas-copias-de-log-y-trabajos-del-agente.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/guias/sql-server-mantenimiento-dbcc-checkdb-indices-estadisticas-copias-de-log-y-trabajos-del-agente.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/guias/sql-server-mantenimiento-dbcc-checkdb-indices-estadisticas-copias-de-log-y-trabajos-del-agente.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/guias/sql-server-mantenimiento-dbcc-checkdb-indices-estadisticas-copias-de-log-y-trabajos-del-agente.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SQL Server maintenance: CHECKDB, indexes, stats · Iñigo González">
+<meta property="og:description" content="SQL Server maintenance plan: DBCC CHECKDB, index and statistics jobs, log backups WITH CHECKSUM, log_reuse_wait_desc, failing Agent jobs and restore tests.">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/guias/sql-server-mantenimiento-dbcc-checkdb-indices-estadisticas-copias-de-log-y-trabajos-del-agente.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/guias-nivel-3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SQL Server maintenance: CHECKDB, indexes, stats · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"SQL Server: the maintenance you cannot skip, with DBCC CHECKDB, indexes, statistics, log backups WITH CHECKSUM, failing Agent jobs and a transaction log that keeps growing","alternativeHeadline":"SQL Server: el mantenimiento que no puede faltar, con DBCC CHECKDB, índices, estadísticas, copias de log con CHECKSUM, trabajos del Agente que fallan y un registro de transacciones que no para de crecer","description":"What to check every morning with four queries, the weekly plan (integrity, indexes, statistics and backups) with Ola Hallengren's maintenance solution or your own jobs, why you do not shrink a data file, log_reuse_wait_desc and how to know your backups can be restored.","datePublished":"2026-12-04","dateModified":"2026-12-04","inLanguage":"en","proficiencyLevel":"Expert","url":"https://inigogonzalezgarcia.github.io/guias/sql-server-mantenimiento-dbcc-checkdb-indices-estadisticas-copias-de-log-y-trabajos-del-agente.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/guias/sql-server-mantenimiento-dbcc-checkdb-indices-estadisticas-copias-de-log-y-trabajos-del-agente.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"articleSection":"PostgreSQL, MySQL and SQL Server"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://inigogonzalezgarcia.github.io/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://inigogonzalezgarcia.github.io/guias.html"},{"@type":"ListItem","position":3,"name":"Level 3","item":"https://inigogonzalezgarcia.github.io/guias/nivel-3.html"},{"@type":"ListItem","position":4,"name":"SQL Server: the maintenance you cannot skip, with DBCC CHECKDB, indexes, statistics, log backups WITH CHECKSUM, failing Agent jobs and a transaction log that keeps growing","item":"https://inigogonzalezgarcia.github.io/guias/sql-server-mantenimiento-dbcc-checkdb-indices-estadisticas-copias-de-log-y-trabajos-del-agente.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="en">Skip to content</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Main"><a href="../journey.html"><span class="en">Journey</span></a><a href="../about.html"><span class="en">About</span></a><a href="../blog/"><span class="en">Blog</span></a><a href="../guias.html" aria-current="page"><span class="en">Guides</span></a><a href="../store.html"><span class="en">Services</span></a><a href="../recursos.html"><span class="en">Resources</span></a><a href="../links.html"><span class="en">Links</span></a></nav>
+    <div class="head-actions">
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="en">Menu</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../es/guias/sql-server-mantenimiento-dbcc-checkdb-indices-estadisticas-copias-de-log-y-trabajos-del-agente.html" hreflang="es" aria-label="Leer esta página en español" lang="es"><span data-l="es">ES</span> · <span data-l="en" class="on">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="en">Close ×</span></button>
+  </div>
+  <nav aria-label="Menu"><a href="../journey.html"><span class="label">01</span><span class="en">Journey</span></a><a href="../about.html"><span class="label">02</span><span class="en">About</span></a><a href="../blog/"><span class="label">03</span><span class="en">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="en">Guides</span></a><a href="../store.html"><span class="label">05</span><span class="en">Services</span></a><a href="../recursos.html"><span class="label">06</span><span class="en">Resources</span></a><a href="../links.html"><span class="label">07</span><span class="en">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="en">Contact</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="../guias.html"><span class="en">Guides</span></a> · <a href="nivel-3.html"><span class="en">Level 3</span></a></p>
+    <h1><span class="en">SQL Server: the maintenance you cannot skip, with DBCC CHECKDB, indexes, statistics, log backups WITH CHECKSUM, failing Agent jobs and a transaction log that keeps growing</span></h1>
+    <p class="lede"><span class="en">What to check every morning with four queries, the weekly plan (integrity, indexes, statistics and backups) with Ola Hallengren&#x27;s maintenance solution or your own jobs, why you do not shrink a data file, log_reuse_wait_desc and how to know your backups can be restored.</span></p><p class="label post-meta"><span class="en">Level 3</span> · <span class="en">PostgreSQL, MySQL and SQL Server</span> · <span class="en">5 min read</span> · <span class="en">Updated</span> <span class="en">4 Dec 2026</span></p>
+  </div>
+</section>
+
+<section class="section post">
+  <div class="wrap post-grid">
+    <article class="prose guide">
+      
+      <div class="en" lang="en">
+<a class="practice-strip" href="https://sysadmindesksbyigg.pages.dev/?lang=en#/desk/sql-log-full" target="_blank" rel="noopener noreferrer"><b>Rather practise it?</b><span>Solve the simulated ticket "The ERP cannot save: transaction log full" in SysAdmin Desks ↗</span></a>
+<h2>What you will achieve</h2>
+<p>SQL Server maintenance that covers what really matters: databases that are <strong>consistent</strong>, <strong>backups</strong> that exist and can be restored, queries that do not degrade because of <strong>indexes and statistics</strong>, and knowing when a job fails. With four queries to check it every morning.</p>
+<h2>Before you start</h2>
+<ul><li>SQL Server 2016 or later and <strong>SQL Server Management Studio</strong> or <code>sqlcmd</code>.</li><li>A login with <code>VIEW SERVER STATE</code> and access to <code>msdb</code>. To create jobs, <code>sysadmin</code> or the relevant Agent role.</li><li>The agreed <strong>RPO</strong> for each database. In this guide: the ERP, 15 minutes; the intranet, 24 hours.</li><li>An example instance: <code>SQLPROD01</code>.</li></ul>
+<h2>1. The morning check</h2>
+<p><strong>When was the last backup of each type?</strong></p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">T-SQL · SQLPROD01</span><button class="t-copy" type="button" data-copy="SELECT d.name, d.recovery_model_desc, MAX(CASE WHEN b.type=&#x27;D&#x27; THEN b.backup_finish_date END) AS last_full, MAX(CASE WHEN b.type=&#x27;I&#x27; THEN b.backup_finish_date END) AS last_diff, MAX(CASE WHEN b.type=&#x27;L&#x27; THEN b.backup_finish_date END) AS last_log FROM sys.databases d LEFT JOIN msdb.dbo.backupset b ON b.database_name = d.name AND b.is_copy_only = 0 WHERE d.name &lt;&gt; &#x27;tempdb&#x27; GROUP BY d.name, d.recovery_model_desc ORDER BY d.name;" data-copied="Commands copied">Copy commands</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>SELECT d.name, d.recovery_model_desc, MAX(CASE WHEN b.type=&#x27;D&#x27; THEN b.backup_finish_date END) AS last_full, MAX(CASE WHEN b.type=&#x27;I&#x27; THEN b.backup_finish_date END) AS last_diff, MAX(CASE WHEN b.type=&#x27;L&#x27; THEN b.backup_finish_date END) AS last_log FROM sys.databases d LEFT JOIN msdb.dbo.backupset b ON b.database_name = d.name AND b.is_copy_only = 0 WHERE d.name &lt;&gt; &#x27;tempdb&#x27; GROUP BY d.name, d.recovery_model_desc ORDER BY d.name;</span><span class="t-out">name     recovery_model_desc last_full            last_diff            last_log</span><span class="t-out">ERP      FULL                2026-11-30 01:12:04  2026-12-04 01:05:51  2026-12-04 08:45:02</span><span class="t-out">Intranet SIMPLE              2026-12-04 02:10:33  NULL                 NULL</span><span class="t-out">Sales    FULL                2026-11-30 01:40:19  2026-12-04 01:22:10  NULL</span></code></pre></figure>
+<p><code>Sales</code> is in <strong>full</strong> recovery with no log backup: its log will grow forever and, if it fails, it only recovers to the last differential. Either add log backups or move it to simple if its RPO allows.</p>
+<p><strong>When did DBCC CHECKDB last pass without errors?</strong></p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">T-SQL · SQLPROD01</span><button class="t-copy" type="button" data-copy="SELECT name, DATABASEPROPERTYEX(name, &#x27;LastGoodCheckDbTime&#x27;) AS last_good_checkdb FROM sys.databases WHERE name &lt;&gt; &#x27;tempdb&#x27;;" data-copied="Commands copied">Copy commands</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>SELECT name, DATABASEPROPERTYEX(name, &#x27;LastGoodCheckDbTime&#x27;) AS last_good_checkdb FROM sys.databases WHERE name &lt;&gt; &#x27;tempdb&#x27;;</span></code></pre></figure>
+<p>More than a week is late. <code>1900-01-01</code> means never.</p>
+<p><strong>Which Agent jobs failed?</strong></p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">T-SQL · SQLPROD01</span><button class="t-copy" type="button" data-copy="SELECT j.name, h.run_date, h.run_time, LEFT(h.message, 120) AS message FROM msdb.dbo.sysjobhistory h JOIN msdb.dbo.sysjobs j ON j.job_id = h.job_id WHERE h.step_id = 0 AND h.run_status = 0 AND h.run_date &gt;= CONVERT(int, CONVERT(char(8), DATEADD(day, -1, GETDATE()), 112));" data-copied="Commands copied">Copy commands</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>SELECT j.name, h.run_date, h.run_time, LEFT(h.message, 120) AS message FROM msdb.dbo.sysjobhistory h JOIN msdb.dbo.sysjobs j ON j.job_id = h.job_id WHERE h.step_id = 0 AND h.run_status = 0 AND h.run_date &gt;= CONVERT(int, CONVERT(char(8), DATEADD(day, -1, GETDATE()), 112));</span></code></pre></figure>
+<p><strong>Why is a log not emptying?</strong></p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">T-SQL · SQLPROD01</span><button class="t-copy" type="button" data-copy="SELECT name, log_reuse_wait_desc FROM sys.databases WHERE log_reuse_wait_desc &lt;&gt; &#x27;NOTHING&#x27;;" data-copied="Commands copied">Copy commands</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>SELECT name, log_reuse_wait_desc FROM sys.databases WHERE log_reuse_wait_desc &lt;&gt; &#x27;NOTHING&#x27;;</span><span class="t-out">name  log_reuse_wait_desc</span><span class="t-out">Sales LOG_BACKUP</span></code></pre></figure>
+<p><code>LOG_BACKUP</code> = a log backup is missing. <code>ACTIVE_TRANSACTION</code> = a transaction open for a long time. <code>AVAILABILITY_REPLICA</code> = an availability group replica is behind.</p>
+<h2>2. The weekly plan</h2>
+<p>A reasonable starting point, which you then adjust to each database&#x27;s size and windows:</p>
+<div class="g-table"><table><thead><tr><th>Task</th><th>Frequency</th><th>Notes</th></tr></thead><tbody><tr><td>Full backup</td><td>Weekly (Sunday)</td><td><code>WITH CHECKSUM, COMPRESSION</code></td></tr><tr><td>Differential backup</td><td>Daily</td><td>Shorter restores than many logs</td></tr><tr><td>Log backup</td><td>Every 15 min (or what the RPO says)</td><td>Full recovery only</td></tr><tr><td>DBCC CHECKDB</td><td>Weekly</td><td><code>PHYSICAL_ONLY</code> midweek on very large databases</td></tr><tr><td>Indexes</td><td>Weekly</td><td>Only those with more than 1,000 pages</td></tr><tr><td>Statistics</td><td>Daily</td><td>The ones that changed</td></tr><tr><td>History clean-up</td><td>Weekly</td><td><code>msdb</code> grows too</td></tr></tbody></table></div>
+<p>The most common way to build it is <strong>Ola Hallengren&#x27;s maintenance solution</strong>, free and widely used: it installs the <code>DatabaseBackup</code>, <code>DatabaseIntegrityCheck</code> and <code>IndexOptimize</code> procedures and creates the Agent jobs. An example call:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">T-SQL · job &quot;IndexOptimize - USER_DATABASES&quot;</span><button class="t-copy" type="button" data-copy="EXECUTE dbo.IndexOptimize @Databases = &#x27;USER_DATABASES&#x27;, @FragmentationLow = NULL, @FragmentationMedium = &#x27;INDEX_REORGANIZE,INDEX_REBUILD_ONLINE,INDEX_REBUILD_OFFLINE&#x27;, @FragmentationHigh = &#x27;INDEX_REBUILD_ONLINE,INDEX_REBUILD_OFFLINE&#x27;, @FragmentationLevel1 = 5, @FragmentationLevel2 = 30, @MinNumberOfPages = 1000, @UpdateStatistics = &#x27;ALL&#x27;, @OnlyModifiedStatistics = &#x27;Y&#x27;, @LogToTable = &#x27;Y&#x27;;" data-copied="Commands copied">Copy commands</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>EXECUTE dbo.IndexOptimize @Databases = &#x27;USER_DATABASES&#x27;, @FragmentationLow = NULL, @FragmentationMedium = &#x27;INDEX_REORGANIZE,INDEX_REBUILD_ONLINE,INDEX_REBUILD_OFFLINE&#x27;, @FragmentationHigh = &#x27;INDEX_REBUILD_ONLINE,INDEX_REBUILD_OFFLINE&#x27;, @FragmentationLevel1 = 5, @FragmentationLevel2 = 30, @MinNumberOfPages = 1000, @UpdateStatistics = &#x27;ALL&#x27;, @OnlyModifiedStatistics = &#x27;Y&#x27;, @LogToTable = &#x27;Y&#x27;;</span></code></pre></figure>
+<ul><li>Below 5 % fragmentation, nothing; between 5 and 30, reorganise; above 30, rebuild (online if the edition allows).</li><li><code>@OnlyModifiedStatistics = &#x27;Y&#x27;</code> only updates statistics with changes: on most systems, up-to-date statistics matter more for performance than fragmentation.</li></ul>
+<h2>3. Backups you can restore</h2>
+<ul><li><code>WITH CHECKSUM</code> checks pages while backing up and stores the checksum for the restore.</li><li><code>RESTORE VERIFYONLY ... WITH CHECKSUM</code> checks the file can be read, but it is <strong>not</strong> a restore test.</li><li>The only real test is to <strong>restore</strong> on another server and open the app or, at least, run <code>DBCC CHECKDB</code> on the restored copy. Do it monthly for critical databases and note how long it took: that is your real RTO.</li><li>Off-server backups: a backup on the same disk as the data protects against nothing.</li></ul>
+<p>The <a href="sql-server-copias-y-restauracion-de-la-base-de-datos-del-erp.html">ERP backups and point-in-time restore</a> guide walks through the restore.</p>
+<h2>4. What you do not do</h2>
+<ul><li><strong>Do not shrink data files</strong> as routine: it fragments every index and the file grows back. Only once, after deleting a lot of data, with a plan.</li><li><strong>Do not turn on <code>AUTO_SHRINK</code></strong>. If a database has it, turn it off.</li><li><strong>Do not rebuild every index every night</strong> &quot;just in case&quot;: it generates a lot of log, lengthens backups and barely improves anything.</li><li><strong>Do not forget <code>master</code>, <code>model</code> and <code>msdb</code></strong>: they need backups and CHECKDB too.</li></ul>
+<h2>5. Alerts</h2>
+<ul><li>Set up <strong>Database Mail</strong> and an operator (<code>dba@contoso.com</code>) and tick <em>Notify operator when the job fails</em> on every job.</li><li>Agent alerts for severity 19 to 25 errors and for errors 823, 824 and 825 (I/O problems that announce corruption).</li><li>If you have monitoring (Zabbix, your provider&#x27;s or a script), also watch free space on the log and backup drives.</li></ul>
+<h2>6. The ticket: &quot;the ERP cannot save: transaction log full&quot;</h2>
+<ol><li>The app&#x27;s error is 9002. <code>log_reuse_wait_desc</code> for <code>ERP</code> says <code>LOG_BACKUP</code>.</li><li>The log backup job has been failing for two days: the destination share was renamed during a migration and nobody got the alert because no operator was set.</li><li>The path is fixed and a log backup is run by hand: the log frees up and the ERP saves again.</li><li>The operator is set on every job and the backup query is added to the daily check.</li></ol>
+<p>In the ticket: the error, <code>log_reuse_wait_desc</code>, why the job failed, the action and the changes so it does not happen again.</p>
+<h2>Next steps</h2>
+<ul><li>The <a href="postgresql-mysql-sql-server-tareas-de-operaciones-copia-restauracion-espacio-y-consulta-lenta.html">PostgreSQL, MySQL and SQL Server operations tasks</a> guide compares the three platforms.</li><li>For high availability, <a href="replicacion-mysql-gtid-y-postgresql-streaming-conmutacion-planificada-failover-cadena-de-conexion-y-replica-con-horas-de-retraso.html">replication and failover</a> explains switchover and failover.</li></ul>
+<p class="practica">Want to practise it? Solve the ticket <a href="https://sysadmindesksbyigg.pages.dev/tickets/sql-log-full#en">“The ERP cannot save: transaction log full”</a> in SysAdmin Desks, free and in your browser.</p>
+<p>Is something missing, or different in your environment? <a href="../about.html#contacto">Get in touch</a> and I'll fix it.</p>
+      </div>
+      <div class="news-box">
+        <p class="label kicker">Tech Career Lab · newsletter</p>
+        <p class="news-box-t"><span class="en">Found this useful? Every two weeks I send one practical idea for IT professionals: LinkedIn, projects, networking and hiring processes.</span></p>
+        <a class="btn" href="../recursos.html"><span class="en">Sign up and get the 33 ideas</span> →</a>
+      </div>
+    </article>
+    <aside class="post-aside">
+      <p class="label muted"><span class="en">This guide</span></p>
+      <p class="repo-name"><span class="en">Level 3</span> · <span class="en">PostgreSQL, MySQL and SQL Server</span></p>
+      <p class="muted small"><span class="en">The examples (domains, users, names) are fictional. The windows and terminals are simulated for the guide.</span></p>
+      <a class="arrow-link" href="nivel-3.html"><span class="en">All Level 3 guides</span> →</a>
+      <div class="practice"><div class="practice-bar" aria-hidden="true"><i></i><i></i><i></i><b>sysadmin-desks</b></div><div class="practice-body"><p class="practice-kicker"><span class="en">Practise it</span></p><p class="practice-h"><span class="en">Solve this ticket in a simulated console</span></p><p class="practice-cmd" aria-hidden="true">PS C:\&gt; </p><p class="practice-t"><span class="en">Investigate, fix the cause and write the work note: it is scored when you close the ticket. Free, with your own account.</span></p><a class="practice-desk en" href="https://sysadmindesksbyigg.pages.dev/?lang=en#/desk/sql-log-full" target="_blank" rel="noopener noreferrer"><span>The ERP cannot save: transaction log full</span><span aria-hidden="true">↗</span></a><p class="practice-t practice-more"><span class="en">More about the simulator: <a href="https://sysadmindesksbyigg.pages.dev/help#en" target="_blank" rel="noopener noreferrer">how it works</a> · <a href="https://sysadmindesksbyigg.pages.dev/faq#en" target="_blank" rel="noopener noreferrer">FAQ</a> · <a href="https://sysadmindesksbyigg.pages.dev/tickets/#en" target="_blank" rel="noopener noreferrer">all the tickets</a></span></p></div></div>
+      <p class="share-msg small muted" role="status" aria-live="polite"></p>
+    </aside>
+  </div>
+  
+  <div class="wrap related">
+    <h2 class="label kicker related-h"><span class="en">Related</span></h2>
+    <div class="related-grid"><a class="related-link" href="../blog/70-sql-server-maintenance-review.html"><span class="label muted"><span class="en">Blog · 70</span></span><span class="related-t"><span class="en">The log backup job was switched off, and one database&#x27;s log grew to nearly four times its data</span></span></a><a class="related-link" href="../blog/32-backup-restore-test-tracker.html"><span class="label muted"><span class="en">Blog · 32</span></span><span class="related-t"><span class="en">A nightly backup that fails three nights in a row leaves a system three days outside its RPO</span></span></a><a class="related-link" href="../blog/65-application-operations-review.html"><span class="label muted"><span class="en">Blog · 65</span></span><span class="related-t"><span class="en">The sanctions list stopped updating on a Tuesday, nothing failed, and the screening ran against old data for three days</span></span></a></div>
+  </div>
+  <div class="wrap post-nav">
+    <a class="post-nav-link prev" href="replicacion-mysql-gtid-y-postgresql-streaming-conmutacion-planificada-failover-cadena-de-conexion-y-replica-con-horas-de-retraso.html"><span class="label muted"><span class="en">Previous</span></span><span><span class="en">Replication and failover: MySQL 8.4 with GTID, PostgreSQL streaming replication, lag, switchover versus failover, the connection string and a replica hours behind</span></span></a>
+    <a class="post-nav-link next" href="solarwinds-anadir-un-nodo-afinar-una-alerta-y-leer-que-paso-antes-de-la-caida.html"><span class="label muted"><span class="en">Next</span></span><span><span class="en">SolarWinds: adding a node, tuning an alert that fires too much and reading what happened before the outage</span></span></a>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="en">IT operations, Modern Workplace and infrastructure from Madrid. Open tools, guides and a free simulator to practise.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="en">Get in touch</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="en">Tools</span></dt><dd>71</dd></div><div><dt><span class="en">Guides</span></dt><dd>208</dd></div><div><dt><span class="en">In IT since</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div class="foot-col"><p class="foot-h label"><span class="en">The site</span></p><ul><li><a href="../journey.html"><span class="en">Journey</span></a></li><li><a href="../about.html"><span class="en">About</span></a></li><li><a href="../blog/"><span class="en">Blog</span></a></li><li><a href="../guias.html"><span class="en">Guides</span></a></li><li><a href="../store.html"><span class="en">Services</span></a></li><li><a href="../recursos.html"><span class="en">Resources</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="en">Projects</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://fx-trading-lab.pages.dev/" target="_blank" rel="noopener noreferrer">Lab de Inversión <span aria-hidden="true">↗</span></a></li><li><a href="https://emss-studio.pages.dev/" target="_blank" rel="noopener noreferrer">EMSS <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="en">Tools on GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="en">Free</span></p><ul><li><a href="../guias.html"><span class="en">Step-by-step IT guides</span></a></li><li><a href="../recursos.html"><span class="en">33 ideas and newsletter</span></a></li><li><span class="en"><a href="https://sysadmindesksbyigg.pages.dev/about#en" target="_blank" rel="noopener noreferrer">SysAdmin Desks: about <span aria-hidden="true">↗</span></a></span></li><li><span class="en"><a href="https://sysadmindesksbyigg.pages.dev/faq#en" target="_blank" rel="noopener noreferrer">Questions and answers <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="en">Legal notice</span></a></li><li><a href="../privacidad.html"><span class="en">Privacy and cookies</span></a></li><li><a href="../condiciones.html"><span class="en">Terms</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="en">Cookie settings</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="en">Hand-built in HTML, CSS and Python · Analytics only if you accept</span></span>
+      <a class="foot-up" href="#top"><span class="en">Back to top</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/consent.js"></script>
+<script src="../assets/xmas.js" defer></script>
+</body>
+</html>

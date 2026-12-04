@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Windows 11: disco C lleno, liberar espacio · Iñigo González</title>
+<meta name="description" content="Ver en un minuto qué carpetas pesan, limpiar con las herramientas de Windows (Liberador de espacio, DISM y el almacén de componentes, Windows Update)…">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/es/guias/windows-11-disco-c-lleno-que-ocupa-el-espacio-y-como-liberarlo-sin-romper-nada.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/guias/windows-11-disco-c-lleno-que-ocupa-el-espacio-y-como-liberarlo-sin-romper-nada.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/guias/windows-11-disco-c-lleno-que-ocupa-el-espacio-y-como-liberarlo-sin-romper-nada.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/guias/windows-11-disco-c-lleno-que-ocupa-el-espacio-y-como-liberarlo-sin-romper-nada.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Windows 11: disco C lleno, liberar espacio · Iñigo González">
+<meta property="og:description" content="Ver en un minuto qué carpetas pesan, limpiar con las herramientas de Windows (Liberador de espacio, DISM y el almacén de componentes, Windows Update)…">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/es/guias/windows-11-disco-c-lleno-que-ocupa-el-espacio-y-como-liberarlo-sin-romper-nada.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/guias-nivel-1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Windows 11: disco C lleno, liberar espacio · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="../../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Windows 11: disco C: lleno, qué ocupa el espacio y cómo liberarlo sin romper nada (WinSxS, Windows Update, perfiles, OST, hibernación y la caché de MECM)","alternativeHeadline":"Windows 11: C: drive full, what is using the space and how to free it without breaking anything (WinSxS, Windows Update, profiles, OST, hibernation and the MECM cache)","description":"Ver en un minuto qué carpetas pesan, limpiar con las herramientas de Windows (Liberador de espacio, DISM y el almacén de componentes, Windows Update), perfiles antiguos, el .ost de Outlook, OneDrive, la hibernación y la caché de MECM, y lo que nunca se borra a mano.","datePublished":"2026-12-04","dateModified":"2026-12-04","inLanguage":"es","proficiencyLevel":"Beginner","url":"https://inigogonzalezgarcia.github.io/es/guias/windows-11-disco-c-lleno-que-ocupa-el-espacio-y-como-liberarlo-sin-romper-nada.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/es/guias/windows-11-disco-c-lleno-que-ocupa-el-espacio-y-como-liberarlo-sin-romper-nada.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"articleSection":"Windows 10 y 11"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://inigogonzalezgarcia.github.io/es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://inigogonzalezgarcia.github.io/es/guias.html"},{"@type":"ListItem","position":3,"name":"Nivel 1","item":"https://inigogonzalezgarcia.github.io/es/guias/nivel-1.html"},{"@type":"ListItem","position":4,"name":"Windows 11: disco C: lleno, qué ocupa el espacio y cómo liberarlo sin romper nada (WinSxS, Windows Update, perfiles, OST, hibernación y la caché de MECM)","item":"https://inigogonzalezgarcia.github.io/es/guias/windows-11-disco-c-lleno-que-ocupa-el-espacio-y-como-liberarlo-sin-romper-nada.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="es">Saltar al contenido</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Principal"><a href="../journey.html"><span class="es">Viaje</span></a><a href="../about.html"><span class="es">Sobre mí</span></a><a href="../blog/"><span class="es">Blog</span></a><a href="../guias.html" aria-current="page"><span class="es">Guías</span></a><a href="../store.html"><span class="es">Servicios</span></a><a href="../recursos.html"><span class="es">Recursos</span></a><a href="../links.html"><span class="es">Links</span></a></nav>
+    <div class="head-actions">
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="es">Menú</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../../guias/windows-11-disco-c-lleno-que-ocupa-el-espacio-y-como-liberarlo-sin-romper-nada.html" hreflang="en" aria-label="Read this page in English" lang="en"><span data-l="es" class="on">ES</span> · <span data-l="en">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="es">Cerrar ×</span></button>
+  </div>
+  <nav aria-label="Menú"><a href="../journey.html"><span class="label">01</span><span class="es">Viaje</span></a><a href="../about.html"><span class="label">02</span><span class="es">Sobre mí</span></a><a href="../blog/"><span class="label">03</span><span class="es">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="es">Guías</span></a><a href="../store.html"><span class="label">05</span><span class="es">Servicios</span></a><a href="../recursos.html"><span class="label">06</span><span class="es">Recursos</span></a><a href="../links.html"><span class="label">07</span><span class="es">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="es">Contacto</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="../guias.html"><span class="es">Guías</span></a> · <a href="nivel-1.html"><span class="es">Nivel 1</span></a></p>
+    <h1><span class="es">Windows 11: disco C: lleno, qué ocupa el espacio y cómo liberarlo sin romper nada (WinSxS, Windows Update, perfiles, OST, hibernación y la caché de MECM)</span></h1>
+    <p class="lede"><span class="es">Ver en un minuto qué carpetas pesan, limpiar con las herramientas de Windows (Liberador de espacio, DISM y el almacén de componentes, Windows Update), perfiles antiguos, el .ost de Outlook, OneDrive, la hibernación y la caché de MECM, y lo que nunca se borra a mano.</span></p><p class="label post-meta"><span class="es">Nivel 1</span> · <span class="es">Windows 10 y 11</span> · <span class="es">5 min</span> · <span class="es">Actualizado</span> <span class="es">4 dic 2026</span></p>
+  </div>
+</section>
+
+<section class="section post">
+  <div class="wrap post-grid">
+    <article class="prose guide">
+      <div class="es" lang="es">
+<h2>Qué vas a conseguir</h2>
+<p>Recuperar espacio en un <code>C:</code> lleno sin borrar nada que Windows o el usuario necesiten. Con el disco al 98 %, fallan las actualizaciones, Outlook deja de sincronizar y el perfil del usuario puede no cargar. Aquí tienes el orden: medir, limpiar con las herramientas de Windows y luego mirar lo que es del usuario.</p>
+<h2>Antes de empezar</h2>
+<ul><li>Sesión de administrador en el equipo. En esta guía, <code>PC-0956</code>, un portátil con 256 GB y 3 GB libres.</li><li>Que el usuario cierre Outlook y Teams mientras limpias.</li></ul>
+<h2>1. ¿Cuánto queda y qué ocupa?</h2>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell (administrador) · PC-0956</span><button class="t-copy" type="button" data-copy="Get-PSDrive C | Select-Object @{n=&#x27;UsadoGB&#x27;;e={[math]::Round($_.Used/1GB,1)}}, @{n=&#x27;LibreGB&#x27;;e={[math]::Round($_.Free/1GB,1)}}&#10;Get-ChildItem C:\ -Directory -Force -ErrorAction SilentlyContinue | ForEach-Object { [pscustomobject]@{ Carpeta = $_.FullName; GB = [math]::Round((Get-ChildItem $_.FullName -Recurse -File -Force -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum/1GB,1) } } | Sort-Object GB -Descending | Select-Object -First 6" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Get-PSDrive C | Select-Object @{n=&#x27;UsadoGB&#x27;;e={[math]::Round($_.Used/1GB,1)}}, @{n=&#x27;LibreGB&#x27;;e={[math]::Round($_.Free/1GB,1)}}</span><span class="t-out">UsadoGB LibreGB</span><span class="t-out">------- -------</span><span class="t-out">  234.6     3.1</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Get-ChildItem C:\ -Directory -Force -ErrorAction SilentlyContinue | ForEach-Object { [pscustomobject]@{ Carpeta = $_.FullName; GB = [math]::Round((Get-ChildItem $_.FullName -Recurse -File -Force -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum/1GB,1) } } | Sort-Object GB -Descending | Select-Object -First 6</span><span class="t-out">Carpeta                 GB</span><span class="t-out">-------                 --</span><span class="t-out">C:\Users             118.4</span><span class="t-out">C:\Windows            41.7</span><span class="t-out">C:\Program Files      19.2</span><span class="t-out">C:\hiberfil.sys       12.8</span><span class="t-out">C:\Windows\ccmcache    9.6</span><span class="t-out">C:\ProgramData         7.1</span></code></pre></figure>
+<p>El recorrido tarda unos minutos. Repite el mismo comando sobre <code>C:\Users</code> y sobre el perfil más grande para bajar un nivel. Ten en cuenta que los archivos de OneDrive <em>a petición</em> aparecen con su tamaño completo aunque no ocupen sitio en el disco.</p>
+<h2>2. Lo que limpia Windows sin riesgo</h2>
+<p><strong>Liberador de espacio en disco</strong> con los archivos del sistema. Desde una consola de administrador, <code>cleanmgr /sageset:1</code> abre la lista para elegir qué limpiar (Limpieza de Windows Update, archivos temporales, informes de errores, <em>Instalaciones anteriores de Windows</em>). Después, <code>cleanmgr /sagerun:1</code> lo ejecuta con esa selección, también en remoto o desde un script.</p>
+<p><strong>Sensor de almacenamiento</strong>: en <strong>Configuración › Sistema › Almacenamiento</strong>, el mismo trabajo con una interfaz más clara y la opción de que se ejecute solo.</p>
+<p><strong>El almacén de componentes (WinSxS).</strong> No se borra a mano nunca. DISM dice cuánto se puede recuperar y lo limpia:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell (administrador) · PC-0956</span><button class="t-copy" type="button" data-copy="Dism.exe /Online /Cleanup-Image /AnalyzeComponentStore&#10;Dism.exe /Online /Cleanup-Image /StartComponentCleanup" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Dism.exe /Online /Cleanup-Image /AnalyzeComponentStore</span><span class="t-out">Tamaño real del almacén de componentes : 9.31 GB</span><span class="t-out">Paquetes reclamables : 6</span><span class="t-out">Se recomienda la limpieza del almacén de componentes : Sí</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Dism.exe /Online /Cleanup-Image /StartComponentCleanup</span><span class="t-out">La operación se completó correctamente.</span></code></pre></figure>
+<p class="g-warn">No uses <code>/ResetBase</code> salvo que sepas lo que haces: borra la posibilidad de desinstalar las actualizaciones ya instaladas.</p>
+<p><strong>La descarga de Windows Update.</strong> Si <code>C:\Windows\SoftwareDistribution\Download</code> pesa varios GB, se puede vaciar con el servicio parado. Se volverá a descargar lo que haga falta. Antes, comprueba que no hay una actualización a medio instalar pendiente de reinicio.</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell (administrador) · PC-0956</span><button class="t-copy" type="button" data-copy="Stop-Service wuauserv, bits -Force&#10;Remove-Item C:\Windows\SoftwareDistribution\Download\* -Recurse -Force&#10;Start-Service wuauserv, bits" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Stop-Service wuauserv, bits -Force</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Remove-Item C:\Windows\SoftwareDistribution\Download\* -Recurse -Force</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Start-Service wuauserv, bits</span></code></pre></figure>
+<h2>3. Lo que es de IT, pero no de Windows</h2>
+<ul><li><strong>Caché del cliente de MECM</strong> (<code>C:\Windows\ccmcache</code>): los instaladores de las aplicaciones desplegadas. Se vacía desde el <strong>Panel de control › Configuration Manager › Caché › Eliminar archivos</strong>, nunca borrando la carpeta (el cliente cree que siguen ahí). Si pasa en muchos equipos, reduce el tamaño de la caché en la configuración de cliente.</li><li><strong>Hibernación</strong> (<code>hiberfil.sys</code>): ocupa una parte grande de la RAM. En sobremesas que nunca hibernan, <code>powercfg /h off</code> lo elimina, pero también desactiva el <em>inicio rápido</em>. En portátiles, mejor dejarlo.</li><li><strong>Perfiles antiguos</strong> de usuarios que ya no usan el equipo: se eliminan con <em>Configuración avanzada del sistema › Perfiles de usuario</em> o con <code>Remove-CimInstance</code> sobre <code>Win32_UserProfile</code>, nunca borrando la carpeta. La guía de <a href="windows-11-perfil-temporal-o-danado-diagnostico-reparacion-y-datos-del-usuario.html">perfil temporal o dañado</a> explica por qué.</li><li><strong>Registros que crecen sin control</strong>: <code>C:\Windows\Logs\CBS</code> con CBS.log de varios GB, o los de una aplicación de terceros. Comprímelos o bórralos tras revisar que no hay un error repitiéndose: un registro enorme suele ser el síntoma de otro problema.</li></ul>
+<h2>4. Lo que es del usuario</h2>
+<p>Esto se habla con el usuario antes de tocarlo:</p>
+<ul><li><strong>El .ost de Outlook</strong> (<code>AppData\Local\Microsoft\Outlook</code>). Con un buzón de 50 GB y todo en caché, el .ost pesa lo mismo. En <strong>Archivo › Configuración de la cuenta › Cambiar</strong>, la barra <em>Descargar correo electrónico del pasado</em> reduce lo que se guarda en local (por ejemplo, a 1 año). Por GPO se aplica a todos.</li><li><strong>OneDrive</strong>: con <em>Archivos a petición</em>, los archivos que no se usan pueden liberarse. Clic derecho en la carpeta › <strong>Liberar espacio</strong>, o que el Sensor de almacenamiento lo haga con los que lleven 30 días sin abrirse.</li><li><strong>Descargas</strong> con instaladores e ISO de hace años. Que el usuario revise y decida.</li></ul>
+<h2>5. Que no vuelva a pasar</h2>
+<ul><li>Una alerta cuando <code>C:</code> baja del 10 % libre, desde Intune (informe de almacenamiento o un script de corrección), desde la herramienta de monitorización o desde la de experiencia digital.</li><li>Sensor de almacenamiento activado por directiva.</li><li>Tamaño de la caché de MECM y ventana de sincronización de Outlook definidos para toda la flota, no equipo a equipo.</li></ul>
+<h2>6. El ticket: &quot;no puedo guardar nada, dice que no hay espacio&quot;</h2>
+<ol><li><code>PC-0956</code>, 3,1 GB libres de 256.</li><li>Limpieza de Windows Update y <code>StartComponentCleanup</code>: +7 GB. Caché de MECM vaciada desde el panel: +9,6 GB.</li><li>El .ost pesa 41 GB con todo el buzón descargado. Con el usuario, la ventana pasa a 1 año: el .ost baja a 9 GB.</li><li>Resultado: 51 GB libres. Se abre una petición para revisar el tamaño de la caché de MECM en toda la flota.</li></ol>
+<p>En el ticket: espacio antes y después, qué se limpió y cuánto aportó cada paso.</p>
+<h2>Siguientes pasos</h2>
+<ul><li>La guía de <a href="windows-diagnostico-basico-equipo-lento-o-con-errores.html">diagnóstico básico de un equipo lento</a>, donde el disco es la primera comprobación.</li><li>Si las actualizaciones siguen fallando cuando ya hay espacio, la de <a href="windows-11-actualizaciones-que-fallan-o-se-deshacen-historial-registros-dism-sfc-y-reinicio-de-componentes.html">actualizaciones que fallan o se deshacen</a>.</li></ul>
+<p>¿Falta algo o en tu entorno es distinto? <a href="../about.html#contacto">Escríbeme</a> y lo corrijo.</p>
+      </div>
+      
+      <div class="news-box">
+        <p class="label kicker">Tech Career Lab · newsletter</p>
+        <p class="news-box-t"><span class="es">¿Te ha servido? Cada dos semanas envío una idea práctica para perfiles IT: LinkedIn, proyectos, networking y procesos de selección.</span></p>
+        <a class="btn" href="../recursos.html"><span class="es">Apúntate y llévate las 33 ideas</span> →</a>
+      </div>
+    </article>
+    <aside class="post-aside">
+      <p class="label muted"><span class="es">Esta guía</span></p>
+      <p class="repo-name"><span class="es">Nivel 1</span> · <span class="es">Windows 10 y 11</span></p>
+      <p class="muted small"><span class="es">Los ejemplos (dominios, usuarios, nombres) son ficticios. Las ventanas y terminales están simuladas para la guía.</span></p>
+      <a class="arrow-link" href="nivel-1.html"><span class="es">Todas las guías del Nivel 1</span> →</a>
+      
+      <p class="share-msg small muted" role="status" aria-live="polite"></p>
+    </aside>
+  </div>
+  
+  <div class="wrap related">
+    <h2 class="label kicker related-h"><span class="es">Relacionado</span></h2>
+    <div class="related-grid"><a class="related-link" href="../blog/22-dex-experience-score.html"><span class="label muted"><span class="es">Blog · 22</span></span><span class="related-t"><span class="es">Un laboratorio pone nota de 0 a 10 a cada portátil y sitúa el primer problema en pantallazos azules tras un driver</span></span></a><a class="related-link" href="../blog/18-mecm-intune-comanagement-tracker.html"><span class="label muted"><span class="es">Blog · 18</span></span><span class="related-t"><span class="es">Una revisión de co-management dice NO-GO al siguiente workload: solo el 91,9 % de 260 equipos está co-gestionado</span></span></a><a class="related-link" href="../blog/sysadmindesksbyigg.html"><span class="label muted"><span class="es">Blog · SD</span></span><span class="related-t"><span class="es">El arreglo que parece bueno y no cierra el ticket: SysAdmin Desks, un simulador gratuito para practicar soporte IT</span></span></a><a class="related-link" href="../blog/41-windows-update-ring-tracker.html"><span class="label muted"><span class="es">Blog · 41</span></span><span class="related-t"><span class="es">Un anillo de actualización pausado y olvidado dejó a la sala de trading dos meses por detrás en Windows Update</span></span></a></div>
+  </div>
+  <div class="wrap post-nav">
+    <a class="post-nav-link prev" href="windows-11-diagnostico-de-red-ipconfig-test-netconnection-dns-puertos-proxy-wifi-e-internet-si-intranet-no.html"><span class="label muted"><span class="es">Anterior</span></span><span><span class="es">Windows 11: diagnóstico de red desde soporte con ipconfig, Test-NetConnection, DNS, puertos, proxy, el informe de wifi y &quot;internet sí, la intranet no&quot;</span></span></a>
+    <a class="post-nav-link next" href="windows-11-inicio-de-sesion-lento-eventos-de-directiva-de-grupo-scripts-unidades-perfil-y-aplicaciones-de-inicio.html"><span class="label muted"><span class="es">Siguiente</span></span><span><span class="es">Windows 11: inicio de sesión lento, del «Espere» al escritorio, con los eventos de directiva de grupo, los scripts y las unidades, el perfil y las aplicaciones de inicio</span></span></a>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="es">Operaciones IT, Modern Workplace e infraestructura desde Madrid. Herramientas abiertas, guías y un simulador gratis para practicar.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="es">Escríbeme</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="es">Herramientas</span></dt><dd>71</dd></div><div><dt><span class="es">Guías</span></dt><dd>208</dd></div><div><dt><span class="es">En IT desde</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Pie de página">
+      <div class="foot-col"><p class="foot-h label"><span class="es">La web</span></p><ul><li><a href="../journey.html"><span class="es">Viaje</span></a></li><li><a href="../about.html"><span class="es">Sobre mí</span></a></li><li><a href="../blog/"><span class="es">Blog</span></a></li><li><a href="../guias.html"><span class="es">Guías</span></a></li><li><a href="../store.html"><span class="es">Servicios</span></a></li><li><a href="../recursos.html"><span class="es">Recursos</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Proyectos</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://fx-trading-lab.pages.dev/" target="_blank" rel="noopener noreferrer">Lab de Inversión <span aria-hidden="true">↗</span></a></li><li><a href="https://emss-studio.pages.dev/" target="_blank" rel="noopener noreferrer">EMSS <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="es">Herramientas en GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Gratis</span></p><ul><li><a href="../guias.html"><span class="es">Guías IT paso a paso</span></a></li><li><a href="../recursos.html"><span class="es">33 ideas y newsletter</span></a></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/about" target="_blank" rel="noopener noreferrer">SysAdmin Desks: qué es <span aria-hidden="true">↗</span></a></span></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/faq" target="_blank" rel="noopener noreferrer">Preguntas frecuentes <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="es">Aviso legal</span></a></li><li><a href="../privacidad.html"><span class="es">Privacidad y cookies</span></a></li><li><a href="../condiciones.html"><span class="es">Condiciones</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="es">Preferencias de cookies</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="es">Hecha a mano en HTML, CSS y Python · Analítica solo si la aceptas</span></span>
+      <a class="foot-up" href="#top"><span class="es">Volver arriba</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../../assets/data.js"></script>
+<script src="../../assets/app.js"></script>
+<script src="../../assets/consent.js"></script>
+<script src="../../assets/xmas.js" defer></script>
+</body>
+</html>
