@@ -3910,4 +3910,58 @@ Un script de PowerShell de solo lectura exporta, con consultas SELECT a las vist
 
 La herramienta nace de trabajar con bases de datos: administración y copias de SQL Server, PostgreSQL y MySQL, ajuste de rendimiento, alta disponibilidad y recuperación ante desastres, seguridad de bases de datos, y diseñar y probar planes de copia y DR."""),
 
+dict(n="71", repo="71-certificate-expiry-tracker", date="2026-12-04", cat="tools",
+ title_en="The web shop renews its certificate automatically, and it still ends in five days",
+ title_es="La tienda online renueva su certificado sola, y aun así caduca en cinco días",
+ seo_title_en="Certificate expiry tracker: TLS, apps, PKI · Iñigo González",
+ seo_title_es="Control de caducidad de certificados · Iñigo González",
+ seo_desc="Monthly certificate review: TLS endpoints, Entra ID app secrets and SAML signing certificates, the internal CA, owners and a week-by-week renewal calendar.",
+ seo_desc_es="Revisión mensual de certificados: endpoints TLS, secretos de apps y SAML en Entra ID, la CA interna, responsables y un calendario de renovaciones.",
+ dek_en="The review, published with fictional data from a food wholesaler with 34 TLS endpoints, 14 Entra ID apps with credentials and an internal CA, reads them together once a month.",
+ dek_es="La revisión, publicada con datos ficticios de un mayorista de alimentación con 34 endpoints TLS, 14 apps de Entra ID con credenciales y una CA interna, los lee juntos una vez al mes.",
+ en="""
+The web shop's certificate renews automatically through ACME every 90 days, so nobody looks at it. It ends in five days. A renewal that runs on its own and has not happened five days before the end is not a reminder problem: the renewal is failing, probably since someone changed something in front of the challenge. That is the first thing the certificate expiry tracker published with this post points at. It is an open-source project that runs on sample data from a fictional food wholesaler.
+
+Certificates rarely fail because nobody knew they expire. The reminder goes to whoever ordered the certificate three years ago, a wildcard is on six servers and only four get the new one, or a payroll connector's secret ends on a Thursday and nobody owns the app. The review reads the certificates on the endpoints, the credentials of the Entra ID apps and the internal PKI together once a month.
+
+## What expires
+
+In the demo, the warehouse scanners' certificate expired 12 days ago and a Power BI refresh secret two days ago. Besides the web shop, the VPN and the B2B portal end in 9 and 12 days, the payroll connector's client secret in six and Salesforce's SAML signing certificate in 11. The HR portal's old secret also ends next week, but its replacement is already in place, so the review leaves it alone. A wildcard certificate installed on six public sites counts as one renewal, not six.
+
+## Endpoints, apps and the PKI
+
+The partner API is missing its intermediate certificate, so clients that check the chain fail. The ERP answers with the certificate of its old name, the print server still has an RSA 1024 key signed with SHA-1, and the wildcard's private key sits on six servers. In Entra ID, two client secrets are valid for ten years and three apps with credentials have no owner. The issuing CA's own certificate ends on 30 April 2027, which already shortens what it issues, and seven web server certificates are renewed by hand in the next 45 days.
+
+The demo scores 20 of 51 certificates and credentials (39.2%) with no finding, 22 points down on the last review, with nine red and 23 amber findings and six decisions: renew what has expired or ends in two weeks, fix the chains and the names, plan the CA renewal, reissue the weak certificates, give every app an owner and short-lived credentials, and book and automate the coming renewals. The pack includes the renewal calendar week by week: seven manual renewals fall in the week of 11 January.
+
+## How to use it with real data
+
+Three read-only exporters: a Python scanner that opens a TLS connection to each endpoint in a list and reads the certificate it presents, a Microsoft Graph export of every app's secrets, certificates and SAML signing certificates (names and dates only; Graph never returns secret values), and a certutil export of an AD CS CA. It runs on Python with no external dependencies and produces a web report, a one-page pack with the renewal calendar and CSV files with every certificate, finding and action. The demo data is fictional: the company, the hosts, the names and the figures.
+
+## Where it comes from
+
+The tool comes from identity and certificate work: NDES and Cloud PKI to deliver device certificates through Intune, and SAML single sign-on and app registrations in Entra ID.""",
+ es="""
+El certificado de la tienda online se renueva solo con ACME cada 90 días, así que nadie lo mira. Caduca en cinco días. Una renovación automática que no ha ocurrido a cinco días del final no es un problema de recordatorios: la renovación está fallando, probablemente desde que alguien cambió algo delante del desafío. Es lo primero que señala el control de caducidad de certificados publicado con este artículo. Es un proyecto de código abierto que funciona con datos de ejemplo de un mayorista de alimentación ficticio.
+
+Los certificados rara vez fallan porque nadie supiera que caducan. El aviso le llega a quien pidió el certificado hace tres años, un comodín está en seis servidores y solo cuatro reciben el nuevo, o el secreto del conector de nóminas caduca un jueves y la aplicación no tiene responsable. La revisión lee juntos una vez al mes los certificados de los endpoints, las credenciales de las aplicaciones de Entra ID y la PKI interna.
+
+## Lo que caduca
+
+En la demo, el certificado de los escáneres del almacén caducó hace 12 días y un secreto de actualización de Power BI hace dos. Además de la tienda, la VPN y el portal B2B caducan en 9 y 12 días, el secreto de cliente del conector de nóminas en seis y el certificado de firma SAML de Salesforce en 11. El secreto antiguo del portal de RR. HH. también caduca la semana que viene, pero su sustituto ya está puesto, así que la revisión no lo marca. Un certificado comodín instalado en seis webs públicas cuenta como una renovación, no como seis.
+
+## Endpoints, aplicaciones y la PKI
+
+A la API de socios le falta el certificado intermedio, así que los clientes que comprueban la cadena fallan. El ERP responde con el certificado de su nombre antiguo, el servidor de impresión sigue con una clave RSA de 1024 bits firmada con SHA-1 y la clave privada del comodín está en seis servidores. En Entra ID, dos secretos de cliente valen diez años y tres aplicaciones con credenciales no tienen responsable. El certificado de la propia CA emisora caduca el 30 de abril de 2027, lo que ya acorta lo que emite, y siete certificados de servidor web que se renuevan a mano caducan en los próximos 45 días.
+
+La demo saca 20 de 51 certificados y credenciales (39,2%) sin hallazgos, 22 puntos menos que en la revisión anterior, con nueve hallazgos rojos y 23 ámbar y seis decisiones: renovar lo que ha caducado o caduca en dos semanas, arreglar las cadenas y los nombres, planificar la renovación de la CA, volver a emitir los certificados débiles, dar a cada aplicación un responsable y credenciales de vida corta, y reservar y automatizar las próximas renovaciones. El dosier incluye el calendario de renovaciones semana a semana: siete renovaciones manuales caen en la semana del 11 de enero.
+
+## Cómo usarlo con datos reales
+
+Tres exportadores de solo lectura: un escáner en Python que abre una conexión TLS con cada endpoint de una lista y lee el certificado que presenta, una exportación de Microsoft Graph con los secretos, certificados y certificados de firma SAML de cada aplicación (solo nombres y fechas; Graph nunca devuelve el valor de los secretos) y una exportación con certutil de una CA de AD CS. Funciona con Python y sin dependencias externas, y genera un informe web, un dosier de una página con el calendario de renovaciones y ficheros CSV con cada certificado, hallazgo y acción. Los datos de la demo son ficticios: la empresa, los servidores, los nombres y las cifras.
+
+## De dónde sale
+
+La herramienta nace del trabajo con identidad y certificados: NDES y Cloud PKI para repartir certificados a los dispositivos desde Intune, y el inicio de sesión único con SAML y los registros de aplicaciones en Entra ID."""),
+
 ]
