@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Service desk backlog and ticket ageing review · Iñigo González</title>
+<meta name="description" content="Weekly service desk backlog review: inflow vs outflow, ticket age and SLA, stuck and bouncing tickets, reopens, repeat demand and load per team.">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/blog/72-service-desk-backlog-ageing.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/blog/72-service-desk-backlog-ageing.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/blog/72-service-desk-backlog-ageing.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/blog/72-service-desk-backlog-ageing.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Service desk backlog and ticket ageing review · Iñigo González">
+<meta property="og:description" content="Weekly service desk backlog review: inflow vs outflow, ticket age and SLA, stuck and bouncing tickets, reopens, repeat demand and load per team.">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/blog/72-service-desk-backlog-ageing.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/72-service-desk-backlog-ageing.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Service desk backlog and ticket ageing review · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Thirty-one tickets waiting for users who stopped answering, and a backlog that grew by 74 in a month","alternativeHeadline":"Treinta y un tickets esperando a usuarios que ya no contestan, y un backlog que crece 74 en un mes","description":"The review, published with fictional data from a bicycle maker with eight resolver groups, a nearshore first line and a point-of-sale supplier, reads the tickets, the groups and the handoffs together every week.","datePublished":"2026-12-05","dateModified":"2026-12-05","inLanguage":"en","image":"https://inigogonzalezgarcia.github.io/assets/og/72-service-desk-backlog-ageing.png","url":"https://inigogonzalezgarcia.github.io/blog/72-service-desk-backlog-ageing.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/blog/72-service-desk-backlog-ageing.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"isPartOf":{"@id":"https://inigogonzalezgarcia.github.io/blog/#blog"},"articleSection":"IT Ops tools"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://inigogonzalezgarcia.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://inigogonzalezgarcia.github.io/blog/"},{"@type":"ListItem","position":3,"name":"Thirty-one tickets waiting for users who stopped answering, and a backlog that grew by 74 in a month","item":"https://inigogonzalezgarcia.github.io/blog/72-service-desk-backlog-ageing.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="en">Skip to content</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Main"><a href="../journey.html"><span class="en">Journey</span></a><a href="../about.html"><span class="en">About</span></a><a href="../blog/" aria-current="page"><span class="en">Blog</span></a><a href="../guias.html"><span class="en">Guides</span></a><a href="../store.html"><span class="en">Services</span></a><a href="../recursos.html"><span class="en">Resources</span></a><a href="../links.html"><span class="en">Links</span></a></nav>
+    <div class="head-actions">
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="en">Menu</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../es/blog/72-service-desk-backlog-ageing.html" hreflang="es" aria-label="Leer esta página en español" lang="es"><span data-l="es">ES</span> · <span data-l="en" class="on">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="en">Close ×</span></button>
+  </div>
+  <nav aria-label="Menu"><a href="../journey.html"><span class="label">01</span><span class="en">Journey</span></a><a href="../about.html"><span class="label">02</span><span class="en">About</span></a><a href="../blog/"><span class="label">03</span><span class="en">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="en">Guides</span></a><a href="../store.html"><span class="label">05</span><span class="en">Services</span></a><a href="../recursos.html"><span class="label">06</span><span class="en">Resources</span></a><a href="../links.html"><span class="label">07</span><span class="en">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="en">Contact</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="./">Blog</a> · 72</p>
+    <h1><span class="en">Thirty-one tickets waiting for users who stopped answering, and a backlog that grew by 74 in a month</span></h1>
+    <p class="lede"><span class="en">The review, published with fictional data from a bicycle maker with eight resolver groups, a nearshore first line and a point-of-sale supplier, reads the tickets, the groups and the handoffs together every week.</span></p><p class="label post-meta"><span class="en">IT Ops tools</span> · <span class="en">5 Dec 2026</span> · <span class="en">3 min read</span></p>
+  </div>
+</section>
+
+<section class="section post">
+  <div class="wrap post-grid">
+    <article class="prose">
+      <figure class="post-fig"><a href="https://github.com/inigogonzalezgarcia/72-service-desk-backlog-ageing" target="_blank" rel="noopener noreferrer"><img src="../assets/blog/72.webp" alt="Report of 72-service-desk-backlog-ageing from the fictional demo data" width="1000" height="820" decoding="async"></a><figcaption class="small muted"><span class="en">Report the repo builds from the fictional demo data.</span></figcaption></figure>
+      
+      <div class="en" lang="en">
+<p>The nearshore first line has 31 tickets on hold &quot;awaiting user&quot;, and none of them has moved for ten days or more. They are not work: they are users who got their answer somewhere else, or gave up. They still count in the backlog, they still age, and they hide the tickets that do need someone. That is one of the first things the service desk backlog review published with this post points at. It is an open-source project that runs on sample data from a fictional bicycle maker.</p>
+<p>A backlog rarely grows because people do not work. It grows because tickets wait for answers that never come, bounce between two groups that each think the other owns them, or arrive forty times as forty separate incidents when they are one problem. The review reads the tickets, the resolver groups and the reassignments between them together every week, and turns them into a short list of decisions.</p>
+<h2>The flow and the age</h2>
+<p>Demand went up a fifth six weeks ago and capacity did not: in the last four weeks 570 tickets came in and 496 went out, so 74 more are open, a third of today&#x27;s backlog of 218. Two P2 incidents are past their 24-hour target, one of them with nobody assigned. Forty per cent of the ERP team&#x27;s queue is older than 30 days, and 24 tickets across four groups are older than three months. Desktop support carries 15.3 open tickets per person and the ERP team 13.8, against a median of 6.1.</p>
+<h2>Where tickets get stuck</h2>
+<p>Besides the stale holds, 18 tickets in desktop support and nine at the point-of-sale supplier have not been touched for a week or more. The factory queue has no owner, and ten of its tickets have waited more than a day for someone to pick them up. Twenty-three open tickets have been reassigned three times or more, most of them receipt printers passed between desktop support and the supplier. And 16.6% of the nearshore desk&#x27;s resolutions in the last month came back, because tickets are resolved before the user confirms.</p>
+<p>The repeat demand is the cheapest part to fix: 40 VPN incidents in a month against 8.5 the month before (an expired certificate), card terminals at twice their usual rate after a supplier update, and 84 password resets and 61 shared folder requests handled one by one.</p>
+<p>The demo scores 64 of 218 open tickets (29.4%) with no finding, 11.6 points down on the last review, with four red and 21 amber findings and six decisions: work the critical and the oldest tickets first, clean the queues, fix the routing between the groups that bounce tickets and close only with the user&#x27;s confirmation, open problems and automate the repeat requests, match capacity to demand, and give every queue an owner.</p>
+<h2>How to use it with real data</h2>
+<p>Two read-only exporters, one for ServiceNow through its Table API (incidents, requested items and the history of group changes) and one for Jira Service Management through its REST search, and any other tool works from a CSV report with its own column names. It runs on Python with no external dependencies and produces a web report, a one-page pack for the weekly service review, and CSV files with every open ticket, the groups, the weekly flow, the findings and the actions. The demo data is fictional: the company, the people, the tickets and the figures.</p>
+<h2>Where it comes from</h2>
+<p>The tool comes from owning the incident, request, change and problem processes, following up the backlog, ticket quality, ageing and escalations with offshore teams, and administering Jira Service Management and Confluence. The lesson I keep: a backlog review is a list of names and dates, not a chart, and the first tickets to deal with are the ones that are not really work.</p>
+<p>Want to bring it to your environment or adapt it to your case? <a href="../about.html#contacto">Get in touch</a> and we can look at it together.</p>
+      </div>
+      <div class="news-box">
+        <p class="label kicker">Tech Career Lab · newsletter</p>
+        <p class="news-box-t"><span class="en">Found this useful? Every two weeks I send one practical idea for IT professionals: LinkedIn, projects, networking and hiring processes.</span></p>
+        <a class="btn" href="../recursos.html"><span class="en">Sign up and get the 33 ideas</span> →</a>
+      </div>
+    </article>
+    <aside class="post-aside">
+      <p class="label muted"><span class="en">The repository</span></p>
+      <p class="repo-name">72-service-desk-backlog-ageing</p>
+      <a class="btn" href="https://github.com/inigogonzalezgarcia/72-service-desk-backlog-ageing" target="_blank" rel="noopener noreferrer"><span class="en">View on GitHub</span> ↗</a>
+      <p class="muted small"><span class="en">Synthetic data. No employer code, data or systems.</span></p>
+      <div class="share">
+        <p class="label muted"><span class="en">Share</span></p>
+        
+        <div class="share-row en" lang="en"><a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Finigogonzalezgarcia.github.io%2Fblog%2F72-service-desk-backlog-ageing.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">LinkedIn</a><a class="share-btn" href="https://x.com/intent/post?url=https%3A%2F%2Finigogonzalezgarcia.github.io%2Fblog%2F72-service-desk-backlog-ageing.html&amp;text=Thirty-one%20tickets%20waiting%20for%20users%20who%20stopped%20answering%2C%20and%20a%20backlog%20that%20grew%20by%2074%20in%20a%20month%20%C2%B7%20I%C3%B1igo%20Gonz%C3%A1lez" target="_blank" rel="noopener noreferrer" aria-label="Share on X">X</a><a class="share-btn" href="https://wa.me/?text=Thirty-one%20tickets%20waiting%20for%20users%20who%20stopped%20answering%2C%20and%20a%20backlog%20that%20grew%20by%2074%20in%20a%20month%20%C2%B7%20I%C3%B1igo%20Gonz%C3%A1lez%20https%3A%2F%2Finigogonzalezgarcia.github.io%2Fblog%2F72-service-desk-backlog-ageing.html" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp">WhatsApp</a><a class="share-btn" href="mailto:?subject=Thirty-one%20tickets%20waiting%20for%20users%20who%20stopped%20answering%2C%20and%20a%20backlog%20that%20grew%20by%2074%20in%20a%20month%20%C2%B7%20I%C3%B1igo%20Gonz%C3%A1lez&amp;body=https%3A%2F%2Finigogonzalezgarcia.github.io%2Fblog%2F72-service-desk-backlog-ageing.html" aria-label="Share on Email">Email</a><button class="share-btn" type="button" data-copy="https://inigogonzalezgarcia.github.io/blog/72-service-desk-backlog-ageing.html" data-copied="Link copied">Copy link</button><button class="share-btn" type="button" data-share="https://inigogonzalezgarcia.github.io/blog/72-service-desk-backlog-ageing.html" data-title="Thirty-one tickets waiting for users who stopped answering, and a backlog that grew by 74 in a month" hidden>More…</button></div>
+        <p class="share-msg small muted" role="status" aria-live="polite"></p>
+      </div>
+    </aside>
+  </div>
+  
+  <div class="wrap related">
+    <h2 class="label kicker related-h"><span class="en">Related</span></h2>
+    <div class="related-grid"><a class="related-link" href="04-itsm-kpi-dashboard.html"><span class="label muted"><span class="en">Blog · 04</span></span><span class="related-t"><span class="en">A service desk report pulls SLA by priority and the open tickets already out of SLA from a CSV export</span></span></a><a class="related-link" href="28-euc-provider-service-review.html"><span class="label muted"><span class="en">Blog · 28</span></span><span class="related-t"><span class="en">The provider reports 96% and users say it is slow: both are right, and the raw tickets show why</span></span></a><a class="related-link" href="46-problem-management-review.html"><span class="label muted"><span class="en">Blog · 46</span></span><span class="related-t"><span class="en">Forty-six VPN certificate incidents were closed one by one since August and nobody opened a problem record</span></span></a><a class="related-link" href="../guias/jira-service-management-un-ticket-bien-hecho.html"><span class="label muted"><span class="en">Guide · Level 1</span></span><span class="related-t"><span class="en">Jira Service Management: a well-made ticket, from start to finish</span></span></a><a class="related-link" href="../guias/backlog-del-service-desk-antiguedad-de-los-tickets-rebotes-entre-grupos-reaperturas-y-un-plan-para-reducirlo.html"><span class="label muted"><span class="en">Guide · Level 4</span></span><span class="related-t"><span class="en">The service desk backlog: ticket age, bouncing between groups, reopens, load per team and a four-week plan to bring it down</span></span></a><a class="related-link" href="../guias/gestion-de-cambios-y-cab-tipos-de-cambio-riesgo-ventana-vuelta-atras-congelacion-y-cambios-de-emergencia.html"><span class="label muted"><span class="en">Guide · Level 4</span></span><span class="related-t"><span class="en">Change management and the CAB: change types, a request with risk and rollback, the window, the calendar and freezes, the emergency CAB and the post-change review</span></span></a><a class="related-link" href="../guias/gestion-de-problemas-de-incidencias-repetidas-a-la-causa-raiz-5-porques-ishikawa-errores-conocidos-y-soluciones-temporales.html"><span class="label muted"><span class="en">Guide · Level 4</span></span><span class="related-t"><span class="en">Problem management: from repeating incidents to the root cause, with the 5 whys, the Ishikawa diagram, known errors, workarounds and a closure you can check</span></span></a></div>
+  </div>
+  <div class="wrap post-nav">
+    <a class="post-nav-link prev" href="71-certificate-expiry-tracker.html"><span class="label muted"><span class="en">Previous</span></span><span><span class="en">The web shop renews its certificate automatically, and it still ends in five days</span></span></a>
+    <span></span>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="en">IT operations, Modern Workplace and infrastructure from Madrid. Open tools, guides and a free simulator to practise.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="en">Get in touch</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="en">Tools</span></dt><dd>72</dd></div><div><dt><span class="en">Guides</span></dt><dd>208</dd></div><div><dt><span class="en">In IT since</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div class="foot-col"><p class="foot-h label"><span class="en">The site</span></p><ul><li><a href="../journey.html"><span class="en">Journey</span></a></li><li><a href="../about.html"><span class="en">About</span></a></li><li><a href="../blog/"><span class="en">Blog</span></a></li><li><a href="../guias.html"><span class="en">Guides</span></a></li><li><a href="../store.html"><span class="en">Services</span></a></li><li><a href="../recursos.html"><span class="en">Resources</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="en">Projects</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://fx-trading-lab.pages.dev/" target="_blank" rel="noopener noreferrer">Lab de Inversión <span aria-hidden="true">↗</span></a></li><li><a href="https://emss-studio.pages.dev/" target="_blank" rel="noopener noreferrer">EMSS <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="en">Tools on GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="en">Free</span></p><ul><li><a href="../guias.html"><span class="en">Step-by-step IT guides</span></a></li><li><a href="../recursos.html"><span class="en">33 ideas and newsletter</span></a></li><li><span class="en"><a href="https://sysadmindesksbyigg.pages.dev/about#en" target="_blank" rel="noopener noreferrer">SysAdmin Desks: about <span aria-hidden="true">↗</span></a></span></li><li><span class="en"><a href="https://sysadmindesksbyigg.pages.dev/faq#en" target="_blank" rel="noopener noreferrer">Questions and answers <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="en">Legal notice</span></a></li><li><a href="../privacidad.html"><span class="en">Privacy and cookies</span></a></li><li><a href="../condiciones.html"><span class="en">Terms</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="en">Cookie settings</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="en">Hand-built in HTML, CSS and Python · Analytics only if you accept</span></span>
+      <a class="foot-up" href="#top"><span class="en">Back to top</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/consent.js"></script>
+<script src="../assets/xmas.js" defer></script>
+</body>
+</html>
