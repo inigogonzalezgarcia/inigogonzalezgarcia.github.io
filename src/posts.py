@@ -3963,5 +3963,62 @@ Tres exportadores de solo lectura: un escáner en Python que abre una conexión 
 ## De dónde sale
 
 La herramienta nace del trabajo con identidad y certificados: NDES y Cloud PKI para repartir certificados a los dispositivos desde Intune, y el inicio de sesión único con SAML y los registros de aplicaciones en Entra ID."""),
+dict(n="72", repo="72-service-desk-backlog-ageing", date="2026-12-05", cat="tools",
+ title_en="Thirty-one tickets waiting for users who stopped answering, and a backlog that grew by 74 in a month",
+ title_es="Treinta y un tickets esperando a usuarios que ya no contestan, y un backlog que crece 74 en un mes",
+ seo_title_en="Service desk backlog and ticket ageing review · Iñigo González",
+ seo_title_es="Revisión del backlog y la antigüedad de tickets · Iñigo González",
+ seo_desc="Weekly service desk backlog review: inflow vs outflow, ticket age and SLA, stuck and bouncing tickets, reopens, repeat demand and load per team.",
+ seo_desc_es="Revisión semanal del backlog del service desk: entradas y salidas, antigüedad y SLA, tickets atascados y que rebotan, reaperturas y carga por equipo.",
+ dek_en="The review, published with fictional data from a bicycle maker with eight resolver groups, a nearshore first line and a point-of-sale supplier, reads the tickets, the groups and the handoffs together every week.",
+ dek_es="La revisión, publicada con datos ficticios de un fabricante de bicicletas con ocho grupos de resolución, un primer nivel nearshore y un proveedor de TPV, lee juntos cada semana los tickets, los grupos y los traspasos.",
+ en="""
+The nearshore first line has 31 tickets on hold "awaiting user", and none of them has moved for ten days or more. They are not work: they are users who got their answer somewhere else, or gave up. They still count in the backlog, they still age, and they hide the tickets that do need someone. That is one of the first things the service desk backlog review published with this post points at. It is an open-source project that runs on sample data from a fictional bicycle maker.
+
+A backlog rarely grows because people do not work. It grows because tickets wait for answers that never come, bounce between two groups that each think the other owns them, or arrive forty times as forty separate incidents when they are one problem. The review reads the tickets, the resolver groups and the reassignments between them together every week, and turns them into a short list of decisions.
+
+## The flow and the age
+
+Demand went up a fifth six weeks ago and capacity did not: in the last four weeks 570 tickets came in and 496 went out, so 74 more are open, a third of today's backlog of 218. Two P2 incidents are past their 24-hour target, one of them with nobody assigned. Forty per cent of the ERP team's queue is older than 30 days, and 24 tickets across four groups are older than three months. Desktop support carries 15.3 open tickets per person and the ERP team 13.8, against a median of 6.1.
+
+## Where tickets get stuck
+
+Besides the stale holds, 18 tickets in desktop support and nine at the point-of-sale supplier have not been touched for a week or more. The factory queue has no owner, and ten of its tickets have waited more than a day for someone to pick them up. Twenty-three open tickets have been reassigned three times or more, most of them receipt printers passed between desktop support and the supplier. And 16.6% of the nearshore desk's resolutions in the last month came back, because tickets are resolved before the user confirms.
+
+The repeat demand is the cheapest part to fix: 40 VPN incidents in a month against 8.5 the month before (an expired certificate), card terminals at twice their usual rate after a supplier update, and 84 password resets and 61 shared folder requests handled one by one.
+
+The demo scores 64 of 218 open tickets (29.4%) with no finding, 11.6 points down on the last review, with four red and 21 amber findings and six decisions: work the critical and the oldest tickets first, clean the queues, fix the routing between the groups that bounce tickets and close only with the user's confirmation, open problems and automate the repeat requests, match capacity to demand, and give every queue an owner.
+
+## How to use it with real data
+
+Two read-only exporters, one for ServiceNow through its Table API (incidents, requested items and the history of group changes) and one for Jira Service Management through its REST search, and any other tool works from a CSV report with its own column names. It runs on Python with no external dependencies and produces a web report, a one-page pack for the weekly service review, and CSV files with every open ticket, the groups, the weekly flow, the findings and the actions. The demo data is fictional: the company, the people, the tickets and the figures.
+
+## Where it comes from
+
+The tool comes from owning the incident, request, change and problem processes, following up the backlog, ticket quality, ageing and escalations with offshore teams, and administering Jira Service Management and Confluence. The lesson I keep: a backlog review is a list of names and dates, not a chart, and the first tickets to deal with are the ones that are not really work.""",
+ es="""
+El primer nivel nearshore tiene 31 tickets en espera «pendiente del usuario», y ninguno se ha movido en diez días o más. No son trabajo: son usuarios que consiguieron la respuesta por otro lado, o que se cansaron. Aun así cuentan en el backlog, siguen envejeciendo y esconden los tickets que sí necesitan a alguien. Es una de las primeras cosas que señala la revisión del backlog del service desk publicada con este artículo. Es un proyecto de código abierto que funciona con datos de ejemplo de un fabricante de bicicletas ficticio.
+
+Un backlog rara vez crece porque la gente no trabaje. Crece porque los tickets esperan respuestas que nunca llegan, rebotan entre dos grupos que creen que es cosa del otro o entran cuarenta veces como cuarenta incidencias cuando son un único problema. La revisión lee juntos cada semana los tickets, los grupos de resolución y las reasignaciones entre ellos, y los convierte en una lista corta de decisiones.
+
+## El flujo y la antigüedad
+
+La demanda subió una quinta parte hace seis semanas y la capacidad no: en las últimas cuatro semanas entraron 570 tickets y salieron 496, así que hay 74 más abiertos, un tercio del backlog actual de 218. Dos incidencias P2 han pasado su objetivo de 24 horas, una de ellas sin nadie asignado. El 40% de la cola del equipo del ERP tiene más de 30 días, y 24 tickets de cuatro grupos tienen más de tres meses. Soporte al puesto lleva 15,3 tickets abiertos por persona y el equipo del ERP 13,8, frente a una mediana de 6,1.
+
+## Dónde se atascan los tickets
+
+Además de las esperas olvidadas, 18 tickets de soporte al puesto y nueve del proveedor de TPV llevan una semana o más sin que nadie los toque. La cola de la fábrica no tiene responsable, y diez de sus tickets llevan más de un día esperando a que alguien los coja. Veintitrés tickets abiertos se han reasignado tres veces o más, la mayoría impresoras de tiques que van y vienen entre soporte al puesto y el proveedor. Y el 16,6% de lo que resolvió el service desk nearshore en el último mes se volvió a abrir, porque se resuelve antes de que el usuario lo confirme.
+
+La demanda repetida es lo más barato de arreglar: 40 incidencias de VPN en un mes frente a 8,5 el mes anterior (un certificado caducado), los datáfonos al doble de lo habitual tras una actualización del proveedor, y 84 cambios de contraseña y 61 peticiones de acceso a carpetas resueltos uno a uno.
+
+La demo saca 64 de 218 tickets abiertos (29,4%) sin hallazgos, 11,6 puntos menos que en la revisión anterior, con cuatro hallazgos rojos y 21 ámbar y seis decisiones: atender primero los críticos y los más antiguos, limpiar las colas, arreglar el reparto entre los grupos que se pasan los tickets y cerrar solo con la confirmación del usuario, abrir problemas y automatizar las peticiones repetidas, ajustar la capacidad a la demanda y dar un responsable a cada cola.
+
+## Cómo usarlo con datos reales
+
+Dos exportadores de solo lectura, uno para ServiceNow con su Table API (incidencias, peticiones y el historial de cambios de grupo) y otro para Jira Service Management con su búsqueda REST, y cualquier otra herramienta sirve con un informe CSV con sus propios nombres de columna. Funciona con Python y sin dependencias externas, y genera un informe web, un dosier de una página para la revisión semanal del servicio y ficheros CSV con cada ticket abierto, los grupos, el flujo semanal, los hallazgos y las acciones. Los datos de la demo son ficticios: la empresa, las personas, los tickets y las cifras.
+
+## De dónde sale
+
+La herramienta nace de ser responsable de los procesos de incidencias, peticiones, cambios y problemas, de hacer el seguimiento del backlog, la calidad, la antigüedad y los escalados de los tickets con equipos offshore, y de administrar Jira Service Management y Confluence. La lección que me quedo: una revisión del backlog es una lista de nombres y fechas, no una gráfica, y los primeros tickets que hay que atender son los que en realidad no son trabajo."""),
 
 ]
