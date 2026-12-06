@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Salud de sesiones Citrix: logon, VDA y capacidad · Iñigo González</title>
+<meta name="description" content="Revisión semanal de Citrix: duración del inicio de sesión por fases, fallos, VDA sin registrar, máquinas en mantenimiento, imágenes, capacidad y clientes.">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/es/blog/73-citrix-vdi-session-health.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/blog/73-citrix-vdi-session-health.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/blog/73-citrix-vdi-session-health.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/blog/73-citrix-vdi-session-health.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Salud de sesiones Citrix: logon, VDA y capacidad · Iñigo González">
+<meta property="og:description" content="Revisión semanal de Citrix: duración del inicio de sesión por fases, fallos, VDA sin registrar, máquinas en mantenimiento, imágenes, capacidad y clientes.">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/es/blog/73-citrix-vdi-session-health.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/73-citrix-vdi-session-health.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Salud de sesiones Citrix: logon, VDA y capacidad · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="../../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Dos escritorios de oficina dejaron de registrarse, y 98 inicios de sesión en una semana no encontraron máquina a las nueve","alternativeHeadline":"Two branch desktops stopped registering, and 98 logons in a week found no machine at nine in the morning","description":"La revisión, publicada con datos ficticios de un banco con 169 máquinas en seis grupos de entrega, lee juntos una semana de inicios de sesión, los VDA y las imágenes maestras.","datePublished":"2026-12-06","dateModified":"2026-12-06","inLanguage":"es","image":"https://inigogonzalezgarcia.github.io/assets/og/73-citrix-vdi-session-health.png","url":"https://inigogonzalezgarcia.github.io/es/blog/73-citrix-vdi-session-health.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/es/blog/73-citrix-vdi-session-health.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"isPartOf":{"@id":"https://inigogonzalezgarcia.github.io/es/blog/#blog"},"articleSection":"Herramientas de IT Ops"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://inigogonzalezgarcia.github.io/es/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://inigogonzalezgarcia.github.io/es/blog/"},{"@type":"ListItem","position":3,"name":"Dos escritorios de oficina dejaron de registrarse, y 98 inicios de sesión en una semana no encontraron máquina a las nueve","item":"https://inigogonzalezgarcia.github.io/es/blog/73-citrix-vdi-session-health.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="es">Saltar al contenido</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Principal"><a href="../journey.html"><span class="es">Viaje</span></a><a href="../about.html"><span class="es">Sobre mí</span></a><a href="../blog/" aria-current="page"><span class="es">Blog</span></a><a href="../guias.html"><span class="es">Guías</span></a><a href="../store.html"><span class="es">Servicios</span></a><a href="../recursos.html"><span class="es">Recursos</span></a><a href="../links.html"><span class="es">Links</span></a></nav>
+    <div class="head-actions">
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="es">Menú</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../../blog/73-citrix-vdi-session-health.html" hreflang="en" aria-label="Read this page in English" lang="en"><span data-l="es" class="on">ES</span> · <span data-l="en">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="es">Cerrar ×</span></button>
+  </div>
+  <nav aria-label="Menú"><a href="../journey.html"><span class="label">01</span><span class="es">Viaje</span></a><a href="../about.html"><span class="label">02</span><span class="es">Sobre mí</span></a><a href="../blog/"><span class="label">03</span><span class="es">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="es">Guías</span></a><a href="../store.html"><span class="label">05</span><span class="es">Servicios</span></a><a href="../recursos.html"><span class="label">06</span><span class="es">Recursos</span></a><a href="../links.html"><span class="label">07</span><span class="es">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="es">Contacto</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="./">Blog</a> · 73</p>
+    <h1><span class="es">Dos escritorios de oficina dejaron de registrarse, y 98 inicios de sesión en una semana no encontraron máquina a las nueve</span></h1>
+    <p class="lede"><span class="es">La revisión, publicada con datos ficticios de un banco con 169 máquinas en seis grupos de entrega, lee juntos una semana de inicios de sesión, los VDA y las imágenes maestras.</span></p><p class="label post-meta"><span class="es">Herramientas de IT Ops</span> · <span class="es">6 dic 2026</span> · <span class="es">3 min</span></p>
+  </div>
+</section>
+
+<section class="section post">
+  <div class="wrap post-grid">
+    <article class="prose">
+      <figure class="post-fig"><a href="https://github.com/inigogonzalezgarcia/73-citrix-vdi-session-health" target="_blank" rel="noopener noreferrer"><img src="../../assets/blog/73.webp" alt="Informe de 73-citrix-vdi-session-health con los datos ficticios de la demo" width="1000" height="820" decoding="async"></a><figcaption class="small muted"><span class="es">Informe que genera el repo con los datos ficticios de la demo.</span></figcaption></figure>
+      <div class="es" lang="es">
+<p>Dos de las diez máquinas que sirven los escritorios de las oficinas están encendidas pero ya no están registradas en el Delivery Controller. No salta ninguna alarma: las otras ocho siguen funcionando. Pero el grupo ha perdido una quinta parte de su capacidad, y entre las ocho y las nueve de la mañana, cuando abren las oficinas, 98 inicios de sesión en una semana acabaron con «no machines available». Es lo primero que señala la revisión de salud de sesiones Citrix publicada con este artículo. Es un proyecto de código abierto que funciona con datos de ejemplo de un banco ficticio.</p>
+<p>Los escritorios virtuales rara vez fallan de golpe. Empeoran sin hacer ruido: unas cuantas máquinas dejan de registrarse, los perfiles crecen hasta que entrar cuesta más de un minuto, las máquinas que se pusieron en mantenimiento para un arreglo no vuelven nunca y la imagen se queda meses sin actualizar. La revisión lee juntos cada semana los inicios de sesión de la última semana con sus fases y fallos, las máquinas VDA, las imágenes maestras y los grupos de entrega.</p>
+<h2>Los inicios de sesión y sus fases</h2>
+<p>El contact center es un grupo crítico y su inicio de sesión tiene una mediana de 71 segundos. La revisión no se queda en el número: en los inicios lentos, la carga del perfil se lleva el 73 % del tiempo, 55 segundos de media, así que la acción es recortar los perfiles y revisar el recurso donde están, no añadir máquinas. El back office tarda 55 segundos, sobre todo en las directivas de grupo, lo que apunta a una unidad de red hacia un servidor de ficheros que ya no existe. En las oficinas falló el 9,9 % de los intentos de sesión, y en el grupo de terceros el 6,7 %, sobre todo fallos de conexión desde versiones antiguas de la aplicación Citrix Workspace.</p>
+<h2>Máquinas, imágenes y capacidad</h2>
+<p>Además de las dos máquinas de las oficinas, cinco escritorios del back office están encendidos y sin registrar. Dos máquinas del contact center llevan 23 días en modo mantenimiento, así que el grupo llega a 85 sesiones con 90 disponibles. Los servidores de la banca central tienen un VDA antiguo y su imagen maestra se actualizó por última vez hace 131 días, así que llevan cuatro meses de actualizaciones sin aplicar. Los escritorios de desarrollo salen de dos catálogos con imágenes distintas. Y el grupo de terceros nunca usa más de 37 de sus 100 sesiones.</p>
+<p>La demo saca 2.416 de 3.213 intentos de sesión (75,2 %) que funcionaron en 45 segundos o menos, 8,4 puntos menos que en la revisión anterior, con cinco hallazgos rojos y nueve ámbar y seis decisiones: arreglar los inicios de sesión que fallan y la capacidad en el pico, recuperar las máquinas sin registrar y las que se quedaron en mantenimiento, recortar la fase lenta del inicio de sesión en cada grupo, actualizar las imágenes y los VDA, actualizar la aplicación Workspace en los clientes antiguos y liberar la capacidad que nadie usa.</p>
+<h2>Cómo usarlo con datos reales</h2>
+<p>Un exportador de PowerShell de solo lectura saca los inicios de sesión, sus fases y las sesiones fallidas de Citrix Monitor OData, y las máquinas, catálogos, imágenes y grupos de entrega del Broker SDK; las mismas columnas pueden venir de Director o de la API de Monitor de Citrix Cloud. Funciona con Python y sin dependencias externas, y genera un informe web, un dosier de una página para la revisión semanal y ficheros CSV con los grupos, las máquinas, los hallazgos y las acciones. Los datos de la demo son ficticios: el banco, las personas, las máquinas y las cifras.</p>
+<h2>De dónde sale</h2>
+<p>La herramienta nace de trabajar con Citrix VDI en todos mis puestos desde mi etapa en IT sanitaria, con aplicaciones clínicas publicadas incluidas, y con Azure Virtual Desktop, Windows 365 y VMware Horizon. La lección que me quedo: un inicio de sesión lento es una fase, no un número, y la capacidad más barata son las máquinas que ya tienes y que dejaron de registrarse.</p>
+<p>¿Quieres llevarlo a tu entorno o adaptarlo a tu caso? <a href="../about.html#contacto">Escríbeme</a> y lo vemos.</p>
+      </div>
+      
+      <div class="news-box">
+        <p class="label kicker">Tech Career Lab · newsletter</p>
+        <p class="news-box-t"><span class="es">¿Te ha servido? Cada dos semanas envío una idea práctica para perfiles IT: LinkedIn, proyectos, networking y procesos de selección.</span></p>
+        <a class="btn" href="../recursos.html"><span class="es">Apúntate y llévate las 33 ideas</span> →</a>
+      </div>
+    </article>
+    <aside class="post-aside">
+      <p class="label muted"><span class="es">El repositorio</span></p>
+      <p class="repo-name">73-citrix-vdi-session-health</p>
+      <a class="btn" href="https://github.com/inigogonzalezgarcia/73-citrix-vdi-session-health" target="_blank" rel="noopener noreferrer"><span class="es">Ver en GitHub</span> ↗</a>
+      <p class="muted small"><span class="es">Datos ficticios. Nada de código, datos ni sistemas de ninguna empresa.</span></p>
+      <div class="share">
+        <p class="label muted"><span class="es">Compartir</span></p>
+        <div class="share-row es" lang="es"><a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Finigogonzalezgarcia.github.io%2Fes%2Fblog%2F73-citrix-vdi-session-health.html" target="_blank" rel="noopener noreferrer" aria-label="Compartir en LinkedIn">LinkedIn</a><a class="share-btn" href="https://x.com/intent/post?url=https%3A%2F%2Finigogonzalezgarcia.github.io%2Fes%2Fblog%2F73-citrix-vdi-session-health.html&amp;text=Dos%20escritorios%20de%20oficina%20dejaron%20de%20registrarse%2C%20y%2098%20inicios%20de%20sesi%C3%B3n%20en%20una%20semana%20no%20encontraron%20m%C3%A1quina%20a%20las%20nueve%20%C2%B7%20I%C3%B1igo%20Gonz%C3%A1lez" target="_blank" rel="noopener noreferrer" aria-label="Compartir en X">X</a><a class="share-btn" href="https://wa.me/?text=Dos%20escritorios%20de%20oficina%20dejaron%20de%20registrarse%2C%20y%2098%20inicios%20de%20sesi%C3%B3n%20en%20una%20semana%20no%20encontraron%20m%C3%A1quina%20a%20las%20nueve%20%C2%B7%20I%C3%B1igo%20Gonz%C3%A1lez%20https%3A%2F%2Finigogonzalezgarcia.github.io%2Fes%2Fblog%2F73-citrix-vdi-session-health.html" target="_blank" rel="noopener noreferrer" aria-label="Compartir en WhatsApp">WhatsApp</a><a class="share-btn" href="mailto:?subject=Dos%20escritorios%20de%20oficina%20dejaron%20de%20registrarse%2C%20y%2098%20inicios%20de%20sesi%C3%B3n%20en%20una%20semana%20no%20encontraron%20m%C3%A1quina%20a%20las%20nueve%20%C2%B7%20I%C3%B1igo%20Gonz%C3%A1lez&amp;body=https%3A%2F%2Finigogonzalezgarcia.github.io%2Fes%2Fblog%2F73-citrix-vdi-session-health.html" aria-label="Compartir en Email">Email</a><button class="share-btn" type="button" data-copy="https://inigogonzalezgarcia.github.io/es/blog/73-citrix-vdi-session-health.html" data-copied="Enlace copiado">Copiar enlace</button><button class="share-btn" type="button" data-share="https://inigogonzalezgarcia.github.io/es/blog/73-citrix-vdi-session-health.html" data-title="Dos escritorios de oficina dejaron de registrarse, y 98 inicios de sesión en una semana no encontraron máquina a las nueve" hidden>Más…</button></div>
+        
+        <p class="share-msg small muted" role="status" aria-live="polite"></p>
+      </div>
+    </aside>
+  </div>
+  
+  <div class="wrap related">
+    <h2 class="label kicker related-h"><span class="es">Relacionado</span></h2>
+    <div class="related-grid"><a class="related-link" href="22-dex-experience-score.html"><span class="label muted"><span class="es">Blog · 22</span></span><span class="related-t"><span class="es">Un laboratorio pone nota de 0 a 10 a cada portátil y sitúa el primer problema en pantallazos azules tras un driver</span></span></a><a class="related-link" href="35-private-cloud-capacity-review.html"><span class="label muted"><span class="es">Blog · 35</span></span><span class="related-t"><span class="es">Un clúster de nube privada al 74% de su RAM cruza su límite N+1 en enero al contar los proyectos aprobados</span></span></a><a class="related-link" href="41-windows-update-ring-tracker.html"><span class="label muted"><span class="es">Blog · 41</span></span><span class="related-t"><span class="es">Un anillo de actualización pausado y olvidado dejó a la sala de trading dos meses por detrás en Windows Update</span></span></a><a class="related-link" href="../guias/citrix-inicio-de-sesion-lento-director-desglose-del-logon-perfiles-gpo-y-scripts.html"><span class="label muted"><span class="es">Guía · Nivel 2</span></span><span class="related-t"><span class="es">Citrix: inicio de sesión lento en los escritorios y aplicaciones publicadas, con el desglose de Director, el perfil, las GPO, los scripts y la sesión interactiva</span></span></a><a class="related-link" href="../guias/citrix-vdi-publicar-aplicacion-y-sesion-que-no-abre.html"><span class="label muted"><span class="es">Guía · Nivel 2</span></span><span class="related-t"><span class="es">Citrix VDI: publicar una aplicación y diagnosticar una sesión que no abre</span></span></a><a class="related-link" href="../guias/azure-virtual-desktop-y-windows-365-host-pool-cloud-pc-y-conexion-que-falla.html"><span class="label muted"><span class="es">Guía · Nivel 4</span></span><span class="related-t"><span class="es">Azure Virtual Desktop y Windows 365: cuál elegir, un host pool con FSLogix y una conexión que falla</span></span></a><a class="related-link" href="../guias/fslogix-contenedores-de-perfil-en-avd-y-citrix-vhdlocations-registros-perfil-bloqueado-y-tamano.html"><span class="label muted"><span class="es">Guía · Nivel 4</span></span><span class="related-t"><span class="es">FSLogix: contenedores de perfil en Azure Virtual Desktop y Citrix, con VHDLocations, permisos del recurso, los registros, un perfil bloqueado por otra sesión, el perfil temporal y el tamaño del disco</span></span></a></div>
+  </div>
+  <div class="wrap post-nav">
+    <a class="post-nav-link prev" href="72-service-desk-backlog-ageing.html"><span class="label muted"><span class="es">Anterior</span></span><span><span class="es">Treinta y un tickets esperando a usuarios que ya no contestan, y un backlog que crece 74 en un mes</span></span></a>
+    <span></span>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="es">Operaciones IT, Modern Workplace e infraestructura desde Madrid. Herramientas abiertas, guías y un simulador gratis para practicar.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="es">Escríbeme</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="es">Herramientas</span></dt><dd>73</dd></div><div><dt><span class="es">Guías</span></dt><dd>208</dd></div><div><dt><span class="es">En IT desde</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Pie de página">
+      <div class="foot-col"><p class="foot-h label"><span class="es">La web</span></p><ul><li><a href="../journey.html"><span class="es">Viaje</span></a></li><li><a href="../about.html"><span class="es">Sobre mí</span></a></li><li><a href="../blog/"><span class="es">Blog</span></a></li><li><a href="../guias.html"><span class="es">Guías</span></a></li><li><a href="../store.html"><span class="es">Servicios</span></a></li><li><a href="../recursos.html"><span class="es">Recursos</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Proyectos</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://fx-trading-lab.pages.dev/" target="_blank" rel="noopener noreferrer">Lab de Inversión <span aria-hidden="true">↗</span></a></li><li><a href="https://emss-studio.pages.dev/" target="_blank" rel="noopener noreferrer">EMSS <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="es">Herramientas en GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Gratis</span></p><ul><li><a href="../guias.html"><span class="es">Guías IT paso a paso</span></a></li><li><a href="../recursos.html"><span class="es">33 ideas y newsletter</span></a></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/about" target="_blank" rel="noopener noreferrer">SysAdmin Desks: qué es <span aria-hidden="true">↗</span></a></span></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/faq" target="_blank" rel="noopener noreferrer">Preguntas frecuentes <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="es">Aviso legal</span></a></li><li><a href="../privacidad.html"><span class="es">Privacidad y cookies</span></a></li><li><a href="../condiciones.html"><span class="es">Condiciones</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="es">Preferencias de cookies</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="es">Hecha a mano en HTML, CSS y Python · Analítica solo si la aceptas</span></span>
+      <a class="foot-up" href="#top"><span class="es">Volver arriba</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../../assets/data.js"></script>
+<script src="../../assets/app.js"></script>
+<script src="../../assets/consent.js"></script>
+<script src="../../assets/xmas.js" defer></script>
+</body>
+</html>
