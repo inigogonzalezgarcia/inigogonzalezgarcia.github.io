@@ -4020,5 +4020,58 @@ Dos exportadores de solo lectura, uno para ServiceNow con su Table API (incidenc
 ## De dónde sale
 
 La herramienta nace de ser responsable de los procesos de incidencias, peticiones, cambios y problemas, de hacer el seguimiento del backlog, la calidad, la antigüedad y los escalados de los tickets con equipos offshore, y de administrar Jira Service Management y Confluence. La lección que me quedo: una revisión del backlog es una lista de nombres y fechas, no una gráfica, y los primeros tickets que hay que atender son los que en realidad no son trabajo."""),
+dict(n="73", repo="73-citrix-vdi-session-health", date="2026-12-06", cat="tools",
+ title_en="Two branch desktops stopped registering, and 98 logons in a week found no machine at nine in the morning",
+ title_es="Dos escritorios de oficina dejaron de registrarse, y 98 inicios de sesión en una semana no encontraron máquina a las nueve",
+ seo_title_en="Citrix VDI session health: logons, VDAs, capacity · Iñigo González",
+ seo_title_es="Salud de sesiones Citrix: logon, VDA y capacidad · Iñigo González",
+ seo_desc="Weekly Citrix review: logon duration by phase, failed sessions, unregistered VDAs, machines left in maintenance, old images, capacity at the peak and old clients.",
+ seo_desc_es="Revisión semanal de Citrix: duración del inicio de sesión por fases, fallos, VDA sin registrar, máquinas en mantenimiento, imágenes, capacidad y clientes.",
+ dek_en="The review, published with fictional data from a retail bank with 169 machines in six delivery groups, reads a week of logons, the VDAs and the master images together.",
+ dek_es="La revisión, publicada con datos ficticios de un banco con 169 máquinas en seis grupos de entrega, lee juntos una semana de inicios de sesión, los VDA y las imágenes maestras.",
+ en="""
+Two of the ten machines that serve the branch desktops are powered on but no longer registered with the Delivery Controller. Nothing alarms: the other eight carry on. But the group has lost a fifth of its capacity, and between eight and nine in the morning, when the branches open, 98 logons in a week ended with "no machines available". That is the first thing the Citrix session health review published with this post points at. It is an open-source project that runs on sample data from a fictional retail bank.
+
+Virtual desktops rarely fail all at once. They get worse quietly: a few machines stop registering, profiles grow until logons take over a minute, machines put into maintenance for a fix are never taken out, and the image is not updated for months. The review reads a week of logons with their phases and failures, the VDA machines, the master images and the delivery groups together every week.
+
+## Logons and their phases
+
+The contact centre is a critical group and its median logon is 71 seconds. The review does not stop at the number: in the slow logons, the profile load takes 73 % of the time, 55 seconds on average, so the action is to trim the profiles and check the profile share, not to add machines. The back office takes 55 seconds, mostly in Group Policy, which points at a drive map to a file server that no longer exists. In the branches, 9.9 % of the session attempts failed, and in the third parties' group 6.7 %, mostly client connection failures from old versions of the Citrix Workspace app.
+
+## Machines, images and capacity
+
+Besides the two branch machines, five back-office desktops are powered on and unregistered. Two contact centre machines have been in maintenance mode for 23 days, so the group peaks at 85 sessions against 90 available. The core banking servers run an old VDA, and their master image was last updated 131 days ago, so they have missed four months of updates. The developers' desktops come from two catalogues with different images. And the third parties' group never uses more than 37 of its 100 sessions.
+
+The demo scores 2,416 of 3,213 session attempts (75.2 %) that worked within 45 seconds, 8.4 points down on the last review, with five red and nine amber findings and six decisions: fix the failing logons and the capacity at the peak, bring back the unregistered machines and the ones left in maintenance, cut the slow phase of the logon in each group, update the images and the VDAs, update the Workspace app on the old clients, and release the capacity nobody uses.
+
+## How to use it with real data
+
+A read-only PowerShell exporter reads the logons, their phases and the failed sessions from Citrix Monitor OData, and the machines, catalogues, images and delivery groups from the Broker SDK; the same columns can come from Director or the Citrix Cloud Monitor API. It runs on Python with no external dependencies and produces a web report, a one-page pack for the weekly review and CSV files with the groups, the machines, the findings and the actions. The demo data is fictional: the bank, the people, the machines and the figures.
+
+## Where it comes from
+
+The tool comes from working with Citrix VDI in every role since my time in healthcare IT, published clinical applications included, and with Azure Virtual Desktop, Windows 365 and VMware Horizon. The lesson I keep: a slow logon is a phase, not a number, and the cheapest capacity is the machines you already have that stopped registering.""",
+ es="""
+Dos de las diez máquinas que sirven los escritorios de las oficinas están encendidas pero ya no están registradas en el Delivery Controller. No salta ninguna alarma: las otras ocho siguen funcionando. Pero el grupo ha perdido una quinta parte de su capacidad, y entre las ocho y las nueve de la mañana, cuando abren las oficinas, 98 inicios de sesión en una semana acabaron con «no machines available». Es lo primero que señala la revisión de salud de sesiones Citrix publicada con este artículo. Es un proyecto de código abierto que funciona con datos de ejemplo de un banco ficticio.
+
+Los escritorios virtuales rara vez fallan de golpe. Empeoran sin hacer ruido: unas cuantas máquinas dejan de registrarse, los perfiles crecen hasta que entrar cuesta más de un minuto, las máquinas que se pusieron en mantenimiento para un arreglo no vuelven nunca y la imagen se queda meses sin actualizar. La revisión lee juntos cada semana los inicios de sesión de la última semana con sus fases y fallos, las máquinas VDA, las imágenes maestras y los grupos de entrega.
+
+## Los inicios de sesión y sus fases
+
+El contact center es un grupo crítico y su inicio de sesión tiene una mediana de 71 segundos. La revisión no se queda en el número: en los inicios lentos, la carga del perfil se lleva el 73 % del tiempo, 55 segundos de media, así que la acción es recortar los perfiles y revisar el recurso donde están, no añadir máquinas. El back office tarda 55 segundos, sobre todo en las directivas de grupo, lo que apunta a una unidad de red hacia un servidor de ficheros que ya no existe. En las oficinas falló el 9,9 % de los intentos de sesión, y en el grupo de terceros el 6,7 %, sobre todo fallos de conexión desde versiones antiguas de la aplicación Citrix Workspace.
+
+## Máquinas, imágenes y capacidad
+
+Además de las dos máquinas de las oficinas, cinco escritorios del back office están encendidos y sin registrar. Dos máquinas del contact center llevan 23 días en modo mantenimiento, así que el grupo llega a 85 sesiones con 90 disponibles. Los servidores de la banca central tienen un VDA antiguo y su imagen maestra se actualizó por última vez hace 131 días, así que llevan cuatro meses de actualizaciones sin aplicar. Los escritorios de desarrollo salen de dos catálogos con imágenes distintas. Y el grupo de terceros nunca usa más de 37 de sus 100 sesiones.
+
+La demo saca 2.416 de 3.213 intentos de sesión (75,2 %) que funcionaron en 45 segundos o menos, 8,4 puntos menos que en la revisión anterior, con cinco hallazgos rojos y nueve ámbar y seis decisiones: arreglar los inicios de sesión que fallan y la capacidad en el pico, recuperar las máquinas sin registrar y las que se quedaron en mantenimiento, recortar la fase lenta del inicio de sesión en cada grupo, actualizar las imágenes y los VDA, actualizar la aplicación Workspace en los clientes antiguos y liberar la capacidad que nadie usa.
+
+## Cómo usarlo con datos reales
+
+Un exportador de PowerShell de solo lectura saca los inicios de sesión, sus fases y las sesiones fallidas de Citrix Monitor OData, y las máquinas, catálogos, imágenes y grupos de entrega del Broker SDK; las mismas columnas pueden venir de Director o de la API de Monitor de Citrix Cloud. Funciona con Python y sin dependencias externas, y genera un informe web, un dosier de una página para la revisión semanal y ficheros CSV con los grupos, las máquinas, los hallazgos y las acciones. Los datos de la demo son ficticios: el banco, las personas, las máquinas y las cifras.
+
+## De dónde sale
+
+La herramienta nace de trabajar con Citrix VDI en todos mis puestos desde mi etapa en IT sanitaria, con aplicaciones clínicas publicadas incluidas, y con Azure Virtual Desktop, Windows 365 y VMware Horizon. La lección que me quedo: un inicio de sesión lento es una fase, no un número, y la capacidad más barata son las máquinas que ya tienes y que dejaron de registrarse."""),
 
 ]

@@ -319,7 +319,7 @@ TOOLKIT = [
     (("Identidad", "Identity"), [("Entra ID", None, "03-entra-id-hygiene-audit"), ("Conditional Access", "conditional-access", "62-conditional-access-policy-review"), ("PIM", "m365-pim", "69-pim-role-activation-review"),
         ("SSO / SAML", "entra-sso", "20-entra-sso-app-audit"), ("Certificates / PKI", "ndes-pki", "71-certificate-expiry-tracker"), ("Active Directory", "active-directory", "19-ad-infra-health-check"),
         ("Azure AD Connect", "azure-ad-connect", None), ("Exchange Online", "outlook", None)]),
-    (("Infraestructura", "Infrastructure"), [("Cisco", "cisco", None), ("VMware vSphere", "vsphere", None), ("Citrix", "citrix-vdi", None),
+    (("Infraestructura", "Infrastructure"), [("Cisco", "cisco", None), ("VMware vSphere", "vsphere", None), ("Citrix", "citrix-vdi", "73-citrix-vdi-session-health"),
         ("Veeam", "veeam", "32-backup-restore-test-tracker"), ("SQL Server", "databases", "70-sql-server-maintenance-review"), ("Windows Server", "windows-server", None), ("Red Hat", "rhel", "64-linux-ad-integration-health"), ("AWS + Azure", None, "01-finops-cloud-cost-dashboard")]),
     (("Colaboración", "Collaboration"), [("Microsoft 365", "m365", "27-m365-tenant-governance-review"), ("Copilot", None, None), ("SharePoint", "sharepoint", None),
         ("Teams Rooms (Crestron, Logitech)", "teams-rooms", "17-teams-rooms-fleet-health")]),
@@ -446,7 +446,7 @@ RELATED = {
     "intune": ["02-intune-compliance-report", "68-intune-app-deployment-health", "67-bitlocker-recovery-key-audit", "18-mecm-intune-comanagement-tracker", "29-tenant-separation-cutover-planner", "41-windows-update-ring-tracker", "47-multi-site-it-scorecard", "48-new-starter-day-one-readiness", "52-endpoint-security-coverage"],
     "graph": ["17-teams-rooms-fleet-health", "20-entra-sso-app-audit", "44-m365-copilot-readiness", "62-conditional-access-policy-review"], "databases": ["70-sql-server-maintenance-review", "32-backup-restore-test-tracker", "65-application-operations-review"],
     "solarwinds": ["36-major-incident-command-kit", "66-grafana-alert-hygiene"], "vsphere": ["35-private-cloud-capacity-review"],
-    "avd-w365": ["43-azure-cost-rightsizing"],
+    "avd-w365": ["73-citrix-vdi-session-health", "43-azure-cost-rightsizing"],
     "aws": ["07-aws-private-connectivity", "01-finops-cloud-cost-dashboard"], "azure-monitor": ["63-sentinel-detection-coverage", "36-major-incident-command-kit", "43-azure-cost-rightsizing"],
     "sentinel": ["63-sentinel-detection-coverage", "52-endpoint-security-coverage"],
     "linux-ad": ["64-linux-ad-integration-health", "19-ad-infra-health-check"], "landscape": ["64-linux-ad-integration-health"],
@@ -477,7 +477,8 @@ RELATED = {
     "lan-wan-wifi": ["42-retail-store-it-health"],
     "itsm": ["72-service-desk-backlog-ageing", "36-major-incident-command-kit", "40-change-calendar-risk-review", "46-problem-management-review", "04-itsm-kpi-dashboard", "61-change-freeze-oncall-planner"],
     "datos-mercado": ["59-market-data-entitlement-review", "60-fix-session-health"],
-    "citrix-vdi": ["22-dex-experience-score", "35-private-cloud-capacity-review"],
+    "citrix-vdi": ["73-citrix-vdi-session-health", "22-dex-experience-score", "35-private-cloud-capacity-review"],
+    "citrix-apps": ["73-citrix-vdi-session-health"],
 }
 from guides import GUIDES as _GR, TOPICS as _TR, LEVELS as _LR
 _POST_BY_REPO = {q["repo"]: q for q in POSTS}
@@ -585,7 +586,8 @@ POST_RELATED = {
     "61-change-freeze-oncall-planner": ["40-change-calendar-risk-review", "36-major-incident-command-kit", "58-business-impact-analysis"],
     "40-change-calendar-risk-review": ["61-change-freeze-oncall-planner", "36-major-incident-command-kit", "04-itsm-kpi-dashboard", "49-it-project-portfolio-health"],
     "39-vulnerability-remediation-sla": ["25-security-controls-evidence", "37-iam-access-review", "51-windows-server-baseline-drift"],
-    "22-dex-experience-score": ["21-apple-fleet-audit", "28-euc-provider-service-review"],
+    "22-dex-experience-score": ["21-apple-fleet-audit", "28-euc-provider-service-review", "73-citrix-vdi-session-health"],
+    "73-citrix-vdi-session-health": ["22-dex-experience-score", "35-private-cloud-capacity-review", "41-windows-update-ring-tracker"],
 }
 def related_for_post(repo):
     out = []

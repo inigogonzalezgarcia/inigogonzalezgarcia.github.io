@@ -454,7 +454,7 @@ def minutes(text):
 
 # Areas for the blog filter (same groups as the toolbox on the GitHub profile)
 AREAS = [
-    ("workplace", "Modern Workplace", "Modern Workplace", "02 05 17 18 21 22 29 33 38 41 44 48 52 55 68"),
+    ("workplace", "Modern Workplace", "Modern Workplace", "02 05 17 18 21 22 29 33 38 41 44 48 52 55 68 73"),
     ("security", "Identidad y seguridad", "Identity & security", "03 19 20 25 26 27 37 39 45 51 53 57 62 63 64 67 69 71"),
     ("itsm", "ITSM y servicio", "ITSM & service", "04 28 30 36 40 46 47 49 56 61 65 66 72"),
     ("infra", "Infraestructura", "Infrastructure", "08 32 35 58 70"),
