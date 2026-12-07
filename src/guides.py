@@ -29260,6 +29260,7 @@ En el ticket: SID, eventos, caso de `ProfileList`, cambios hechos, dónde está 
 
 - La guía de [diagnóstico básico de un equipo lento o con errores](windows-diagnostico-basico-equipo-lento-o-con-errores.html) es la primera de este tema: disco, eventos, integridad del sistema e Intune.
 - En el Nivel 2, [las unidades de red con preferencias de GPO](gpo-unidades-de-red-e-impresoras-con-preferencias-filtrado-y-una-unidad-que-no-aparece.html) explica qué se aplica en cada inicio de sesión y por qué un perfil nuevo tarda en tener sus unidades.
+- Si el perfil vive en un contenedor (escritorios virtuales en AVD o Citrix), la guía de [contenedores de perfil FSLogix](fslogix-contenedores-de-perfil-en-avd-y-citrix-vhdlocations-registros-perfil-bloqueado-y-tamano.html) cubre VHDLocations, los registros, el perfil bloqueado por otra sesión, el perfil temporal y el tamaño del disco.
 """,
   en="""
 ## What you'll get
@@ -29418,6 +29419,7 @@ In the ticket: SID, events, which `ProfileList` case, changes made, where the ba
 
 - The guide on [basic diagnosis of a slow device or one with errors](windows-diagnostico-basico-equipo-lento-o-con-errores.html) is the first in this topic: disk, events, system integrity and Intune.
 - At Level 2, [network drives with GPO preferences](gpo-unidades-de-red-e-impresoras-con-preferencias-filtrado-y-una-unidad-que-no-aparece.html) explains what is applied at each sign-in and why a new profile takes a while to get its drives.
+- If the profile lives in a container (virtual desktops on AVD or Citrix), the guide to [FSLogix profile containers](fslogix-contenedores-de-perfil-en-avd-y-citrix-vhdlocations-registros-perfil-bloqueado-y-tamano.html) covers VHDLocations, the logs, a profile locked by another session, the temporary profile and disk size.
 """)
 
 # ---------------------------------------------------------------- 2.x · GPO: drives, printers and preferences
@@ -39780,6 +39782,8 @@ En el ticket: equipos, evento 1112, tiempos de 8000, la directiva añadida y la 
 - La guía de [unidades de red e impresoras con preferencias](gpo-unidades-de-red-e-impresoras-con-preferencias-filtrado-y-una-unidad-que-no-aparece.html) es la primera de este tema y usa el mismo gpresult y el mismo registro operativo.
 - Las [GPO de seguridad](gpo-de-seguridad-base-ntlm-llmnr-smb-laps-y-despliegue-en-piloto.html) traen sus propias plantillas (las de las Security Baselines) al mismo almacén central.
 - Para software con informes, versiones y portátiles fuera de la oficina, [empaquetar y desplegar una aplicación con MECM](mecm-sccm-empaquetar-una-aplicacion-y-desplegarla.html).
+- Si los equipos ya se gestionan con Intune, [una aplicación Win32 de principio a fin](intune-aplicacion-win32-empaquetar-intunewin-reglas-de-deteccion-supersedencia-y-registros-del-ime.html) sustituye la instalación de MSI por GPO: paquete .intunewin, reglas de detección y los registros del IME.
+- Si después de aplicar las directivas el inicio de sesión se hace largo, [inicio de sesión lento en Windows 11](windows-11-inicio-de-sesion-lento-eventos-de-directiva-de-grupo-scripts-unidades-perfil-y-aplicaciones-de-inicio.html) mide cuánto tarda cada extensión con los eventos 8001 y 5016.
 """,
   en="""
 ## What you'll get
@@ -39905,6 +39909,8 @@ In the ticket: devices, event 1112, the 8000 timings, the policy added and the c
 - The guide on [network drives and printers with preferences](gpo-unidades-de-red-e-impresoras-con-preferencias-filtrado-y-una-unidad-que-no-aparece.html) is the first in this topic and uses the same gpresult and the same operational log.
 - The [security GPOs](gpo-de-seguridad-base-ntlm-llmnr-smb-laps-y-despliegue-en-piloto.html) bring their own templates (the Security Baselines ones) into the same central store.
 - For software with reports, versions and laptops away from the office, [packaging and deploying an application with MECM](mecm-sccm-empaquetar-una-aplicacion-y-desplegarla.html).
+- If the devices are already managed with Intune, [a Win32 app from start to finish](intune-aplicacion-win32-empaquetar-intunewin-reglas-de-deteccion-supersedencia-y-registros-del-ime.html) replaces MSI installation by GPO: the .intunewin package, detection rules and the IME logs.
+- If sign-in gets slow once the policies apply, [slow sign-in on Windows 11](windows-11-inicio-de-sesion-lento-eventos-de-directiva-de-grupo-scripts-unidades-perfil-y-aplicaciones-de-inicio.html) measures how long each extension takes with events 8001 and 5016.
 """)
 
 

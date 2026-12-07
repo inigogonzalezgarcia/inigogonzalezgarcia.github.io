@@ -64,6 +64,9 @@ POSTS_SEO = {
     "53-dns-dhcp-ipam-review": {
         "es": "DNS, DHCP e IPAM en Windows Server: revisión mensual de ámbitos llenos, conmutación, registros antiguos, DHCP no autorizado, zonas inseguras y plan IP.",
     },
+    "73-citrix-vdi-session-health": {
+        "en": "Weekly Citrix review: logon duration by phase, failed sessions, unregistered VDAs, machines left in maintenance, capacity at the peak and old clients.",
+    },
 }
 
 GUIDES_SEO = {
