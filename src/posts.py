@@ -4073,5 +4073,58 @@ Un exportador de PowerShell de solo lectura saca los inicios de sesión, sus fas
 ## De dónde sale
 
 La herramienta nace de trabajar con Citrix VDI en todos mis puestos desde mi etapa en IT sanitaria, con aplicaciones clínicas publicadas incluidas, y con Azure Virtual Desktop, Windows 365 y VMware Horizon. La lección que me quedo: un inicio de sesión lento es una fase, no un número, y la capacidad más barata son las máquinas que ya tienes y que dejaron de registrarse."""),
+dict(n="74", repo="74-exchange-online-mail-flow-review", date="2026-12-07", cat="tools",
+ title_en="An inbox rule called \".\" was sending every invoice to an outside address and hiding it in RSS Feeds",
+ title_es="Una regla de bandeja llamada «.» enviaba cada factura a una dirección externa y la escondía en Fuentes RSS",
+ seo_title_en="Exchange Online mail flow: forwarding, rules, connectors · Iñigo González",
+ seo_title_es="Revisión del flujo de correo de Exchange Online · Iñigo González",
+ seo_desc="Monthly Exchange Online review: external forwarding, inbox rules hiding mail, transport rules skipping the spam filter, open connectors, shared mailboxes.",
+ seo_desc_es="Revisión mensual de Exchange Online: reenvíos externos, reglas que esconden correo, reglas de transporte, conectores abiertos y buzones compartidos.",
+ dek_en="The review, published with fictional data from a food distributor with 382 mailboxes, reads forwarding, inbox rules, transport rules, connectors and shared mailboxes together.",
+ dek_es="La revisión, publicada con datos ficticios de una distribuidora de alimentación con 382 buzones, lee juntos reenvíos, reglas de bandeja, reglas de transporte, conectores y buzones compartidos.",
+ en="""
+An accounts payable clerk has an inbox rule named with a single full stop. It takes every message that mentions an invoice, a payment or an IBAN, sends it to an Outlook.com address and moves the original to RSS Feeds, a folder nobody opens. The clerk never sees the supplier asking why the bank details changed. That is the first thing the Exchange Online mail flow review published with this post points at. It is an open-source project that runs on sample data from a fictional food distributor.
+
+Mail flow rarely breaks loudly. It drifts: someone sets a forward to their personal mail and leaves the company with it still on, a transport rule written years ago lets mail skip the spam filter, a connector set up for a pilot still accepts mail from anyone, and shared mailboxes keep Send As for people who left. The review reads the mailboxes, their delegates and inbox rules, the transport rules, the connectors and the outbound spam policies together every month.
+
+## Where mail leaves without anyone deciding it
+
+A rule that hides mail is treated as a compromised mailbox, with one working day: disable the rule, reset the password, revoke the sessions, and read the sign-in and audit logs for the last 30 days. A second Finance mailbox deletes every message about transfers and bank details. Then the forwarding: a salesperson who left still forwards everything to Gmail, another forwards to Hotmail, two more do it through inbox rules, and a policy allows automatic forwarding for the whole Sales team. Forwarding to the logistics partner on the approved list is left alone.
+
+## What lets mail in without the checks
+
+Any message whose sender domain is the bank's skips the spam filter, and a sender domain is easy to forge. A rule from 2020 still copies mail to an archive vendor whose contract ended. A connector set up for a partner's EDI pilot accepts mail from any domain with no IP, certificate or TLS restriction, and the scanners' relay accepts a whole /16. On the shared mailboxes, ten have no owner, seven can sign in, and 16 permissions are still held by seven people who left, three of them Send As, one on the treasury mailbox.
+
+The demo scores 337 of 382 mailboxes (88.2 %) with nothing to fix, 3.1 points down on the last review, with 11 red and 12 amber findings and six decisions: investigate the mailboxes whose rules hide mail, stop the forwarding nobody approved, close the open connectors and require TLS, fix the transport rules, give every shared mailbox an owner and remove the leavers' access, and deal with the mailboxes about to reach their quota.
+
+## How to use it with real data
+
+A read-only PowerShell exporter reads the mailboxes, permissions, inbox rules, transport rules, connectors and outbound spam policies from Exchange Online PowerShell, and the account state and licences from Microsoft Graph. It runs on Python with no external dependencies and produces a web report, a one-page pack for the monthly review and CSV files with the mailboxes, the transport rules, the connectors, the findings and the actions. The demo data is fictional: the company, the people, the addresses and the figures.
+
+## Where it comes from
+
+The tool comes from managing Exchange Online as part of the Microsoft 365 tenant, as Global Admin, alongside Conditional Access and PIM, and from years of using Microsoft Graph for reporting and automation. The lesson I keep: the most dangerous mail rules are the quiet ones, and a rule named "." that moves invoices to RSS Feeds is not a user's habit.""",
+ es="""
+Un administrativo de cuentas a pagar tiene una regla de bandeja de entrada cuyo nombre es un solo punto. Coge cada mensaje que menciona una factura, un pago o un IBAN, lo envía a una dirección de Outlook.com y mueve el original a Fuentes RSS, una carpeta que nadie abre. Nunca ve al proveedor que pregunta por qué han cambiado los datos bancarios. Es lo primero que señala la revisión del flujo de correo de Exchange Online publicada con este artículo. Es un proyecto de código abierto que funciona con datos de ejemplo de una distribuidora de alimentación ficticia.
+
+El flujo de correo rara vez falla de golpe. Se va desviando: alguien pone un reenvío a su correo personal y se va de la empresa con él activo, una regla de transporte escrita hace años deja que el correo se salte el filtro de spam, un conector creado para un piloto sigue aceptando correo de cualquiera y los buzones compartidos conservan el Enviar como de gente que se fue. La revisión lee juntos cada mes los buzones, sus delegados y reglas de bandeja, las reglas de transporte, los conectores y las directivas de spam saliente.
+
+## Por dónde sale el correo sin que nadie lo haya decidido
+
+Una regla que esconde correo se trata como un buzón comprometido, con un día laborable de plazo: desactivar la regla, cambiar la contraseña, revocar las sesiones y leer los registros de inicio de sesión y de auditoría de los últimos 30 días. Un segundo buzón de Finanzas borra todos los mensajes sobre transferencias y datos bancarios. Después, los reenvíos: un comercial que se fue sigue reenviándolo todo a Gmail, otro reenvía a Hotmail, dos más lo hacen con reglas de bandeja y una directiva permite el reenvío automático a todo el equipo de Ventas. El reenvío al socio logístico, que está en la lista aprobada, no se toca.
+
+## Qué deja entrar correo sin los controles
+
+Cualquier mensaje cuyo dominio de remitente sea el del banco se salta el filtro de spam, y un dominio de remitente es fácil de falsificar. Una regla de 2020 sigue copiando correo a un proveedor de archivado cuyo contrato terminó. Un conector creado para un piloto de EDI con un socio acepta correo de cualquier dominio sin restricción de IP, de certificado ni TLS, y el relay de los escáneres acepta un /16 entero. En los buzones compartidos, diez no tienen dueño, siete pueden iniciar sesión y siete personas que se fueron conservan 16 permisos, tres de ellos Enviar como, uno en el buzón de tesorería.
+
+La demo saca 337 de 382 buzones (88,2 %) sin nada que corregir, 3,1 puntos menos que en la revisión anterior, con 11 hallazgos rojos y 12 ámbar y seis decisiones: investigar los buzones cuyas reglas esconden correo, cortar los reenvíos que nadie aprobó, cerrar los conectores abiertos y exigir TLS, arreglar las reglas de transporte, dar dueño a cada buzón compartido y quitar los accesos de quienes se fueron, y resolver los buzones a punto de llegar a su cuota.
+
+## Cómo usarlo con datos reales
+
+Un exportador de PowerShell de solo lectura saca los buzones, los permisos, las reglas de bandeja, las reglas de transporte, los conectores y las directivas de spam saliente de Exchange Online PowerShell, y el estado de las cuentas y las licencias de Microsoft Graph. Funciona con Python y sin dependencias externas, y genera un informe web, un dosier de una página para la revisión mensual y ficheros CSV con los buzones, las reglas de transporte, los conectores, los hallazgos y las acciones. Los datos de la demo son ficticios: la empresa, las personas, las direcciones y las cifras.
+
+## De dónde sale
+
+La herramienta nace de gestionar Exchange Online dentro del tenant de Microsoft 365, como Global Admin, junto con Conditional Access y PIM, y de años usando Microsoft Graph para informes y automatización. La lección que me quedo: las reglas de correo más peligrosas son las silenciosas, y una regla llamada «.» que mueve facturas a Fuentes RSS no es una costumbre del usuario."""),
 
 ]
