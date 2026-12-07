@@ -361,7 +361,9 @@ def site_footer(R="", home_link=False, lang=None):
     projects = [f'<a href="{SD_URL}"{ext}>SysAdmin Desks{arrow}</a>']
     if FOOTER_SIDE_PROJECTS:
         projects += [f'<a href="{LAB_URL}"{ext}>Lab de Inversión{arrow}</a>', f'<a href="{EMSS_URL}"{ext}>EMSS{arrow}</a>']
-        # EMSS style pages, so search engines find them from the site (7-dic-2026); still footer only
+        # the Lab's free lesson on reading a backtest, and EMSS style pages, so search engines find them from the site (7-dic-2026); still footer only
+        projects.insert(projects.index(f'<a href="{EMSS_URL}"{ext}>EMSS{arrow}</a>'),
+                        f'<a class="foot-sub" href="{LAB_URL}backtests/leer-un-informe"{ext}>{bi("Lab · cómo leer un backtest", "Lab · how to read a backtest")}{arrow}</a>')
         projects += [f'<a class="foot-sub" href="{EMSS_URL}{slug}"{ext}>{bi(es, en)}{arrow}</a>' for slug, es, en in (
             ("makina", "EMSS · sesiones de màkina", "EMSS · màkina sets"), ("hard-techno", "EMSS · set de hard techno", "EMSS · hard techno set"),
             ("hardcore", "EMSS · set de hardcore", "EMSS · hardcore set"))]
