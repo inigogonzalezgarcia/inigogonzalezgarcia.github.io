@@ -361,6 +361,10 @@ def site_footer(R="", home_link=False, lang=None):
     projects = [f'<a href="{SD_URL}"{ext}>SysAdmin Desks{arrow}</a>']
     if FOOTER_SIDE_PROJECTS:
         projects += [f'<a href="{LAB_URL}"{ext}>Lab de Inversión{arrow}</a>', f'<a href="{EMSS_URL}"{ext}>EMSS{arrow}</a>']
+        # EMSS style pages, so search engines find them from the site (7-dic-2026); still footer only
+        projects += [f'<a class="foot-sub" href="{EMSS_URL}{slug}"{ext}>{bi(es, en)}{arrow}</a>' for slug, es, en in (
+            ("makina", "EMSS · sesiones de màkina", "EMSS · màkina sets"), ("hard-techno", "EMSS · set de hard techno", "EMSS · hard techno set"),
+            ("hardcore", "EMSS · set de hardcore", "EMSS · hardcore set"))]
     projects += [f'<a href="{GITHUB}"{ext}>{bi("Herramientas en GitHub", "Tools on GitHub")}{arrow}</a>']
     free = [f'<a href="{R}guias.html">{bi("Guías IT paso a paso", "Step-by-step IT guides")}</a>',
             f'<a href="{R}recursos.html">{bi("33 ideas y newsletter", "33 ideas and newsletter")}</a>',
