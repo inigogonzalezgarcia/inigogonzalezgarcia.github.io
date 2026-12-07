@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Exchange Online mail flow: forwarding, rules, connectors · Iñigo González</title>
+<meta name="description" content="Monthly Exchange Online review: external forwarding, inbox rules hiding mail, transport rules skipping the spam filter, open connectors, shared mailboxes.">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/blog/74-exchange-online-mail-flow-review.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/blog/74-exchange-online-mail-flow-review.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/blog/74-exchange-online-mail-flow-review.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/blog/74-exchange-online-mail-flow-review.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exchange Online mail flow: forwarding, rules, connectors · Iñigo González">
+<meta property="og:description" content="Monthly Exchange Online review: external forwarding, inbox rules hiding mail, transport rules skipping the spam filter, open connectors, shared mailboxes.">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/blog/74-exchange-online-mail-flow-review.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/74-exchange-online-mail-flow-review.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Exchange Online mail flow: forwarding, rules, connectors · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"An inbox rule called \".\" was sending every invoice to an outside address and hiding it in RSS Feeds","alternativeHeadline":"Una regla de bandeja llamada «.» enviaba cada factura a una dirección externa y la escondía en Fuentes RSS","description":"The review, published with fictional data from a food distributor with 382 mailboxes, reads forwarding, inbox rules, transport rules, connectors and shared mailboxes together.","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"en","image":"https://inigogonzalezgarcia.github.io/assets/og/74-exchange-online-mail-flow-review.png","url":"https://inigogonzalezgarcia.github.io/blog/74-exchange-online-mail-flow-review.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/blog/74-exchange-online-mail-flow-review.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"isPartOf":{"@id":"https://inigogonzalezgarcia.github.io/blog/#blog"},"articleSection":"IT Ops tools"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://inigogonzalezgarcia.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://inigogonzalezgarcia.github.io/blog/"},{"@type":"ListItem","position":3,"name":"An inbox rule called \".\" was sending every invoice to an outside address and hiding it in RSS Feeds","item":"https://inigogonzalezgarcia.github.io/blog/74-exchange-online-mail-flow-review.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="en">Skip to content</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Main"><a href="../journey.html"><span class="en">Journey</span></a><a href="../about.html"><span class="en">About</span></a><a href="../blog/" aria-current="page"><span class="en">Blog</span></a><a href="../guias.html"><span class="en">Guides</span></a><a href="../store.html"><span class="en">Services</span></a><a href="../recursos.html"><span class="en">Resources</span></a><a href="../links.html"><span class="en">Links</span></a></nav>
+    <div class="head-actions">
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="en">Menu</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../es/blog/74-exchange-online-mail-flow-review.html" hreflang="es" aria-label="Leer esta página en español" lang="es"><span data-l="es">ES</span> · <span data-l="en" class="on">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="en">Close ×</span></button>
+  </div>
+  <nav aria-label="Menu"><a href="../journey.html"><span class="label">01</span><span class="en">Journey</span></a><a href="../about.html"><span class="label">02</span><span class="en">About</span></a><a href="../blog/"><span class="label">03</span><span class="en">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="en">Guides</span></a><a href="../store.html"><span class="label">05</span><span class="en">Services</span></a><a href="../recursos.html"><span class="label">06</span><span class="en">Resources</span></a><a href="../links.html"><span class="label">07</span><span class="en">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="en">Contact</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="./">Blog</a> · 74</p>
+    <h1><span class="en">An inbox rule called &quot;.&quot; was sending every invoice to an outside address and hiding it in RSS Feeds</span></h1>
+    <p class="lede"><span class="en">The review, published with fictional data from a food distributor with 382 mailboxes, reads forwarding, inbox rules, transport rules, connectors and shared mailboxes together.</span></p><p class="label post-meta"><span class="en">IT Ops tools</span> · <span class="en">7 Dec 2026</span> · <span class="en">3 min read</span></p>
+  </div>
+</section>
+
+<section class="section post">
+  <div class="wrap post-grid">
+    <article class="prose">
+      <figure class="post-fig"><a href="https://github.com/inigogonzalezgarcia/74-exchange-online-mail-flow-review" target="_blank" rel="noopener noreferrer"><img src="../assets/blog/74.webp" alt="Report of 74-exchange-online-mail-flow-review from the fictional demo data" width="1000" height="820" decoding="async"></a><figcaption class="small muted"><span class="en">Report the repo builds from the fictional demo data.</span></figcaption></figure>
+      
+      <div class="en" lang="en">
+<p>An accounts payable clerk has an inbox rule named with a single full stop. It takes every message that mentions an invoice, a payment or an IBAN, sends it to an Outlook.com address and moves the original to RSS Feeds, a folder nobody opens. The clerk never sees the supplier asking why the bank details changed. That is the first thing the Exchange Online mail flow review published with this post points at. It is an open-source project that runs on sample data from a fictional food distributor.</p>
+<p>Mail flow rarely breaks loudly. It drifts: someone sets a forward to their personal mail and leaves the company with it still on, a transport rule written years ago lets mail skip the spam filter, a connector set up for a pilot still accepts mail from anyone, and shared mailboxes keep Send As for people who left. The review reads the mailboxes, their delegates and inbox rules, the transport rules, the connectors and the outbound spam policies together every month.</p>
+<h2>Where mail leaves without anyone deciding it</h2>
+<p>A rule that hides mail is treated as a compromised mailbox, with one working day: disable the rule, reset the password, revoke the sessions, and read the sign-in and audit logs for the last 30 days. A second Finance mailbox deletes every message about transfers and bank details. Then the forwarding: a salesperson who left still forwards everything to Gmail, another forwards to Hotmail, two more do it through inbox rules, and a policy allows automatic forwarding for the whole Sales team. Forwarding to the logistics partner on the approved list is left alone.</p>
+<h2>What lets mail in without the checks</h2>
+<p>Any message whose sender domain is the bank&#x27;s skips the spam filter, and a sender domain is easy to forge. A rule from 2020 still copies mail to an archive vendor whose contract ended. A connector set up for a partner&#x27;s EDI pilot accepts mail from any domain with no IP, certificate or TLS restriction, and the scanners&#x27; relay accepts a whole /16. On the shared mailboxes, ten have no owner, seven can sign in, and 16 permissions are still held by seven people who left, three of them Send As, one on the treasury mailbox.</p>
+<p>The demo scores 337 of 382 mailboxes (88.2 %) with nothing to fix, 3.1 points down on the last review, with 11 red and 12 amber findings and six decisions: investigate the mailboxes whose rules hide mail, stop the forwarding nobody approved, close the open connectors and require TLS, fix the transport rules, give every shared mailbox an owner and remove the leavers&#x27; access, and deal with the mailboxes about to reach their quota.</p>
+<h2>How to use it with real data</h2>
+<p>A read-only PowerShell exporter reads the mailboxes, permissions, inbox rules, transport rules, connectors and outbound spam policies from Exchange Online PowerShell, and the account state and licences from Microsoft Graph. It runs on Python with no external dependencies and produces a web report, a one-page pack for the monthly review and CSV files with the mailboxes, the transport rules, the connectors, the findings and the actions. The demo data is fictional: the company, the people, the addresses and the figures.</p>
+<h2>Where it comes from</h2>
+<p>The tool comes from managing Exchange Online as part of the Microsoft 365 tenant, as Global Admin, alongside Conditional Access and PIM, and from years of using Microsoft Graph for reporting and automation. The lesson I keep: the most dangerous mail rules are the quiet ones, and a rule named &quot;.&quot; that moves invoices to RSS Feeds is not a user&#x27;s habit.</p>
+<p>Want to bring it to your environment or adapt it to your case? <a href="../about.html#contacto">Get in touch</a> and we can look at it together.</p>
+      </div>
+      <div class="news-box">
+        <p class="label kicker">Tech Career Lab · newsletter</p>
+        <p class="news-box-t"><span class="en">Found this useful? Every two weeks I send one practical idea for IT professionals: LinkedIn, projects, networking and hiring processes.</span></p>
+        <a class="btn" href="../recursos.html"><span class="en">Sign up and get the 33 ideas</span> →</a>
+      </div>
+    </article>
+    <aside class="post-aside">
+      <p class="label muted"><span class="en">The repository</span></p>
+      <p class="repo-name">74-exchange-online-mail-flow-review</p>
+      <a class="btn" href="https://github.com/inigogonzalezgarcia/74-exchange-online-mail-flow-review" target="_blank" rel="noopener noreferrer"><span class="en">View on GitHub</span> ↗</a>
+      <p class="muted small"><span class="en">Synthetic data. No employer code, data or systems.</span></p>
+      <div class="share">
+        <p class="label muted"><span class="en">Share</span></p>
+        
+        <div class="share-row en" lang="en"><a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Finigogonzalezgarcia.github.io%2Fblog%2F74-exchange-online-mail-flow-review.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">LinkedIn</a><a class="share-btn" href="https://x.com/intent/post?url=https%3A%2F%2Finigogonzalezgarcia.github.io%2Fblog%2F74-exchange-online-mail-flow-review.html&amp;text=An%20inbox%20rule%20called%20%22.%22%20was%20sending%20every%20invoice%20to%20an%20outside%20address%20and%20hiding%20it%20in%20RSS%20Feeds%20%C2%B7%20I%C3%B1igo%20Gonz%C3%A1lez" target="_blank" rel="noopener noreferrer" aria-label="Share on X">X</a><a class="share-btn" href="https://wa.me/?text=An%20inbox%20rule%20called%20%22.%22%20was%20sending%20every%20invoice%20to%20an%20outside%20address%20and%20hiding%20it%20in%20RSS%20Feeds%20%C2%B7%20I%C3%B1igo%20Gonz%C3%A1lez%20https%3A%2F%2Finigogonzalezgarcia.github.io%2Fblog%2F74-exchange-online-mail-flow-review.html" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp">WhatsApp</a><a class="share-btn" href="mailto:?subject=An%20inbox%20rule%20called%20%22.%22%20was%20sending%20every%20invoice%20to%20an%20outside%20address%20and%20hiding%20it%20in%20RSS%20Feeds%20%C2%B7%20I%C3%B1igo%20Gonz%C3%A1lez&amp;body=https%3A%2F%2Finigogonzalezgarcia.github.io%2Fblog%2F74-exchange-online-mail-flow-review.html" aria-label="Share on Email">Email</a><button class="share-btn" type="button" data-copy="https://inigogonzalezgarcia.github.io/blog/74-exchange-online-mail-flow-review.html" data-copied="Link copied">Copy link</button><button class="share-btn" type="button" data-share="https://inigogonzalezgarcia.github.io/blog/74-exchange-online-mail-flow-review.html" data-title="An inbox rule called &quot;.&quot; was sending every invoice to an outside address and hiding it in RSS Feeds" hidden>More…</button></div>
+        <p class="share-msg small muted" role="status" aria-live="polite"></p>
+      </div>
+    </aside>
+  </div>
+  
+  <div class="wrap related">
+    <h2 class="label kicker related-h"><span class="en">Related</span></h2>
+    <div class="related-grid"><a class="related-link" href="27-m365-tenant-governance-review.html"><span class="label muted"><span class="en">Blog · 27</span></span><span class="related-t"><span class="en">A Global Admin left on for two years and a rejected change made anyway show how a Microsoft 365 tenant drifts</span></span></a><a class="related-link" href="37-iam-access-review.html"><span class="label muted"><span class="en">Blog · 37</span></span><span class="related-t"><span class="en">An administrator who left three weeks ago is still in Domain Admins and a trader signed in after his last day</span></span></a><a class="related-link" href="62-conditional-access-policy-review.html"><span class="label muted"><span class="en">Blog · 62</span></span><span class="related-t"><span class="en">A /10 range in the office trusted location let 74 sign-ins through with no Conditional Access policy at all</span></span></a><a class="related-link" href="../guias/exchange-online-reenvios-externos-reglas-de-bandeja-reglas-de-transporte-y-conectores-una-revision-de-seguridad.html"><span class="label muted"><span class="en">Guide · Level 1</span></span><span class="related-t"><span class="en">Exchange Online: forwarding to external addresses, inbox rules, transport rules and connectors, a security review with PowerShell and the 5.7.520 NDR</span></span></a><a class="related-link" href="../guias/outlook-exchange-online-buzon-compartido-permisos-autorespuesta.html"><span class="label muted"><span class="en">Guide · Level 1</span></span><span class="related-t"><span class="en">Outlook and Exchange Online: shared mailbox, permissions and automatic replies</span></span></a><a class="related-link" href="../guias/outlook-exchange-online-buzon-lleno-cuotas-archivo-en-linea-y-ndr-5-2-2.html"><span class="label muted"><span class="en">Guide · Level 1</span></span><span class="related-t"><span class="en">Exchange Online: mailbox full, quotas, online archive, retention policy and the NDR 5.2.2</span></span></a><a class="related-link" href="../guias/outlook-pide-la-contrasena-en-bucle-o-no-conecta-con-microsoft-365-credenciales-wam-y-perfil-nuevo.html"><span class="label muted"><span class="en">Guide · Level 1</span></span><span class="related-t"><span class="en">Outlook keeps asking for the password or stays &quot;Disconnected&quot; with Microsoft 365: sign-in logs, saved credentials, the Windows account broker and a new profile</span></span></a></div>
+  </div>
+  <div class="wrap post-nav">
+    <a class="post-nav-link prev" href="73-citrix-vdi-session-health.html"><span class="label muted"><span class="en">Previous</span></span><span><span class="en">Two branch desktops stopped registering, and 98 logons in a week found no machine at nine in the morning</span></span></a>
+    <span></span>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="en">IT operations, Modern Workplace and infrastructure from Madrid. Open tools, guides and a free simulator to practise.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="en">Get in touch</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="en">Tools</span></dt><dd>74</dd></div><div><dt><span class="en">Guides</span></dt><dd>208</dd></div><div><dt><span class="en">In IT since</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div class="foot-col"><p class="foot-h label"><span class="en">The site</span></p><ul><li><a href="../journey.html"><span class="en">Journey</span></a></li><li><a href="../about.html"><span class="en">About</span></a></li><li><a href="../blog/"><span class="en">Blog</span></a></li><li><a href="../guias.html"><span class="en">Guides</span></a></li><li><a href="../store.html"><span class="en">Services</span></a></li><li><a href="../recursos.html"><span class="en">Resources</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="en">Projects</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://fx-trading-lab.pages.dev/" target="_blank" rel="noopener noreferrer">Lab de Inversión <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://fx-trading-lab.pages.dev/backtests/leer-un-informe" target="_blank" rel="noopener noreferrer"><span class="en">Lab · how to read a backtest</span> <span aria-hidden="true">↗</span></a></li><li><a href="https://emss-studio.pages.dev/" target="_blank" rel="noopener noreferrer">EMSS <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/makina" target="_blank" rel="noopener noreferrer"><span class="en">EMSS · màkina sets</span> <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/hard-techno" target="_blank" rel="noopener noreferrer"><span class="en">EMSS · hard techno set</span> <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/hardcore" target="_blank" rel="noopener noreferrer"><span class="en">EMSS · hardcore set</span> <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="en">Tools on GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="en">Free</span></p><ul><li><a href="../guias.html"><span class="en">Step-by-step IT guides</span></a></li><li><a href="../recursos.html"><span class="en">33 ideas and newsletter</span></a></li><li><span class="en"><a href="https://sysadmindesksbyigg.pages.dev/about#en" target="_blank" rel="noopener noreferrer">SysAdmin Desks: about <span aria-hidden="true">↗</span></a></span></li><li><span class="en"><a href="https://sysadmindesksbyigg.pages.dev/faq#en" target="_blank" rel="noopener noreferrer">Questions and answers <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="en">Legal notice</span></a></li><li><a href="../privacidad.html"><span class="en">Privacy and cookies</span></a></li><li><a href="../condiciones.html"><span class="en">Terms</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="en">Cookie settings</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="en">Hand-built in HTML, CSS and Python · Analytics only if you accept</span></span>
+      <a class="foot-up" href="#top"><span class="en">Back to top</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/consent.js"></script>
+<script src="../assets/xmas.js" defer></script>
+</body>
+</html>
