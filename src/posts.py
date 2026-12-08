@@ -1834,6 +1834,13 @@ Most people learn support on the job, with real users waiting. Labs teach the co
 - A library per area, five labs to practise without the clock, and a profile with progress by area and a career path from first-line support to infrastructure.
 - A "Practise it" box in the guides on this website, which opens the matching ticket in the right language.
 
+## Practice tickets in English
+- [Cisco AnyConnect: Certificate Validation Failure](https://sysadmindesksbyigg.pages.dev/en/tickets/vpn-anyconnect)
+- [AD account locks every morning (event 4740)](https://sysadmindesksbyigg.pages.dev/en/tickets/ad-lockout)
+- [Print queue stuck (Print Spooler)](https://sysadmindesksbyigg.pages.dev/en/tickets/print-queue)
+- [Android without work apps: work profile](https://sysadmindesksbyigg.pages.dev/en/tickets/android-work-profile)
+- [SAP will not print](https://sysadmindesksbyigg.pages.dev/en/tickets/sap-printer-sap)
+
 ## How it is built
 A static site with plain JavaScript and a small database for accounts and results. Every ticket has automated tests, so the tempting fix can never close it. Everything is fictional: a made-up company, no real systems. It is practice, not work experience.
 
@@ -1862,6 +1869,13 @@ Casi todo el mundo aprende soporte trabajando, con usuarios reales esperando. Lo
 - Una sala de red con equipos Cisco, Aruba y FortiGate, su estado de salud y una CLI en cada uno, y envíos y RMA ligados a los tickets.
 - Una biblioteca por área, cinco laboratorios para practicar sin reloj y un perfil con el progreso por área y un itinerario desde el soporte de primera línea hasta infraestructura.
 - Un bloque «Practícalo» en las guías de esta web, que abre el ticket correspondiente en el idioma de la guía.
+
+## Tickets para practicar en inglés
+- [Cisco AnyConnect: Certificate Validation Failure](https://sysadmindesksbyigg.pages.dev/en/tickets/vpn-anyconnect)
+- [AD account locks every morning (event 4740)](https://sysadmindesksbyigg.pages.dev/en/tickets/ad-lockout)
+- [Print queue stuck (Print Spooler)](https://sysadmindesksbyigg.pages.dev/en/tickets/print-queue)
+- [Android without work apps: work profile](https://sysadmindesksbyigg.pages.dev/en/tickets/android-work-profile)
+- [SAP will not print](https://sysadmindesksbyigg.pages.dev/en/tickets/sap-printer-sap)
 
 ## Cómo está hecho
 Un sitio estático con JavaScript sin frameworks y una pequeña base de datos para las cuentas y los resultados. Cada ticket tiene tests automáticos, para que el arreglo tentador nunca pueda cerrarlo. Todo es ficticio: una empresa inventada y ningún sistema real. Es práctica, no experiencia laboral.
