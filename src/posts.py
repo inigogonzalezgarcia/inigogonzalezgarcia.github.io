@@ -4141,4 +4141,57 @@ Un exportador de PowerShell de solo lectura saca los buzones, los permisos, las 
 
 La herramienta nace de gestionar Exchange Online dentro del tenant de Microsoft 365, como Global Admin, junto con Conditional Access y PIM, y de años usando Microsoft Graph para informes y automatización. La lección que me quedo: las reglas de correo más peligrosas son las silenciosas, y una regla llamada «.» que mueve facturas a Fuentes RSS no es una costumbre del usuario."""),
 
+dict(n="75", repo="75-market-data-feed-health", date="2026-12-08", cat="tools",
+ title_en="The 10-year euro swap showed the same price for three hours on Thursday while the feed kept sending updates",
+ title_es="El swap del euro a 10 años mostró el mismo precio durante tres horas el jueves mientras el feed seguía enviando actualizaciones",
+ seo_title_en="Market data feed health: frozen prices · Iñigo González",
+ seo_title_es="Salud de los feeds de datos de mercado · Iñigo González",
+ seo_desc="Weekly market data feed review for LSEG RTDS and Bloomberg B-PIPE: frozen and stale prices, latency, server drops and unused subscriptions by desk.",
+ seo_desc_es="Revisión semanal de los feeds de LSEG RTDS y Bloomberg B-PIPE: precios congelados o parados, latencia, caídas y suscripciones sin uso por mesa.",
+ dek_en="The review, published with fictional data from a broker with 195 instruments on six desks, reads a week of what the LSEG and Bloomberg feeds did in market hours and lists what to fix before the open.",
+ dek_es="La revisión, publicada con datos ficticios de un bróker con 195 instrumentos en seis mesas, lee una semana de lo que hicieron los feeds de LSEG y Bloomberg en horario de mercado y saca lo que hay que arreglar antes de la apertura.",
+ en="""
+On Thursday the 10-year euro swap on the rates desk's screens kept the same price for 3 hours and 4 minutes. The feed did not stop: 1,240 updates arrived in that time, all with the same price, so nothing looked wrong. The same swap on Bloomberg kept moving. That is the first thing the market data feed health review published with this post points at. It is an open-source project that runs on sample data from a fictional broker with its trading floor in Madrid.
+
+A market data feed rarely goes silent. It goes wrong in ways that look fine on the screen: a contributor stops updating and the record keeps being refreshed with the old price, a bond matures and stays in the pricer, a server drops and reconnects on its own, and latency rises a little every day. The review reads, every week before the open, what the LSEG RTDS and Bloomberg B-PIPE feeds did with each instrument the desks watch, the drops of the distribution servers and who reads each instrument.
+
+## Prices that look live and are not
+
+A frozen price on a critical instrument has one working day: compare it with the other source, find out whether the contributor stopped publishing, and tell the desk for how long, so they can check what was quoted from it. The Spanish 10-year benchmark had no update for 23 minutes on Wednesday. A Spanish bond that matured on 30 November is still asked for by the pricer and the sheets, a corporate bond that was called returns "Not found", and the FX desk lost the entitlement to a forward on Monday. Thin corporate bonds get their own limit, so the alert means something.
+
+## When a server drops
+
+The only Bloomberg server dropped four times in market hours and reconnected each time; with no second server to take over, the desks had no Bloomberg data for 261 seconds in total, the longest 112 seconds on Wednesday afternoon. The second LSEG server dropped twice and the first one took over, as it should. Since that server's restart on Thursday, the median latency of the LSEG service is up 66 %, and EUR/USD and GBP/USD spot reached 1.5 seconds at p99.
+
+The demo scores 154 of 195 instruments (79.0 %) with nothing to fix, 7.2 points down on the last review, with 6 red and 17 amber findings and five decisions: fix the frozen and stale prices before the open, replace the instruments that no longer publish, stop the drops and give every source a second server, bring latency back under the limit, and take off the watch lists the 23 instruments that nobody reads or that are already read from the other source.
+
+## How to use it with real data
+
+A converter turns a capture of the ticks the desks received into one row per instrument and day: updates, the longest gap, the longest time with the same price, latency, crossed quotes and status. A read-only PowerShell script takes the disconnections from the logs of the distribution servers, and the usage comes from DACS and EMRS. It runs on Python with no external dependencies and produces a web report, a one-page pack for the weekly review and CSV files with the instruments, the servers, the desks, the findings and the actions. The demo data is fictional: the company, the figures and the prices.
+
+## Where it comes from
+
+The tool comes from my work on trading floor technology with LSEG RTDS / TREP, Bloomberg B-PIPE / Server API and FIX connectivity, from working inside a rates desk next to the short end, long end and basis teams, and from monitoring with Grafana, SolarWinds and Elasticsearch. The lesson I keep: the dangerous price is not the one that disappears, it is the one that stays on the screen looking live.""",
+ es="""
+El jueves, el swap del euro a 10 años mantuvo el mismo precio durante 3 horas y 4 minutos en las pantallas de la mesa de tipos. El feed no se paró: en ese tiempo llegaron 1.240 actualizaciones, todas con el mismo precio, así que nada parecía ir mal. El mismo swap en Bloomberg seguía moviéndose. Es lo primero que señala la revisión de la salud de los feeds de datos de mercado publicada con este artículo. Es un proyecto de código abierto que funciona con datos de ejemplo de un bróker ficticio con su sala de trading en Madrid.
+
+Un feed de datos de mercado rara vez se queda en silencio. Falla de maneras que en la pantalla parecen normales: un contribuidor deja de actualizar y el registro se sigue refrescando con el precio viejo, un bono vence y sigue en el pricer, un servidor se cae y se reconecta solo, y la latencia sube un poco cada día. La revisión lee cada semana, antes de la apertura, lo que hicieron los feeds de LSEG RTDS y Bloomberg B-PIPE con cada instrumento que vigilan las mesas, las caídas de los servidores de distribución y quién lee cada instrumento.
+
+## Precios que parecen vivos y no lo están
+
+Un precio congelado en un instrumento crítico tiene un día laborable de plazo: compararlo con la otra fuente, averiguar si el contribuidor dejó de publicar y decirle a la mesa durante cuánto tiempo, para que revise lo que cotizó con él. La referencia del bono español a 10 años estuvo 23 minutos sin actualizarse el miércoles. Un bono español que venció el 30 de noviembre sigue pidiéndolo el pricer y las hojas, un bono corporativo amortizado anticipadamente devuelve «Not found» y la mesa de divisas perdió el lunes el permiso de un forward. Los bonos corporativos con poca liquidez tienen su propio límite, para que la alerta signifique algo.
+
+## Cuando se cae un servidor
+
+El único servidor de Bloomberg se cayó cuatro veces en horario de mercado y se reconectó cada vez; sin un segundo servidor que tomara el relevo, las mesas estuvieron 261 segundos en total sin datos de Bloomberg, el corte más largo de 112 segundos el miércoles por la tarde. El segundo servidor de LSEG se cayó dos veces y el primero tomó el relevo, como debe ser. Desde el reinicio de ese servidor el jueves, la latencia mediana del servicio de LSEG ha subido un 66 %, y el EUR/USD y el GBP/USD al contado llegaron a 1,5 segundos en el p99.
+
+La demo saca 154 de 195 instrumentos (79,0 %) sin nada que corregir, 7,2 puntos menos que en la revisión anterior, con 6 hallazgos rojos y 17 ámbar y cinco decisiones: arreglar los precios congelados y parados antes de la apertura, sustituir los instrumentos que ya no publican, acabar con las caídas y dar un segundo servidor a cada fuente, devolver la latencia por debajo del límite, y quitar de las listas de vigilancia los 23 instrumentos que nadie lee o que ya se leen de la otra fuente.
+
+## Cómo usarlo con datos reales
+
+Un conversor convierte una captura de los ticks que recibieron las mesas en una fila por instrumento y día: actualizaciones, el hueco más largo, el tiempo más largo con el mismo precio, la latencia, las cotizaciones cruzadas y el estado. Un script de PowerShell de solo lectura saca las caídas de los logs de los servidores de distribución, y el uso sale de DACS y EMRS. Funciona con Python y sin dependencias externas, y genera un informe web, un dosier de una página para la revisión semanal y ficheros CSV con los instrumentos, los servidores, las mesas, los hallazgos y las acciones. Los datos de la demo son ficticios: la empresa, las cifras y los precios.
+
+## De dónde sale
+
+La herramienta nace de mi trabajo con la tecnología de las salas de trading, con LSEG RTDS / TREP, Bloomberg B-PIPE / Server API y conectividad FIX, de trabajar dentro de una mesa de tipos junto a los equipos de corto plazo, largo plazo y basis, y de la monitorización con Grafana, SolarWinds y Elasticsearch. La lección que me quedo: el precio peligroso no es el que desaparece, sino el que se queda en la pantalla con aspecto de estar vivo."""),
 ]
