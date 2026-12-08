@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Market data feed health: frozen prices · Iñigo González</title>
+<meta name="description" content="Weekly market data feed review for LSEG RTDS and Bloomberg B-PIPE: frozen and stale prices, latency, server drops and unused subscriptions by desk.">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/blog/75-market-data-feed-health.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/blog/75-market-data-feed-health.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/blog/75-market-data-feed-health.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/blog/75-market-data-feed-health.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Market data feed health: frozen prices · Iñigo González">
+<meta property="og:description" content="Weekly market data feed review for LSEG RTDS and Bloomberg B-PIPE: frozen and stale prices, latency, server drops and unused subscriptions by desk.">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/blog/75-market-data-feed-health.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/75-market-data-feed-health.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Market data feed health: frozen prices · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"The 10-year euro swap showed the same price for three hours on Thursday while the feed kept sending updates","alternativeHeadline":"El swap del euro a 10 años mostró el mismo precio durante tres horas el jueves mientras el feed seguía enviando actualizaciones","description":"The review, published with fictional data from a broker with 195 instruments on six desks, reads a week of what the LSEG and Bloomberg feeds did in market hours and lists what to fix before the open.","datePublished":"2026-12-08","dateModified":"2026-12-08","inLanguage":"en","image":"https://inigogonzalezgarcia.github.io/assets/og/75-market-data-feed-health.png","url":"https://inigogonzalezgarcia.github.io/blog/75-market-data-feed-health.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/blog/75-market-data-feed-health.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"isPartOf":{"@id":"https://inigogonzalezgarcia.github.io/blog/#blog"},"articleSection":"IT Ops tools"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://inigogonzalezgarcia.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://inigogonzalezgarcia.github.io/blog/"},{"@type":"ListItem","position":3,"name":"The 10-year euro swap showed the same price for three hours on Thursday while the feed kept sending updates","item":"https://inigogonzalezgarcia.github.io/blog/75-market-data-feed-health.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="en">Skip to content</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Main"><a href="../journey.html"><span class="en">Journey</span></a><a href="../about.html"><span class="en">About</span></a><a href="../blog/" aria-current="page"><span class="en">Blog</span></a><a href="../guias.html"><span class="en">Guides</span></a><a href="../store.html"><span class="en">Services</span></a><a href="../recursos.html"><span class="en">Resources</span></a><a href="../links.html"><span class="en">Links</span></a></nav>
+    <div class="head-actions">
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="en">Menu</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../es/blog/75-market-data-feed-health.html" hreflang="es" aria-label="Leer esta página en español" lang="es"><span data-l="es">ES</span> · <span data-l="en" class="on">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="en">Close ×</span></button>
+  </div>
+  <nav aria-label="Menu"><a href="../journey.html"><span class="label">01</span><span class="en">Journey</span></a><a href="../about.html"><span class="label">02</span><span class="en">About</span></a><a href="../blog/"><span class="label">03</span><span class="en">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="en">Guides</span></a><a href="../store.html"><span class="label">05</span><span class="en">Services</span></a><a href="../recursos.html"><span class="label">06</span><span class="en">Resources</span></a><a href="../links.html"><span class="label">07</span><span class="en">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="en">Contact</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="./">Blog</a> · 75</p>
+    <h1><span class="en">The 10-year euro swap showed the same price for three hours on Thursday while the feed kept sending updates</span></h1>
+    <p class="lede"><span class="en">The review, published with fictional data from a broker with 195 instruments on six desks, reads a week of what the LSEG and Bloomberg feeds did in market hours and lists what to fix before the open.</span></p><p class="label post-meta"><span class="en">IT Ops tools</span> · <span class="en">8 Dec 2026</span> · <span class="en">3 min read</span></p>
+  </div>
+</section>
+
+<section class="section post">
+  <div class="wrap post-grid">
+    <article class="prose">
+      <figure class="post-fig"><a href="https://github.com/inigogonzalezgarcia/75-market-data-feed-health" target="_blank" rel="noopener noreferrer"><img src="../assets/blog/75.webp" alt="Report of 75-market-data-feed-health from the fictional demo data" width="1000" height="820" decoding="async"></a><figcaption class="small muted"><span class="en">Report the repo builds from the fictional demo data.</span></figcaption></figure>
+      
+      <div class="en" lang="en">
+<p>On Thursday the 10-year euro swap on the rates desk&#x27;s screens kept the same price for 3 hours and 4 minutes. The feed did not stop: 1,240 updates arrived in that time, all with the same price, so nothing looked wrong. The same swap on Bloomberg kept moving. That is the first thing the market data feed health review published with this post points at. It is an open-source project that runs on sample data from a fictional broker with its trading floor in Madrid.</p>
+<p>A market data feed rarely goes silent. It goes wrong in ways that look fine on the screen: a contributor stops updating and the record keeps being refreshed with the old price, a bond matures and stays in the pricer, a server drops and reconnects on its own, and latency rises a little every day. The review reads, every week before the open, what the LSEG RTDS and Bloomberg B-PIPE feeds did with each instrument the desks watch, the drops of the distribution servers and who reads each instrument.</p>
+<h2>Prices that look live and are not</h2>
+<p>A frozen price on a critical instrument has one working day: compare it with the other source, find out whether the contributor stopped publishing, and tell the desk for how long, so they can check what was quoted from it. The Spanish 10-year benchmark had no update for 23 minutes on Wednesday. A Spanish bond that matured on 30 November is still asked for by the pricer and the sheets, a corporate bond that was called returns &quot;Not found&quot;, and the FX desk lost the entitlement to a forward on Monday. Thin corporate bonds get their own limit, so the alert means something.</p>
+<h2>When a server drops</h2>
+<p>The only Bloomberg server dropped four times in market hours and reconnected each time; with no second server to take over, the desks had no Bloomberg data for 261 seconds in total, the longest 112 seconds on Wednesday afternoon. The second LSEG server dropped twice and the first one took over, as it should. Since that server&#x27;s restart on Thursday, the median latency of the LSEG service is up 66 %, and EUR/USD and GBP/USD spot reached 1.5 seconds at p99.</p>
+<p>The demo scores 154 of 195 instruments (79.0 %) with nothing to fix, 7.2 points down on the last review, with 6 red and 17 amber findings and five decisions: fix the frozen and stale prices before the open, replace the instruments that no longer publish, stop the drops and give every source a second server, bring latency back under the limit, and take off the watch lists the 23 instruments that nobody reads or that are already read from the other source.</p>
+<h2>How to use it with real data</h2>
+<p>A converter turns a capture of the ticks the desks received into one row per instrument and day: updates, the longest gap, the longest time with the same price, latency, crossed quotes and status. A read-only PowerShell script takes the disconnections from the logs of the distribution servers, and the usage comes from DACS and EMRS. It runs on Python with no external dependencies and produces a web report, a one-page pack for the weekly review and CSV files with the instruments, the servers, the desks, the findings and the actions. The demo data is fictional: the company, the figures and the prices.</p>
+<h2>Where it comes from</h2>
+<p>The tool comes from my work on trading floor technology with LSEG RTDS / TREP, Bloomberg B-PIPE / Server API and FIX connectivity, from working inside a rates desk next to the short end, long end and basis teams, and from monitoring with Grafana, SolarWinds and Elasticsearch. The lesson I keep: the dangerous price is not the one that disappears, it is the one that stays on the screen looking live.</p>
+<p>Want to bring it to your environment or adapt it to your case? <a href="../about.html#contacto">Get in touch</a> and we can look at it together.</p>
+      </div>
+      <div class="news-box">
+        <p class="label kicker">Tech Career Lab · newsletter</p>
+        <p class="news-box-t"><span class="en">Found this useful? Every two weeks I send one practical idea for IT professionals: LinkedIn, projects, networking and hiring processes.</span></p>
+        <a class="btn" href="../recursos.html"><span class="en">Sign up and get the 33 ideas</span> →</a>
+      </div>
+    </article>
+    <aside class="post-aside">
+      <p class="label muted"><span class="en">The repository</span></p>
+      <p class="repo-name">75-market-data-feed-health</p>
+      <a class="btn" href="https://github.com/inigogonzalezgarcia/75-market-data-feed-health" target="_blank" rel="noopener noreferrer"><span class="en">View on GitHub</span> ↗</a>
+      <p class="muted small"><span class="en">Synthetic data. No employer code, data or systems.</span></p>
+      <div class="share">
+        <p class="label muted"><span class="en">Share</span></p>
+        
+        <div class="share-row en" lang="en"><a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Finigogonzalezgarcia.github.io%2Fblog%2F75-market-data-feed-health.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">LinkedIn</a><a class="share-btn" href="https://x.com/intent/post?url=https%3A%2F%2Finigogonzalezgarcia.github.io%2Fblog%2F75-market-data-feed-health.html&amp;text=The%2010-year%20euro%20swap%20showed%20the%20same%20price%20for%20three%20hours%20on%20Thursday%20while%20the%20feed%20kept%20sending%20updates%20%C2%B7%20I%C3%B1igo%20Gonz%C3%A1lez" target="_blank" rel="noopener noreferrer" aria-label="Share on X">X</a><a class="share-btn" href="https://wa.me/?text=The%2010-year%20euro%20swap%20showed%20the%20same%20price%20for%20three%20hours%20on%20Thursday%20while%20the%20feed%20kept%20sending%20updates%20%C2%B7%20I%C3%B1igo%20Gonz%C3%A1lez%20https%3A%2F%2Finigogonzalezgarcia.github.io%2Fblog%2F75-market-data-feed-health.html" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp">WhatsApp</a><a class="share-btn" href="mailto:?subject=The%2010-year%20euro%20swap%20showed%20the%20same%20price%20for%20three%20hours%20on%20Thursday%20while%20the%20feed%20kept%20sending%20updates%20%C2%B7%20I%C3%B1igo%20Gonz%C3%A1lez&amp;body=https%3A%2F%2Finigogonzalezgarcia.github.io%2Fblog%2F75-market-data-feed-health.html" aria-label="Share on Email">Email</a><button class="share-btn" type="button" data-copy="https://inigogonzalezgarcia.github.io/blog/75-market-data-feed-health.html" data-copied="Link copied">Copy link</button><button class="share-btn" type="button" data-share="https://inigogonzalezgarcia.github.io/blog/75-market-data-feed-health.html" data-title="The 10-year euro swap showed the same price for three hours on Thursday while the feed kept sending updates" hidden>More…</button></div>
+        <p class="share-msg small muted" role="status" aria-live="polite"></p>
+      </div>
+    </aside>
+  </div>
+  
+  <div class="wrap related">
+    <h2 class="label kicker related-h"><span class="en">Related</span></h2>
+    <div class="related-grid"><a class="related-link" href="59-market-data-entitlement-review.html"><span class="label muted"><span class="en">Blog · 59</span></span><span class="related-t"><span class="en">A trader who left in October still had four market data packages, and nobody had opened commodity futures since July</span></span></a><a class="related-link" href="60-fix-session-health.html"><span class="label muted"><span class="en">Blog · 60</span></span><span class="related-t"><span class="en">A logon refused at ten to ten on Friday night would have left an order session down at Monday&#x27;s open</span></span></a><a class="related-link" href="66-grafana-alert-hygiene.html"><span class="label muted"><span class="en">Blog · 66</span></span><span class="related-t"><span class="en">The replication-lag alert showed Normal for nine days because no data was set to OK</span></span></a><a class="related-link" href="../guias/datos-de-mercado-un-precio-congelado-en-la-mesa-aplicacion-permisos-red-o-proveedor-y-como-abrir-el-caso.html"><span class="label muted"><span class="en">Guide · Sector 5</span></span><span class="related-t"><span class="en">Market data: a frozen price on the trading desk, how to tell whether it is the app, entitlements, the network or the vendor, and how to open the case with LSEG or Bloomberg</span></span></a></div>
+  </div>
+  <div class="wrap post-nav">
+    <a class="post-nav-link prev" href="74-exchange-online-mail-flow-review.html"><span class="label muted"><span class="en">Previous</span></span><span><span class="en">An inbox rule called &quot;.&quot; was sending every invoice to an outside address and hiding it in RSS Feeds</span></span></a>
+    <span></span>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="en">IT operations, Modern Workplace and infrastructure from Madrid. Open tools, guides and a free simulator to practise.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="en">Get in touch</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="en">Tools</span></dt><dd>75</dd></div><div><dt><span class="en">Guides</span></dt><dd>208</dd></div><div><dt><span class="en">In IT since</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div class="foot-col"><p class="foot-h label"><span class="en">The site</span></p><ul><li><a href="../journey.html"><span class="en">Journey</span></a></li><li><a href="../about.html"><span class="en">About</span></a></li><li><a href="../blog/"><span class="en">Blog</span></a></li><li><a href="../guias.html"><span class="en">Guides</span></a></li><li><a href="../store.html"><span class="en">Services</span></a></li><li><a href="../recursos.html"><span class="en">Resources</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="en">Projects</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://fx-trading-lab.pages.dev/" target="_blank" rel="noopener noreferrer">Lab de Inversión <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://fx-trading-lab.pages.dev/backtests/leer-un-informe" target="_blank" rel="noopener noreferrer"><span class="en">Lab · how to read a backtest</span> <span aria-hidden="true">↗</span></a></li><li><a href="https://emss-studio.pages.dev/" target="_blank" rel="noopener noreferrer">EMSS <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/makina" target="_blank" rel="noopener noreferrer"><span class="en">EMSS · màkina sets</span> <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/hard-techno" target="_blank" rel="noopener noreferrer"><span class="en">EMSS · hard techno set</span> <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/hardcore" target="_blank" rel="noopener noreferrer"><span class="en">EMSS · hardcore set</span> <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="en">Tools on GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="en">Free</span></p><ul><li><a href="../guias.html"><span class="en">Step-by-step IT guides</span></a></li><li><a href="../recursos.html"><span class="en">33 ideas and newsletter</span></a></li><li><span class="en"><a href="https://sysadmindesksbyigg.pages.dev/about#en" target="_blank" rel="noopener noreferrer">SysAdmin Desks: about <span aria-hidden="true">↗</span></a></span></li><li><span class="en"><a href="https://sysadmindesksbyigg.pages.dev/faq#en" target="_blank" rel="noopener noreferrer">Questions and answers <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="en">Legal notice</span></a></li><li><a href="../privacidad.html"><span class="en">Privacy and cookies</span></a></li><li><a href="../condiciones.html"><span class="en">Terms</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="en">Cookie settings</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="en">Hand-built in HTML, CSS and Python · Analytics only if you accept</span></span>
+      <a class="foot-up" href="#top"><span class="en">Back to top</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/consent.js"></script>
+<script src="../assets/xmas.js" defer></script>
+</body>
+</html>
