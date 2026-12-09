@@ -57446,6 +57446,7 @@ En el ejemplo:
 
 - La guía de [Citrix: publicar una aplicación y una sesión que no abre](citrix-vdi-publicar-aplicacion-y-sesion-que-no-abre.html) es la primera de este tema.
 - En el sector sanitario, la de [aplicaciones clínicas en Citrix](citrix-publicar-aplicacion-clinica-y-dar-soporte-en-planta.html).
+- Si el usuario entra con un escritorio vacío, la de [perfil temporal o dañado en Windows 11](windows-11-perfil-temporal-o-danado-diagnostico-reparacion-y-datos-del-usuario.html).
 """,
   en="""
 ## What you will achieve
@@ -57517,6 +57518,7 @@ In the example:
 
 - The [Citrix: publish an app and a session that will not open](citrix-vdi-publicar-aplicacion-y-sesion-que-no-abre.html) guide is the first in this topic.
 - In healthcare, see [clinical apps in Citrix](citrix-publicar-aplicacion-clinica-y-dar-soporte-en-planta.html).
+- If the user signs in to an empty desktop, see [temporary or corrupted profile in Windows 11](windows-11-perfil-temporal-o-danado-diagnostico-reparacion-y-datos-del-usuario.html).
 """)
 
 g(slug="exchange-online-reenvios-externos-reglas-de-bandeja-reglas-de-transporte-y-conectores-una-revision-de-seguridad", topic="outlook", date="2026-12-04",
@@ -58061,6 +58063,7 @@ $ Get-ChildItem \\\\perfiles.contoso.local\\fslogix -Recurse -Filter *.VHDX | So
 
 - La guía de [Azure Virtual Desktop y Windows 365](azure-virtual-desktop-y-windows-365-host-pool-cloud-pc-y-conexion-que-falla.html) explica el grupo de hosts y la conexión.
 - En Citrix, la de [inicio de sesión lento](citrix-inicio-de-sesion-lento-director-desglose-del-logon-perfiles-gpo-y-scripts.html) muestra cómo medir lo que tarda en montar el perfil.
+- Si el perfil no está en un contenedor y Windows 11 entra con un perfil temporal, la guía de [perfil temporal o dañado](windows-11-perfil-temporal-o-danado-diagnostico-reparacion-y-datos-del-usuario.html) explica el registro, la copia de los datos y la reparación.
 """,
   en="""
 ## What you will achieve
@@ -58160,6 +58163,7 @@ $ Get-ChildItem \\\\profiles.contoso.local\\fslogix -Recurse -Filter *.VHDX | So
 
 - The [Azure Virtual Desktop and Windows 365](azure-virtual-desktop-y-windows-365-host-pool-cloud-pc-y-conexion-que-falla.html) guide explains the host pool and the connection.
 - In Citrix, the [slow logon](citrix-inicio-de-sesion-lento-director-desglose-del-logon-perfiles-gpo-y-scripts.html) guide shows how to measure how long the profile takes to mount.
+- If the profile is not in a container and Windows 11 signs in with a temporary profile, the [temporary or corrupted profile](windows-11-perfil-temporal-o-danado-diagnostico-reparacion-y-datos-del-usuario.html) guide covers the registry, copying the data and the repair.
 """)
 
 g(slug="datos-de-mercado-un-precio-congelado-en-la-mesa-aplicacion-permisos-red-o-proveedor-y-como-abrir-el-caso", topic="datos-mercado", date="2026-12-04",
