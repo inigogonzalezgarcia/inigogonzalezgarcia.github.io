@@ -4194,4 +4194,57 @@ Un conversor convierte una captura de los ticks que recibieron las mesas en una 
 ## De dónde sale
 
 La herramienta nace de mi trabajo con la tecnología de las salas de trading, con LSEG RTDS / TREP, Bloomberg B-PIPE / Server API y conectividad FIX, de trabajar dentro de una mesa de tipos junto a los equipos de corto plazo, largo plazo y basis, y de la monitorización con Grafana, SolarWinds y Elasticsearch. La lección que me quedo: el precio peligroso no es el que desaparece, sino el que se queda en la pantalla con aspecto de estar vivo."""),
+dict(n="76", repo="76-siem-log-source-health", date="2026-12-10", cat="tools",
+ title_en="The two domain controllers in Valencia stopped sending security events on Saturday, and every rule that reads them stayed green",
+ title_es="Los dos controladores de dominio de Valencia dejaron de enviar eventos de seguridad el sábado, y todas las reglas que los leen siguieron en verde",
+ seo_title_en="SIEM log source health: silent sources · Iñigo González",
+ seo_title_es="Salud de las fuentes de logs del SIEM · Iñigo González",
+ seo_desc="Weekly SIEM log source review for Sentinel, Splunk and Google SecOps: silent sources and collectors, assets not connected, volume drops, parsing and delay.",
+ seo_desc_es="Revisión semanal de fuentes de logs en Sentinel, Splunk y Google SecOps: fuentes y colectores callados, activos sin conectar, volumen, parseo y retraso.",
+ dek_en="The review, published with fictional data from a logistics company with 44 log sources in Sentinel and Splunk, finds what stopped sending, what never connected and what arrives broken or late.",
+ dek_es="La revisión, publicada con datos ficticios de una empresa de logística con 44 fuentes de logs en Sentinel y Splunk, encuentra lo que dejó de enviar, lo que nunca se conectó y lo que llega roto o tarde.",
+ en="""
+The two domain controllers at the Valencia warehouse have sent no security events since Saturday at 02:14. No alert fired: every rule that reads them kept running and kept finding nothing, which looks exactly like a quiet weekend. Five days later, the SIEM log source health review published with this post puts them at the top of its list. It is an open-source project that runs on sample data from a fictional logistics company.
+
+A detection rule is only as good as the logs under it, and logs rarely stop loudly. A forwarder stops and a whole site goes quiet at the same minute, a new site opens with its firewall in production and nobody connects it, a diagnostic setting loses a category, a firmware upgrade changes the log format. The review reads, every week, the log sources of Microsoft Sentinel, Splunk and Google SecOps with their last event, two weeks of daily ingestion, the collectors and the list of assets that must log.
+
+## What stopped, and what never started
+
+A silent critical source has one working day: find out whether the device stopped logging or the path to the SIEM broke, reconnect it, and look in the gap for what no alert could see. In Valencia the first thing to check is the data collection rule of the agent. In Zaragoza the forwarder has had no heartbeat since Tuesday night, and the firewall, the switch and the warehouse application behind it went quiet at the same minute. The new Sevilla warehouse has its firewall in production and it is not connected to any SIEM.
+
+## What arrives, but broken or late
+
+The Entra ID sign-in logs still arrive, at a quarter of their usual volume since 3 December: part of the data is missing, not all of it. A third of the Madrid firewall's events cannot be parsed since its firmware upgrade, so the fields the detections read are empty. AWS CloudTrail arrives more than an hour late, and two switches stamp their events an hour ahead.
+
+The demo scores 30 of 44 sources (68.2 %) with nothing to fix, 13.6 points down on the last review, with 8 red and 10 amber findings and five decisions: reconnect the silent sources and collectors today, connect the assets that send nothing, fix the parsing and the data that stopped arriving, bring delay and clocks back in line, and turn off the noise and add a second collector where a site depends on one.
+
+## How to use it with real data
+
+A read-only PowerShell exporter runs KQL against a Sentinel workspace for the last event of each source, the daily volume and delay and the agents' heartbeats, and the documentation has the searches for Splunk and Google SecOps. It runs on Python with no external dependencies and produces a web report, a one-page pack for the weekly review and CSV files with the sources, the collectors, the sites, the findings and the actions. The demo data is fictional: the company, the hosts and the figures.
+
+## Where it comes from
+
+The tool comes from my work in security operations with Microsoft Sentinel, Azure Monitor and Log Analytics, Splunk and Google SecOps, with Defender and Entra ID, FortiGate firewalls and Cisco networks, and from leading the technical response to major incidents. The lesson I keep: a rule that finds nothing is only good news if its logs are still arriving.""",
+ es="""
+Los dos controladores de dominio del almacén de Valencia no envían eventos de seguridad desde el sábado a las 02:14. No saltó ninguna alerta: todas las reglas que los leen siguieron ejecutándose sin encontrar nada, que es exactamente lo que parece un fin de semana tranquilo. Cinco días después, la revisión de la salud de las fuentes de logs del SIEM publicada con este artículo los pone en lo alto de su lista. Es un proyecto de código abierto que funciona con datos de ejemplo de una empresa de logística ficticia.
+
+Una regla de detección vale lo que valen los logs que tiene debajo, y los logs rara vez se paran de golpe. Se cae un colector y toda una sede se queda callada en el mismo minuto, abre una sede nueva con su firewall en producción y nadie lo conecta, una configuración de diagnóstico pierde una categoría o una actualización de firmware cambia el formato del log. La revisión lee cada semana las fuentes de logs de Microsoft Sentinel, Splunk y Google SecOps con su último evento, dos semanas de ingesta diaria, los colectores y la lista de activos que deben enviar logs.
+
+## Lo que se paró y lo que nunca empezó
+
+Una fuente crítica callada tiene un día laborable de plazo: averiguar si el equipo dejó de registrar o si se rompió el camino hasta el SIEM, reconectarla y buscar en el hueco lo que ninguna alerta pudo ver. En Valencia, lo primero que hay que mirar es la regla de recopilación de datos del agente. En Zaragoza, el colector no da señales desde el martes por la noche, y el firewall, el switch y la aplicación del almacén que pasan por él se callaron en el mismo minuto. El nuevo almacén de Sevilla tiene su firewall en producción y no está conectado a ningún SIEM.
+
+## Lo que llega, pero roto o tarde
+
+Los registros de inicio de sesión de Entra ID siguen llegando, pero a una cuarta parte de su volumen habitual desde el 3 de diciembre: falta una parte de los datos, no todos. Un tercio de los eventos del firewall de Madrid no se puede analizar desde su actualización de firmware, así que los campos que leen las detecciones llegan vacíos. AWS CloudTrail llega con más de una hora de retraso y dos switches marcan sus eventos con una hora de adelanto.
+
+La demo saca 30 de 44 fuentes (68,2 %) sin nada que corregir, 13,6 puntos menos que en la revisión anterior, con 8 hallazgos rojos y 10 ámbar y cinco decisiones: reconectar hoy las fuentes y los colectores callados, conectar los activos que no envían nada, arreglar el análisis y los datos que dejaron de llegar, corregir el retraso y los relojes, y quitar el ruido y añadir un segundo colector donde una sede depende de uno.
+
+## Cómo usarlo con datos reales
+
+Un exportador de PowerShell de solo lectura lanza consultas KQL contra un área de trabajo de Sentinel para sacar el último evento de cada fuente, el volumen y el retraso diarios y los latidos de los agentes, y la documentación incluye las búsquedas para Splunk y Google SecOps. Funciona con Python y sin dependencias externas, y genera un informe web, un dosier de una página para la revisión semanal y ficheros CSV con las fuentes, los colectores, las sedes, los hallazgos y las acciones. Los datos de la demo son ficticios: la empresa, los equipos y las cifras.
+
+## De dónde sale
+
+La herramienta nace de mi trabajo en operaciones de seguridad con Microsoft Sentinel, Azure Monitor y Log Analytics, Splunk y Google SecOps, con Defender y Entra ID, firewalls FortiGate y redes Cisco, y de liderar la respuesta técnica en incidentes graves. La lección que me quedo: una regla que no encuentra nada solo es una buena noticia si sus logs siguen llegando."""),
 ]
