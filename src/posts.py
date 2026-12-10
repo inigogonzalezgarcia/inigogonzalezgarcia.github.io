@@ -764,7 +764,7 @@ Este laboratorio se apoya en Git, pipelines de CI/CD y gestión de releases, y u
 dict(n="17", repo="17-teams-rooms-fleet-health", date="2026-10-15", cat="tools",
  title_en="A morning check ranks 25 Teams Rooms devices so the boardroom with the next meeting is fixed first",
  title_es="Una revisión matinal ordena 25 dispositivos de Teams Rooms para arreglar antes la sala con la próxima reunión",
- seo_title_en="Teams Rooms health check with Microsoft Graph · Iñigo González",
+ seo_title_en="Teams Rooms device health check with Graph · Iñigo González",
  seo_title_es="Salud de Teams Rooms con Microsoft Graph · Iñigo González",
  seo_desc="Teams Rooms health from Microsoft Graph, a room register and today's bookings, turned into a morning walk-round.",
  seo_desc_es="La salud de Teams Rooms desde Microsoft Graph, un registro de salas y las reservas del día, convertidos en la ronda de primera hora.",

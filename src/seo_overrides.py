@@ -62,6 +62,7 @@ POSTS_SEO = {
         "es": "Línea base de seguridad de Windows Server: revisión mensual por servidor, deriva, excepciones y una GPO sin vincular que explica 112 de 138 desvíos.",
     },
     "53-dns-dhcp-ipam-review": {
+        "en": "DNS, DHCP and IPAM on Windows Server: monthly review of full scopes, failover, stale records, rogue DHCP, insecure zones and the IP plan.",
         "es": "DNS, DHCP e IPAM en Windows Server: revisión mensual de ámbitos llenos, conmutación, registros antiguos, DHCP no autorizado, zonas inseguras y plan IP.",
     },
     "73-citrix-vdi-session-health": {
