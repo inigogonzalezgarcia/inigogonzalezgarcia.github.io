@@ -67,6 +67,8 @@ POSTS_SEO = {
     },
     "73-citrix-vdi-session-health": {
         "en": "Weekly Citrix review: logon duration by phase, failed sessions, unregistered VDAs, machines left in maintenance, capacity at the peak and old clients.",
+    },    "70-sql-server-maintenance-review": {
+        "es": "Mantenimiento de base de datos SQL Server: revisión mensual de copias y log, pruebas de restauración, DBCC CHECKDB, jobs que fallan y sysadmin.",
     },
 }
 

@@ -57368,7 +57368,7 @@ In the ticket: the expiry date, why it did not renew, the firewall change and th
 """)
 
 # ---------------------------------------------------------------- Tanda dic-2026 · repos 72-79
-g(slug="citrix-inicio-de-sesion-lento-director-desglose-del-logon-perfiles-gpo-y-scripts", topic="citrix-vdi", date="2026-12-04",
+g(slug="citrix-inicio-de-sesion-lento-director-desglose-del-logon-perfiles-gpo-y-scripts", topic="citrix-vdi", date="2026-12-04", updated="2026-12-09",
   title_es="Citrix: inicio de sesión lento en los escritorios y aplicaciones publicadas, con el desglose de Director, el perfil, las GPO, los scripts y la sesión interactiva",
   title_en="Citrix: slow logon to virtual desktops and published apps, with Director's breakdown, the profile, GPOs, scripts and the interactive session",
   seo_title_en="Citrix slow logon: read Director's breakdown · Iñigo González",
@@ -57957,7 +57957,7 @@ $ end
 - For network configuration inventory and compliance, see the [Cisco switches and routers](cisco-vlans-troncales-router-de-la-sede-y-un-puerto-que-no-da-red.html) guide.
 """)
 
-g(slug="fslogix-contenedores-de-perfil-en-avd-y-citrix-vhdlocations-registros-perfil-bloqueado-y-tamano", topic="avd-w365", date="2026-12-04",
+g(slug="fslogix-contenedores-de-perfil-en-avd-y-citrix-vhdlocations-registros-perfil-bloqueado-y-tamano", topic="avd-w365", date="2026-12-04", updated="2026-12-09",
   title_es="FSLogix: contenedores de perfil en Azure Virtual Desktop y Citrix, con VHDLocations, permisos del recurso, los registros, un perfil bloqueado por otra sesión, el perfil temporal y el tamaño del disco",
   title_en="FSLogix: profile containers in Azure Virtual Desktop and Citrix, with VHDLocations, share permissions, the logs, a profile locked by another session, the temporary profile and disk size",
   seo_title_en="FSLogix profile containers: troubleshooting · Iñigo González",
