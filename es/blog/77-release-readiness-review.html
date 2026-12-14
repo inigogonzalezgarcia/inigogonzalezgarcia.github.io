@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Revisión de releases antes del go-live · Iñigo González</title>
+<meta name="description" content="Revisión semanal de releases antes del go-live: pruebas y defectos, rollback ensayado, CAB y congelaciones, aceptación del servicio y revisión posterior.">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/es/blog/77-release-readiness-review.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/blog/77-release-readiness-review.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/blog/77-release-readiness-review.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/blog/77-release-readiness-review.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Revisión de releases antes del go-live · Iñigo González">
+<meta property="og:description" content="Revisión semanal de releases antes del go-live: pruebas y defectos, rollback ensayado, CAB y congelaciones, aceptación del servicio y revisión posterior.">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/es/blog/77-release-readiness-review.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/77-release-readiness-review.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Revisión de releases antes del go-live · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="../../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"El portal de siniestros sale el jueves por la noche con un rollback que nadie ha ejecutado nunca","alternativeHeadline":"The claims portal goes live on Thursday night with a rollback nobody has ever run","description":"La revisión, publicada con datos ficticios de una aseguradora la semana antes de su congelación de cambios de fin de año, encuentra cuáles de las 12 releases que salen están listas de verdad y cuáles de las que ya salieron no ha revisado nadie.","datePublished":"2026-12-14","dateModified":"2026-12-14","inLanguage":"es","image":"https://inigogonzalezgarcia.github.io/assets/og/77-release-readiness-review.png","url":"https://inigogonzalezgarcia.github.io/es/blog/77-release-readiness-review.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/es/blog/77-release-readiness-review.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"isPartOf":{"@id":"https://inigogonzalezgarcia.github.io/es/blog/#blog"},"articleSection":"Herramientas de IT Ops"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://inigogonzalezgarcia.github.io/es/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://inigogonzalezgarcia.github.io/es/blog/"},{"@type":"ListItem","position":3,"name":"El portal de siniestros sale el jueves por la noche con un rollback que nadie ha ejecutado nunca","item":"https://inigogonzalezgarcia.github.io/es/blog/77-release-readiness-review.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="es">Saltar al contenido</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Principal"><a href="../journey.html"><span class="es">Viaje</span></a><a href="../about.html"><span class="es">Sobre mí</span></a><a href="../blog/" aria-current="page"><span class="es">Blog</span></a><a href="../guias.html"><span class="es">Guías</span></a><a href="../store.html"><span class="es">Servicios</span></a><a href="../recursos.html"><span class="es">Recursos</span></a><a href="../links.html"><span class="es">Links</span></a></nav>
+    <div class="head-actions">
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="es">Menú</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../../blog/77-release-readiness-review.html" hreflang="en" aria-label="Read this page in English" lang="en"><span data-l="es" class="on">ES</span> · <span data-l="en">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="es">Cerrar ×</span></button>
+  </div>
+  <nav aria-label="Menú"><a href="../journey.html"><span class="label">01</span><span class="es">Viaje</span></a><a href="../about.html"><span class="label">02</span><span class="es">Sobre mí</span></a><a href="../blog/"><span class="label">03</span><span class="es">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="es">Guías</span></a><a href="../store.html"><span class="label">05</span><span class="es">Servicios</span></a><a href="../recursos.html"><span class="label">06</span><span class="es">Recursos</span></a><a href="../links.html"><span class="label">07</span><span class="es">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="es">Contacto</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="./">Blog</a> · 77</p>
+    <h1><span class="es">El portal de siniestros sale el jueves por la noche con un rollback que nadie ha ejecutado nunca</span></h1>
+    <p class="lede"><span class="es">La revisión, publicada con datos ficticios de una aseguradora la semana antes de su congelación de cambios de fin de año, encuentra cuáles de las 12 releases que salen están listas de verdad y cuáles de las que ya salieron no ha revisado nadie.</span></p><p class="label post-meta"><span class="es">Herramientas de IT Ops</span> · <span class="es">14 dic 2026</span> · <span class="es">3 min</span></p>
+  </div>
+</section>
+
+<section class="section post">
+  <div class="wrap post-grid">
+    <article class="prose">
+      <figure class="post-fig"><a href="https://github.com/inigogonzalezgarcia/77-release-readiness-review" target="_blank" rel="noopener noreferrer"><img src="../../assets/blog/77.webp" alt="Informe de 77-release-readiness-review con los datos ficticios de la demo" width="1000" height="820" decoding="async"></a><figcaption class="small muted"><span class="es">Informe que genera el repo con los datos ficticios de la demo.</span></figcaption></figure>
+      <div class="es" lang="es">
+<p>El portal de siniestros 5.2 sale el jueves a las 22:00. El CAB lo aprobó, pasaron 403 de sus 412 pruebas y los usuarios están avisados. Su rollback está escrito, pero nadie lo ha ejecutado nunca, y sigue abierto un defecto de severidad 2. A la misma hora sale la API de mediadores v3 por el mismo API gateway, todavía sin monitorización ni runbook. La revisión de preparación de releases publicada con este artículo pone las dos en lo alto de la lista del lunes. Es un proyecto de código abierto que funciona con datos de ejemplo de una aseguradora ficticia.</p>
+<p>Una release rara vez falla porque nadie la probó. Falla por lo que se dejó para la noche: un rollback de cinco horas en una ventana de cuatro, dos releases sobre el mismo componente la misma noche, un parche de base de datos programado para la primera hora de la congelación de fin de año, un servicio que sale sin que el service desk lo sepa. La revisión lee cada semana las releases de las dos semanas siguientes y de las dos anteriores, con sus pruebas, su rollback, la decisión del CAB, la ventana de cambio, los criterios de aceptación del servicio y la revisión posterior a la implantación.</p>
+<h2>Lo que sale y lo que no</h2>
+<p>Una release de riesgo alto con un hallazgo rojo no sale salvo que el hallazgo se cierre o que alguien con autoridad acepte el riesgo por escrito. El portal de siniestros necesita ensayar su rollback en preproducción y anotar cuánto tardó, porque ese tiempo decide el punto de go/no-go dentro de la ventana. La interfaz de nóminas con el nuevo sistema de RR. HH. tiene un rollback de cinco horas para una ventana de cuatro y sigue esperando al CAB. El parche de la base de datos de administración de pólizas está programado para la 01:00 del sábado, la primera hora de la congelación, sin excepción aprobada.</p>
+<h2>Entregar el servicio</h2>
+<p>Salir no es solo desplegar. 450 personas de la sede de Madrid reciben Windows 11 24H2 el martes por la noche, todavía sin aviso y con un service desk que no está informado. A la API de mediadores le faltan dos de sus seis criterios de aceptación, la monitorización y el runbook, a tres días de salir.</p>
+<h2>Y lo que ya salió</h2>
+<p>La migración del servidor de impresión de Bilbao no superó del todo su revisión posterior y trajo seis incidencias en dos días. Nadie ha revisado el motor de tarificación ni la aplicación de gastos.</p>
+<p>La demo saca 5 de 12 releases (41,7 %) listas para salir, 25 puntos menos que en la revisión anterior, con 7 hallazgos rojos y 10 ámbar y seis decisiones: un go/no-go sobre el portal de siniestros, la API de mediadores y la interfaz de nóminas, ensayar los rollbacks, cerrar las decisiones del CAB, la congelación y el solapamiento, terminar las pruebas, entregar el servicio y cerrar las revisiones de lo que ya salió.</p>
+<h2>Cómo usarlo con datos reales</h2>
+<p>Un exportador de solo lectura lanza una búsqueda JQL contra Jira Cloud y lleva tus propios campos a las columnas, y la documentación explica cómo exportar desde Azure DevOps y desde herramientas ITSM. Funciona con Python y sin dependencias externas, y genera un informe web, un dosier de una página para el CAB o el go/no-go y ficheros CSV con las releases, el calendario, los hallazgos y las acciones. Los datos de la demo son ficticios: la empresa, los sistemas, las personas y las cifras.</p>
+<h2>De dónde sale</h2>
+<p>La herramienta nace de mi trabajo en gestión de releases y cambios: planificar releases con sus pruebas, su rollback y su validación posterior, el comité de cambios (CAB) y el proceso de cambios como responsable, las revisiones de go-live y de aceptación del servicio, con Agile y Scrum y con Jira, Confluence y Azure DevOps, y de formar a compañeros en los procesos de incidencias, cambios y releases. La lección que me quedo: un rollback que nadie ha ejecutado es una esperanza, no un plan.</p>
+<p>¿Quieres llevarlo a tu entorno o adaptarlo a tu caso? <a href="../about.html#contacto">Escríbeme</a> y lo vemos.</p>
+      </div>
+      
+      <div class="news-box">
+        <p class="label kicker">Tech Career Lab · newsletter</p>
+        <p class="news-box-t"><span class="es">¿Te ha servido? Cada dos semanas envío una idea práctica para perfiles IT: LinkedIn, proyectos, networking y procesos de selección.</span></p>
+        <a class="btn" href="../recursos.html"><span class="es">Apúntate y llévate las 33 ideas</span> →</a>
+      </div>
+    </article>
+    <aside class="post-aside">
+      <p class="label muted"><span class="es">El repositorio</span></p>
+      <p class="repo-name">77-release-readiness-review</p>
+      <a class="btn" href="https://github.com/inigogonzalezgarcia/77-release-readiness-review" target="_blank" rel="noopener noreferrer"><span class="es">Ver en GitHub</span> ↗</a>
+      <p class="muted small"><span class="es">Datos ficticios. Nada de código, datos ni sistemas de ninguna empresa.</span></p>
+      <div class="share">
+        <p class="label muted"><span class="es">Compartir</span></p>
+        <div class="share-row es" lang="es"><a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Finigogonzalezgarcia.github.io%2Fes%2Fblog%2F77-release-readiness-review.html" target="_blank" rel="noopener noreferrer" aria-label="Compartir en LinkedIn">LinkedIn</a><a class="share-btn" href="https://x.com/intent/post?url=https%3A%2F%2Finigogonzalezgarcia.github.io%2Fes%2Fblog%2F77-release-readiness-review.html&amp;text=El%20portal%20de%20siniestros%20sale%20el%20jueves%20por%20la%20noche%20con%20un%20rollback%20que%20nadie%20ha%20ejecutado%20nunca%20%C2%B7%20I%C3%B1igo%20Gonz%C3%A1lez" target="_blank" rel="noopener noreferrer" aria-label="Compartir en X">X</a><a class="share-btn" href="https://wa.me/?text=El%20portal%20de%20siniestros%20sale%20el%20jueves%20por%20la%20noche%20con%20un%20rollback%20que%20nadie%20ha%20ejecutado%20nunca%20%C2%B7%20I%C3%B1igo%20Gonz%C3%A1lez%20https%3A%2F%2Finigogonzalezgarcia.github.io%2Fes%2Fblog%2F77-release-readiness-review.html" target="_blank" rel="noopener noreferrer" aria-label="Compartir en WhatsApp">WhatsApp</a><a class="share-btn" href="mailto:?subject=El%20portal%20de%20siniestros%20sale%20el%20jueves%20por%20la%20noche%20con%20un%20rollback%20que%20nadie%20ha%20ejecutado%20nunca%20%C2%B7%20I%C3%B1igo%20Gonz%C3%A1lez&amp;body=https%3A%2F%2Finigogonzalezgarcia.github.io%2Fes%2Fblog%2F77-release-readiness-review.html" aria-label="Compartir en Email">Email</a><button class="share-btn" type="button" data-copy="https://inigogonzalezgarcia.github.io/es/blog/77-release-readiness-review.html" data-copied="Enlace copiado">Copiar enlace</button><button class="share-btn" type="button" data-share="https://inigogonzalezgarcia.github.io/es/blog/77-release-readiness-review.html" data-title="El portal de siniestros sale el jueves por la noche con un rollback que nadie ha ejecutado nunca" hidden>Más…</button></div>
+        
+        <p class="share-msg small muted" role="status" aria-live="polite"></p>
+      </div>
+    </aside>
+  </div>
+  
+  <div class="wrap related">
+    <h2 class="label kicker related-h"><span class="es">Relacionado</span></h2>
+    <div class="related-grid"><a class="related-link" href="40-change-calendar-risk-review.html"><span class="label muted"><span class="es">Blog · 40</span></span><span class="related-t"><span class="es">Dos equipos programan cambios en la ruta de la plataforma de trading la misma noche y un parche en el cierre de mes</span></span></a><a class="related-link" href="61-change-freeze-oncall-planner.html"><span class="label muted"><span class="es">Blog · 61</span></span><span class="related-t"><span class="es">A tres semanas de la congelación, la guardia no tenía a nadie de redes el fin de semana después de Navidad</span></span></a><a class="related-link" href="65-application-operations-review.html"><span class="label muted"><span class="es">Blog · 65</span></span><span class="related-t"><span class="es">La lista de sanciones dejó de actualizarse un martes, nada falló, y el filtrado trabajó tres días con datos viejos</span></span></a><a class="related-link" href="../guias/backlog-del-service-desk-antiguedad-de-los-tickets-rebotes-entre-grupos-reaperturas-y-un-plan-para-reducirlo.html"><span class="label muted"><span class="es">Guía · Nivel 4</span></span><span class="related-t"><span class="es">El backlog del service desk: antigüedad de los tickets, rebotes entre grupos, reaperturas, carga por equipo y un plan de cuatro semanas para reducirlo</span></span></a><a class="related-link" href="../guias/gestion-de-cambios-y-cab-tipos-de-cambio-riesgo-ventana-vuelta-atras-congelacion-y-cambios-de-emergencia.html"><span class="label muted"><span class="es">Guía · Nivel 4</span></span><span class="related-t"><span class="es">Gestión de cambios y CAB: tipos de cambio, una petición con riesgo y vuelta atrás, la ventana, el calendario y la congelación, el CAB de emergencia y la revisión después del cambio</span></span></a><a class="related-link" href="../guias/gestion-de-problemas-de-incidencias-repetidas-a-la-causa-raiz-5-porques-ishikawa-errores-conocidos-y-soluciones-temporales.html"><span class="label muted"><span class="es">Guía · Nivel 4</span></span><span class="related-t"><span class="es">Gestión de problemas: de las incidencias que se repiten a la causa raíz, con los 5 porqués, el diagrama de Ishikawa, errores conocidos, soluciones temporales y un cierre que se puede comprobar</span></span></a><a class="related-link" href="../guias/incidencia-grave-major-incident-declarar-roles-puente-comunicaciones-cronologia-y-revision-posterior.html"><span class="label muted"><span class="es">Guía · Nivel 4</span></span><span class="related-t"><span class="es">Incidencia grave (major incident): cuándo declararla, los roles, el puente, las comunicaciones cada 30 minutos, la cronología y la revisión posterior sin culpables</span></span></a></div>
+  </div>
+  <div class="wrap post-nav">
+    <a class="post-nav-link prev" href="76-siem-log-source-health.html"><span class="label muted"><span class="es">Anterior</span></span><span><span class="es">Los dos controladores de dominio de Valencia dejaron de enviar eventos de seguridad el sábado, y todas las reglas que los leen siguieron en verde</span></span></a>
+    <span></span>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="es">Operaciones IT, Modern Workplace e infraestructura desde Madrid. Herramientas abiertas, guías y un simulador gratis para practicar.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="es">Escríbeme</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="es">Herramientas</span></dt><dd>77</dd></div><div><dt><span class="es">Guías</span></dt><dd>208</dd></div><div><dt><span class="es">En IT desde</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Pie de página">
+      <div class="foot-col"><p class="foot-h label"><span class="es">La web</span></p><ul><li><a href="../journey.html"><span class="es">Viaje</span></a></li><li><a href="../about.html"><span class="es">Sobre mí</span></a></li><li><a href="../blog/"><span class="es">Blog</span></a></li><li><a href="../guias.html"><span class="es">Guías</span></a></li><li><a href="../store.html"><span class="es">Servicios</span></a></li><li><a href="../recursos.html"><span class="es">Recursos</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Proyectos</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://fx-trading-lab.pages.dev/" target="_blank" rel="noopener noreferrer">Lab de Inversión <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://fx-trading-lab.pages.dev/backtests/leer-un-informe" target="_blank" rel="noopener noreferrer"><span class="es">Lab · cómo leer un backtest</span> <span aria-hidden="true">↗</span></a></li><li><a href="https://emss-studio.pages.dev/" target="_blank" rel="noopener noreferrer">EMSS <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/makina" target="_blank" rel="noopener noreferrer"><span class="es">EMSS · sesiones de màkina</span> <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/hard-techno" target="_blank" rel="noopener noreferrer"><span class="es">EMSS · set de hard techno</span> <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/hardcore" target="_blank" rel="noopener noreferrer"><span class="es">EMSS · set de hardcore</span> <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="es">Herramientas en GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Gratis</span></p><ul><li><a href="../guias.html"><span class="es">Guías IT paso a paso</span></a></li><li><a href="../recursos.html"><span class="es">33 ideas y newsletter</span></a></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/about" target="_blank" rel="noopener noreferrer">SysAdmin Desks: qué es <span aria-hidden="true">↗</span></a></span></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/faq" target="_blank" rel="noopener noreferrer">Preguntas frecuentes <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="es">Aviso legal</span></a></li><li><a href="../privacidad.html"><span class="es">Privacidad y cookies</span></a></li><li><a href="../condiciones.html"><span class="es">Condiciones</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="es">Preferencias de cookies</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="es">Hecha a mano en HTML, CSS y Python · Analítica solo si la aceptas</span></span>
+      <a class="foot-up" href="#top"><span class="es">Volver arriba</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../../assets/data.js"></script>
+<script src="../../assets/app.js"></script>
+<script src="../../assets/consent.js"></script>
+<script src="../../assets/xmas.js" defer></script>
+</body>
+</html>
