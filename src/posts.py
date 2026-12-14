@@ -1807,7 +1807,7 @@ El repositorio incluye un exportador de solo lectura en PowerShell para Active D
 ## De dónde sale
 
 La herramienta nace de administrar Active Directory y Entra ID con PIM y acceso just-in-time, de gestionar cuentas privilegiadas en CyberArk y ManageEngine Password Manager Pro, de ser responsable del proceso de altas y de responder a auditorías bajo ISO 27001. Dos lecciones le dan forma: la cuenta de una baja es un hallazgo aunque nadie la haya usado, y el cambio de puesto es el momento en que el acceso se tuerce, no la siguiente campaña."""),
-dict(n="37b", label="SD", repo="sysadmindesksbyigg", app="https://sysadmindesksbyigg.pages.dev/", date="2026-10-29", updated="2026-12-01", cat="sim",
+dict(n="37b", label="SD", repo="sysadmindesksbyigg", app="https://sysadmindesksbyigg.pages.dev/", date="2026-10-29", updated="2026-12-14", cat="sim",
  title_en="The fix that looks right and does not close the ticket: SysAdmin Desks, a free simulator to practise IT support",
  title_es="El arreglo que parece bueno y no cierra el ticket: SysAdmin Desks, un simulador gratuito para practicar soporte IT",
  seo_title_en="SysAdmin Desks: free IT support simulator · Iñigo González",
@@ -3866,7 +3866,7 @@ Un script de Python de solo lectura exporta de Microsoft Graph cada asignación 
 
 La herramienta nace de administrar un tenant de Microsoft 365 como Global Administrator, con PIM y acceso just-in-time a los roles de administración, y de Entra ID: roles, Acceso condicional, aplicaciones SAML y registros de aplicaciones."""),
 
-dict(n="70", repo="70-sql-server-maintenance-review", date="2026-12-03", cat="tools",
+dict(n="70", repo="70-sql-server-maintenance-review", date="2026-12-03", updated="2026-12-11", cat="tools",
  title_en="The log backup job was switched off, and one database's log grew to nearly four times its data",
  title_es="El trabajo de copia del log estaba desactivado, y el log de una base de datos creció hasta casi cuatro veces sus datos",
  seo_title_en="SQL Server maintenance review · Iñigo González",

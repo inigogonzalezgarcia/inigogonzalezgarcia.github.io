@@ -602,8 +602,29 @@ def related_for_post(repo):
         out.append((f'../guias/{g["slug"]}.html', f'Guía · {L["n_es"]}', f'Guide · {L["n_en"]}', g["title_es"], g["title_en"]))
     return related_html(out)
 
+SIM_EN_TICKETS = [
+    ("vpn-anyconnect", "Cisco AnyConnect «Certificate Validation Failure»"),
+    ("ad-lockout", "the account that locks every morning (event 4740)"),
+    ("print-queue", "a stuck print queue"),
+    ("android-work-profile", "the Android work profile with no work apps"),
+    ("citrix-session", "a Citrix app stuck on «Starting...»"),
+    ("as400-user-disabled", "an AS400 (IBM i) disabled profile"),
+    ("sap-printer-sap", "SAP not printing"),
+    ("zabbix-agent-unreachable", "an unreachable Zabbix agent"),
+    ("ps-ad-weekly-report", "a PowerShell AD report with no inactive accounts"),
+    ("ps-inventory-csv", "gaps in a PowerShell inventory CSV"),
+]
+
+def sim_en_links(u, lang):
+    links = " · ".join(f'<a href="{u}en/tickets/{s}">{t}</a>' for s, t in SIM_EN_TICKETS)
+    lead = "En inglés, tickets reales para practicar gratis:" if lang == "es" else "In English: practise real tickets for free —"
+    return f'\n<p lang="en"><strong>{lead}</strong> {links}.</p>' if lang == "en" else f'\n<p><strong>{lead}</strong> <span lang="en">{links}</span>.</p>'
+
 def sim_more(p, lang):
     if not p.get("app"): return ""
+    return _sim_more(p, lang) + sim_en_links(p["app"], lang)
+
+def _sim_more(p, lang):
     u = p["app"]
     if lang == "es":
         return (f'\n<p>Más sobre el simulador: <a href="{u}about">qué es SysAdmin Desks</a>, <a href="{u}help">cómo se resuelve un ticket paso a paso</a>, '
@@ -1349,7 +1370,7 @@ def gmd(text, lang):
             flush(); rows = [line]
             while i < len(lines) and lines[i].startswith("|"):
                 rows.append(lines[i].rstrip()); i += 1
-            cells = [[c.strip() for c in r.strip("|").split("|")] for r in rows if not _re.match(r"^\|[\s|:-]+\|$", r)]
+            cells = [[c.strip() for c in _re.split(r"\|(?=(?:[^`]*`[^`]*`)*[^`]*$)", r.strip("|"))] for r in rows if not _re.match(r"^\|[\s|:-]+\|$", r)]
             head = "".join(f"<th>{_ginline(c)}</th>" for c in cells[0])
             body = "".join("<tr>" + "".join(f"<td>{_ginline(c)}</td>" for c in r) + "</tr>" for r in cells[1:])
             out.append(f'<div class="g-table"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'); continue

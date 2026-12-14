@@ -29095,7 +29095,7 @@ $ & "C:\\Program Files\\GLPI-Agent\\glpi-agent.bat" --force --debug
 """)
 
 # ---------------------------------------------------------------- 1.x · Windows: user profiles
-g(slug="windows-11-perfil-temporal-o-danado-diagnostico-reparacion-y-datos-del-usuario", topic="windows", date="2026-11-03", updated="2026-12-02",
+g(slug="windows-11-perfil-temporal-o-danado-diagnostico-reparacion-y-datos-del-usuario", topic="windows", date="2026-11-03", updated="2026-12-14",
   title_es="Windows 11: perfil temporal o dañado, diagnóstico, reparación segura y los datos del usuario",
   title_en="Windows 11: temporary or corrupted user profile, diagnosis, a safe fix and the user's data",
   seo_title_en="Windows 11: fix a temp (temporary) user profile · Iñigo González",
@@ -40349,7 +40349,7 @@ In the ticket: the exact error, the `snmpget` test from the same source as Zabbi
 - Per-port traffic graphs on dashboards are built in [Grafana](grafana-origen-de-datos-primer-panel-y-alerta-al-canal.html) with Zabbix as the data source.
 """)
 
-g(slug="zabbix-windows-y-linux-a-fondo-servicios-eventlog-logs-procesos-userparameter-psk-y-un-elemento-no-soportado", topic="zabbix", date="2026-11-06", updated="2026-11-25",
+g(slug="zabbix-windows-y-linux-a-fondo-servicios-eventlog-logs-procesos-userparameter-psk-y-un-elemento-no-soportado", topic="zabbix", date="2026-11-06", updated="2026-12-14",
   title_es="Zabbix: Windows y Linux a fondo con el agente 2, con servicios descubiertos, registro de eventos, ficheros de log, procesos, UserParameter, cifrado PSK y un elemento «not supported»",
   title_en="Zabbix: Windows and Linux in depth with agent 2, with discovered services, event log, log files, processes, UserParameter, PSK encryption and a \"not supported\" item",
   seo_title_en="Zabbix: Windows and Linux in depth · Iñigo González",
