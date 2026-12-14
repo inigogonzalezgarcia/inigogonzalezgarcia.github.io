@@ -4247,4 +4247,65 @@ Un exportador de PowerShell de solo lectura lanza consultas KQL contra un área 
 ## De dónde sale
 
 La herramienta nace de mi trabajo en operaciones de seguridad con Microsoft Sentinel, Azure Monitor y Log Analytics, Splunk y Google SecOps, con Defender y Entra ID, firewalls FortiGate y redes Cisco, y de liderar la respuesta técnica en incidentes graves. La lección que me quedo: una regla que no encuentra nada solo es una buena noticia si sus logs siguen llegando."""),
+dict(n="77", repo="77-release-readiness-review", date="2026-12-14", cat="tools",
+ title_en="The claims portal goes live on Thursday night with a rollback nobody has ever run",
+ title_es="El portal de siniestros sale el jueves por la noche con un rollback que nadie ha ejecutado nunca",
+ seo_title_en="Release readiness review before go-live · Iñigo González",
+ seo_title_es="Revisión de releases antes del go-live · Iñigo González",
+ seo_desc="Weekly release readiness review before go-live: tests and defects, rollback rehearsal, CAB and freezes, service acceptance, comms and post-release review.",
+ seo_desc_es="Revisión semanal de releases antes del go-live: pruebas y defectos, rollback ensayado, CAB y congelaciones, aceptación del servicio y revisión posterior.",
+ dek_en="The review, published with fictional data from an insurer the week before its year-end change freeze, finds which of the 12 releases going live are really ready, and which of those already live nobody checked.",
+ dek_es="La revisión, publicada con datos ficticios de una aseguradora la semana antes de su congelación de cambios de fin de año, encuentra cuáles de las 12 releases que salen están listas de verdad y cuáles de las que ya salieron no ha revisado nadie.",
+ en="""
+The claims portal 5.2 goes live on Thursday at 22:00. The CAB approved it, 403 of its 412 tests passed and the users have been told. Its rollback is written down, but nobody has ever run it, and one severity 2 defect is still open. At the same hour, the broker API v3 goes out through the same API gateway, with no monitoring and no runbook yet. The release readiness review published with this post puts both at the top of Monday's list. It is an open-source project that runs on sample data from a fictional insurer.
+
+A release rarely fails because nobody tested it. It fails because of what was left for the night: a rollback that takes five hours in a four-hour window, two releases on the same component the same night, a database patch scheduled for the first hour of the year-end freeze, a service that goes live without the service desk knowing. The review reads every week the releases of the next two weeks and the last two, with their tests, rollback, CAB decision, change window, service acceptance criteria and post-implementation review.
+
+## What goes, and what does not
+
+A high-risk release with a red finding does not go unless the finding closes or someone with the authority accepts the risk in writing. The claims portal needs its rollback rehearsed in pre-production, with the time it took written down, because that time decides the go/no-go point inside the window. The payroll interface to the new HR system has a five-hour rollback for a four-hour window and is still waiting for the CAB. The policy administration database patch is scheduled for 01:00 on Saturday, the first hour of the freeze, with no exception.
+
+## Handing the service over
+
+Going live is not only deploying. 450 people at the Madrid head office get Windows 11 24H2 on Tuesday night, with no message yet and a service desk that has not been briefed. The broker API is missing two of its six acceptance criteria, monitoring and the runbook, three days before go-live.
+
+## And what already went live
+
+The Bilbao print server migration partly failed its post-implementation review and brought six incidents in two days. Nobody has reviewed the quote engine or the expenses app.
+
+The demo scores 5 of 12 releases (41.7 %) ready to go live, 25 points down on the last review, with 7 red and 10 amber findings and six decisions: a go/no-go on the claims portal, the broker API and the payroll interface, rehearse the rollbacks, settle the CAB decisions, the freeze and the clash, finish the testing, hand the service over, and close the reviews of what already went live.
+
+## How to use it with real data
+
+A read-only exporter runs one JQL search against Jira Cloud and maps your own fields to the columns, and the documentation explains how to export from Azure DevOps and from ITSM tools. It runs on Python with no external dependencies and produces a web report, a one-page pack for the CAB or the go/no-go and CSV files with the releases, the calendar, the findings and the actions. The demo data is fictional: the company, the systems, the people and the figures.
+
+## Where it comes from
+
+The tool comes from my work in release and change management: planning releases with their testing, rollback and post-release validation, the change advisory board and the change process as its owner, go-live and service acceptance reviews, with Agile and Scrum and with Jira, Confluence and Azure DevOps, and from training colleagues in the incident, change and release processes. The lesson I keep: a rollback that nobody has run is a hope, not a plan.""",
+ es="""
+El portal de siniestros 5.2 sale el jueves a las 22:00. El CAB lo aprobó, pasaron 403 de sus 412 pruebas y los usuarios están avisados. Su rollback está escrito, pero nadie lo ha ejecutado nunca, y sigue abierto un defecto de severidad 2. A la misma hora sale la API de mediadores v3 por el mismo API gateway, todavía sin monitorización ni runbook. La revisión de preparación de releases publicada con este artículo pone las dos en lo alto de la lista del lunes. Es un proyecto de código abierto que funciona con datos de ejemplo de una aseguradora ficticia.
+
+Una release rara vez falla porque nadie la probó. Falla por lo que se dejó para la noche: un rollback de cinco horas en una ventana de cuatro, dos releases sobre el mismo componente la misma noche, un parche de base de datos programado para la primera hora de la congelación de fin de año, un servicio que sale sin que el service desk lo sepa. La revisión lee cada semana las releases de las dos semanas siguientes y de las dos anteriores, con sus pruebas, su rollback, la decisión del CAB, la ventana de cambio, los criterios de aceptación del servicio y la revisión posterior a la implantación.
+
+## Lo que sale y lo que no
+
+Una release de riesgo alto con un hallazgo rojo no sale salvo que el hallazgo se cierre o que alguien con autoridad acepte el riesgo por escrito. El portal de siniestros necesita ensayar su rollback en preproducción y anotar cuánto tardó, porque ese tiempo decide el punto de go/no-go dentro de la ventana. La interfaz de nóminas con el nuevo sistema de RR. HH. tiene un rollback de cinco horas para una ventana de cuatro y sigue esperando al CAB. El parche de la base de datos de administración de pólizas está programado para la 01:00 del sábado, la primera hora de la congelación, sin excepción aprobada.
+
+## Entregar el servicio
+
+Salir no es solo desplegar. 450 personas de la sede de Madrid reciben Windows 11 24H2 el martes por la noche, todavía sin aviso y con un service desk que no está informado. A la API de mediadores le faltan dos de sus seis criterios de aceptación, la monitorización y el runbook, a tres días de salir.
+
+## Y lo que ya salió
+
+La migración del servidor de impresión de Bilbao no superó del todo su revisión posterior y trajo seis incidencias en dos días. Nadie ha revisado el motor de tarificación ni la aplicación de gastos.
+
+La demo saca 5 de 12 releases (41,7 %) listas para salir, 25 puntos menos que en la revisión anterior, con 7 hallazgos rojos y 10 ámbar y seis decisiones: un go/no-go sobre el portal de siniestros, la API de mediadores y la interfaz de nóminas, ensayar los rollbacks, cerrar las decisiones del CAB, la congelación y el solapamiento, terminar las pruebas, entregar el servicio y cerrar las revisiones de lo que ya salió.
+
+## Cómo usarlo con datos reales
+
+Un exportador de solo lectura lanza una búsqueda JQL contra Jira Cloud y lleva tus propios campos a las columnas, y la documentación explica cómo exportar desde Azure DevOps y desde herramientas ITSM. Funciona con Python y sin dependencias externas, y genera un informe web, un dosier de una página para el CAB o el go/no-go y ficheros CSV con las releases, el calendario, los hallazgos y las acciones. Los datos de la demo son ficticios: la empresa, los sistemas, las personas y las cifras.
+
+## De dónde sale
+
+La herramienta nace de mi trabajo en gestión de releases y cambios: planificar releases con sus pruebas, su rollback y su validación posterior, el comité de cambios (CAB) y el proceso de cambios como responsable, las revisiones de go-live y de aceptación del servicio, con Agile y Scrum y con Jira, Confluence y Azure DevOps, y de formar a compañeros en los procesos de incidencias, cambios y releases. La lección que me quedo: un rollback que nadie ha ejecutado es una esperanza, no un plan."""),
 ]
