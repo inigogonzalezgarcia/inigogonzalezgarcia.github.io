@@ -4308,4 +4308,57 @@ Un exportador de solo lectura lanza una búsqueda JQL contra Jira Cloud y lleva 
 ## De dónde sale
 
 La herramienta nace de mi trabajo en gestión de releases y cambios: planificar releases con sus pruebas, su rollback y su validación posterior, el comité de cambios (CAB) y el proceso de cambios como responsable, las revisiones de go-live y de aceptación del servicio, con Agile y Scrum y con Jira, Confluence y Azure DevOps, y de formar a compañeros en los procesos de incidencias, cambios y releases. La lección que me quedo: un rollback que nadie ha ejecutado es una esperanza, no un plan."""),
+dict(n="78", repo="78-comms-room-ups-health", date="2026-12-15", cat="tools",
+ title_en="The server room UPS holds 6 minutes at today's load, and its batteries are a year past their life",
+ title_es="El SAI de la sala de servidores aguanta 6 minutos con la carga de hoy, y sus baterías llevan un año caducadas",
+ seo_title_en="Comms room and UPS health review · Iñigo González",
+ seo_title_es="Revisión de salas de comunicaciones y SAI · Iñigo González",
+ seo_desc="Monthly comms room and UPS review: battery age, runtime, load and self-tests, temperature and humidity, rack power, single power feeds and Device42.",
+ seo_desc_es="Revisión mensual de salas de comunicaciones y SAI: baterías, autonomía, carga y autotest, temperatura y humedad, potencia de racks, fuentes y Device42.",
+ dek_en="The review, published with fictional data from a distributor with a server room and five comms rooms, finds what would not hold a power cut or a weekend without cooling, and what nobody would see.",
+ dek_es="La revisión, publicada con datos ficticios de una distribuidora con una sala de servidores y cinco salas de comunicaciones, encuentra lo que no aguantaría un corte de luz o un fin de semana sin frío, y lo que nadie vería.",
+ en="""
+The batteries of the main UPS in the Madrid server room were fitted in October 2021. With a four-year life, they have been past it for a year, and at today's load the unit estimates 6 minutes of runtime. Its partner carries 54 %, so together they hold 112 % of one unit: the redundancy is on paper. The comms room and UPS health review published with this post puts them at the top of its list. It is an open-source project that runs on sample data from a fictional distributor.
+
+A comms room rarely fails on the day of its inspection. It fails on a Saturday: the building puts the cooling on its weekend schedule, the power drops for longer than the batteries last, a core switch turns out to have one of its two power supplies unplugged since the last move. The review reads every month the UPS units with their batteries, load, runtime, self-tests and management cards, the temperature and humidity of each room, the power and space of each rack, and the equipment in them as kept in Device42.
+
+## What would not hold
+
+Four of the seven UPS units would not hold a cut as they should. In Bilbao the unit failed its self-test in August, its batteries are past their life too and it holds 9 minutes. In Zaragoza the management card has not answered since Friday afternoon, so a power cut there would go unnoticed until the firewall dropped. In the server room one core switch and the storage array run on one of their two power supplies, and a rack draws 4.7 of its 5 kW.
+
+## The temperature nobody saw
+
+The Barcelona comms room reached 33.8 °C on Saturday afternoon, with the cooling on its weekend schedule, while ASHRAE recommends at most 27 °C at the inlet. Its UPS went to battery five times in a month and shuts nothing down gracefully. The Bilbao sensor has been silent since Sunday, and the Zaragoza room has none.
+
+The demo scores 7 of 20 UPS units and racks (35 %) with nothing to fix, 15 points down on the last review, with 7 red and 19 amber findings and five decisions: protect the power now, replace the ageing batteries, bring the rooms back into temperature, rebalance the load and connect the second feeds, and walk the rooms and bring Device42 up to date.
+
+## How to use it with real data
+
+The documentation explains how to read the UPS cards over SNMP with the standard UPS-MIB, or from a monitoring tool, and a read-only exporter reads the equipment from the Device42 REST API. It runs on Python with no external dependencies and produces a web report, a one-page pack for the review and CSV files with the UPS units, the racks, the rooms, the findings and the actions. The demo data is fictional: the company, the rooms, the devices and the figures.
+
+## Where it comes from
+
+The tool comes from looking after comms rooms and server rooms: UPS units in every room I have run, the comms rooms and racks of the offices I was responsible for, their inventory in Device42, physical servers through iDRAC and iLO, Cisco switches and routers, Zabbix monitoring, and supervising DR and business continuity tests. The lesson I keep: the runtime that matters is the one at today's load, with today's batteries, the week before the holidays.""",
+ es="""
+Las baterías del SAI principal de la sala de servidores de Madrid se instalaron en octubre de 2021. Con cuatro años de vida, llevan un año caducadas, y con la carga de hoy el equipo calcula 6 minutos de autonomía. Su pareja lleva el 54 %, así que entre los dos suman el 112 % de uno: la redundancia está solo en el papel. La revisión de salas de comunicaciones y SAI publicada con este artículo los pone en lo alto de su lista. Es un proyecto de código abierto que funciona con datos de ejemplo de una distribuidora ficticia.
+
+Una sala de comunicaciones rara vez falla el día de su inspección. Falla un sábado: el edificio pone el frío en el horario de fin de semana, la luz se va más tiempo del que duran las baterías, un switch del núcleo resulta tener una de sus dos fuentes desenchufada desde la última mudanza. La revisión lee cada mes los SAI con sus baterías, su carga, su autonomía, sus autotest y sus tarjetas de red, la temperatura y la humedad de cada sala, la potencia y el espacio de cada rack, y los equipos que hay en ellos según Device42.
+
+## Lo que no aguantaría
+
+Cuatro de los siete SAI no aguantarían un corte como deberían. En Bilbao, el equipo falló su autotest en agosto, sus baterías también están caducadas y aguanta 9 minutos. En Zaragoza, la tarjeta de red no responde desde el viernes por la tarde, así que un corte de luz allí pasaría desapercibido hasta que se cayera el firewall. En la sala de servidores, un switch del núcleo y la cabina de almacenamiento funcionan con una de sus dos fuentes, y un rack consume 4,7 de sus 5 kW.
+
+## La temperatura que nadie vio
+
+La sala de comunicaciones de Barcelona llegó a 33,8 °C el sábado por la tarde, con el frío en horario de fin de semana, cuando ASHRAE recomienda como máximo 27 °C en la entrada de aire. Su SAI pasó a baterías cinco veces en un mes y no apaga nada de forma ordenada. La sonda de Bilbao no envía datos desde el domingo y la sala de Zaragoza no tiene ninguna.
+
+La demo saca 7 de 20 SAI y racks (35 %) sin nada que corregir, 15 puntos menos que en la revisión anterior, con 7 hallazgos rojos y 19 ámbar y cinco decisiones: proteger la alimentación ya, cambiar las baterías que envejecen, devolver las salas a su temperatura, reequilibrar la carga y conectar las segundas fuentes, y recorrer las salas y poner al día Device42.
+
+## Cómo usarlo con datos reales
+
+La documentación explica cómo leer las tarjetas de los SAI por SNMP con la UPS-MIB estándar o desde una herramienta de monitorización, y un exportador de solo lectura saca los equipos de la API REST de Device42. Funciona con Python y sin dependencias externas, y genera un informe web, un dosier de una página para la revisión y ficheros CSV con los SAI, los racks, las salas, los hallazgos y las acciones. Los datos de la demo son ficticios: la empresa, las salas, los equipos y las cifras.
+
+## De dónde sale
+
+La herramienta nace de cuidar salas de comunicaciones y de servidores: SAI en todas las salas que he llevado, las salas de comunicaciones y los racks de las oficinas de las que he sido responsable, su inventario en Device42, servidores físicos con iDRAC e iLO, switches y routers Cisco, monitorización con Zabbix y la supervisión de pruebas de DR y continuidad de negocio. La lección que me quedo: la autonomía que cuenta es la que hay con la carga de hoy, con las baterías de hoy, la semana antes de las vacaciones."""),
 ]
