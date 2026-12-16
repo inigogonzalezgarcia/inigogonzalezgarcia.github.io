@@ -492,7 +492,9 @@ for _g in sorted(_GR, key=lambda q: (_TORDER.index(q["topic"]), q["slug"])):
         GUIDES_FOR_POST.setdefault(_r, []).append(_g)
 # guides shown first in a post's related block (search intent matches the post)
 GUIDE_PIN = {"19-ad-infra-health-check": [q for q in _GR if q["slug"] == "active-directory-comprobar-la-salud-dcdiag-repadmin-dns-sysvol-y-un-dc-que-no-replica"],
-             "78-comms-room-ups-health": [q for q in _GR if q["slug"] == "sai-apc-tarjeta-de-red-avisos-autotest-baterias-apagado-con-powerchute-y-un-corte-sin-aviso"]}
+             "78-comms-room-ups-health": [q for x in ("sai-apc-tarjeta-de-red-avisos-autotest-baterias-apagado-con-powerchute-y-un-corte-sin-aviso",
+                                                      "zabbix-fuera-de-banda-y-energia-idrac-ilo-sai-apc-vmware-proxy-de-sede-y-un-proxy-que-deja-de-enviar-datos")
+                                          for q in _GR if q["slug"] == x]}
 def related_html(items):
     """items: (href, kicker_es, kicker_en, title_es, title_en)"""
     if not items: return ""
@@ -1339,6 +1341,11 @@ def _ui(title, lines):
         elif l.startswith("[x] ") or l.startswith("[ ] "):
             on = l.startswith("[x]")
             rows.append(f'<div class="ui-opt{" on" if on else ""}"><span class="ui-box" aria-hidden="true">{"✓" if on else ""}</span>{_ginline(l[4:])}</div>')
+        elif l.startswith("= {$") and "} = " in l:
+            # a Zabbix user macro, "{$NAME:context} = value": split at the "=" after the macro and show the value as written
+            # (a regular expression keeps its "*" and ":")
+            k, _, v = l[2:].partition("} = ")
+            rows.append(f'<div class="ui-field"><span class="ui-k">{html.escape(k.strip())}}}</span><span class="ui-v"><code>{html.escape(v.strip())}</code></span></div>')
         elif l.startswith("= "):
             k, _, v = l[2:].partition(":")
             rows.append(f'<div class="ui-field"><span class="ui-k">{_ginline(k.strip())}</span><span class="ui-v">{_ginline(v.strip())}</span></div>')

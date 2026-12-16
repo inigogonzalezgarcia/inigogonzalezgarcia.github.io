@@ -4308,7 +4308,7 @@ Un exportador de solo lectura lanza una búsqueda JQL contra Jira Cloud y lleva 
 ## De dónde sale
 
 La herramienta nace de mi trabajo en gestión de releases y cambios: planificar releases con sus pruebas, su rollback y su validación posterior, el comité de cambios (CAB) y el proceso de cambios como responsable, las revisiones de go-live y de aceptación del servicio, con Agile y Scrum y con Jira, Confluence y Azure DevOps, y de formar a compañeros en los procesos de incidencias, cambios y releases. La lección que me quedo: un rollback que nadie ha ejecutado es una esperanza, no un plan."""),
-dict(n="78", repo="78-comms-room-ups-health", date="2026-12-15", cat="tools",
+dict(n="78", repo="78-comms-room-ups-health", date="2026-12-15", updated="2026-12-16", cat="tools",
  title_en="The server room UPS holds 6 minutes at today's load, and its batteries are a year past their life",
  title_es="El SAI de la sala de servidores aguanta 6 minutos con la carga de hoy, y sus baterías llevan un año caducadas",
  seo_title_en="Comms room and UPS health review · Iñigo González",

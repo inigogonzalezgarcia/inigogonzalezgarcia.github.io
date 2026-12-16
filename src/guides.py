@@ -39914,7 +39914,7 @@ In the ticket: devices, event 1112, the 8000 timings, the policy added and the c
 """)
 
 
-g(slug="zabbix-switches-cisco-y-hp-aruba-por-snmp-descubrimiento-de-red-interfaces-y-un-switch-sin-datos", topic="zabbix", date="2026-11-06",
+g(slug="zabbix-switches-cisco-y-hp-aruba-por-snmp-descubrimiento-de-red-interfaces-y-un-switch-sin-datos", topic="zabbix", date="2026-11-06", updated="2026-12-16",
   title_es="Zabbix: switches Cisco y HP/Aruba por SNMPv2c y v3, descubrimiento de red, interfaces por LLD, enlace caído, errores y ancho de banda, y un switch que dice «no data»",
   title_en="Zabbix: Cisco and HP/Aruba switches over SNMPv2c and v3, network discovery, interface LLD, link down, errors and bandwidth, and a switch showing \"no data\"",
   seo_title_en="Zabbix: Cisco and Aruba switches by SNMP · Iñigo González",
@@ -40349,7 +40349,7 @@ In the ticket: the exact error, the `snmpget` test from the same source as Zabbi
 - Per-port traffic graphs on dashboards are built in [Grafana](grafana-origen-de-datos-primer-panel-y-alerta-al-canal.html) with Zabbix as the data source.
 """)
 
-g(slug="zabbix-windows-y-linux-a-fondo-servicios-eventlog-logs-procesos-userparameter-psk-y-un-elemento-no-soportado", topic="zabbix", date="2026-11-06", updated="2026-12-14",
+g(slug="zabbix-windows-y-linux-a-fondo-servicios-eventlog-logs-procesos-userparameter-psk-y-un-elemento-no-soportado", topic="zabbix", date="2026-11-06", updated="2026-12-16",
   title_es="Zabbix: Windows y Linux a fondo con el agente 2, con servicios descubiertos, registro de eventos, ficheros de log, procesos, UserParameter, cifrado PSK y un elemento «not supported»",
   title_en="Zabbix: Windows and Linux in depth with agent 2, with discovered services, event log, log files, processes, UserParameter, PSK encryption and a \"not supported\" item",
   seo_title_en="Zabbix: Windows and Linux in depth · Iñigo González",
