@@ -92,7 +92,7 @@ GUIDES_SEO = {
         "es": "Veeam Backup paso a paso: repositorio, trabajo de copia con retención, los avisos que no hay que ignorar y la restauración de un fichero y de una máquina.",
     },
     "teams-rooms-poner-en-marcha-una-sala": {
-        "en": "Microsoft Teams Rooms setup: resource account, licence, device sign-in, peripherals, the Pro Management Portal and typical Monday-morning room failures.",
+        "en": "How to set up a Microsoft Teams Room: resource account, licence, device sign-in, peripherals, Pro Management Portal and typical Monday-morning failures.",
         "es": "Microsoft Teams Rooms: cuenta de recurso, licencia, inicio de sesión del dispositivo, periféricos, Pro Management Portal y los fallos típicos de una sala.",
     },
     "windows-11-perfil-temporal-o-danado-diagnostico-reparacion-y-datos-del-usuario": {

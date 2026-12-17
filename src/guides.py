@@ -3805,7 +3805,7 @@ Application name, collection, device name and the `AppDiscovery` and `AppEnforce
 """)
 
 # ---------------------------------------------------------------- 2.8 · Microsoft Teams Rooms
-g(slug="teams-rooms-poner-en-marcha-una-sala", topic="teams-rooms", date="2026-10-21",
+g(slug="teams-rooms-poner-en-marcha-una-sala", topic="teams-rooms", date="2026-10-21", updated="2026-12-17",
   title_es="Microsoft Teams Rooms: poner en marcha una sala y supervisarla",
   title_en="Microsoft Teams Rooms: bringing a room online and keeping an eye on it",
   seo_title_en="Microsoft Teams Rooms: set up a room · Iñigo González",
