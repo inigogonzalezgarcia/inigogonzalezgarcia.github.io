@@ -4361,4 +4361,57 @@ La documentación explica cómo leer las tarjetas de los SAI por SNMP con la UPS
 ## De dónde sale
 
 La herramienta nace de cuidar salas de comunicaciones y de servidores: SAI en todas las salas que he llevado, las salas de comunicaciones y los racks de las oficinas de las que he sido responsable, su inventario en Device42, servidores físicos con iDRAC e iLO, switches y routers Cisco, monitorización con Zabbix y la supervisión de pruebas de DR y continuidad de negocio. La lección que me quedo: la autonomía que cuenta es la que hay con la carga de hoy, con las baterías de hoy, la semana antes de las vacaciones."""),
+dict(n="79", repo="79-firewall-rule-review", date="2026-12-17", cat="tools",
+ title_en="A supplier's remote desktop rule was due to end on 31 October, and it was used on Wednesday night",
+ title_es="La regla de escritorio remoto de un proveedor caducaba el 31 de octubre, y se usó el miércoles por la noche",
+ seo_title_en="Firewall rule review for FortiGate · Iñigo González",
+ seo_title_es="Revisión de reglas de firewall FortiGate · Iñigo González",
+ seo_desc="Monthly FortiGate rule review: rules open to the Internet, any-any and expired rules, logging, unused and shadowed rules, owners and recertification.",
+ seo_desc_es="Revisión mensual de reglas FortiGate: reglas abiertas a Internet, any-any y caducadas, registro, reglas sin uso y tapadas, dueños y recertificación.",
+ dek_en="The review, published with fictional data from a manufacturer with four FortiGates, finds what each firewall lets through that nobody would sign off today, and which rules could go.",
+ dek_es="La revisión, publicada con datos ficticios de un fabricante con cuatro FortiGate, encuentra lo que cada firewall deja pasar y nadie firmaría hoy, y qué reglas sobran.",
+ en="""
+A supplier was given remote desktop to an application server in Madrid for a go-live this autumn. The rule on the Internet firewall accepts any address, has no security profile and no owner, and was due to end on 31 October. It was last used on Wednesday at 22:41. The firewall rule review published with this post puts it at the top of its list. It is an open-source project that runs on sample data from a fictional manufacturer.
+
+A rulebase grows by one rule a week and shrinks by none. Each rule made sense on the day it went in: a move, a supplier, a test, a plant that needed updates. The review reads every month the rules of each FortiGate in their order, with their hit counts and last use, the interfaces and the admin access they allow, the address objects and the changes of the last month, and asks of every rule what its owner would say if asked today.
+
+## What is open
+
+Five rules are open too wide or past their date. On the Internet firewall an "allow all outbound" rule from the office move in March is still there, with logging off, edited at night with no ticket. The plant firewall lets the whole OT network out to the Internet on any port for "vendor updates". The CCTV recorder in Valencia can reach anything on the Internet, with no log. And the admin page of the Internet firewall answers HTTPS and SSH on its public interface.
+
+## The rules that never match
+
+FortiGate stops at the first rule that matches. Since the allow-all rule went in, the backup rule under it has not matched once, and neither has the block for the threat feed: a deny rule that has not blocked anything since March. On the internal firewall a users-to-servers rule for any server and any service, with no owner and changed on a Saturday night, has made the intranet rule under it dead. Add unused rules, disabled rules from old systems and 17 address objects nothing uses.
+
+The demo scores 15 of 40 rules (37.5 %) with nothing to fix, 3.7 points down on the last review, with 9 red and 24 amber findings and five decisions: close what is open now, log and inspect everything that crosses the Internet edge, clean up the rulebase in one change, give every rule an owner and recertify, and bring the firewalls themselves up to the baseline. A recertification list gives each owner their rules with a suggestion: remove, narrow, fix or confirm.
+
+## How to use it with real data
+
+A read-only exporter reads the rules, the hit counts, the interfaces and the objects from the FortiOS REST API with a read-only token, and the documentation explains where the hit counts and the change log come from. It runs on Python with no external dependencies and produces a web report, a one-page pack for the review and CSV files with the rules, the firewalls, the recertification list, the findings and the actions. The demo data is fictional: the company, the networks, the addresses and the figures.
+
+## Where it comes from
+
+The tool comes from working with firewalls and networks: FortiGate firewalls, and pfSense and OPNsense before them, Cisco switches and routers, change advisory boards and the CMDB, firewall logs in Microsoft Sentinel, Splunk and Google SecOps, support for IT/OT integration, and audits against ISO 27001 and NIS2. The lesson I keep: give every temporary rule an end date the firewall knows about, not one written in a comment.""",
+ es="""
+A un proveedor se le dio escritorio remoto a un servidor de aplicaciones en Madrid para una puesta en marcha este otoño. La regla del firewall de Internet acepta cualquier dirección, no tiene perfil de seguridad ni dueño, y caducaba el 31 de octubre. Se usó por última vez el miércoles a las 22:41. La revisión de reglas de firewall publicada con este artículo la pone en lo alto de su lista. Es un proyecto de código abierto que funciona con datos de ejemplo de un fabricante ficticio.
+
+Una base de reglas crece una regla por semana y no adelgaza nunca. Cada regla tenía sentido el día que entró: una mudanza, un proveedor, una prueba, una planta que necesitaba actualizaciones. La revisión lee cada mes las reglas de cada FortiGate en su orden, con su contador de usos y su último uso, las interfaces y el acceso de administración que permiten, los objetos de dirección y los cambios del último mes, y pregunta de cada regla qué diría su dueño si se le preguntara hoy.
+
+## Lo que está abierto
+
+Cinco reglas están demasiado abiertas o fuera de plazo. En el firewall de Internet sigue una regla de «todo permitido hacia fuera» de la mudanza de oficina de marzo, con el registro apagado, editada de noche y sin ticket. El firewall de la planta deja salir toda la red OT a Internet por cualquier puerto para «actualizaciones del fabricante». El grabador de CCTV de Valencia llega a cualquier cosa de Internet, sin registro. Y la página de administración del firewall de Internet responde por HTTPS y SSH en su interfaz pública.
+
+## Las reglas que nunca se aplican
+
+FortiGate se detiene en la primera regla que coincide. Desde que entró la regla de todo permitido, la regla de copias de seguridad que tiene debajo no ha coincidido ni una vez, y tampoco el bloqueo de la lista de amenazas: una regla de denegación que no bloquea nada desde marzo. En el firewall interno, una regla de usuarios a servidores para cualquier servidor y cualquier servicio, sin dueño y cambiada un sábado por la noche, ha dejado muerta la regla de la intranet que tiene debajo. A eso se suman reglas sin uso, reglas desactivadas de sistemas antiguos y 17 objetos de dirección que no usa nada.
+
+La demo saca 15 de 40 reglas (37,5 %) sin nada que corregir, 3,7 puntos menos que en la revisión anterior, con 9 hallazgos rojos y 24 ámbar y cinco decisiones: cerrar ya lo que está abierto, registrar e inspeccionar todo lo que cruza el borde de Internet, limpiar la base de reglas en un solo cambio, dar a cada regla un dueño y recertificarla, y poner los propios firewalls al nivel de la línea base. Una lista de recertificación da a cada dueño sus reglas con una propuesta: quitar, acotar, corregir o confirmar.
+
+## Cómo usarlo con datos reales
+
+Un exportador de solo lectura saca las reglas, los contadores, las interfaces y los objetos de la API REST de FortiOS con un token de solo lectura, y la documentación explica de dónde salen los contadores de uso y el registro de cambios. Funciona con Python y sin dependencias externas, y genera un informe web, un dosier de una página para la revisión y ficheros CSV con las reglas, los firewalls, la lista de recertificación, los hallazgos y las acciones. Los datos de la demo son ficticios: la empresa, las redes, las direcciones y las cifras.
+
+## De dónde sale
+
+La herramienta nace de trabajar con firewalls y redes: firewalls FortiGate, y antes pfSense y OPNsense, switches y routers Cisco, comités de cambios (CAB) y la CMDB, los registros de los firewalls en Microsoft Sentinel, Splunk y Google SecOps, el soporte a la integración IT/OT y auditorías frente a ISO 27001 y NIS2. La lección que me quedo: a cada regla temporal hay que darle una fecha de fin que el firewall conozca, no una escrita en un comentario."""),
 ]
