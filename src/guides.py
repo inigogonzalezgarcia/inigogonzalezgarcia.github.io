@@ -39368,7 +39368,7 @@ In the ticket: KB, code, the lines from both logs, what was repaired and with wh
 """)
 
 # ---------------------------------------------------------------- 2.x · PowerShell: remoting for IT operations
-g(slug="powershell-remoto-winrm-invoke-command-en-lote-segundo-salto-jea-y-acceso-denegado", topic="powershell", date="2026-11-04",
+g(slug="powershell-remoto-winrm-invoke-command-en-lote-segundo-salto-jea-y-acceso-denegado", topic="powershell", date="2026-11-04", updated="2026-12-20",
   title_es="PowerShell remoto: WinRM, Invoke-Command contra muchos equipos, Enter-PSSession, el segundo salto, JEA, registro y un acceso denegado",
   title_en="PowerShell remoting: WinRM, Invoke-Command against many computers, Enter-PSSession, the second hop, JEA, logging and an access denied",
   seo_title_en="PowerShell remoting: WinRM, JEA and errors · Iñigo González",

@@ -103,6 +103,7 @@ GUIDES_SEO = {
         "es": "Almacén central de ADMX en SYSVOL, plantillas de Edge y Microsoft 365 Apps, instalar un MSI por GPO y por qué una directiva tarda dos reinicios en aplicarse.",
     },
     "powershell-remoto-winrm-invoke-command-en-lote-segundo-salto-jea-y-acceso-denegado": {
+        "en": "PowerShell remoting for IT ops: WinRM, Invoke-Command at scale with a throttle limit, the second hop, JEA, logging and fixing WinRM access denied.",
         "es": "PowerShell remoto con WinRM: puertos 5985 y 5986, Invoke-Command contra cientos de equipos, el segundo salto sin CredSSP, JEA, registro y un acceso denegado.",
     },
     "zabbix-windows-y-linux-a-fondo-servicios-eventlog-logs-procesos-userparameter-psk-y-un-elemento-no-soportado": {
