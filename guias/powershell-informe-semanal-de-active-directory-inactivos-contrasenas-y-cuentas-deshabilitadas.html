@@ -116,7 +116,7 @@
 <p>The fix: <code>Install-WindowsFeature RSAT-AD-PowerShell</code> on <code>srv-mgmt02</code>, the version of the script with <code>#Requires</code>, <code>Stop</code> and the count check, and <code>Start-ScheduledTask</code> to confirm. From now on, if something fails, <code>LastTaskResult</code> will be 1 and the monitoring tool will see it.</p>
 <h2>Next steps</h2>
 <ul><li><a href="powershell-altas-masivas-en-active-directory-desde-csv-y-bajas-con-revision.html">AD starters and leavers from a CSV</a> closes the loop: the report says who should go and that script handles the leaver with a review step.</li><li>Keep the script in the team&#x27;s repository and put every change through review.</li><li>To warn each user on the password list, send the email through Microsoft Graph rather than <code>Send-MailMessage</code>, which Microsoft marks as obsolete.</li></ul>
-<p class="practica">Want to practise it? Solve the ticket <a href="https://sysadmindesksbyigg.pages.dev/tickets/ps-ad-weekly-report#en">“The weekly AD report lists no inactive accounts”</a> in SysAdmin Desks, free and in your browser.</p>
+<p class="practica">Want to practise it? Solve the ticket <a href="https://sysadmindesksbyigg.pages.dev/en/tickets/ps-ad-weekly-report">“The weekly AD report lists no inactive accounts”</a> in SysAdmin Desks, free and in your browser.</p>
 <p>Is something missing, or different in your environment? <a href="../about.html#contacto">Get in touch</a> and I'll fix it.</p>
       </div>
       <div class="news-box">

@@ -104,7 +104,7 @@
 <p><code>RemoteSigned</code> runs what you write and requires a signature on anything downloaded. If the company pins it to <code>AllSigned</code> by GPO, the team&#x27;s scripts are <strong>signed</strong> with a code-signing certificate from the internal CA (<code>Set-AuthenticodeSignature</code>). That is the right thing in production and fits the repository from the Git guide: only what is reviewed gets signed.</p>
 <h2>Next steps</h2>
 <ul><li>Swap the device list for <code>Get-ADComputer -Filter {OperatingSystem -like &quot;Windows 11*&quot;}</code> and you have the inventory of the whole domain.</li><li>Run the result through <code>PSScriptAnalyzer</code> (<code>Invoke-ScriptAnalyzer .\Get-DeviceInventory.ps1</code>) before pushing it to the repo.</li><li>In Level 3 you&#x27;ll see Microsoft Graph from PowerShell: the same pattern, against Entra ID and Intune instead of WinRM.</li></ul>
-<p class="practica">Want to practise it? Solve the ticket <a href="https://sysadmindesksbyigg.pages.dev/tickets/ps-inventory-csv#en">“The remote inventory leaves gaps in the CSV”</a> in SysAdmin Desks, free and in your browser.</p>
+<p class="practica">Want to practise it? Solve the ticket <a href="https://sysadmindesksbyigg.pages.dev/en/tickets/ps-inventory-csv">“The remote inventory leaves gaps in the CSV”</a> in SysAdmin Desks, free and in your browser.</p>
 <p>Is something missing, or different in your environment? <a href="../about.html#contacto">Get in touch</a> and I'll fix it.</p>
       </div>
       <div class="news-box">
