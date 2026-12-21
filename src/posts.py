@@ -4414,4 +4414,58 @@ Un exportador de solo lectura saca las reglas, los contadores, las interfaces y 
 ## De dónde sale
 
 La herramienta nace de trabajar con firewalls y redes: firewalls FortiGate, y antes pfSense y OPNsense, switches y routers Cisco, comités de cambios (CAB) y la CMDB, los registros de los firewalls en Microsoft Sentinel, Splunk y Google SecOps, el soporte a la integración IT/OT y auditorías frente a ISO 27001 y NIS2. La lección que me quedo: a cada regla temporal hay que darle una fecha de fin que el firewall conozca, no una escrita en un comentario."""),
+dict(n="80", repo="80-windows-11-migration-waves", date="2026-12-21", cat="tools",
+ title_en="The warehouse PCs cannot run Windows 11, and their wave starts in five weeks",
+ title_es="Los PC del almacén no pueden con Windows 11, y su oleada empieza en cinco semanas",
+ seo_title_en="Windows 11 migration waves tracker · Iñigo González",
+ seo_title_es="Migración a Windows 11 por oleadas · Iñigo González",
+ seo_desc="Weekly Windows 11 migration review: devices to replace, firmware and disk, app blockers, wave progress and failures, ESU and releases out of servicing.",
+ seo_desc_es="Revisión semanal de la migración a Windows 11: equipos a sustituir, firmware y disco, apps que bloquean, avance de cada oleada, ESU y versiones sin soporte.",
+ dek_en="The review, published with fictional data from a distributor with 256 devices in four sites, finds which devices of the next waves cannot go yet, what holds the waves already running and which devices are left with no security updates.",
+ dek_es="La revisión, publicada con datos ficticios de una distribuidora con 256 equipos en cuatro sedes, encuentra qué equipos de las próximas oleadas aún no pueden ir, qué frena las que ya están en marcha y qué equipos se quedan sin actualizaciones de seguridad.",
+ en="""
+The 14 shared PCs of a warehouse in Zaragoza run on seventh-generation processors, which Windows 11 does not support. Their wave starts on 25 January, five weeks away, and nobody has ordered the replacements. The Windows 11 migration review published with this post puts them at the top of its list. It is an open-source project that runs on sample data from a fictional distributor.
+
+A migration in waves looks fine on the plan until the week before each wave. The review reads every Monday each Windows device with its hardware, its free disk, its wave and the result of its upgrade, the plan of the waves, and the applications with their Windows 11 test and the devices they are on, and asks of every device whether it can go on its date, and of every device that cannot, whether it still gets security updates.
+
+## The waves already running
+
+The Barcelona wave ended on Friday with 34 of 48 devices upgraded. Four laptops of the same model failed with the same driver error and nobody has retried them for over a week, two ran out of disk, and three users went back to Windows 10 because the VPN profile did not survive the upgrade. In Madrid the ten pilot devices are still on 23H2, out of servicing since November, because the feature update policy of the production waves left them out.
+
+## What holds the next ones
+
+Bilbao goes first after Christmas. The label printing software failed its test on 14 December and is on nine devices, a critical transport client has not been tested, and the wave has no go/no-go date and no change. Seven old laptops taken out of an early wave are still on Windows 10 with no Extended Security Updates, like two reception kiosks and a boardroom PC that no management tool reaches.
+
+The demo scores 170 of 256 devices (66.4 %) with nothing to fix, 5.9 points up on the last review, with 143 devices on Windows 11, 23 to replace, 9 red and 14 amber findings and six decisions: keep every device that stays behind supported, recover the late wave, clear the applications before the next waves, order the replacements, fix firmware and disk before each wave, and find the devices the plan cannot reach. A replacement list gives each device the date to order it by.
+
+## How to use it with real data
+
+A read-only exporter reads the devices, the wave groups and the detected applications from Microsoft Graph, and a PowerShell script reads on each device the TPM, Secure Boot, the boot mode, the processor, the memory and the free disk. It runs on Python with no external dependencies and produces a web report, a one-page pack for the weekly review and CSV files with the devices, the waves, the applications, the replacements, the findings and the actions. The demo data is fictional: the company, the people, the devices and the figures.
+
+## Where it comes from
+
+The tool comes from leading the migration of the Madrid offices to Windows 11, and from my work with Microsoft Intune and Configuration Manager, application packaging, PowerShell, BitLocker, change advisory boards and go-live reviews. The lesson I keep: order the replacements against the dates of the waves, not when the wave finds them.""",
+ es="""
+Los 14 PC compartidos de un almacén en Zaragoza llevan procesadores de séptima generación, que Windows 11 no admite. Su oleada empieza el 25 de enero, dentro de cinco semanas, y nadie ha pedido los equipos que los sustituyen. La revisión de la migración a Windows 11 publicada con este artículo los pone en lo alto de su lista. Es un proyecto de código abierto que funciona con datos de ejemplo de una distribuidora ficticia.
+
+Una migración por oleadas parece ir bien en el plan hasta la semana antes de cada oleada. La revisión lee cada lunes cada equipo Windows con su hardware, su disco libre, su oleada y el resultado de su actualización, el plan de oleadas y las aplicaciones con su prueba en Windows 11 y los equipos donde están, y pregunta de cada equipo si puede ir en su fecha y, de cada uno que no puede, si sigue recibiendo actualizaciones de seguridad.
+
+## Las oleadas en marcha
+
+La oleada de Barcelona terminó el viernes con 34 de 48 equipos actualizados. Cuatro portátiles del mismo modelo fallaron con el mismo error de controlador y nadie los ha vuelto a intentar en más de una semana, dos se quedaron sin disco y tres usuarios volvieron a Windows 10 porque el perfil de la VPN no sobrevivió a la actualización. En Madrid los diez equipos del piloto siguen en 23H2, sin soporte desde noviembre, porque la directiva de actualización de las oleadas de producción los dejó fuera.
+
+## Lo que frena las siguientes
+
+Bilbao va primero después de Navidad. El programa de impresión de etiquetas falló su prueba el 14 de diciembre y está en nueve equipos, un cliente de transporte crítico no se ha probado y la oleada no tiene fecha de go/no-go ni cambio. Siete portátiles antiguos que salieron de una de las primeras oleadas siguen en Windows 10 sin actualizaciones de seguridad ampliadas (ESU), igual que dos quioscos de recepción y un PC de la sala del consejo a los que no llega ninguna herramienta de gestión.
+
+La demo saca 170 de 256 equipos (66,4 %) sin nada que corregir, 5,9 puntos más que en la revisión anterior, con 143 equipos en Windows 11, 23 por sustituir, 9 hallazgos rojos y 14 ámbar y seis decisiones: mantener con soporte cada equipo que se queda atrás, recuperar la oleada retrasada, despejar las aplicaciones antes de las siguientes oleadas, pedir los equipos de sustitución, corregir firmware y disco antes de cada oleada y encontrar los equipos a los que el plan no llega. Una lista de sustituciones da a cada equipo la fecha en que hay que pedirlo.
+
+## Cómo usarlo con datos reales
+
+Un exportador de solo lectura saca de Microsoft Graph los equipos, los grupos de cada oleada y las aplicaciones detectadas, y un script de PowerShell lee en cada equipo el TPM, el arranque seguro, el modo de arranque, el procesador, la memoria y el disco libre. Funciona con Python y sin dependencias externas, y genera un informe web, un dosier de una página para la revisión semanal y ficheros CSV con los equipos, las oleadas, las aplicaciones, las sustituciones, los hallazgos y las acciones. Los datos de la demo son ficticios: la empresa, las personas, los equipos y las cifras.
+
+## De dónde sale
+
+La herramienta nace de liderar la migración a Windows 11 de las oficinas de Madrid y de mi trabajo con Microsoft Intune y Configuration Manager, el empaquetado de aplicaciones, PowerShell, BitLocker, los comités de cambios (CAB) y las revisiones de puesta en marcha. La lección que me quedo: los equipos de sustitución se piden según las fechas de las oleadas, no cuando la oleada los descubre."""),
+
 ]
