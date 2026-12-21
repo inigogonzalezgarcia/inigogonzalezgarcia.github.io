@@ -622,7 +622,12 @@ SIM_EN_TICKETS = [
     ("zabbix-agent-unreachable", "an unreachable Zabbix agent"),
     ("ps-ad-weekly-report", "a PowerShell AD report with no inactive accounts"),
     ("ps-inventory-csv", "gaps in a PowerShell inventory CSV"),
+    ("esxi-not-responding", "an ESXi host «not responding» in vCenter"),
+    ("aruba-voice-vlan", "IP phones not getting the voice VLAN on HPE Aruba"),
+    ("vmware-host-maint", "a vSphere host stuck entering maintenance mode"),
 ]
+# the tickets that have their own English page in SysAdmin Desks (/en/tickets/<id>); the rest are bilingual at /tickets/<id>#en
+SIM_EN = {s for s, _ in SIM_EN_TICKETS}
 
 def sim_en_links(u, lang):
     links = " · ".join(f'<a href="{u}en/tickets/{s}">{t}</a>' for s, t in SIM_EN_TICKETS)
@@ -1831,7 +1836,8 @@ def practice_end(slug, lang):
     if not desks: return ""
     i = 0 if lang == "es" else 1
     q = "" if lang == "es" else "#en"  # canonical URL; the fragment picks English in doc.js
-    a = [f'<a href="{SIM_URL}tickets/{d}{q}">{"«" if lang == "es" else "“"}{html.escape(_DESK[d][i])}{"»" if lang == "es" else "”"}</a>' for d in desks]
+    url = lambda d: f"{SIM_URL}en/tickets/{d}" if lang == "en" and d in SIM_EN else f"{SIM_URL}tickets/{d}{q}"
+    a = [f'<a href="{url(d)}">{"«" if lang == "es" else "“"}{html.escape(_DESK[d][i])}{"»" if lang == "es" else "”"}</a>' for d in desks]
     y = " y " if lang == "es" else " and "
     lst = a[0] if len(a) == 1 else ", ".join(a[:-1]) + y + a[-1]
     if lang == "es":

@@ -115,6 +115,10 @@ GUIDES_SEO = {
     "active-directory-comprobar-la-salud-dcdiag-repadmin-dns-sysvol-y-un-dc-que-no-replica": {
         "es": "Salud de Active Directory con dcdiag y repadmin: replicación, DNS, SYSVOL con DFSR, hora y FSMO, y los errores 8524, 1722, 8453 y 8606 cuando un DC no replica.",
     },
+    "sharepoint-sitio-de-equipo-permisos-y-uso-compartido": {
+        "en": "SharePoint Online team site with a Microsoft 365 group: the three permission levels, external sharing, versioning, the recycle bin and PowerShell.",
+        "es": "SharePoint Online: sitio de equipo con grupo de Microsoft 365, tres niveles de permiso, uso compartido externo, versiones, papelera y PowerShell.",
+    },
 }
 
 KEYS = {"en": "seo_desc", "es": "seo_desc_es"}

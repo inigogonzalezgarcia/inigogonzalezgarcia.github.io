@@ -4611,7 +4611,7 @@ The two commands that solve 90%: `semanage port` for ports and `restorecon -Rv /
 """)
 
 # ---------------------------------------------------------------- 2.12 · SharePoint
-g(slug="sharepoint-sitio-de-equipo-permisos-y-uso-compartido", topic="sharepoint", date="2026-10-21",
+g(slug="sharepoint-sitio-de-equipo-permisos-y-uso-compartido", topic="sharepoint", date="2026-10-21", updated="2026-12-21",
   title_es="SharePoint Online: crear un sitio de equipo, dar permisos bien y entender el uso compartido",
   title_en="SharePoint Online: creating a team site, granting permissions properly and understanding sharing",
   seo_title_en="SharePoint Online: team site and permissions · Iñigo González",
