@@ -351,6 +351,8 @@ SD_URL = "https://sysadmindesksbyigg.pages.dev/"
 # (home, about, links); SHOW_SIDE_PROJECTS would bring back those page sections, FOOTER_SIDE_PROJECTS the footer links
 SHOW_SIDE_PROJECTS = False
 FOOTER_SIDE_PROJECTS = True
+# Exception (24-dic-2026): EMSS also gets one button on the Links page, next to SysAdmin Desks
+LINKS_EMSS = True
 LAB_URL = "https://fx-trading-lab.pages.dev/"
 EMSS_URL = "https://emss-studio.pages.dev/"
 

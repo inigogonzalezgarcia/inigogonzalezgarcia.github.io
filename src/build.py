@@ -152,7 +152,7 @@ MAP = f'''      <svg id="map" viewBox="0 0 1000 487" role="img" aria-label="[es]
 import sys
 sys.path.insert(0, str(ROOT))
 from pages import PERSON, PERSON_ID, PERSON_REF, WEBSITE, SITE_URL, crumbs, layout, Page, localize, lpath, lurl, pick, desc_cut, bilingual_static, LANGS, page_hero, card, blog_filters, blog_img, md, minutes, fdate, soon, bi as bi2, MAIL, LINKEDIN, GITHUB, LINKTREE, SEC_HEAD
-from pages import SHOW_SIDE_PROJECTS
+from pages import SHOW_SIDE_PROJECTS, LINKS_EMSS
 _LAB_ROW = (f'''      <div class="spec-row"><dt class="label">{bi("Laboratorio", "Lab")}</dt><dd><a href="https://fx-trading-lab.pages.dev/" target="_blank" rel="noopener noreferrer">Lab de Inversión ↗</a>{bi(": laboratorio educativo para comprobar una idea de inversión con datos reales; lecciones gratis y simulador guiado.", ": educational lab to check an investment idea with real data; free lessons and a guided simulator.")}</dd></div>
 ''' if SHOW_SIDE_PROJECTS else "")
 from posts import POSTS, CATS
@@ -1132,7 +1132,7 @@ LINK_GROUPS = [
     (bi("Aprende y practica", "Learn and practise"), [
         ("https://sysadmindesksbyigg.pages.dev/", "SysAdmin Desks", bi("Simulador gratuito de soporte IT: tickets, SLA y nota de trabajo.", "Free IT support simulator: tickets, SLA and work notes."), "ext"),
         *([("https://fx-trading-lab.pages.dev/", "Lab de Inversión", bi("Laboratorio educativo: aprende a comprobar una idea de inversión con ocho años de datos reales.", "Educational lab: learn to check an investment idea with eight years of real data."), "ext")] if SHOW_SIDE_PROJECTS else []),
-        *([("https://emss-studio.pages.dev/", "EMSS", bi("Estudio de sesiones: completa y mezcla tu set de màkina, hardcore, hardstyle, hard techno o techno.", "Session studio: completes and mixes your makina, hardcore, hardstyle, hard techno or techno set."), "ext")] if SHOW_SIDE_PROJECTS else []),
+        *([("https://emss-studio.pages.dev/", "EMSS", bi("Estudio de sesiones: sube tu música y EMSS completa y mezcla tu set de màkina, hardcore, hardstyle, hard techno o techno.", "Session studio: upload your music and EMSS completes and mixes your makina, hardcore, hardstyle, hard techno or techno set."), "ext")] if SHOW_SIDE_PROJECTS or LINKS_EMSS else []),
         ("guias.html", bi("Guías IT", "IT guides"), bi(f"{len(_GL)} guías paso a paso: {_nlvl} niveles y {_nsec} sectores.", f"{len(_GL)} step-by-step guides: {_nlvl} levels and {_nsec} sectors."), ""),
         ("blog/", "Blog", bi(f"{N_TOOLS} proyectos en GitHub, cada uno con su artículo.", f"{N_TOOLS} projects on GitHub, each with its story."), ""),
     ]),
