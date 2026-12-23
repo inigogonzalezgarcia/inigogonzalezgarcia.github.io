@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com https://giscus.app; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>gpresult /h: leer el informe de GPO · Iñigo González</title>
+<meta name="description" content="gpresult /h guarda el informe de GPO de un equipo y un usuario. Cómo sacarlo, leer las aplicadas y las denegadas, y resolver cada motivo de denegación.">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/es/guias/gpresult-informe-html-que-gpo-se-aplican-y-por-que-una-se-deniega.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/guias/gpresult-informe-html-que-gpo-se-aplican-y-por-que-una-se-deniega.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/guias/gpresult-informe-html-que-gpo-se-aplican-y-por-que-una-se-deniega.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/guias/gpresult-informe-html-que-gpo-se-aplican-y-por-que-una-se-deniega.html">
+<link rel="alternate" type="application/rss+xml" title="Iñigo González · herramientas y guías de IT" href="https://inigogonzalezgarcia.github.io/es/feed.xml">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:type" content="article">
+<meta property="og:title" content="gpresult /h: leer el informe de GPO · Iñigo González">
+<meta property="og:description" content="gpresult /h guarda el informe de GPO de un equipo y un usuario. Cómo sacarlo, leer las aplicadas y las denegadas, y resolver cada motivo de denegación.">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/es/guias/gpresult-informe-html-que-gpo-se-aplican-y-por-que-una-se-deniega.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/guias-nivel-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="gpresult /h: leer el informe de GPO · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="../../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"gpresult: sacar el informe HTML, ver qué GPO se aplican y entender por qué una se deniega","alternativeHeadline":"gpresult: get the HTML report, see which GPOs apply and understand why one is denied","description":"Los tres comandos que hacen falta, por qué falta la parte del equipo, cómo leer el informe HTML de arriba abajo, qué significa cada motivo de denegación, sacarlo de un equipo remoto y en qué se diferencia de Get-GPOReport.","datePublished":"2026-12-23","dateModified":"2026-12-23","inLanguage":"es","proficiencyLevel":"Expert","image":"https://inigogonzalezgarcia.github.io/assets/guides/gpresult-informe-html-que-gpo-se-aplican-y-por-que-una-se-deniega-es.svg","url":"https://inigogonzalezgarcia.github.io/es/guias/gpresult-informe-html-que-gpo-se-aplican-y-por-que-una-se-deniega.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/es/guias/gpresult-informe-html-que-gpo-se-aplican-y-por-que-una-se-deniega.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"articleSection":"GPO: unidades, impresoras y preferencias"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://inigogonzalezgarcia.github.io/es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://inigogonzalezgarcia.github.io/es/guias.html"},{"@type":"ListItem","position":3,"name":"Nivel 2","item":"https://inigogonzalezgarcia.github.io/es/guias/nivel-2.html"},{"@type":"ListItem","position":4,"name":"gpresult: sacar el informe HTML, ver qué GPO se aplican y entender por qué una se deniega","item":"https://inigogonzalezgarcia.github.io/es/guias/gpresult-informe-html-que-gpo-se-aplican-y-por-que-una-se-deniega.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="es">Saltar al contenido</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Principal"><a href="../journey.html"><span class="es">Viaje</span></a><a href="../about.html"><span class="es">Sobre mí</span></a><a href="../blog/"><span class="es">Blog</span></a><a href="../guias.html" aria-current="page"><span class="es">Guías</span></a><a href="../store.html"><span class="es">Servicios</span></a><a href="../recursos.html"><span class="es">Recursos</span></a><a href="../links.html"><span class="es">Links</span></a></nav>
+    <div class="head-actions">
+      <a class="search-btn" href="../search.html" aria-label="Buscar en la web"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="es">Menú</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../../guias/gpresult-informe-html-que-gpo-se-aplican-y-por-que-una-se-deniega.html" hreflang="en" aria-label="Read this page in English" lang="en"><span data-l="es" class="on">ES</span> · <span data-l="en">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="es">Cerrar ×</span></button>
+  </div>
+  <nav aria-label="Menú"><a href="../journey.html"><span class="label">01</span><span class="es">Viaje</span></a><a href="../about.html"><span class="label">02</span><span class="es">Sobre mí</span></a><a href="../blog/"><span class="label">03</span><span class="es">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="es">Guías</span></a><a href="../store.html"><span class="label">05</span><span class="es">Servicios</span></a><a href="../recursos.html"><span class="label">06</span><span class="es">Recursos</span></a><a href="../links.html"><span class="label">07</span><span class="es">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="es">Contacto</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="../guias.html"><span class="es">Guías</span></a> · <a href="nivel-2.html"><span class="es">Nivel 2</span></a></p>
+    <h1><span class="es">gpresult: sacar el informe HTML, ver qué GPO se aplican y entender por qué una se deniega</span></h1>
+    <p class="lede"><span class="es">Los tres comandos que hacen falta, por qué falta la parte del equipo, cómo leer el informe HTML de arriba abajo, qué significa cada motivo de denegación, sacarlo de un equipo remoto y en qué se diferencia de Get-GPOReport.</span></p><p class="label post-meta"><span class="es">Nivel 2</span> · <span class="es">GPO: unidades, impresoras y preferencias</span> · <span class="es">6 min</span> · <span class="es">Actualizado</span> <span class="es">23 dic 2026</span></p>
+  </div>
+</section>
+
+<section class="section post">
+  <div class="wrap post-grid">
+    <article class="prose guide">
+      <div class="es" lang="es">
+<a class="practice-strip" href="https://sysadmindesksbyigg.pages.dev/?lang=es#/desk/gpo-drive-missing" target="_blank" rel="noopener noreferrer"><b>¿Prefieres practicarlo?</b><span>Resuelve el ticket simulado «La unidad P: de Proyectos no aparece» en SysAdmin Desks ↗</span></a>
+<h2>Qué vas a conseguir</h2>
+<p>Responder con un solo comando a &quot;¿por qué no me llega esta directiva?&quot;. <code>gpresult /h informe.html /f</code> guarda un informe con todas las GPO que ha procesado un equipo y un usuario, las que se han descartado y el motivo. Aquí está cómo sacarlo completo, qué parte mirar primero y qué hacer con cada motivo.</p>
+<h2>Antes de empezar</h2>
+<ul><li>Un equipo unido al dominio donde se note el problema, con la sesión del usuario afectado abierta.</li><li>Una cuenta de administrador de ese equipo, para la parte del equipo.</li><li>Para sacarlo a distancia, GPMC o el módulo <strong>GroupPolicy</strong> de RSAT.</li></ul>
+<figure class="g-map"><img src="../../assets/guides/gpresult-informe-html-que-gpo-se-aplican-y-por-que-una-se-deniega-es.svg" alt="Mapa de la guía «gpresult /h: leer el informe de GPO»: sus 7 pasos, en orden" width="760" height="528" loading="lazy" decoding="async"><figcaption class="small muted">Los pasos de esta guía, de un vistazo.</figcaption></figure>
+<h2>1. Los tres comandos</h2>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">Símbolo del sistema (administrador) · PC-0533</span><button class="t-copy" type="button" data-copy="gpresult /h C:\Temp\gp-PC-0533.html /f&#10;gpresult /r&#10;gpresult /r /scope computer" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>gpresult /h C:\Temp\gp-PC-0533.html /f</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>gpresult /r</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>gpresult /r /scope computer</span></code></pre></figure>
+<div class="g-table"><table><thead><tr><th>Opción</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>/h fichero</code></td><td>Informe HTML completo. Es el que se adjunta al ticket</td></tr><tr><td><code>/f</code></td><td>Sobrescribe el fichero si ya existe</td></tr><tr><td><code>/r</code></td><td>Resumen en la consola: GPO aplicadas, filtradas y grupos</td></tr><tr><td><code>/scope user</code> o <code>/scope computer</code></td><td>Solo una de las dos partes</td></tr><tr><td><code>/user DOMINIO\usuario</code></td><td>Otro usuario que haya iniciado sesión en ese equipo</td></tr><tr><td><code>/x fichero</code></td><td>Lo mismo en XML, para tratarlo con un script</td></tr><tr><td><code>/v</code> y <code>/z</code></td><td>Detalle en texto. Largos: mejor el HTML</td></tr></tbody></table></div>
+<p><code>/h</code> no se combina con <code>/r</code>, <code>/v</code> ni <code>/z</code>. En Windows para ARM64, <code>/h</code> solo funciona con la versión de <code>C:\Windows\SysWOW64\gpresult.exe</code>.</p>
+<h2>2. Falta la parte del equipo, o no hay datos</h2>
+<ul><li><strong>Solo sale la configuración de usuario</strong>: la consola no se abrió como administrador. Sin elevar, Windows no deja leer la parte del equipo.</li><li><strong>Sale el administrador y no el usuario</strong>: al elevar con otra cuenta, el informe es de esa cuenta. Añade <code>/user CONTOSO\amorales</code>.</li><li><em><strong>El usuario no tiene datos RSoP</strong></em>: esa cuenta nunca ha iniciado sesión en ese equipo. Es lo normal si has elevado con tu cuenta de administración: usa <code>/user</code> con la del usuario, o <code>/scope computer</code>.</li><li><strong>Datos viejos</strong>: el informe cuenta la <strong>última</strong> vez que se procesaron las directivas. Antes, <code>gpupdate /force</code>, y cierre de sesión o reinicio si la directiva lo necesita.</li></ul>
+<h2>3. Leer el informe de arriba abajo</h2>
+<p>El HTML tiene dos mitades iguales, <strong>Detalles del equipo</strong> y <strong>Detalles del usuario</strong>. En cada una:</p>
+<ol><li><strong>General</strong>: el dominio, el controlador que respondió, la <strong>OU</strong> y si el vínculo se detectó como lento. Si la OU no es la que esperabas, ya tienes la respuesta.</li><li><strong>Estado de los componentes</strong>: cada extensión (registro, unidades de red, instalación de software) con su resultado y su tiempo. Un error aquí es distinto de una GPO denegada: la GPO llegó, pero su contenido falló.</li><li><strong>Configuración</strong>: cada ajuste con su valor y la columna <strong>GPO ganadora</strong>. Es lo que se mira cuando la directiva se aplica pero con otro valor.</li><li><strong>Objetos de directiva de grupo</strong>: las <strong>aplicadas</strong> y las <strong>denegadas</strong>, con el motivo.</li></ol>
+<p class="g-tip">Si una GPO no está ni en las aplicadas ni en las denegadas, no le llega a ese equipo: está vinculada a otra OU, o la OU bloquea la herencia. No es un problema de permisos.</p>
+<h2>4. Qué significa cada motivo</h2>
+<div class="g-table"><table><thead><tr><th>Motivo</th><th>Qué pasa</th><th>Qué hacer</th></tr></thead><tbody><tr><td><strong>Denegado (Seguridad)</strong></td><td>El usuario o el equipo no está en el filtrado de seguridad</td><td>Añadirlo al grupo y cerrar sesión, o reiniciar si el grupo es de equipos</td></tr><tr><td><strong>Inaccesible</strong></td><td>El equipo no puede leer la GPO</td><td>En <strong>Delegación</strong>, permiso de <em>Lectura</em> para <em>Usuarios autentificados</em> o <em>Equipos del dominio</em></td></tr><tr><td><strong>Denegado (Filtro WMI)</strong></td><td>La consulta del filtro no se cumple en ese equipo</td><td>Ejecutar la consulta allí con <code>Get-CimInstance -Query</code></td></tr><tr><td><strong>No aplicado (vacío)</strong></td><td>Esa mitad de la GPO no tiene ajustes</td><td>Suele ser correcto. Si no, los ajustes están en la otra mitad</td></tr><tr><td><strong>Deshabilitado (Vínculo)</strong></td><td>El vínculo o la GPO están deshabilitados</td><td>GPMC, pestañas <strong>Ámbito</strong> y <strong>Detalles</strong></td></tr></tbody></table></div>
+<p>La más confusa es <em>No aplicado (vacío)</em>: una GPO con ajustes <strong>de usuario</strong> vinculada a una OU de <strong>equipos</strong> no hace nada. O se vincula a la OU de los usuarios, o se activa el <strong>procesamiento de bucle invertido</strong>, que es lo habitual en salas y servidores de Escritorio remoto.</p>
+<p class="g-warn">Al añadir a alguien a un grupo, el cambio no cuenta hasta que vuelve a iniciar sesión, porque los grupos se leen en ese momento. Para un equipo, hasta que se reinicia. Es el motivo de que <em>Denegado (Seguridad)</em> siga saliendo cuando &quot;ya está en el grupo&quot;.</p>
+<h2>5. Sacarlo de otro equipo</h2>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell · equipo de administración</span><button class="t-copy" type="button" data-copy="Get-GPResultantSetOfPolicy -Computer PC-0533 -User CONTOSO\amorales -ReportType Html -Path C:\Temp\gp-PC-0533.html&#10;Invoke-Command PC-0533 { gpresult /scope computer /r } | Select-String &#x27;GPO|CMP-|Filtrado&#x27;" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Get-GPResultantSetOfPolicy -Computer PC-0533 -User CONTOSO\amorales -ReportType Html -Path C:\Temp\gp-PC-0533.html</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Invoke-Command PC-0533 { gpresult /scope computer /r } | Select-String &#x27;GPO|CMP-|Filtrado&#x27;</span></code></pre></figure>
+<ul><li>El primero necesita que el equipo esté encendido, que el firewall permita WMI y que ese usuario haya iniciado sesión allí alguna vez. Es lo mismo que el <strong>Asistente de resultados de directivas de grupo</strong> de GPMC.</li><li>El segundo va por PowerShell remoto y basta para la parte del equipo.</li><li>Si quieres saber qué <strong>pasaría</strong> al mover un equipo de OU, eso no lo dice gpresult: es el <strong>Asistente para modelado</strong> de GPMC.</li></ul>
+<p><strong>gpresult no es Get-GPOReport.</strong> <code>Get-GPOReport -Name CMP-Edge -ReportType Html -Path C:\Temp\CMP-Edge.html</code> documenta qué contiene una GPO, y con <code>-All</code>, todas las del dominio. No dice a quién se le aplica. El primero responde &quot;qué ha recibido este equipo&quot;; el segundo, &quot;qué hay configurado&quot;.</p>
+<h2>6. Si gpresult no basta</h2>
+<p>El registro operativo tiene la misma información, con la hora de cada paso:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell (administrador) · PC-0533</span><button class="t-copy" type="button" data-copy="Get-WinEvent -FilterHashtable @{ LogName = &#x27;Microsoft-Windows-GroupPolicy/Operational&#x27;; Id = 5312, 5313 } -MaxEvents 4 | Format-List TimeCreated, Id, Message" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Get-WinEvent -FilterHashtable @{ LogName = &#x27;Microsoft-Windows-GroupPolicy/Operational&#x27;; Id = 5312, 5313 } -MaxEvents 4 | Format-List TimeCreated, Id, Message</span></code></pre></figure>
+<p>El <strong>5312</strong> lista las GPO aplicables, y el <strong>5313</strong>, las que se han filtrado y por qué. Si dos equipos de la misma OU dan listas distintas, compara a qué controlador preguntó cada uno: puede que uno todavía no tenga la GPO por <a href="active-directory-comprobar-la-salud-dcdiag-repadmin-dns-sysvol-y-un-dc-que-no-replica.html">un problema de replicación</a>.</p>
+<h2>7. El ticket: &quot;la directiva del salvapantallas no llega a Contabilidad&quot;</h2>
+<p>Lunes, 12:05. La GPO <code>USR-Bloqueo-Pantalla</code> funciona en toda la empresa menos en los ocho equipos de Contabilidad.</p>
+<ol><li>En el equipo de Ana, <code>gpresult /h</code> con su usuario. La GPO está entre las denegadas: <strong>Denegado (Seguridad)</strong>.</li><li>El filtrado de seguridad de la GPO es <code>GG-Usuarios-Oficina</code>. <code>whoami /groups</code> en su sesión no lo muestra.</li><li>En Active Directory, Ana <strong>sí</strong> está: la añadieron esta mañana, con todo el departamento, tras un cambio de organización. Iniciaron sesión a las 8:00 y el cambio se hizo a las 9:20.</li><li>Cierra sesión y vuelve a entrar. <code>gpresult /r /scope user</code> ya la lista entre las aplicadas.</li><li>Se avisa al resto para que cierren sesión al irse a comer.</li></ol>
+<p>En el ticket: el informe HTML de antes, el motivo, la hora del cambio de grupo y el resumen de después.</p>
+<h2>Siguientes pasos</h2>
+<ul><li>La guía de <a href="gpo-unidades-de-red-e-impresoras-con-preferencias-filtrado-y-una-unidad-que-no-aparece.html">unidades de red e impresoras con preferencias</a> usa gpresult con un filtro WMI que no se cumple.</li><li>Si la directiva se aplica, pero tras dos reinicios, la de <a href="gpo-plantillas-admx-almacen-central-edge-office-instalacion-de-msi-y-directivas-que-tardan-en-aplicarse.html">plantillas ADMX, Edge y Office</a>.</li><li>Si procesar las GPO alarga el inicio de sesión, <a href="windows-11-inicio-de-sesion-lento-eventos-de-directiva-de-grupo-scripts-unidades-perfil-y-aplicaciones-de-inicio.html">inicio de sesión lento en Windows 11</a>.</li></ul>
+<p class="practica">¿Quieres practicarlo? Resuelve los tickets <a href="https://sysadmindesksbyigg.pages.dev/tickets/gpo-drive-missing">«La unidad P: de Proyectos no aparece»</a> y <a href="https://sysadmindesksbyigg.pages.dev/tickets/gpo-msi-not-installed">«El MSI por GPO no se instala»</a> en SysAdmin Desks, gratis y en el navegador.</p>
+<p>¿Falta algo o en tu entorno es distinto? <a href="../about.html#contacto">Escríbeme</a> y lo corrijo.</p>
+      </div>
+      
+      <div class="news-box">
+        <p class="label kicker">Tech Career Lab · newsletter</p>
+        <p class="news-box-t"><span class="es">¿Te ha servido? Cada dos semanas envío una idea práctica para perfiles IT: LinkedIn, proyectos, networking y procesos de selección.</span></p>
+        <a class="btn" href="../recursos.html"><span class="es">Apúntate y llévate las 33 ideas</span> →</a>
+      </div>
+      <div class="comments" id="comments" data-repo="inigogonzalezgarcia/inigogonzalezgarcia.github.io" data-repo-id="R_kgDOVCsNKA" data-category="Announcements" data-category-id="DIC_kwDOVCsNKM4DONm9" data-term="guias/gpresult-informe-html-que-gpo-se-aplican-y-por-que-una-se-deniega"><p class="label kicker"><span class="es">Comentarios</span></p><p class="small muted"><span class="es">Los comentarios funcionan con GitHub Discussions (giscus). Solo se cargan si pulsas el botón, y para escribir hace falta una cuenta de GitHub.</span></p><button class="btn" type="button" data-load-comments><span class="es">Cargar los comentarios</span></button></div><script src="../../assets/comments.js" defer></script>
+    </article>
+    <aside class="post-aside">
+      <p class="label muted"><span class="es">Esta guía</span></p>
+      <p class="repo-name"><span class="es">Nivel 2</span> · <span class="es">GPO: unidades, impresoras y preferencias</span></p>
+      <p class="muted small"><span class="es">Los ejemplos (dominios, usuarios, nombres) son ficticios. Las ventanas y terminales están simuladas para la guía.</span></p>
+      <a class="arrow-link" href="nivel-2.html"><span class="es">Todas las guías del Nivel 2</span> →</a>
+      <div class="practice"><div class="practice-bar" aria-hidden="true"><i></i><i></i><i></i><b>sysadmin-desks</b></div><div class="practice-body"><p class="practice-kicker"><span class="es">Practícalo</span></p><p class="practice-h"><span class="es">Resuelve estos tickets en una consola simulada</span></p><p class="practice-cmd" aria-hidden="true">PS C:\&gt; </p><p class="practice-t"><span class="es">Investiga, arregla la causa y escribe la nota de trabajo: te puntúa al cerrar. Gratis, con tu propia cuenta.</span></p><a class="practice-desk es" href="https://sysadmindesksbyigg.pages.dev/?lang=es#/desk/gpo-drive-missing" target="_blank" rel="noopener noreferrer"><span>La unidad P: de Proyectos no aparece</span><span aria-hidden="true">↗</span></a><a class="practice-desk es" href="https://sysadmindesksbyigg.pages.dev/?lang=es#/desk/gpo-msi-not-installed" target="_blank" rel="noopener noreferrer"><span>El MSI por GPO no se instala</span><span aria-hidden="true">↗</span></a><p class="practice-t practice-more"><span class="es">Más sobre el simulador: <a href="https://sysadmindesksbyigg.pages.dev/help" target="_blank" rel="noopener noreferrer">cómo funciona</a> · <a href="https://sysadmindesksbyigg.pages.dev/faq" target="_blank" rel="noopener noreferrer">preguntas frecuentes</a> · <a href="https://sysadmindesksbyigg.pages.dev/tickets/" target="_blank" rel="noopener noreferrer">todos los tickets</a></span></p></div></div>
+      <p class="share-msg small muted" role="status" aria-live="polite"></p>
+    </aside>
+  </div>
+  
+  <div class="wrap related">
+    <h2 class="label kicker related-h"><span class="es">Relacionado</span></h2>
+    <div class="related-grid"><a class="related-link" href="../blog/19-ad-infra-health-check.html"><span class="label muted"><span class="es">Blog · 19</span></span><span class="related-t"><span class="es">Un chequeo de Active Directory reúne en una página del lunes lo que hay que arreglar antes de las 9:00</span></span></a><a class="related-link" href="../blog/51-windows-server-baseline-drift.html"><span class="label muted"><span class="es">Blog · 51</span></span><span class="related-t"><span class="es">Una GPO sin vincular a una OU nueva explica 112 de los 138 ajustes desviados en los servidores Windows en un mes</span></span></a></div>
+  </div>
+  <div class="wrap post-nav">
+    <a class="post-nav-link prev" href="gpo-unidades-de-red-e-impresoras-con-preferencias-filtrado-y-una-unidad-que-no-aparece.html"><span class="label muted"><span class="es">Anterior</span></span><span><span class="es">GPO: unidades de red e impresoras con preferencias, filtrado por grupo, gpresult y una unidad que no aparece</span></span></a>
+    <span></span>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="es">Operaciones IT, Modern Workplace e infraestructura desde Madrid. Herramientas abiertas, guías y un simulador gratis para practicar.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="es">Escríbeme</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="es">Herramientas</span></dt><dd>81</dd></div><div><dt><span class="es">Guías</span></dt><dd>213</dd></div><div><dt><span class="es">En IT desde</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Pie de página">
+      <div class="foot-col"><p class="foot-h label"><span class="es">La web</span></p><ul><li><a href="../journey.html"><span class="es">Viaje</span></a></li><li><a href="../about.html"><span class="es">Sobre mí</span></a></li><li><a href="../blog/"><span class="es">Blog</span></a></li><li><a href="../guias.html"><span class="es">Guías</span></a></li><li><a href="../store.html"><span class="es">Servicios</span></a></li><li><a href="../recursos.html"><span class="es">Recursos</span></a></li><li><a href="../search.html"><span class="es">Buscar</span></a></li><li><a href="https://inigogonzalezgarcia.github.io/es/feed.xml">RSS</a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Proyectos</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://fx-trading-lab.pages.dev/" target="_blank" rel="noopener noreferrer">Lab de Inversión <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://fx-trading-lab.pages.dev/backtests/leer-un-informe" target="_blank" rel="noopener noreferrer"><span class="es">Lab · cómo leer un backtest</span> <span aria-hidden="true">↗</span></a></li><li><a href="https://emss-studio.pages.dev/" target="_blank" rel="noopener noreferrer">EMSS <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/makina" target="_blank" rel="noopener noreferrer"><span class="es">EMSS · sesiones de màkina</span> <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/hard-techno" target="_blank" rel="noopener noreferrer"><span class="es">EMSS · set de hard techno</span> <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/hardcore" target="_blank" rel="noopener noreferrer"><span class="es">EMSS · set de hardcore</span> <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="es">Herramientas en GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Gratis</span></p><ul><li><a href="../guias.html"><span class="es">Guías IT paso a paso</span></a></li><li><a href="../recursos.html"><span class="es">33 ideas y newsletter</span></a></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/about" target="_blank" rel="noopener noreferrer">SysAdmin Desks: qué es <span aria-hidden="true">↗</span></a></span></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/faq" target="_blank" rel="noopener noreferrer">Preguntas frecuentes <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="es">Aviso legal</span></a></li><li><a href="../privacidad.html"><span class="es">Privacidad y cookies</span></a></li><li><a href="../condiciones.html"><span class="es">Condiciones</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="es">Preferencias de cookies</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="es">Hecha a mano en HTML, CSS y Python · Analítica solo si la aceptas</span></span>
+      <a class="foot-up" href="#top"><span class="es">Volver arriba</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../../assets/data.js"></script>
+<script src="../../assets/app.js"></script>
+<script src="../../assets/consent.js"></script>
+<script src="../../assets/xmas.js" defer></script>
+</body>
+</html>

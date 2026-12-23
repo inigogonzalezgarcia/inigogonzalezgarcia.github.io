@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com https://giscus.app; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>DHCP: opción 5 o 6 para el DNS · Iñigo González</title>
+<meta name="description" content="La opción 6 de DHCP entrega los DNS; la 5 es de un sistema anterior y no se usa. Cómo comprobarlas en Windows Server y arreglar un ámbito sin DNS.">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/es/guias/dhcp-opcion-5-o-6-cual-entrega-el-dns-y-como-comprobarlo.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/guias/dhcp-opcion-5-o-6-cual-entrega-el-dns-y-como-comprobarlo.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/guias/dhcp-opcion-5-o-6-cual-entrega-el-dns-y-como-comprobarlo.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/guias/dhcp-opcion-5-o-6-cual-entrega-el-dns-y-como-comprobarlo.html">
+<link rel="alternate" type="application/rss+xml" title="Iñigo González · herramientas y guías de IT" href="https://inigogonzalezgarcia.github.io/es/feed.xml">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DHCP: opción 5 o 6 para el DNS · Iñigo González">
+<meta property="og:description" content="La opción 6 de DHCP entrega los DNS; la 5 es de un sistema anterior y no se usa. Cómo comprobarlas en Windows Server y arreglar un ámbito sin DNS.">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/es/guias/dhcp-opcion-5-o-6-cual-entrega-el-dns-y-como-comprobarlo.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/guias-nivel-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DHCP: opción 5 o 6 para el DNS · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="../../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"DHCP: opción 5 u opción 6, cuál entrega el servidor DNS y cómo comprobar qué recibe el equipo","alternativeHeadline":"DHCP option 5 vs option 6: which one hands out the DNS server, and how to check what the device receives","description":"La opción 6 entrega los servidores DNS; la 5 es de un sistema de nombres anterior al DNS y hoy no se usa. Cómo verlas en Windows Server, qué gana entre servidor, ámbito y reserva, las demás opciones que se confunden y una VLAN nueva sin DNS.","datePublished":"2026-12-23","dateModified":"2026-12-23","inLanguage":"es","proficiencyLevel":"Expert","image":"https://inigogonzalezgarcia.github.io/assets/guides/dhcp-opcion-5-o-6-cual-entrega-el-dns-y-como-comprobarlo-es.svg","url":"https://inigogonzalezgarcia.github.io/es/guias/dhcp-opcion-5-o-6-cual-entrega-el-dns-y-como-comprobarlo.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/es/guias/dhcp-opcion-5-o-6-cual-entrega-el-dns-y-como-comprobarlo.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"articleSection":"DNS y DHCP en Windows Server"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://inigogonzalezgarcia.github.io/es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://inigogonzalezgarcia.github.io/es/guias.html"},{"@type":"ListItem","position":3,"name":"Nivel 2","item":"https://inigogonzalezgarcia.github.io/es/guias/nivel-2.html"},{"@type":"ListItem","position":4,"name":"DHCP: opción 5 u opción 6, cuál entrega el servidor DNS y cómo comprobar qué recibe el equipo","item":"https://inigogonzalezgarcia.github.io/es/guias/dhcp-opcion-5-o-6-cual-entrega-el-dns-y-como-comprobarlo.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="es">Saltar al contenido</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Principal"><a href="../journey.html"><span class="es">Viaje</span></a><a href="../about.html"><span class="es">Sobre mí</span></a><a href="../blog/"><span class="es">Blog</span></a><a href="../guias.html" aria-current="page"><span class="es">Guías</span></a><a href="../store.html"><span class="es">Servicios</span></a><a href="../recursos.html"><span class="es">Recursos</span></a><a href="../links.html"><span class="es">Links</span></a></nav>
+    <div class="head-actions">
+      <a class="search-btn" href="../search.html" aria-label="Buscar en la web"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="es">Menú</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../../guias/dhcp-opcion-5-o-6-cual-entrega-el-dns-y-como-comprobarlo.html" hreflang="en" aria-label="Read this page in English" lang="en"><span data-l="es" class="on">ES</span> · <span data-l="en">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="es">Cerrar ×</span></button>
+  </div>
+  <nav aria-label="Menú"><a href="../journey.html"><span class="label">01</span><span class="es">Viaje</span></a><a href="../about.html"><span class="label">02</span><span class="es">Sobre mí</span></a><a href="../blog/"><span class="label">03</span><span class="es">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="es">Guías</span></a><a href="../store.html"><span class="label">05</span><span class="es">Servicios</span></a><a href="../recursos.html"><span class="label">06</span><span class="es">Recursos</span></a><a href="../links.html"><span class="label">07</span><span class="es">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="es">Contacto</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="../guias.html"><span class="es">Guías</span></a> · <a href="nivel-2.html"><span class="es">Nivel 2</span></a></p>
+    <h1><span class="es">DHCP: opción 5 u opción 6, cuál entrega el servidor DNS y cómo comprobar qué recibe el equipo</span></h1>
+    <p class="lede"><span class="es">La opción 6 entrega los servidores DNS; la 5 es de un sistema de nombres anterior al DNS y hoy no se usa. Cómo verlas en Windows Server, qué gana entre servidor, ámbito y reserva, las demás opciones que se confunden y una VLAN nueva sin DNS.</span></p><p class="label post-meta"><span class="es">Nivel 2</span> · <span class="es">DNS y DHCP en Windows Server</span> · <span class="es">6 min</span> · <span class="es">Actualizado</span> <span class="es">23 dic 2026</span></p>
+  </div>
+</section>
+
+<section class="section post">
+  <div class="wrap post-grid">
+    <article class="prose guide">
+      <div class="es" lang="es">
+<a class="practice-strip" href="https://sysadmindesksbyigg.pages.dev/?lang=es#/desk/dns-intranet" target="_blank" rel="noopener noreferrer"><b>¿Prefieres practicarlo?</b><span>Resuelve el ticket simulado «Internet funciona, la intranet no» en SysAdmin Desks ↗</span></a>
+<h2>Qué vas a conseguir</h2>
+<p>Saber qué opción hay que rellenar y comprobar qué está recibiendo un equipo. La respuesta corta: el DNS va en la <strong>opción 6</strong> (<em>006 Servidores DNS</em>). La <strong>opción 5</strong> (<em>005 Servidores de nombres</em>) es para los servidores <strong>IEN 116</strong>, un sistema de nombres anterior al DNS que ya nadie usa. Se confunden porque en la consola están una debajo de la otra y las dos piden direcciones IP.</p>
+<h2>Antes de empezar</h2>
+<ul><li>Permisos de <strong>Administradores de DHCP</strong> en el servidor, y las herramientas de DHCP de RSAT.</li><li>Un equipo de la red afectada para probar.</li><li>La guía de <a href="dns-y-dhcp-en-windows-server-zonas-ambitos-conmutacion-y-un-equipo-sin-ip.html">DNS y DHCP en Windows Server</a> explica cómo se crea un ámbito desde cero.</li></ul>
+<figure class="g-map"><img src="../../assets/guides/dhcp-opcion-5-o-6-cual-entrega-el-dns-y-como-comprobarlo-es.svg" alt="Mapa de la guía «DHCP: opción 5 o 6 para el DNS»: sus 6 pasos, en orden" width="760" height="470" loading="lazy" decoding="async"><figcaption class="small muted">Los pasos de esta guía, de un vistazo.</figcaption></figure>
+<h2>1. Qué dice cada opción</h2>
+<div class="g-table"><table><thead><tr><th></th><th>Opción 5</th><th>Opción 6</th></tr></thead><tbody><tr><td>Nombre en Windows Server</td><td>005 Servidores de nombres</td><td>006 Servidores DNS</td></tr><tr><td>Para qué se definió</td><td>Servidores IEN 116</td><td>Servidores DNS</td></tr><tr><td>¿La usa Windows?</td><td>No</td><td>Sí</td></tr><tr><td>Parámetro en PowerShell</td><td><code>-OptionId 5</code></td><td><code>-DnsServer</code> o <code>-OptionId 6</code></td></tr><tr><td>Qué hacer</td><td>Dejarla vacía</td><td>Dos servidores DNS internos, por orden de preferencia</td></tr></tbody></table></div>
+<p>Las dos están en la misma norma, el RFC 2132, y por eso siguen saliendo en todas las consolas. En algunos routers y firewalls el campo se llama solo <em>Name server</em>: comprueba en la ayuda del fabricante a qué número corresponde.</p>
+<h2>2. Ver qué entrega el servidor</h2>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell · DHCP-01</span><button class="t-copy" type="button" data-copy="Get-DhcpServerv4OptionValue -ScopeId 10.20.60.0 | Sort-Object OptionId | Format-Table OptionId, Name, Value -AutoSize&#10;Get-DhcpServerv4OptionValue | Sort-Object OptionId | Format-Table OptionId, Name, Value -AutoSize" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Get-DhcpServerv4OptionValue -ScopeId 10.20.60.0 | Sort-Object OptionId | Format-Table OptionId, Name, Value -AutoSize</span><span class="t-out">OptionId Name         Value</span><span class="t-out">-------- ----         -----</span><span class="t-out">       3 Router       {10.20.60.1}</span><span class="t-out">       5 Name Servers {10.20.1.11, 10.20.1.12}</span><span class="t-out">      15 DNS Domain Name {contoso.local}</span><span class="t-out">      51 Lease        {28800}</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Get-DhcpServerv4OptionValue | Sort-Object OptionId | Format-Table OptionId, Name, Value -AutoSize</span></code></pre></figure>
+<ul><li>Con <code>-ScopeId</code>, las opciones del ámbito. Sin él, las del <strong>servidor</strong>, que valen para todos los ámbitos que no digan otra cosa.</li><li>En este ejemplo está el fallo: hay una 5 y no hay ninguna 6.</li></ul>
+<p>Para encontrarlo en todos los ámbitos a la vez:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell · DHCP-01</span><button class="t-copy" type="button" data-copy="Get-DhcpServerv4Scope | ForEach-Object {&#10;    $o = (Get-DhcpServerv4OptionValue -ScopeId $_.ScopeId).OptionId&#10;    [pscustomobject]@{ Ambito = $_.ScopeId; Nombre = $_.Name; Tiene5 = 5 -in $o; Tiene6 = 6 -in $o }&#10;} | Where-Object { $_.Tiene5 -or -not $_.Tiene6 }" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Get-DhcpServerv4Scope | ForEach-Object {</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>    $o = (Get-DhcpServerv4OptionValue -ScopeId $_.ScopeId).OptionId</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>    [pscustomobject]@{ Ambito = $_.ScopeId; Nombre = $_.Name; Tiene5 = 5 -in $o; Tiene6 = 6 -in $o }</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>} | Where-Object { $_.Tiene5 -or -not $_.Tiene6 }</span><span class="t-out">Ambito     Nombre            Tiene5 Tiene6</span><span class="t-out">------     ------            ------ ------</span><span class="t-out">10.20.60.0 VLAN60 Sala nueva   True  False</span></code></pre></figure>
+<p class="g-tip">Un ámbito sin opción 6 no está mal si la opción está puesta en el servidor. Por eso el listado es para revisar, no para corregir sin mirar.</p>
+<h2>3. Qué recibe el equipo</h2>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">Símbolo del sistema · PC-0610</span><button class="t-copy" type="button" data-copy="ipconfig /all | findstr /i &quot;DHCP DNS IPv4&quot;&#10;ipconfig /renew" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>ipconfig /all | findstr /i &quot;DHCP DNS IPv4&quot;</span><span class="t-out">   Sufijo DNS específico para la conexión. . : contoso.local</span><span class="t-out">   DHCP habilitado . . . . . . . . . . . . . : sí</span><span class="t-out">   Dirección IPv4. . . . . . . . . . . . . . : 10.20.60.23(Preferido)</span><span class="t-out">   Servidor DHCP . . . . . . . . . . . . . . : 10.20.1.10</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>ipconfig /renew</span></code></pre></figure>
+<ul><li>Falta la línea <strong>Servidores DNS</strong>: el equipo ha pedido la opción 6 y no se la han dado.</li><li>Si aparece un DNS que no es el tuyo, mira <strong>Servidor DHCP</strong>: quizá contesta otro, como un router doméstico enchufado a la red.</li><li>Si el DNS está puesto a mano en la tarjeta, gana sobre DHCP. <code>Get-DnsClientServerAddress -AddressFamily IPv4</code> muestra el que usa de verdad.</li></ul>
+<h2>4. Corregirlo</h2>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell · DHCP-01</span><button class="t-copy" type="button" data-copy="Set-DhcpServerv4OptionValue -ScopeId 10.20.60.0 -DnsServer 10.20.1.11, 10.20.1.12 -DnsDomain contoso.local&#10;Remove-DhcpServerv4OptionValue -ScopeId 10.20.60.0 -OptionId 5&#10;Invoke-DhcpServerv4FailoverReplication -ScopeId 10.20.60.0" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Set-DhcpServerv4OptionValue -ScopeId 10.20.60.0 -DnsServer 10.20.1.11, 10.20.1.12 -DnsDomain contoso.local</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Remove-DhcpServerv4OptionValue -ScopeId 10.20.60.0 -OptionId 5</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>Invoke-DhcpServerv4FailoverReplication -ScopeId 10.20.60.0</span></code></pre></figure>
+<ul><li><code>Set-DhcpServerv4OptionValue</code> comprueba que en esas direcciones responda un DNS. Si el servidor todavía no está encendido, falla; <code>-Force</code> se salta la comprobación.</li><li>Con dos servidores en <strong>conmutación por error</strong>, las opciones no se copian solas: la tercera línea las replica.</li><li>El equipo lo coge al renovar: <code>ipconfig /renew</code>, o esperar a la mitad de la concesión.</li></ul>
+<p><strong>Qué valor gana</strong> si la opción está en varios sitios, de más a menos: la <strong>reserva</strong>, la <strong>directiva</strong> del ámbito, el <strong>ámbito</strong> y el <strong>servidor</strong>. Lo habitual es poner en el servidor lo común (DNS y dominio) y en el ámbito solo la puerta de enlace.</p>
+<p class="g-warn">En un dominio, la opción 6 lleva solo DNS internos. Un DNS público como segundo no es un respaldo: Windows puede quedarse usándolo, y entonces no encuentra ni el dominio ni la intranet.</p>
+<h2>5. Otras opciones que se confunden</h2>
+<div class="g-table"><table><thead><tr><th>Opción</th><th>Para qué es</th><th>Se confunde con</th></tr></thead><tbody><tr><td>3</td><td>Puerta de enlace</td><td>Ninguna, pero es la que falta cuando hay IP y no hay salida</td></tr><tr><td>4</td><td>Servidor de hora antiguo (RFC 868)</td><td>La <strong>42</strong>, que es la de NTP</td></tr><tr><td>15</td><td>Sufijo DNS de la conexión, uno solo</td><td>La <strong>119</strong>, lista de sufijos de búsqueda</td></tr><tr><td>43</td><td>Datos propios de cada fabricante, como la controladora de los puntos de acceso</td><td>La <strong>60</strong>, con la que el equipo dice qué es</td></tr><tr><td>66 y 67</td><td>Servidor y archivo de arranque por red</td><td>La <strong>150</strong>, que usan los teléfonos Cisco para su TFTP</td></tr></tbody></table></div>
+<p>Los equipos unidos al dominio no toman la hora de DHCP: la toman del controlador de dominio.</p>
+<h2>6. El ticket: &quot;en la sala nueva hay red, pero no se abre nada&quot;</h2>
+<p>Martes, 9:30. La VLAN 60 se estrenó ayer. Los equipos cogen IP y hacen ping a la puerta de enlace, pero ni se abre una web ni se puede iniciar sesión con un usuario nuevo.</p>
+<ol><li><code>ping 10.20.1.11</code> responde; <code>ping srv-ficheros</code> dice que no encuentra el host. Hay red, pero no hay <strong>resolución de nombres</strong>.</li><li><code>ipconfig /all</code> no tiene la línea <em>Servidores DNS</em>.</li><li>En el servidor, el ámbito tiene la opción <strong>005</strong> con las direcciones correctas y le falta la <strong>006</strong>. Quien lo creó marcó la casilla de arriba.</li><li>En las opciones del servidor tampoco había 006: cada ámbito llevaba la suya, y por eso los demás funcionaban.</li><li>Se pone la 006, se quita la 005, se replica al segundo servidor y <code>ipconfig /renew</code> en un equipo. Funciona.</li><li>Para que no se repita, la 006 pasa también a las opciones del servidor.</li></ol>
+<p>En el ticket: el ámbito, qué opción tenía y cuál tiene, la comprobación en un equipo y el cambio en las opciones del servidor.</p>
+<h2>Siguientes pasos</h2>
+<ul><li>La guía de <a href="dns-y-dhcp-en-windows-server-zonas-ambitos-conmutacion-y-un-equipo-sin-ip.html">DNS y DHCP en Windows Server</a> sigue con zonas, conmutación por error y el equipo con una IP 169.254.</li><li>Si hay DNS y aun así algo no abre, <a href="windows-11-diagnostico-de-red-ipconfig-test-netconnection-dns-puertos-proxy-wifi-e-internet-si-intranet-no.html">diagnóstico de red en Windows 11</a>.</li><li>Si el servidor DHCP está en otra VLAN, el relay está en la de <a href="cisco-etherchannel-lacp-hsrp-relay-dhcp-y-un-miembro-del-port-channel-suspendido.html">EtherChannel, HSRP y relay DHCP en Cisco</a>.</li></ul>
+<p class="practica">¿Quieres practicarlo? Resuelve los tickets <a href="https://sysadmindesksbyigg.pages.dev/tickets/dns-intranet">«Internet funciona, la intranet no»</a> y <a href="https://sysadmindesksbyigg.pages.dev/tickets/dhcp-scope-full">«Planta 3: los portátiles nuevos no cogen IP»</a> en SysAdmin Desks, gratis y en el navegador.</p>
+<p>¿Falta algo o en tu entorno es distinto? <a href="../about.html#contacto">Escríbeme</a> y lo corrijo.</p>
+      </div>
+      
+      <div class="news-box">
+        <p class="label kicker">Tech Career Lab · newsletter</p>
+        <p class="news-box-t"><span class="es">¿Te ha servido? Cada dos semanas envío una idea práctica para perfiles IT: LinkedIn, proyectos, networking y procesos de selección.</span></p>
+        <a class="btn" href="../recursos.html"><span class="es">Apúntate y llévate las 33 ideas</span> →</a>
+      </div>
+      <div class="comments" id="comments" data-repo="inigogonzalezgarcia/inigogonzalezgarcia.github.io" data-repo-id="R_kgDOVCsNKA" data-category="Announcements" data-category-id="DIC_kwDOVCsNKM4DONm9" data-term="guias/dhcp-opcion-5-o-6-cual-entrega-el-dns-y-como-comprobarlo"><p class="label kicker"><span class="es">Comentarios</span></p><p class="small muted"><span class="es">Los comentarios funcionan con GitHub Discussions (giscus). Solo se cargan si pulsas el botón, y para escribir hace falta una cuenta de GitHub.</span></p><button class="btn" type="button" data-load-comments><span class="es">Cargar los comentarios</span></button></div><script src="../../assets/comments.js" defer></script>
+    </article>
+    <aside class="post-aside">
+      <p class="label muted"><span class="es">Esta guía</span></p>
+      <p class="repo-name"><span class="es">Nivel 2</span> · <span class="es">DNS y DHCP en Windows Server</span></p>
+      <p class="muted small"><span class="es">Los ejemplos (dominios, usuarios, nombres) son ficticios. Las ventanas y terminales están simuladas para la guía.</span></p>
+      <a class="arrow-link" href="nivel-2.html"><span class="es">Todas las guías del Nivel 2</span> →</a>
+      <div class="practice"><div class="practice-bar" aria-hidden="true"><i></i><i></i><i></i><b>sysadmin-desks</b></div><div class="practice-body"><p class="practice-kicker"><span class="es">Practícalo</span></p><p class="practice-h"><span class="es">Resuelve estos tickets en una consola simulada</span></p><p class="practice-cmd" aria-hidden="true">PS C:\&gt; </p><p class="practice-t"><span class="es">Investiga, arregla la causa y escribe la nota de trabajo: te puntúa al cerrar. Gratis, con tu propia cuenta.</span></p><a class="practice-desk es" href="https://sysadmindesksbyigg.pages.dev/?lang=es#/desk/dns-intranet" target="_blank" rel="noopener noreferrer"><span>Internet funciona, la intranet no</span><span aria-hidden="true">↗</span></a><a class="practice-desk es" href="https://sysadmindesksbyigg.pages.dev/?lang=es#/desk/dhcp-scope-full" target="_blank" rel="noopener noreferrer"><span>Planta 3: los portátiles nuevos no cogen IP</span><span aria-hidden="true">↗</span></a><p class="practice-t practice-more"><span class="es">Más sobre el simulador: <a href="https://sysadmindesksbyigg.pages.dev/help" target="_blank" rel="noopener noreferrer">cómo funciona</a> · <a href="https://sysadmindesksbyigg.pages.dev/faq" target="_blank" rel="noopener noreferrer">preguntas frecuentes</a> · <a href="https://sysadmindesksbyigg.pages.dev/tickets/" target="_blank" rel="noopener noreferrer">todos los tickets</a></span></p></div></div>
+      <p class="share-msg small muted" role="status" aria-live="polite"></p>
+    </aside>
+  </div>
+  
+  <div class="wrap related">
+    <h2 class="label kicker related-h"><span class="es">Relacionado</span></h2>
+    <div class="related-grid"><a class="related-link" href="../blog/53-dns-dhcp-ipam-review.html"><span class="label muted"><span class="es">Blog · 53</span></span><span class="related-t"><span class="es">Una concesión de ocho días deja la wifi de invitados al 94 %, y cinco ámbitos aún reparten un controlador retirado</span></span></a><a class="related-link" href="../blog/19-ad-infra-health-check.html"><span class="label muted"><span class="es">Blog · 19</span></span><span class="related-t"><span class="es">Un chequeo de Active Directory reúne en una página del lunes lo que hay que arreglar antes de las 9:00</span></span></a></div>
+  </div>
+  <div class="wrap post-nav">
+    <a class="post-nav-link prev" href="powershell-altas-masivas-en-active-directory-desde-csv-y-bajas-con-revision.html"><span class="label muted"><span class="es">Anterior</span></span><span><span class="es">PowerShell: altas masivas en Active Directory desde un CSV y bajas con revisión previa</span></span></a>
+    <a class="post-nav-link next" href="dns-y-dhcp-en-windows-server-zonas-ambitos-conmutacion-y-un-equipo-sin-ip.html"><span class="label muted"><span class="es">Siguiente</span></span><span><span class="es">DNS y DHCP en Windows Server: zonas, registros, ámbitos, conmutación por error y un equipo sin IP</span></span></a>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="es">Operaciones IT, Modern Workplace e infraestructura desde Madrid. Herramientas abiertas, guías y un simulador gratis para practicar.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="es">Escríbeme</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="es">Herramientas</span></dt><dd>81</dd></div><div><dt><span class="es">Guías</span></dt><dd>213</dd></div><div><dt><span class="es">En IT desde</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Pie de página">
+      <div class="foot-col"><p class="foot-h label"><span class="es">La web</span></p><ul><li><a href="../journey.html"><span class="es">Viaje</span></a></li><li><a href="../about.html"><span class="es">Sobre mí</span></a></li><li><a href="../blog/"><span class="es">Blog</span></a></li><li><a href="../guias.html"><span class="es">Guías</span></a></li><li><a href="../store.html"><span class="es">Servicios</span></a></li><li><a href="../recursos.html"><span class="es">Recursos</span></a></li><li><a href="../search.html"><span class="es">Buscar</span></a></li><li><a href="https://inigogonzalezgarcia.github.io/es/feed.xml">RSS</a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Proyectos</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://fx-trading-lab.pages.dev/" target="_blank" rel="noopener noreferrer">Lab de Inversión <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://fx-trading-lab.pages.dev/backtests/leer-un-informe" target="_blank" rel="noopener noreferrer"><span class="es">Lab · cómo leer un backtest</span> <span aria-hidden="true">↗</span></a></li><li><a href="https://emss-studio.pages.dev/" target="_blank" rel="noopener noreferrer">EMSS <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/makina" target="_blank" rel="noopener noreferrer"><span class="es">EMSS · sesiones de màkina</span> <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/hard-techno" target="_blank" rel="noopener noreferrer"><span class="es">EMSS · set de hard techno</span> <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/hardcore" target="_blank" rel="noopener noreferrer"><span class="es">EMSS · set de hardcore</span> <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="es">Herramientas en GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Gratis</span></p><ul><li><a href="../guias.html"><span class="es">Guías IT paso a paso</span></a></li><li><a href="../recursos.html"><span class="es">33 ideas y newsletter</span></a></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/about" target="_blank" rel="noopener noreferrer">SysAdmin Desks: qué es <span aria-hidden="true">↗</span></a></span></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/faq" target="_blank" rel="noopener noreferrer">Preguntas frecuentes <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="es">Aviso legal</span></a></li><li><a href="../privacidad.html"><span class="es">Privacidad y cookies</span></a></li><li><a href="../condiciones.html"><span class="es">Condiciones</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="es">Preferencias de cookies</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="es">Hecha a mano en HTML, CSS y Python · Analítica solo si la aceptas</span></span>
+      <a class="foot-up" href="#top"><span class="es">Volver arriba</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../../assets/data.js"></script>
+<script src="../../assets/app.js"></script>
+<script src="../../assets/consent.js"></script>
+<script src="../../assets/xmas.js" defer></script>
+</body>
+</html>

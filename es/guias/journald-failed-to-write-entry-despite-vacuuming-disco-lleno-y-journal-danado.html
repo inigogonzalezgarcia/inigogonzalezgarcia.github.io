@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com https://giscus.app; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Error «Failed to write entry» de journald · Iñigo González</title>
+<meta name="description" content="journald avisa de Failed to write entry despite vacuuming: disco o inodos llenos, sistema en solo lectura o journal dañado. Cómo distinguirlo y arreglarlo.">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/es/guias/journald-failed-to-write-entry-despite-vacuuming-disco-lleno-y-journal-danado.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/guias/journald-failed-to-write-entry-despite-vacuuming-disco-lleno-y-journal-danado.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/guias/journald-failed-to-write-entry-despite-vacuuming-disco-lleno-y-journal-danado.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/guias/journald-failed-to-write-entry-despite-vacuuming-disco-lleno-y-journal-danado.html">
+<link rel="alternate" type="application/rss+xml" title="Iñigo González · herramientas y guías de IT" href="https://inigogonzalezgarcia.github.io/es/feed.xml">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Error «Failed to write entry» de journald · Iñigo González">
+<meta property="og:description" content="journald avisa de Failed to write entry despite vacuuming: disco o inodos llenos, sistema en solo lectura o journal dañado. Cómo distinguirlo y arreglarlo.">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/es/guias/journald-failed-to-write-entry-despite-vacuuming-disco-lleno-y-journal-danado.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/guias-nivel-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Error «Failed to write entry» de journald · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="../../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"systemd-journald: «Failed to write entry… despite vacuuming, ignoring», qué falla y cómo arreglarlo","alternativeHeadline":"systemd-journald: \"Failed to write entry… despite vacuuming, ignoring\", what fails and how to fix it","description":"El journal no puede escribir y se están perdiendo registros. Lo que decide el arreglo es el final de la línea: No space left on device, Read-only file system o un fichero dañado. Cómo distinguirlos, liberar espacio, apartar el fichero malo y poner un límite.","datePublished":"2026-12-23","dateModified":"2026-12-23","inLanguage":"es","proficiencyLevel":"Expert","image":"https://inigogonzalezgarcia.github.io/assets/guides/journald-failed-to-write-entry-despite-vacuuming-disco-lleno-y-journal-danado-es.svg","url":"https://inigogonzalezgarcia.github.io/es/guias/journald-failed-to-write-entry-despite-vacuuming-disco-lleno-y-journal-danado.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/es/guias/journald-failed-to-write-entry-despite-vacuuming-disco-lleno-y-journal-danado.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"articleSection":"Ubuntu"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://inigogonzalezgarcia.github.io/es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://inigogonzalezgarcia.github.io/es/guias.html"},{"@type":"ListItem","position":3,"name":"Nivel 2","item":"https://inigogonzalezgarcia.github.io/es/guias/nivel-2.html"},{"@type":"ListItem","position":4,"name":"systemd-journald: «Failed to write entry… despite vacuuming, ignoring», qué falla y cómo arreglarlo","item":"https://inigogonzalezgarcia.github.io/es/guias/journald-failed-to-write-entry-despite-vacuuming-disco-lleno-y-journal-danado.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="es">Saltar al contenido</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Principal"><a href="../journey.html"><span class="es">Viaje</span></a><a href="../about.html"><span class="es">Sobre mí</span></a><a href="../blog/"><span class="es">Blog</span></a><a href="../guias.html" aria-current="page"><span class="es">Guías</span></a><a href="../store.html"><span class="es">Servicios</span></a><a href="../recursos.html"><span class="es">Recursos</span></a><a href="../links.html"><span class="es">Links</span></a></nav>
+    <div class="head-actions">
+      <a class="search-btn" href="../search.html" aria-label="Buscar en la web"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="es">Menú</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../../guias/journald-failed-to-write-entry-despite-vacuuming-disco-lleno-y-journal-danado.html" hreflang="en" aria-label="Read this page in English" lang="en"><span data-l="es" class="on">ES</span> · <span data-l="en">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="es">Cerrar ×</span></button>
+  </div>
+  <nav aria-label="Menú"><a href="../journey.html"><span class="label">01</span><span class="es">Viaje</span></a><a href="../about.html"><span class="label">02</span><span class="es">Sobre mí</span></a><a href="../blog/"><span class="label">03</span><span class="es">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="es">Guías</span></a><a href="../store.html"><span class="label">05</span><span class="es">Servicios</span></a><a href="../recursos.html"><span class="label">06</span><span class="es">Recursos</span></a><a href="../links.html"><span class="label">07</span><span class="es">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="es">Contacto</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="../guias.html"><span class="es">Guías</span></a> · <a href="nivel-2.html"><span class="es">Nivel 2</span></a></p>
+    <h1><span class="es">systemd-journald: «Failed to write entry… despite vacuuming, ignoring», qué falla y cómo arreglarlo</span></h1>
+    <p class="lede"><span class="es">El journal no puede escribir y se están perdiendo registros. Lo que decide el arreglo es el final de la línea: No space left on device, Read-only file system o un fichero dañado. Cómo distinguirlos, liberar espacio, apartar el fichero malo y poner un límite.</span></p><p class="label post-meta"><span class="es">Nivel 2</span> · <span class="es">Ubuntu</span> · <span class="es">6 min</span> · <span class="es">Actualizado</span> <span class="es">23 dic 2026</span></p>
+  </div>
+</section>
+
+<section class="section post">
+  <div class="wrap post-grid">
+    <article class="prose guide">
+      <div class="es" lang="es">
+<h2>Qué vas a conseguir</h2>
+<p>Entender y resolver este mensaje de <code>systemd-journald</code>:</p>
+<p><code>Failed to write entry to /var/log/journal/…/system.journal (22 items, 756 bytes) despite vacuuming, ignoring: No space left on device</code></p>
+<p>Dice tres cosas: journald no pudo guardar una línea de registro, ya intentó borrar ficheros antiguos para hacer sitio (<em>vacuuming</em>) y, como no bastó, <strong>descarta esa línea</strong> y sigue. El servidor funciona, pero está perdiendo registros. La causa está siempre <strong>al final de la línea</strong>, después de <code>ignoring:</code>.</p>
+<h2>Antes de empezar</h2>
+<ul><li>Acceso con <code>sudo</code>. Los ejemplos son de Ubuntu Server 24.04; en Debian, RHEL o Rocky es igual.</li><li>La guía de <a href="ubuntu-server-disco-lleno-journald-logrotate-y-un-servicio-que-no-arranca.html">disco lleno en Ubuntu Server</a> explica cómo encontrar qué ocupa el disco. Esta se centra en el journal.</li></ul>
+<figure class="g-map"><img src="../../assets/guides/journald-failed-to-write-entry-despite-vacuuming-disco-lleno-y-journal-danado-es.svg" alt="Mapa de la guía «Error «Failed to write entry» de journald»: sus 6 pasos, en orden" width="760" height="470" loading="lazy" decoding="async"><figcaption class="small muted">Los pasos de esta guía, de un vistazo.</figcaption></figure>
+<h2>1. Leer el motivo</h2>
+<p>Si el journal no se puede escribir, este aviso tampoco queda en él. Está en el búfer del núcleo:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">bash · srv-app-05</span><button class="t-copy" type="button" data-copy="sudo dmesg -T | grep -i journald | tail -n 3" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>sudo dmesg -T | grep -i journald | tail -n 3</span><span class="t-out">[Wed Dec 23 07:41:18 2026] systemd-journald[412]: Failed to write entry to /var/log/journal/4c1f0e8a…/system.journal (22 items, 756 bytes) despite vacuuming, ignoring: No space left on device</span><span class="t-out">[Wed Dec 23 07:41:48 2026] systemd-journald[412]: /var/log/journal/4c1f0e8a…/system.journal: Journal file corrupted, rotating.</span></code></pre></figure>
+<div class="g-table"><table><thead><tr><th>Al final de la línea</th><th>Qué pasa</th><th>Punto</th></tr></thead><tbody><tr><td><code>No space left on device</code></td><td>Disco lleno, o se han acabado los inodos</td><td>2</td></tr><tr><td><code>Read-only file system</code></td><td>El sistema de ficheros se ha montado en solo lectura</td><td>3</td></tr><tr><td><code>Journal file corrupted, rotating</code></td><td>El fichero está dañado; journald lo aparta y abre otro</td><td>4</td></tr><tr><td><code>Input/output error</code></td><td>El disco falla</td><td>3</td></tr></tbody></table></div>
+<h2>2. No space left on device</h2>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">bash · srv-app-05</span><button class="t-copy" type="button" data-copy="df -h /var/log &amp;&amp; df -i /var/log&#10;journalctl --disk-usage&#10;sudo du -xh --max-depth=2 /var | sort -h | tail -n 5" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>df -h /var/log &amp;&amp; df -i /var/log</span><span class="t-out">Filesystem                         Size  Used Avail Use% Mounted on</span><span class="t-out">/dev/mapper/ubuntu--vg-ubuntu--lv   38G   38G     0 100% /</span><span class="t-out">Filesystem                         Inodes  IUsed   IFree IUse% Mounted on</span><span class="t-out">/dev/mapper/ubuntu--vg-ubuntu--lv 2490368 301122 2189246   13% /</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>journalctl --disk-usage</span><span class="t-out">Archived and active journals take up 240.0M in the file system.</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>sudo du -xh --max-depth=2 /var | sort -h | tail -n 5</span></code></pre></figure>
+<p>Aquí se ve por qué el <em>vacuuming</em> no sirvió: el journal ocupa 240 MB y el disco tiene 38 GB. <strong>journald solo puede borrar lo suyo.</strong> Lo que llena el disco es otra cosa, y hasta que no se libere seguirá saliendo el mensaje.</p>
+<ul><li>Si <code>df -h</code> da 100 %, busca al culpable con <code>du</code>, nivel a nivel. Suele ser el log de una aplicación, copias de seguridad en local o imágenes de Docker.</li><li>Si es <code>df -i</code> el que da 100 %, hay sitio pero no se pueden crear ficheros: son millones de ficheros pequeños.</li><li>Si el que ocupa es el journal, se recorta. <code>--rotate</code> primero, porque <em>vacuum</em> solo borra ficheros <strong>archivados</strong> y no toca el activo:</li></ul>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">bash · srv-app-05</span><button class="t-copy" type="button" data-copy="sudo journalctl --rotate --vacuum-size=200M&#10;sudo systemctl restart systemd-journald&#10;logger &quot;prueba de escritura&quot; &amp;&amp; journalctl -n 1 --no-pager" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>sudo journalctl --rotate --vacuum-size=200M</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>sudo systemctl restart systemd-journald</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>logger &quot;prueba de escritura&quot; &amp;&amp; journalctl -n 1 --no-pager</span><span class="t-out">Dec 23 08:02:11 srv-app-05 adm-lmartin[3120]: prueba de escritura</span></code></pre></figure>
+<p class="g-tip">Que <code>--vacuum-size</code> diga <em>freed 0B</em> no es un fallo: no había nada archivado que borrar. Con <code>--rotate</code> delante, sí lo hay.</p>
+<h2>3. Read-only file system o Input/output error</h2>
+<p>El problema no es el journal. Ext4 se pone en solo lectura cuando encuentra un error, para no empeorarlo:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">bash · srv-app-05</span><button class="t-copy" type="button" data-copy="findmnt -no SOURCE,FSTYPE,OPTIONS /&#10;sudo dmesg -T | grep -iE &#x27;ext4-fs error|i/o error|remount&#x27; | tail -n 5&#10;sudo smartctl -H /dev/sda" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>findmnt -no SOURCE,FSTYPE,OPTIONS /</span><span class="t-out">/dev/mapper/ubuntu--vg-ubuntu--lv ext4 ro,relatime,errors=remount-ro</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>sudo dmesg -T | grep -iE &#x27;ext4-fs error|i/o error|remount&#x27; | tail -n 5</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>sudo smartctl -H /dev/sda</span></code></pre></figure>
+<ol><li><strong>No reinicies todavía.</strong> Comprueba que la última copia de seguridad es buena y saca lo que haga falta.</li><li>En una máquina virtual, mira antes el almacenamiento del hipervisor: un <em>datastore</em> lleno o una ruta caída se ven así desde dentro.</li><li>En una física, los errores de disco se confirman con <code>smartctl</code> o en la controladora RAID.</li><li>Con el disco sano, se revisa el sistema de ficheros en el arranque, con <code>fsck.mode=force</code> en la línea del núcleo.</li></ol>
+<p class="g-warn"><code>mount -o remount,rw /</code> hace desaparecer el mensaje y sigue escribiendo sobre un sistema de ficheros con errores. No es el arreglo.</p>
+<h2>4. Journal file corrupted</h2>
+<p>Tras un corte de luz o un disco lleno es habitual, y casi nunca hay que hacer nada: journald renombra el fichero con una <code>~</code> al final y empieza otro. Para ver qué hay dañado:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">bash · srv-app-05</span><button class="t-copy" type="button" data-copy="sudo journalctl --verify 2&gt;&amp;1 | grep -v PASS&#10;ls /var/log/journal/*/*.journal~" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>sudo journalctl --verify 2&gt;&amp;1 | grep -v PASS</span><span class="t-out">FAIL: /var/log/journal/4c1f0e8a…/system@0006…-….journal~ (Bad message)</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>ls /var/log/journal/*/*.journal~</span></code></pre></figure>
+<ul><li>Los ficheros con <code>~</code> se siguen leyendo hasta donde se pueda. Si los registros de ese día no hacen falta, se borran.</li><li>Si el mensaje se repite cada pocos segundos, el fichero activo es el dañado: <code>sudo journalctl --rotate</code>. Si no basta, se aparta la carpeta y journald crea una nueva:</li></ul>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">bash · srv-app-05</span><button class="t-copy" type="button" data-copy="sudo mv /var/log/journal/$(cat /etc/machine-id) /var/log/journal-danado&#10;sudo systemd-tmpfiles --create --prefix /var/log/journal&#10;sudo systemctl restart systemd-journald" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>sudo mv /var/log/journal/$(cat /etc/machine-id) /var/log/journal-danado</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>sudo systemd-tmpfiles --create --prefix /var/log/journal</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>sudo systemctl restart systemd-journald</span></code></pre></figure>
+<h2>5. Que no vuelva a pasar</h2>
+<p>Un límite para el journal y un hueco que nunca toque:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">/etc/systemd/journald.conf.d/10-limites.conf</span><button class="t-copy" type="button" data-copy="[Journal]&#10;SystemMaxUse=500M&#10;SystemKeepFree=2G&#10;MaxRetentionSec=1month" data-copied="Copiado">Copiar</button></figcaption><pre class="t-body"><code><span class="t-out">[Journal]</span><span class="t-out">SystemMaxUse=500M</span><span class="t-out">SystemKeepFree=2G</span><span class="t-out">MaxRetentionSec=1month</span></code></pre></figure>
+<p><code>sudo systemctl restart systemd-journald</code> lo aplica. <code>SystemKeepFree</code> hace que journald deje siempre 2 GB libres, pero no impide que los ocupe otro. Para eso:</p>
+<ul><li><strong>/var en su propio volumen</strong> en los servidores que escriben mucho, o al menos <code>/var/log</code>.</li><li>Un <strong>aviso</strong> de disco al 80 % y al 90 %, y otro de inodos. Este mensaje no debería ser la primera noticia.</li><li>Los registros importantes, enviados a otro servidor: si el disco se llena, son los que faltan.</li></ul>
+<p><code>Suppressed 1523 messages from…</code> es otro asunto: un servicio escribe tanto que journald lo frena. Se arregla el servicio, o se ajusta <code>RateLimitBurst</code> si de verdad hace falta todo.</p>
+<h2>6. El ticket: &quot;no hay registros del servidor desde las 7:41&quot;</h2>
+<p>Miércoles, 8:30. Seguridad avisa de que <code>srv-app-05</code> ha dejado de enviar registros. El servidor responde y la aplicación funciona.</p>
+<ol><li><code>journalctl --since 07:41</code> no devuelve nada. <code>dmesg</code> tiene cientos de líneas <em>despite vacuuming, ignoring: No space left on device</em>.</li><li><code>df -h</code> da el 100 %, pero el journal son 240 MB. <code>du</code> lleva a <code>/var/backups/api</code>: 27 GB de volcados diarios.</li><li>El script que los hacía borraba los de más de siete días. Desde un cambio de la semana pasada escribe en otra carpeta, y allí no borra nadie.</li><li>Se mueven los volcados al recurso de copias, se corrige la ruta de borrado y se reinicia journald. <code>logger</code> confirma que escribe.</li><li>Se añade el límite del punto 5 y un aviso de disco al 80 %.</li></ol>
+<p>En el ticket: la línea completa del error, qué llenaba el disco, desde cuándo y <strong>el hueco de registros, de 7:41 a 8:52</strong>, que Seguridad necesita saber que existe.</p>
+<h2>Siguientes pasos</h2>
+<ul><li>La guía de <a href="ubuntu-server-disco-lleno-journald-logrotate-y-un-servicio-que-no-arranca.html">disco lleno en Ubuntu Server</a> sigue con logrotate, los kernels antiguos y el servicio que no arranca.</li><li>Para que los registros no dependan del disco del servidor, <a href="elk-centralizar-logs-de-servidores-y-buscar-un-error-en-kibana.html">centralizar logs con ELK</a>.</li><li>Para el aviso de disco e inodos, <a href="zabbix-windows-y-linux-a-fondo-servicios-eventlog-logs-procesos-userparameter-psk-y-un-elemento-no-soportado.html">Zabbix en Windows y Linux</a>.</li></ul>
+<p>¿Falta algo o en tu entorno es distinto? <a href="../about.html#contacto">Escríbeme</a> y lo corrijo.</p>
+      </div>
+      
+      <div class="news-box">
+        <p class="label kicker">Tech Career Lab · newsletter</p>
+        <p class="news-box-t"><span class="es">¿Te ha servido? Cada dos semanas envío una idea práctica para perfiles IT: LinkedIn, proyectos, networking y procesos de selección.</span></p>
+        <a class="btn" href="../recursos.html"><span class="es">Apúntate y llévate las 33 ideas</span> →</a>
+      </div>
+      <div class="comments" id="comments" data-repo="inigogonzalezgarcia/inigogonzalezgarcia.github.io" data-repo-id="R_kgDOVCsNKA" data-category="Announcements" data-category-id="DIC_kwDOVCsNKM4DONm9" data-term="guias/journald-failed-to-write-entry-despite-vacuuming-disco-lleno-y-journal-danado"><p class="label kicker"><span class="es">Comentarios</span></p><p class="small muted"><span class="es">Los comentarios funcionan con GitHub Discussions (giscus). Solo se cargan si pulsas el botón, y para escribir hace falta una cuenta de GitHub.</span></p><button class="btn" type="button" data-load-comments><span class="es">Cargar los comentarios</span></button></div><script src="../../assets/comments.js" defer></script>
+    </article>
+    <aside class="post-aside">
+      <p class="label muted"><span class="es">Esta guía</span></p>
+      <p class="repo-name"><span class="es">Nivel 2</span> · <span class="es">Ubuntu</span></p>
+      <p class="muted small"><span class="es">Los ejemplos (dominios, usuarios, nombres) son ficticios. Las ventanas y terminales están simuladas para la guía.</span></p>
+      <a class="arrow-link" href="nivel-2.html"><span class="es">Todas las guías del Nivel 2</span> →</a>
+      
+      <p class="share-msg small muted" role="status" aria-live="polite"></p>
+    </aside>
+  </div>
+  
+  <div class="wrap related">
+    <h2 class="label kicker related-h"><span class="es">Relacionado</span></h2>
+    <div class="related-grid"><a class="related-link" href="../blog/64-linux-ad-integration-health.html"><span class="label muted"><span class="es">Blog · 64</span></span><span class="related-t"><span class="es">Dos servidores Linux compartían una cuenta de equipo en AD por el límite de 15 caracteres, y se turnaban para perder la confianza</span></span></a></div>
+  </div>
+  <div class="wrap post-nav">
+    <a class="post-nav-link prev" href="sharepoint-sitio-de-equipo-permisos-y-uso-compartido.html"><span class="label muted"><span class="es">Anterior</span></span><span><span class="es">SharePoint Online: crear un sitio de equipo, dar permisos bien y entender el uso compartido</span></span></a>
+    <a class="post-nav-link next" href="ubuntu-server-disco-lleno-journald-logrotate-y-un-servicio-que-no-arranca.html"><span class="label muted"><span class="es">Siguiente</span></span><span><span class="es">Ubuntu Server: un disco lleno, journald, logrotate, kernels antiguos y un servicio que no arranca</span></span></a>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="es">Operaciones IT, Modern Workplace e infraestructura desde Madrid. Herramientas abiertas, guías y un simulador gratis para practicar.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="es">Escríbeme</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="es">Herramientas</span></dt><dd>81</dd></div><div><dt><span class="es">Guías</span></dt><dd>213</dd></div><div><dt><span class="es">En IT desde</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Pie de página">
+      <div class="foot-col"><p class="foot-h label"><span class="es">La web</span></p><ul><li><a href="../journey.html"><span class="es">Viaje</span></a></li><li><a href="../about.html"><span class="es">Sobre mí</span></a></li><li><a href="../blog/"><span class="es">Blog</span></a></li><li><a href="../guias.html"><span class="es">Guías</span></a></li><li><a href="../store.html"><span class="es">Servicios</span></a></li><li><a href="../recursos.html"><span class="es">Recursos</span></a></li><li><a href="../search.html"><span class="es">Buscar</span></a></li><li><a href="https://inigogonzalezgarcia.github.io/es/feed.xml">RSS</a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Proyectos</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://fx-trading-lab.pages.dev/" target="_blank" rel="noopener noreferrer">Lab de Inversión <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://fx-trading-lab.pages.dev/backtests/leer-un-informe" target="_blank" rel="noopener noreferrer"><span class="es">Lab · cómo leer un backtest</span> <span aria-hidden="true">↗</span></a></li><li><a href="https://emss-studio.pages.dev/" target="_blank" rel="noopener noreferrer">EMSS <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/makina" target="_blank" rel="noopener noreferrer"><span class="es">EMSS · sesiones de màkina</span> <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/hard-techno" target="_blank" rel="noopener noreferrer"><span class="es">EMSS · set de hard techno</span> <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/hardcore" target="_blank" rel="noopener noreferrer"><span class="es">EMSS · set de hardcore</span> <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="es">Herramientas en GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Gratis</span></p><ul><li><a href="../guias.html"><span class="es">Guías IT paso a paso</span></a></li><li><a href="../recursos.html"><span class="es">33 ideas y newsletter</span></a></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/about" target="_blank" rel="noopener noreferrer">SysAdmin Desks: qué es <span aria-hidden="true">↗</span></a></span></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/faq" target="_blank" rel="noopener noreferrer">Preguntas frecuentes <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="es">Aviso legal</span></a></li><li><a href="../privacidad.html"><span class="es">Privacidad y cookies</span></a></li><li><a href="../condiciones.html"><span class="es">Condiciones</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="es">Preferencias de cookies</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="es">Hecha a mano en HTML, CSS y Python · Analítica solo si la aceptas</span></span>
+      <a class="foot-up" href="#top"><span class="es">Volver arriba</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../../assets/data.js"></script>
+<script src="../../assets/app.js"></script>
+<script src="../../assets/consent.js"></script>
+<script src="../../assets/xmas.js" defer></script>
+</body>
+</html>
