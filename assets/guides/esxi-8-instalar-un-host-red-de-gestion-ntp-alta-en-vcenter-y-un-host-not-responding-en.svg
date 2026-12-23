@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 586" width="760" height="586" role="img" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<title>ESXi 8: install, vCenter and Not Responding</title>
+<rect width="760" height="586" fill="#fbf8f3"/><rect width="760" height="5" fill="#c4672b"/>
+<text x="32" y="40" font-size="12" letter-spacing="2" fill="#9a4c1c" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">GUIDE MAP · 8 STEPS</text>
+<text x="32" y="70" font-size="21" font-weight="700" fill="#0e1a24">ESXi 8: install, vCenter and Not Responding</text>
+<line x1="52" y1="118" x2="52" y2="524" stroke="#d9d2c3" stroke-width="2"/>
+<circle cx="52" cy="118" r="16" fill="#0e1a24"/><text x="52" y="123" font-size="14" font-weight="700" fill="#fbf8f3" text-anchor="middle">1</text>
+<text x="86" y="123" font-size="16" fill="#0e1a24">Installing ESXi 8</text>
+<circle cx="52" cy="176" r="16" fill="#0e1a24"/><text x="52" y="181" font-size="14" font-weight="700" fill="#fbf8f3" text-anchor="middle">2</text>
+<text x="86" y="181" font-size="16" fill="#0e1a24">The management network in the DCUI</text>
+<circle cx="52" cy="234" r="16" fill="#0e1a24"/><text x="52" y="239" font-size="14" font-weight="700" fill="#fbf8f3" text-anchor="middle">3</text>
+<text x="86" y="239" font-size="16" fill="#0e1a24">First checks in the Host Client</text>
+<circle cx="52" cy="292" r="16" fill="#0e1a24"/><text x="52" y="297" font-size="14" font-weight="700" fill="#fbf8f3" text-anchor="middle">4</text>
+<text x="86" y="297" font-size="16" fill="#0e1a24">NTP</text>
+<circle cx="52" cy="350" r="16" fill="#0e1a24"/><text x="52" y="355" font-size="14" font-weight="700" fill="#fbf8f3" text-anchor="middle">5</text>
+<text x="86" y="355" font-size="16" fill="#0e1a24">Adding the host to vCenter</text>
+<circle cx="52" cy="408" r="16" fill="#0e1a24"/><text x="52" y="413" font-size="14" font-weight="700" fill="#fbf8f3" text-anchor="middle">6</text>
+<text x="86" y="413" font-size="16" fill="#0e1a24">Standard vSwitch and port groups</text>
+<circle cx="52" cy="466" r="16" fill="#0e1a24"/><text x="52" y="471" font-size="14" font-weight="700" fill="#fbf8f3" text-anchor="middle">7</text>
+<text x="86" y="471" font-size="16" fill="#0e1a24">The datastore</text>
+<circle cx="52" cy="524" r="16" fill="#0e1a24"/><text x="52" y="529" font-size="14" font-weight="700" fill="#fbf8f3" text-anchor="middle">8</text>
+<text x="86" y="529" font-size="16" fill="#0e1a24">The ticket: &quot;esx03 shows Not Responding in vCenter&quot;</text>
+</svg>
