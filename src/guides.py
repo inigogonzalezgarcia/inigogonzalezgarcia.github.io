@@ -25396,7 +25396,7 @@ It reads like this: the **ID** is the rule, **Process Name** is who attempted th
 - The **Intune EPM** guide cuts down local admins, which is what lets a user get around many of these protections.
 - The Level 4 **Microsoft Sentinel** guide explains how to turn Defender events into centralised alerts.
 """)
-g(slug="dns-y-dhcp-en-windows-server-zonas-ambitos-conmutacion-y-un-equipo-sin-ip", topic="dns-dhcp", date="2026-10-30",
+g(slug="dns-y-dhcp-en-windows-server-zonas-ambitos-conmutacion-y-un-equipo-sin-ip", topic="dns-dhcp", date="2026-10-30", updated="2026-12-23",
   title_es="DNS y DHCP en Windows Server: zonas, registros, ámbitos, conmutación por error y un equipo sin IP",
   title_en="DNS and DHCP on Windows Server: zones, records, scopes, failover and a device with no IP",
   seo_title_en="DNS and DHCP on Windows Server: 169.254 fix · Iñigo González",
@@ -25502,6 +25502,7 @@ Cuando la causa está corregida, en el equipo `ipconfig /release` y `ipconfig /r
 
 ## Siguientes pasos
 
+- Si un ámbito da IP pero no DNS, [opción 5 u opción 6 de DHCP](dhcp-opcion-5-o-6-cual-entrega-el-dns-y-como-comprobarlo.html).
 - La guía de **Cisco: primeros comandos en un switch** cubre el puerto en err-disabled y la VLAN del puesto, los dos puntos de red de la lista anterior.
 - La guía de **Windows Server** de este mismo nivel explica cómo parchear los servidores DNS y DHCP sin cortar el servicio.
 - El repositorio **19-ad-infra-health-check** de mi GitHub reúne comprobaciones de salud de la infraestructura de AD.
@@ -25605,6 +25606,7 @@ Once the cause is fixed, run `ipconfig /release` and `ipconfig /renew` on the de
 
 ## Next steps
 
+- If a scope gives an IP but no DNS, see [DHCP option 5 vs option 6](dhcp-opcion-5-o-6-cual-entrega-el-dns-y-como-comprobarlo.html).
 - The guide **Cisco: first commands on a switch** covers the port in err-disabled and the desk's VLAN, the two network points in the list above.
 - The **Windows Server** guide at this same level explains how to patch DNS and DHCP servers without cutting the service.
 - The **19-ad-infra-health-check** repository on my GitHub brings together AD infrastructure health checks.
@@ -29423,7 +29425,7 @@ In the ticket: SID, events, which `ProfileList` case, changes made, where the ba
 """)
 
 # ---------------------------------------------------------------- 2.x · GPO: drives, printers and preferences
-g(slug="gpo-unidades-de-red-e-impresoras-con-preferencias-filtrado-y-una-unidad-que-no-aparece", topic="gpo", date="2026-11-03",
+g(slug="gpo-unidades-de-red-e-impresoras-con-preferencias-filtrado-y-una-unidad-que-no-aparece", topic="gpo", date="2026-11-03", updated="2026-12-23",
   title_es="GPO: unidades de red e impresoras con preferencias, filtrado por grupo, gpresult y una unidad que no aparece",
   title_en="GPO: network drives and printers with preferences, group filtering, gpresult and a drive that does not appear",
   seo_title_en="GPO: mapped drives and printers with GPP · Iñigo González",
@@ -29572,6 +29574,7 @@ En este caso, el filtro WMI. Se quita, `gpupdate /force`, cierre e inicio de ses
 
 ## Siguientes pasos
 
+- Para leer el informe completo y cada motivo de denegación, [gpresult y el informe HTML](gpresult-informe-html-que-gpo-se-aplican-y-por-que-una-se-deniega.html).
 - [GPO de seguridad](gpo-de-seguridad-base-ntlm-llmnr-smb-laps-y-despliegue-en-piloto.html) en el Nivel 3 usa las mismas herramientas (piloto, gpresult, marcha atrás) para las directivas que protegen el dominio.
 - La guía de [Active Directory: delegación y auditoría](active-directory-delegar-permisos-papelera-y-quien-ha-cambiado-este-usuario.html) explica cómo dar a soporte permiso para editar estas GPO sin hacerle administrador del dominio.
 - Antes de cambiar una GPO en uso, `Backup-GPO -Name "USR-Unidades-Red" -Path \\\\srv-gestion\\GPO-Backups`.
@@ -29717,6 +29720,7 @@ In this case, the WMI filter. It is removed, `gpupdate /force`, sign out and in,
 
 ## Next steps
 
+- To read the full report and every denial reason, see [gpresult and the HTML report](gpresult-informe-html-que-gpo-se-aplican-y-por-que-una-se-deniega.html).
 - [Security GPOs](gpo-de-seguridad-base-ntlm-llmnr-smb-laps-y-despliegue-en-piloto.html) at Level 3 uses the same tools (pilot, gpresult, rollback) for the policies that protect the domain.
 - The [Active Directory: delegation and auditing](active-directory-delegar-permisos-papelera-y-quien-ha-cambiado-este-usuario.html) guide explains how to let support edit these GPOs without making them domain admins.
 - Before changing a live GPO, `Backup-GPO -Name "USR-Network-Drives" -Path \\\\srv-mgmt\\GPO-Backups`.
@@ -31649,7 +31653,7 @@ In the ticket: outage start and end times, the reason the alerts didn't arrive, 
 
 
 # ---------------------------------------------------------------- 2.x · Ubuntu (2)
-g(slug="ubuntu-server-disco-lleno-journald-logrotate-y-un-servicio-que-no-arranca", topic="ubuntu", date="2026-11-03",
+g(slug="ubuntu-server-disco-lleno-journald-logrotate-y-un-servicio-que-no-arranca", topic="ubuntu", date="2026-11-03", updated="2026-12-23",
   title_es="Ubuntu Server: un disco lleno, journald, logrotate, kernels antiguos y un servicio que no arranca",
   title_en="Ubuntu Server: a full disk, journald, logrotate, old kernels and a service that won't start",
   seo_title_en="Ubuntu: full disk and a failed service · Iñigo González",
@@ -31832,6 +31836,7 @@ En el ticket: sistema de ficheros y uso antes y después, qué fichero lo llenó
 
 ## Siguientes pasos
 
+- Si journald avisa de *Failed to write entry… despite vacuuming*, [su propia guía](journald-failed-to-write-entry-despite-vacuuming-disco-lleno-y-journal-danado.html).
 - La primera guía de Ubuntu, [los primeros 30 minutos tras la instalación](ubuntu-server-usuarios-ssh-firewall-y-actualizaciones.html), cubre usuarios, SSH, firewall y actualizaciones automáticas.
 - Con varios servidores, la alerta de disco y de servicio caído va en la monitorización: la guía de [Zabbix: servidor, agentes y plantillas](zabbix-servidor-agente-2-plantillas-macros-dependencias-avisos-y-un-agente-no-disponible.html) usa la plantilla de Linux con umbrales por sistema de ficheros.
 - Para no buscar logs servidor a servidor, la guía de [ELK](elk-centralizar-logs-de-servidores-y-buscar-un-error-en-kibana.html) los centraliza.
@@ -32011,6 +32016,7 @@ In the ticket: file system and usage before and after, which file filled it and 
 
 ## Next steps
 
+- If journald reports *Failed to write entry… despite vacuuming*, it has [its own guide](journald-failed-to-write-entry-despite-vacuuming-disco-lleno-y-journal-danado.html).
 - The first Ubuntu guide, [the first 30 minutes after installation](ubuntu-server-usuarios-ssh-firewall-y-actualizaciones.html), covers users, SSH, the firewall and automatic updates.
 - With several servers, the disk and service-down alerts belong in monitoring: the [Zabbix: server, agents and templates](zabbix-servidor-agente-2-plantillas-macros-dependencias-avisos-y-un-agente-no-disponible.html) guide uses the Linux template with per-file-system thresholds.
 - To stop hunting logs server by server, the [ELK](elk-centralizar-logs-de-servidores-y-buscar-un-error-en-kibana.html) guide centralises them.
@@ -39869,6 +39875,7 @@ No hacen falta los ADMX: las mismas directivas de Edge están en el **catálogo 
 
 ## Siguientes pasos
 
+- Si una GPO no llega a un equipo, [gpresult y el informe HTML](gpresult-informe-html-que-gpo-se-aplican-y-por-que-una-se-deniega.html) dice cuál y por qué.
 - La guía de [unidades de red e impresoras con preferencias](gpo-unidades-de-red-e-impresoras-con-preferencias-filtrado-y-una-unidad-que-no-aparece.html) es la primera de este tema y usa el mismo gpresult y el mismo registro operativo.
 - Las [GPO de seguridad](gpo-de-seguridad-base-ntlm-llmnr-smb-laps-y-despliegue-en-piloto.html) traen sus propias plantillas (las de las Security Baselines) al mismo almacén central.
 - Para software con informes, versiones y portátiles fuera de la oficina, [empaquetar y desplegar una aplicación con MECM](mecm-sccm-empaquetar-una-aplicacion-y-desplegarla.html).
@@ -40028,6 +40035,7 @@ The ADMX files are not needed: the same Edge policies are in the Intune **settin
 
 ## Next steps
 
+- If a GPO does not reach a computer, [gpresult and the HTML report](gpresult-informe-html-que-gpo-se-aplican-y-por-que-una-se-deniega.html) says which one and why.
 - The guide on [network drives and printers with preferences](gpo-unidades-de-red-e-impresoras-con-preferencias-filtrado-y-una-unidad-que-no-aparece.html) is the first in this topic and uses the same gpresult and the same operational log.
 - The [security GPOs](gpo-de-seguridad-base-ntlm-llmnr-smb-laps-y-despliegue-en-piloto.html) bring their own templates (the Security Baselines ones) into the same central store.
 - For software with reports, versions and laptops away from the office, [packaging and deploying an application with MECM](mecm-sccm-empaquetar-una-aplicacion-y-desplegarla.html).
@@ -56890,7 +56898,7 @@ In the ticket: space before and after, what was cleaned and how much each step g
 """)
 
 # ---------------------------------------------------------------- Tanda dic-2026 · repos 67-71
-g(slug="intune-aplicacion-win32-empaquetar-intunewin-reglas-de-deteccion-supersedencia-y-registros-del-ime", topic="intune", date="2026-12-04",
+g(slug="intune-aplicacion-win32-empaquetar-intunewin-reglas-de-deteccion-supersedencia-y-registros-del-ime", topic="intune", date="2026-12-04", updated="2026-12-23",
   title_es="Intune: una aplicación Win32 de principio a fin, con el paquete .intunewin, comandos y códigos de retorno, reglas de detección, supersedencia, los registros del IME y el error 0x87D1041C",
   title_en="Intune: a Win32 app from start to finish, with the .intunewin package, commands and return codes, detection rules, supersedence, the IME logs and error 0x87D1041C",
   seo_title_en="Intune Win32 app: package and troubleshoot · Iñigo González",
@@ -57009,6 +57017,7 @@ En el ticket: código de error, extracto del registro, qué tenía la regla y qu
 
 ## Siguientes pasos
 
+- Cada error a fondo: [0x87D1041C, la aplicación no se detectó](intune-error-0x87d1041c-la-aplicacion-no-se-detecto-despues-de-instalarse.html) y [0x80070643 y 0x8007EA61, los códigos del instalador](intune-error-0x80070643-y-0x8007ea61-traducir-el-codigo-al-del-instalador.html).
 - La guía de [Intune en Windows, macOS, iOS y Android](intune-perfiles-y-cumplimiento-en-windows-macos-ios-android-y-dispositivo-que-no-cumple.html) cubre perfiles y cumplimiento.
 - Si vienes de Configuration Manager, la de [MECM / SCCM: empaquetar y desplegar](mecm-sccm-empaquetar-una-aplicacion-y-desplegarla.html) usa la misma lógica de detección.
 """,
@@ -57123,6 +57132,7 @@ In the ticket: the error code, the log extract, what the rule had and what it ha
 
 ## Next steps
 
+- Each error in depth: [0x87D1041C, the app was not detected](intune-error-0x87d1041c-la-aplicacion-no-se-detecto-despues-de-instalarse.html) and [0x80070643 and 0x8007EA61, the installer's codes](intune-error-0x80070643-y-0x8007ea61-traducir-el-codigo-al-del-instalador.html).
 - The [Intune on Windows, macOS, iOS and Android](intune-perfiles-y-cumplimiento-en-windows-macos-ios-android-y-dispositivo-que-no-cumple.html) guide covers profiles and compliance.
 - If you come from Configuration Manager, [MECM / SCCM: package and deploy](mecm-sccm-empaquetar-una-aplicacion-y-desplegarla.html) uses the same detection logic.
 """)
@@ -59356,4 +59366,1227 @@ A **weekly 30-minute review** with each group's lead:
 
 - The [Jira Service Management: a well-written ticket](jira-service-management-un-ticket-bien-hecho.html) guide, because a good ticket bounces less.
 - The [major incident](incidencia-grave-major-incident-declarar-roles-puente-comunicaciones-cronologia-y-revision-posterior.html) guide, for what cannot wait in the queue.
+""")
+
+
+# ---- P05: guides by error code and by concrete question (searches seen in Search Console)
+g(slug="intune-error-0x87d1041c-la-aplicacion-no-se-detecto-despues-de-instalarse", topic="intune", date="2026-12-23",
+  title_es="Error 0x87D1041C en Intune: la aplicación no se detectó después de que la instalación terminara correctamente",
+  title_en="Intune error 0x87D1041C: the application was not detected after installation completed successfully",
+  seo_title_en="0x87D1041C: app not detected in Intune · Iñigo González",
+  seo_title_es="0x87D1041C: aplicación no detectada · Iñigo González",
+  dek_es="La instalación devuelve 0 y Intune dice que ha fallado. Qué significa 0x87D1041C, cómo leerlo en AppWorkload.log, las siete causas en orden de probabilidad, cómo probar la regla de detección en el equipo y cómo reintentar sin esperar 24 horas.",
+  dek_en="The installer returns 0 and Intune says it failed. What 0x87D1041C means, how to read it in AppWorkload.log, the seven causes in order of likelihood, how to test the detection rule on the device and how to retry without waiting 24 hours.",
+  seo_desc="Intune error 0x87D1041C means the installer finished but the detection rule found nothing. Seven causes, how to test the rule and how to force a retry.",
+  es=r"""
+## Qué vas a conseguir
+
+Resolver el error **0x87D1041C** (`-2016345060` en decimal) sin reinstalar a ciegas. El mensaje completo es *La aplicación no se detectó después de que la instalación terminara correctamente*, y dice exactamente eso: el instalador acabó bien, Intune fue a comprobarlo con la **regla de detección** y no encontró lo que esperaba. El fallo casi nunca está en el instalador; está en la regla.
+
+## Antes de empezar
+
+- Un equipo donde falle y acceso a él como administrador.
+- Permiso en Intune para ver y editar la aplicación.
+- La guía de [una aplicación Win32 de principio a fin](intune-aplicacion-win32-empaquetar-intunewin-reglas-de-deteccion-supersedencia-y-registros-del-ime.html) explica cómo se empaqueta y se asigna. Aquí solo se trata este error, con la misma aplicación ficticia: `VisorPDF`.
+
+## 1. Confirmarlo en el registro
+
+La extensión de administración de Intune (**IME**) apunta en `AppWorkload.log` el código del instalador y el resultado de la detección:
+
+:::term PowerShell (administrador) · PC-0388
+$ Select-String -Path C:\ProgramData\Microsoft\IntuneManagementExtension\Logs\AppWorkload*.log -Pattern 'lpExitCode|IsInstalled|not detected' | Select-Object -Last 4 Line
+[Win32App] lpExitCode 0
+[Win32App][DetectionActionHandler] Detection for policy ... resulted in IsInstalled: False
+[Win32App] app result (id = ..., name = Visor PDF, version = 24.3) is not detected after installation
+:::
+
+- `lpExitCode 0` y `IsInstalled: False`: es este error. Sigue con el punto 2.
+- `lpExitCode` distinto de 0: el que falla es el instalador. La guía de [0x80070643 y 0x8007EA61](intune-error-0x80070643-y-0x8007ea61-traducir-el-codigo-al-del-instalador.html) explica cómo traducir el código.
+
+## 2. ¿Está instalada de verdad?
+
+Es la pregunta que parte el problema en dos. Se busca en las dos vistas del registro, la de 64 bits y la de 32:
+
+:::term PowerShell (administrador) · PC-0388
+$ $claves = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*'
+$ Get-ItemProperty $claves -ErrorAction SilentlyContinue | Where-Object DisplayName -like '*Visor PDF*' | Select-Object DisplayName, DisplayVersion, InstallLocation, PSChildName | Format-List
+DisplayName     : Visor PDF
+DisplayVersion  : 24.3.1
+InstallLocation : C:\Program Files (x86)\VisorPDF\
+PSChildName     : {5A7C1E2B-0000-4000-8000-0000000000A1}
+$ (Get-Item 'C:\Program Files (x86)\VisorPDF\visorpdf.exe').VersionInfo.FileVersionRaw.ToString()
+24.3.1.0
+:::
+
+- **Está instalada**: la regla busca en otro sitio, otra versión u otro código. Punto 3.
+- **No está**: el instalador devolvió 0 sin instalar nada, o instaló para otro usuario. Causas 4 y 5 del punto 3.
+
+## 3. Las siete causas, de más a menos habitual
+
+| | Qué pasa | Cómo se ve | Arreglo |
+|---|---|---|---|
+| 1 | La ruta es de 32 bits y la regla mira en la de 64 | Está en `Program Files (x86)` o en `WOW6432Node` | Ruta correcta, o *Asociado con una aplicación de 32 bits en clientes de 64 bits* = **Sí** |
+| 2 | La versión no coincide | La regla pide `24.3.0.0` exacta y hay `24.3.1.0` | Operador **Mayor o igual que** |
+| 3 | El código de producto MSI es de otra versión | `PSChildName` no es el de la regla | Copiar el código del paquete actual |
+| 4 | Se instala en el perfil del usuario | Está en `%LOCALAPPDATA%` y la aplicación va como **Sistema** | Instalador para todo el equipo, o comportamiento **Usuario** |
+| 5 | El `.exe` lanza otro proceso y termina antes | La aplicación aparece un minuto después del error | Parámetro de espera del fabricante, o un script que espere al proceso |
+| 6 | El script de detección escribe un error | Devuelve 0 y tiene salida, pero también texto en STDERR | Limpiar el error: con algo en STDERR, Intune la da por no instalada |
+| 7 | La aplicación se actualiza sola o el usuario la quitó | La versión instalada es más nueva, o ya no está | Regla por versión mínima; en obligatorias, se vuelve a instalar |
+
+! Todas las reglas de una aplicación tienen que cumplirse a la vez. Si añades una segunda regla "por si acaso", no es una alternativa: es otra condición que puede fallar.
+
+Un caso aparte: las aplicaciones de **Microsoft Store** de tipo UWP asignadas como *Sistema* a un equipo que ya las tenía dan este mismo error, y Microsoft documenta que se instalan bien igualmente.
+
+## 4. Probar la regla antes de subirla
+
+Con un script de detección, se prueba como lo ejecuta Intune: como **SYSTEM** y en 64 bits. Para contar como detectada tiene que terminar en `0`, escribir algo en la salida estándar y no escribir nada en la de error:
+
+:::term detectar.ps1
+$exe = 'C:\Program Files (x86)\VisorPDF\visorpdf.exe'
+if (Test-Path $exe) {
+    $v = (Get-Item $exe).VersionInfo.FileVersionRaw
+    if ($v -ge [version]'24.3.0.0') { Write-Output "Visor PDF $v"; exit 0 }
+}
+exit 1
+:::
+
+:::term Símbolo del sistema (administrador) · PC-0388
+$ psexec -s powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Temp\detectar.ps1
+Visor PDF 24.3.1.0
+powershell.exe exited on PC-0388 with error code 0.
+:::
+
+`FileVersionRaw` compara números. Con `FileVersion`, que es texto, `24.10` sale menor que `24.3`.
+
+## 5. Corregir y reintentar sin esperar un día
+
+En **Aplicaciones › Windows › Visor PDF › Propiedades › Reglas de detección** se cambia la regla. No hace falta volver a subir el paquete.
+
+Tras un fallo, el IME lo intenta tres veces con cinco minutos entre una y otra, y después espera a la siguiente evaluación, unas 24 horas. Para no esperar en un equipo de pruebas:
+
+:::term PowerShell (administrador) · equipo de pruebas
+$ Restart-Service IntuneManagementExtension
+$ Get-ChildItem 'HKLM:\SOFTWARE\Microsoft\IntuneManagementExtension\Win32Apps' -Recurse | Where-Object PSChildName -like '3f0b7c11-*' | Select-Object Name
+:::
+
+- Reiniciar el servicio hace que el IME vuelva a consultar. **Sincronizar** desde Configuración lanza la sincronización de directivas, que es otra cosa.
+- Si la aplicación sigue en espera, su estado está en esa clave, bajo el identificador de la aplicación, y la espera en la subclave `GRS`. Borrarlas y reiniciar el servicio fuerza el reintento. Microsoft no lo documenta como procedimiento: solo en el equipo de pruebas y con la clave exportada antes.
+
+> Cuando la regla ya es correcta, el estado pasa a *Instalado* en la siguiente evaluación sin reinstalar nada, porque Intune comprueba la detección **antes** de instalar.
+
+## 6. El ticket: "el portal dice que ha fallado, pero el programa funciona"
+
+Miércoles, 11:15. Administración abre un ticket: el Portal de empresa marca *Visor PDF* como fallido en doce equipos, y los usuarios lo están usando.
+
+1. En Intune, los doce tienen **0x87D1041C**. En `AppWorkload.log` de uno, `lpExitCode 0` e `IsInstalled: False`.
+2. El registro muestra `DisplayVersion 24.3.1` en `Program Files (x86)`. La regla pide `C:\Program Files\VisorPDF\visorpdf.exe` con versión **igual** a `24.3.0.0`: falla por la ruta y por la versión.
+3. Se corrige la ruta y el operador pasa a *Mayor o igual que*. Se prueba en un equipo reiniciando el servicio: *Instalado*.
+4. Al día siguiente, los doce están en verde sin haber reinstalado nada.
+
+En el ticket: el código, las dos líneas del registro, la regla de antes y la de ahora, y por qué el operador *Igual a* no sirve para una aplicación que se actualiza sola.
+
+## Siguientes pasos
+
+- La guía de [una aplicación Win32 de principio a fin](intune-aplicacion-win32-empaquetar-intunewin-reglas-de-deteccion-supersedencia-y-registros-del-ime.html) cubre el paquete, los requisitos y la supersedencia.
+- Si el instalador devuelve un código distinto de 0, la de [0x80070643 y 0x8007EA61](intune-error-0x80070643-y-0x8007ea61-traducir-el-codigo-al-del-instalador.html).
+- La de [scripts de PowerShell en producción](powershell-scripts-en-produccion-tarea-programada-firma-de-codigo-registro-avisos-y-una-tarea-que-no-termina.html) ayuda si firmas los scripts de detección.
+""",
+  en=r"""
+## What you'll get
+
+Fixing error **0x87D1041C** (`-2016345060` in decimal) without reinstalling blindly. The full message is *The application was not detected after installation completed successfully*, and it says exactly that: the installer finished fine, Intune went to check with the **detection rule** and did not find what it expected. The fault is hardly ever in the installer; it is in the rule.
+
+## Before you start
+
+- A device where it fails, with administrator access to it.
+- Permission in Intune to view and edit the app.
+- The guide on [a Win32 app from start to finish](intune-aplicacion-win32-empaquetar-intunewin-reglas-de-deteccion-supersedencia-y-registros-del-ime.html) explains how it is packaged and assigned. This one deals only with this error, with the same fictional app: `PDFViewer`.
+
+## 1. Confirm it in the log
+
+The Intune Management Extension (**IME**) writes the installer's code and the detection result to `AppWorkload.log`:
+
+:::term PowerShell (administrator) · PC-0388
+$ Select-String -Path C:\ProgramData\Microsoft\IntuneManagementExtension\Logs\AppWorkload*.log -Pattern 'lpExitCode|IsInstalled|not detected' | Select-Object -Last 4 Line
+[Win32App] lpExitCode 0
+[Win32App][DetectionActionHandler] Detection for policy ... resulted in IsInstalled: False
+[Win32App] app result (id = ..., name = PDF Viewer, version = 24.3) is not detected after installation
+:::
+
+- `lpExitCode 0` and `IsInstalled: False`: it is this error. Go on to step 2.
+- `lpExitCode` other than 0: the installer is what fails. The guide on [0x80070643 and 0x8007EA61](intune-error-0x80070643-y-0x8007ea61-traducir-el-codigo-al-del-instalador.html) explains how to translate the code.
+
+## 2. Is it really installed?
+
+This is the question that splits the problem in two. You look in both registry views, 64-bit and 32-bit:
+
+:::term PowerShell (administrator) · PC-0388
+$ $keys = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*'
+$ Get-ItemProperty $keys -ErrorAction SilentlyContinue | Where-Object DisplayName -like '*PDF Viewer*' | Select-Object DisplayName, DisplayVersion, InstallLocation, PSChildName | Format-List
+DisplayName     : PDF Viewer
+DisplayVersion  : 24.3.1
+InstallLocation : C:\Program Files (x86)\PDFViewer\
+PSChildName     : {5A7C1E2B-0000-4000-8000-0000000000A1}
+$ (Get-Item 'C:\Program Files (x86)\PDFViewer\pdfviewer.exe').VersionInfo.FileVersionRaw.ToString()
+24.3.1.0
+:::
+
+- **It is installed**: the rule looks in another place, for another version or another code. Step 3.
+- **It is not**: the installer returned 0 without installing anything, or installed it for another user. Causes 4 and 5 in step 3.
+
+## 3. The seven causes, most common first
+
+| | What happens | How it shows | Fix |
+|---|---|---|---|
+| 1 | The path is 32-bit and the rule looks in the 64-bit one | It is in `Program Files (x86)` or `WOW6432Node` | The right path, or *Associated with a 32-bit app on 64-bit clients* = **Yes** |
+| 2 | The version does not match | The rule asks for exactly `24.3.0.0` and `24.3.1.0` is there | **Greater than or equal to** operator |
+| 3 | The MSI product code belongs to another version | `PSChildName` is not the one in the rule | Copy the code from the current package |
+| 4 | It installs in the user's profile | It is in `%LOCALAPPDATA%` and the app runs as **System** | Machine-wide installer, or **User** behaviour |
+| 5 | The `.exe` starts another process and ends first | The app appears a minute after the error | The vendor's wait switch, or a script that waits for the process |
+| 6 | The detection script writes an error | It returns 0 and has output, but also text on STDERR | Clean up the error: with anything on STDERR, Intune treats it as not installed |
+| 7 | The app updates itself, or the user removed it | The installed version is newer, or it is gone | Minimum-version rule; required apps are installed again |
+
+! Every rule of an app has to be met at the same time. If you add a second rule "just in case", it is not an alternative: it is one more condition that can fail.
+
+A separate case: **Microsoft Store** UWP apps assigned as *System* to a device that already had them give this same error, and Microsoft documents that they install correctly anyway.
+
+## 4. Test the rule before uploading it
+
+A detection script is tested the way Intune runs it: as **SYSTEM** and in 64-bit. To count as detected it has to end in `0`, write something to standard output and write nothing to the error stream:
+
+:::term detect.ps1
+$exe = 'C:\Program Files (x86)\PDFViewer\pdfviewer.exe'
+if (Test-Path $exe) {
+    $v = (Get-Item $exe).VersionInfo.FileVersionRaw
+    if ($v -ge [version]'24.3.0.0') { Write-Output "PDF Viewer $v"; exit 0 }
+}
+exit 1
+:::
+
+:::term Command Prompt (administrator) · PC-0388
+$ psexec -s powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Temp\detect.ps1
+PDF Viewer 24.3.1.0
+powershell.exe exited on PC-0388 with error code 0.
+:::
+
+`FileVersionRaw` compares numbers. With `FileVersion`, which is text, `24.10` comes out lower than `24.3`.
+
+## 5. Fix it and retry without waiting a day
+
+In **Apps › Windows › PDF Viewer › Properties › Detection rules** you change the rule. There is no need to upload the package again.
+
+After a failure, the IME tries three times with five minutes in between, and then waits for the next evaluation, about 24 hours. To avoid the wait on a test device:
+
+:::term PowerShell (administrator) · test device
+$ Restart-Service IntuneManagementExtension
+$ Get-ChildItem 'HKLM:\SOFTWARE\Microsoft\IntuneManagementExtension\Win32Apps' -Recurse | Where-Object PSChildName -like '3f0b7c11-*' | Select-Object Name
+:::
+
+- Restarting the service makes the IME check in again. **Sync** from Settings starts the policy sync, which is something else.
+- If the app is still waiting, its state is under that key, below the app's ID, and the wait is in the `GRS` subkey. Deleting them and restarting the service forces the retry. Microsoft does not document this as a procedure: only on the test device, with the key exported first.
+
+> Once the rule is right, the status changes to *Installed* at the next evaluation without reinstalling anything, because Intune checks detection **before** installing.
+
+## 6. The ticket: "the portal says it failed, but the program works"
+
+Wednesday, 11:15. Admin opens a ticket: Company Portal marks *PDF Viewer* as failed on twelve devices, and the users are using it.
+
+1. In Intune, all twelve show **0x87D1041C**. In `AppWorkload.log` on one of them, `lpExitCode 0` and `IsInstalled: False`.
+2. The registry shows `DisplayVersion 24.3.1` in `Program Files (x86)`. The rule asks for `C:\Program Files\PDFViewer\pdfviewer.exe` with a version **equal** to `24.3.0.0`: it fails on the path and on the version.
+3. The path is corrected and the operator becomes *Greater than or equal to*. It is tested on one device by restarting the service: *Installed*.
+4. The next day, all twelve are green with nothing reinstalled.
+
+In the ticket: the code, the two log lines, the rule before and after, and why the *Equals* operator does not work for an app that updates itself.
+
+## Next steps
+
+- The guide on [a Win32 app from start to finish](intune-aplicacion-win32-empaquetar-intunewin-reglas-de-deteccion-supersedencia-y-registros-del-ime.html) covers the package, requirements and supersedence.
+- If the installer returns a code other than 0, see [0x80070643 and 0x8007EA61](intune-error-0x80070643-y-0x8007ea61-traducir-el-codigo-al-del-instalador.html).
+- [PowerShell scripts in production](powershell-scripts-en-produccion-tarea-programada-firma-de-codigo-registro-avisos-y-una-tarea-que-no-termina.html) helps if you sign your detection scripts.
+""")
+
+g(slug="intune-error-0x80070643-y-0x8007ea61-traducir-el-codigo-al-del-instalador", topic="intune", date="2026-12-23",
+  title_es="Errores 0x80070643 y 0x8007EA61 en Intune: traducir el código al del instalador y encontrar la causa",
+  title_en="Intune errors 0x80070643 and 0x8007EA61: translate the code into the installer's and find the cause",
+  seo_title_en="0x80070643 and 0x8007EA61 in Intune · Iñigo González",
+  seo_title_es="0x80070643 y 0x8007EA61 en Intune · Iñigo González",
+  dek_es="Casi todos los errores 0x8007xxxx de una aplicación en Intune son el código de salida del instalador en hexadecimal: 0x80070643 es 1603 y 0x8007EA61 es 60001. Cómo traducirlos, una tabla con los habituales y dónde está el registro que dice la causa.",
+  dek_en="Nearly every 0x8007xxxx error of an app in Intune is the installer's exit code in hexadecimal: 0x80070643 is 1603 and 0x8007EA61 is 60001. How to translate them, a table of the usual ones and where the log with the cause is.",
+  seo_desc="Intune 0x8007 app errors are the installer's exit code in hex: 0x80070643 is 1603, 0x8007EA61 is 60001 (PSAppDeployToolkit). Table, commands and logs.",
+  es=r"""
+## Qué vas a conseguir
+
+Dejar de buscar el código de Intune tal cual y saber qué dijo el instalador. Cuando una aplicación Win32 falla, Intune muestra algo como **0x80070643** o **0x8007EA61**. Los cuatro últimos dígitos son el **código de salida del instalador en hexadecimal**: `0643` es **1603** y `EA61` es **60001**. Con ese número ya se sabe quién ha fallado y qué registro hay que abrir.
+
+## Antes de empezar
+
+- El código que muestra Intune en *Estado de instalación del dispositivo*.
+- Un equipo donde falle, con acceso de administrador.
+- El comando de instalación de la aplicación. En los ejemplos, `VisorPDF-24.3.msi`, ficticio.
+
+## 1. Traducir el código
+
+:::term PowerShell · cualquier equipo
+$ 0x80070643 -band 0xFFFF
+1603
+$ 0x8007EA61 -band 0xFFFF
+60001
+$ net helpmsg 1618
+Ya hay otra instalación en curso. Complete esa instalación antes de continuar con esta.
+$ '0x{0:X8}' -f (0x80070000 -bor 1618)
+0x80070652
+:::
+
+- La primera línea va de Intune al instalador; la última, al revés, para buscar en Intune un código que conoces.
+- `net helpmsg` traduce los códigos de Windows y de Windows Installer. Los que inventa cada fabricante, como el 60001, no los conoce.
+- Solo vale para los que empiezan por `0x8007`. **0x87D1041C** no es del instalador: es Intune, que no detecta la aplicación, y tiene [su propia guía](intune-error-0x87d1041c-la-aplicacion-no-se-detecto-despues-de-instalarse.html).
+
+## 2. Los códigos que más salen
+
+| En Intune | Código | Qué significa | Por dónde empezar |
+|---|---|---|---|
+| 0x80070001 | 1 | Error genérico, a menudo de un script | El registro del propio script |
+| 0x80070002 | 2 | No se encuentra el archivo | El nombre en el comando de instalación no coincide con el del paquete |
+| 0x80070005 | 5 | Acceso denegado | Se instala como usuario algo que pide administrador |
+| 0x80070642 | 1602 | El usuario canceló | Falta el modo silencioso, `/qn` |
+| 0x80070643 | 1603 | Error grave del MSI | El registro detallado, punto 3 |
+| 0x80070652 | 1618 | Otra instalación en curso | Nada: Intune reintenta |
+| 0x80070653 | 1619 | No se puede abrir el paquete | MSI incompleto o ruta equivocada |
+| 0x80070661 | 1633 | Arquitectura no compatible | Un MSI de ARM64 o x64 en otro procesador: requisitos |
+| 0x80070666 | 1638 | Ya hay otra versión instalada | Supersedencia, o desinstalar antes |
+| 0x80070667 | 1639 | Parámetro no válido en el comando | Comillas o propiedades mal escritas |
+| 0x8007EA61 | 60001 | Error en el script de PSAppDeployToolkit | Punto 4 |
+
+`3010` y `1641` no son errores: la instalación ha ido bien y hace falta reiniciar. Intune ya los trae declarados como *reinicio suave* y *reinicio forzado*. Si el fabricante usa otro número para "todo bien", se añade en **Códigos de retorno**.
+
+## 3. 0x80070643 (1603): el registro del MSI
+
+1603 solo dice que algo fue mal. La causa está en el registro detallado, así que el comando de instalación debería dejarlo siempre:
+
+:::ui Intune · Visor PDF · Programa
+= Comando de instalación: msiexec /i "VisorPDF-24.3.msi" /qn /norestart /l*v "C:\ProgramData\Contoso\Logs\VisorPDF-24.3.log"
+:::
+
+:::term PowerShell (administrador) · PC-0412
+$ Select-String -Path C:\ProgramData\Contoso\Logs\VisorPDF-24.3.log -Pattern 'Return value 3' -Context 12,0 | Select-Object -First 1
+Action start 10:42:07: StopServices.
+Error 1921. Service 'Visor PDF Update' (VisorPDFUpd) could not be stopped. Verify that you have sufficient privileges to stop system services.
+Action ended 10:42:37: StopServices. Return value 3.
+:::
+
+La causa está en las líneas **justo encima** del primer `Return value 3`. Lo que suele haber:
+
+- Un servicio o un proceso de la versión anterior que no se puede parar.
+- **SYSTEM** no tiene permisos en la carpeta de destino, o la carpeta está cifrada.
+- Un requisito que falta, como un runtime de .NET o de Visual C++: se añade como **dependencia**.
+- La misma aplicación instalada antes a mano, por usuario.
+
+> En un instalador `.exe`, el MSI suele ir dentro. El parámetro del registro cambia con el fabricante: `/log`, `/L*v` o una carpeta en `%TEMP%`, que para SYSTEM es `C:\Windows\Temp`.
+
+## 4. 0x8007EA61 (60001): PSAppDeployToolkit
+
+Los códigos del 60000 al 68999 los reserva **PSAppDeployToolkit**, el conjunto de scripts con el que muchos equipos envuelven los instaladores:
+
+| En Intune | Código | Qué significa |
+|---|---|---|
+| 0x8007EA61 | 60001 | Un error en el script de instalación, `Deploy-Application.ps1` en la versión 3 |
+| 0x8007EA62 | 60002 | Falló al ejecutar el instalador (`Execute-Process`) |
+| 0x8007EA68 | 60008 | El script no pudo cargar el propio toolkit |
+| 0x8007EA6C | 60012 | El usuario aplazó la instalación o el aviso caducó |
+
+El detalle está en su registro, que por defecto va a `C:\Windows\Logs\Software`:
+
+:::term PowerShell (administrador) · PC-0412
+$ Get-ChildItem C:\Windows\Logs\Software -Filter *.log | Sort-Object LastWriteTime -Descending | Select-Object -First 3 Name, LastWriteTime
+$ Select-String -Path C:\Windows\Logs\Software\*VisorPDF*.log -Pattern 'Error Record', 'exit code' -Context 0,4 | Select-Object -Last 2
+:::
+
+- **60001**: casi siempre un fallo de sintaxis, una variable vacía o una ruta que no existe en ese equipo. Se reproduce lanzando el script como SYSTEM con `psexec -s`.
+- **60012** no es una avería: declara ese código como **Reintentar** en Intune y dejará de contar como fallo.
+- Los códigos 69000 a 79999 quedan para los que defina tu equipo. Si aparece uno, búscalo en el script.
+
+## 5. Reproducirlo fuera de Intune
+
+Si el registro no basta, se ejecuta el mismo comando, con la misma cuenta y desde la misma carpeta:
+
+:::term Símbolo del sistema (administrador) · PC-0412
+$ psexec -s -i -w C:\Temp\VisorPDF cmd
+$ msiexec /i "VisorPDF-24.3.msi" /qn /norestart /l*v C:\Temp\prueba.log
+$ echo %errorlevel%
+1603
+:::
+
+Si aquí también falla, Intune no tiene nada que ver y el caso es del paquete. Si aquí funciona, revisa la diferencia: comportamiento **Usuario** o **Sistema**, requisitos, y si el equipo tenía otra instalación en marcha a esa hora.
+
+## 6. El ticket: "la actualización del visor falla con 0x80070643"
+
+Jueves, 10:50. La versión 24.3 del visor de PDF ha fallado en 9 de 60 equipos del segundo anillo, todos con **0x80070643**.
+
+1. `0x80070643 -band 0xFFFF` da **1603**: falla el MSI, no la detección.
+2. El registro de uno de ellos: *Error 1921, Service 'Visor PDF Update' could not be stopped*, justo antes de `Return value 3`.
+3. En esos nueve, el servicio de actualización del visor estaba a medio actualizar la aplicación por su cuenta. En los otros 51, no.
+4. Se añade al script de instalación parar el servicio y esperar a que termine, y se deshabilita la actualización automática por directiva, porque de las versiones se ocupa Intune.
+5. Se prueba en dos de los nueve, se publica y a la mañana siguiente están los 60.
+
+En el ticket: el código en sus dos formas, la línea del registro, la causa y el cambio en el paquete.
+
+## Siguientes pasos
+
+- Si el instalador devuelve 0 y aun así sale fallido, la guía de [0x87D1041C](intune-error-0x87d1041c-la-aplicacion-no-se-detecto-despues-de-instalarse.html).
+- La de [una aplicación Win32 de principio a fin](intune-aplicacion-win32-empaquetar-intunewin-reglas-de-deteccion-supersedencia-y-registros-del-ime.html) explica los códigos de retorno, las dependencias y los anillos.
+- Con Configuration Manager, los códigos son los mismos: [empaquetar una aplicación y desplegarla](mecm-sccm-empaquetar-una-aplicacion-y-desplegarla.html).
+""",
+  en=r"""
+## What you'll get
+
+No more searching for the Intune code as it stands: you will know what the installer said. When a Win32 app fails, Intune shows something like **0x80070643** or **0x8007EA61**. The last four digits are the **installer's exit code in hexadecimal**: `0643` is **1603** and `EA61` is **60001**. With that number you know who failed and which log to open.
+
+## Before you start
+
+- The code Intune shows in *Device install status*.
+- A device where it fails, with administrator access.
+- The app's install command. In the examples, `PDFViewer-24.3.msi`, which is fictional.
+
+## 1. Translate the code
+
+:::term PowerShell · any device
+$ 0x80070643 -band 0xFFFF
+1603
+$ 0x8007EA61 -band 0xFFFF
+60001
+$ net helpmsg 1618
+Another installation is already in progress. Complete that installation before proceeding with this install.
+$ '0x{0:X8}' -f (0x80070000 -bor 1618)
+0x80070652
+:::
+
+- The first line goes from Intune to the installer; the last one goes the other way, to look in Intune for a code you know.
+- `net helpmsg` translates Windows and Windows Installer codes. It does not know the ones each vendor makes up, such as 60001.
+- It only works for those that start with `0x8007`. **0x87D1041C** does not come from the installer: it is Intune failing to detect the app, and it has [its own guide](intune-error-0x87d1041c-la-aplicacion-no-se-detecto-despues-de-instalarse.html).
+
+## 2. The codes you see most
+
+| In Intune | Code | What it means | Where to start |
+|---|---|---|---|
+| 0x80070001 | 1 | Generic error, often from a script | The script's own log |
+| 0x80070002 | 2 | File not found | The name in the install command does not match the package |
+| 0x80070005 | 5 | Access denied | Something that needs an administrator is installed as the user |
+| 0x80070642 | 1602 | The user cancelled | The silent switch, `/qn`, is missing |
+| 0x80070643 | 1603 | Fatal MSI error | The verbose log, step 3 |
+| 0x80070652 | 1618 | Another installation in progress | Nothing: Intune retries |
+| 0x80070653 | 1619 | The package cannot be opened | Incomplete MSI or wrong path |
+| 0x80070661 | 1633 | Architecture not supported | An ARM64 or x64 MSI on another processor: requirements |
+| 0x80070666 | 1638 | Another version is already installed | Supersedence, or uninstall first |
+| 0x80070667 | 1639 | Invalid parameter in the command | Quotes or properties written wrong |
+| 0x8007EA61 | 60001 | Error in the PSAppDeployToolkit script | Step 4 |
+
+`3010` and `1641` are not errors: the installation went well and a restart is needed. Intune already lists them as *soft reboot* and *hard reboot*. If the vendor uses another number for "all good", add it under **Return codes**.
+
+## 3. 0x80070643 (1603): the MSI log
+
+1603 only says that something went wrong. The cause is in the verbose log, so the install command should always leave one:
+
+:::ui Intune · PDF Viewer · Program
+= Install command: msiexec /i "PDFViewer-24.3.msi" /qn /norestart /l*v "C:\ProgramData\Contoso\Logs\PDFViewer-24.3.log"
+:::
+
+:::term PowerShell (administrator) · PC-0412
+$ Select-String -Path C:\ProgramData\Contoso\Logs\PDFViewer-24.3.log -Pattern 'Return value 3' -Context 12,0 | Select-Object -First 1
+Action start 10:42:07: StopServices.
+Error 1921. Service 'PDF Viewer Update' (PDFViewerUpd) could not be stopped. Verify that you have sufficient privileges to stop system services.
+Action ended 10:42:37: StopServices. Return value 3.
+:::
+
+The cause is in the lines **just above** the first `Return value 3`. What is usually there:
+
+- A service or process of the previous version that cannot be stopped.
+- **SYSTEM** has no permissions on the target folder, or the folder is encrypted.
+- A missing prerequisite, such as a .NET or Visual C++ runtime: add it as a **dependency**.
+- The same app installed earlier by hand, per user.
+
+> In an `.exe` installer, the MSI is usually inside. The log switch depends on the vendor: `/log`, `/L*v` or a folder in `%TEMP%`, which for SYSTEM is `C:\Windows\Temp`.
+
+## 4. 0x8007EA61 (60001): PSAppDeployToolkit
+
+Codes 60000 to 68999 are reserved by **PSAppDeployToolkit**, the set of scripts many teams use to wrap installers:
+
+| In Intune | Code | What it means |
+|---|---|---|
+| 0x8007EA61 | 60001 | An error in the install script, `Deploy-Application.ps1` in version 3 |
+| 0x8007EA62 | 60002 | Running the installer failed (`Execute-Process`) |
+| 0x8007EA68 | 60008 | The script could not load the toolkit itself |
+| 0x8007EA6C | 60012 | The user deferred the installation, or the prompt timed out |
+
+The detail is in its log, which goes to `C:\Windows\Logs\Software` by default:
+
+:::term PowerShell (administrator) · PC-0412
+$ Get-ChildItem C:\Windows\Logs\Software -Filter *.log | Sort-Object LastWriteTime -Descending | Select-Object -First 3 Name, LastWriteTime
+$ Select-String -Path C:\Windows\Logs\Software\*PDFViewer*.log -Pattern 'Error Record', 'exit code' -Context 0,4 | Select-Object -Last 2
+:::
+
+- **60001**: nearly always a syntax error, an empty variable or a path that does not exist on that device. You reproduce it by running the script as SYSTEM with `psexec -s`.
+- **60012** is not a fault: declare that code as **Retry** in Intune and it will stop counting as a failure.
+- Codes 69000 to 79999 are for the ones your team defines. If one shows up, look for it in the script.
+
+## 5. Reproduce it outside Intune
+
+If the log is not enough, run the same command, with the same account and from the same folder:
+
+:::term Command Prompt (administrator) · PC-0412
+$ psexec -s -i -w C:\Temp\PDFViewer cmd
+$ msiexec /i "PDFViewer-24.3.msi" /qn /norestart /l*v C:\Temp\test.log
+$ echo %errorlevel%
+1603
+:::
+
+If it fails here too, Intune has nothing to do with it and the case belongs to the package. If it works here, look at what is different: **User** or **System** behaviour, requirements, and whether the device had another installation running at that time.
+
+## 6. The ticket: "the viewer update fails with 0x80070643"
+
+Thursday, 10:50. Version 24.3 of the PDF viewer has failed on 9 of the 60 devices in the second ring, all with **0x80070643**.
+
+1. `0x80070643 -band 0xFFFF` gives **1603**: the MSI fails, not the detection.
+2. The log on one of them: *Error 1921, Service 'PDF Viewer Update' could not be stopped*, just before `Return value 3`.
+3. On those nine, the viewer's update service was halfway through updating the app on its own. On the other 51 it was not.
+4. The install script now stops the service and waits for it to finish, and automatic updates are disabled by policy, because Intune looks after the versions.
+5. It is tested on two of the nine, published, and by the next morning all 60 have it.
+
+In the ticket: the code in both forms, the log line, the cause and the change to the package.
+
+## Next steps
+
+- If the installer returns 0 and it still shows as failed, see the [0x87D1041C](intune-error-0x87d1041c-la-aplicacion-no-se-detecto-despues-de-instalarse.html) guide.
+- [A Win32 app from start to finish](intune-aplicacion-win32-empaquetar-intunewin-reglas-de-deteccion-supersedencia-y-registros-del-ime.html) explains return codes, dependencies and rings.
+- With Configuration Manager the codes are the same: [package an application and deploy it](mecm-sccm-empaquetar-una-aplicacion-y-desplegarla.html).
+""")
+
+g(slug="dhcp-opcion-5-o-6-cual-entrega-el-dns-y-como-comprobarlo", topic="dns-dhcp", date="2026-12-23",
+  title_es="DHCP: opción 5 u opción 6, cuál entrega el servidor DNS y cómo comprobar qué recibe el equipo",
+  title_en="DHCP option 5 vs option 6: which one hands out the DNS server, and how to check what the device receives",
+  seo_title_en="DHCP option 5 vs 6: which one is DNS? · Iñigo González",
+  seo_title_es="DHCP: opción 5 o 6 para el DNS · Iñigo González",
+  dek_es="La opción 6 entrega los servidores DNS; la 5 es de un sistema de nombres anterior al DNS y hoy no se usa. Cómo verlas en Windows Server, qué gana entre servidor, ámbito y reserva, las demás opciones que se confunden y una VLAN nueva sin DNS.",
+  dek_en="Option 6 hands out the DNS servers; option 5 belongs to a naming system older than DNS and is not used today. How to see them in Windows Server, what wins between server, scope and reservation, the other options people mix up and a new VLAN with no DNS.",
+  seo_desc="DHCP option 6 hands out DNS servers; option 5 is for IEN 116 name servers, older than DNS. How to check both in Windows Server and fix a scope with no DNS.",
+  es=r"""
+## Qué vas a conseguir
+
+Saber qué opción hay que rellenar y comprobar qué está recibiendo un equipo. La respuesta corta: el DNS va en la **opción 6** (*006 Servidores DNS*). La **opción 5** (*005 Servidores de nombres*) es para los servidores **IEN 116**, un sistema de nombres anterior al DNS que ya nadie usa. Se confunden porque en la consola están una debajo de la otra y las dos piden direcciones IP.
+
+## Antes de empezar
+
+- Permisos de **Administradores de DHCP** en el servidor, y las herramientas de DHCP de RSAT.
+- Un equipo de la red afectada para probar.
+- La guía de [DNS y DHCP en Windows Server](dns-y-dhcp-en-windows-server-zonas-ambitos-conmutacion-y-un-equipo-sin-ip.html) explica cómo se crea un ámbito desde cero.
+
+## 1. Qué dice cada opción
+
+| | Opción 5 | Opción 6 |
+|---|---|---|
+| Nombre en Windows Server | 005 Servidores de nombres | 006 Servidores DNS |
+| Para qué se definió | Servidores IEN 116 | Servidores DNS |
+| ¿La usa Windows? | No | Sí |
+| Parámetro en PowerShell | `-OptionId 5` | `-DnsServer` o `-OptionId 6` |
+| Qué hacer | Dejarla vacía | Dos servidores DNS internos, por orden de preferencia |
+
+Las dos están en la misma norma, el RFC 2132, y por eso siguen saliendo en todas las consolas. En algunos routers y firewalls el campo se llama solo *Name server*: comprueba en la ayuda del fabricante a qué número corresponde.
+
+## 2. Ver qué entrega el servidor
+
+:::term PowerShell · DHCP-01
+$ Get-DhcpServerv4OptionValue -ScopeId 10.20.60.0 | Sort-Object OptionId | Format-Table OptionId, Name, Value -AutoSize
+OptionId Name         Value
+-------- ----         -----
+       3 Router       {10.20.60.1}
+       5 Name Servers {10.20.1.11, 10.20.1.12}
+      15 DNS Domain Name {contoso.local}
+      51 Lease        {28800}
+$ Get-DhcpServerv4OptionValue | Sort-Object OptionId | Format-Table OptionId, Name, Value -AutoSize
+:::
+
+- Con `-ScopeId`, las opciones del ámbito. Sin él, las del **servidor**, que valen para todos los ámbitos que no digan otra cosa.
+- En este ejemplo está el fallo: hay una 5 y no hay ninguna 6.
+
+Para encontrarlo en todos los ámbitos a la vez:
+
+:::term PowerShell · DHCP-01
+$ Get-DhcpServerv4Scope | ForEach-Object {
+$     $o = (Get-DhcpServerv4OptionValue -ScopeId $_.ScopeId).OptionId
+$     [pscustomobject]@{ Ambito = $_.ScopeId; Nombre = $_.Name; Tiene5 = 5 -in $o; Tiene6 = 6 -in $o }
+$ } | Where-Object { $_.Tiene5 -or -not $_.Tiene6 }
+Ambito     Nombre            Tiene5 Tiene6
+------     ------            ------ ------
+10.20.60.0 VLAN60 Sala nueva   True  False
+:::
+
+> Un ámbito sin opción 6 no está mal si la opción está puesta en el servidor. Por eso el listado es para revisar, no para corregir sin mirar.
+
+## 3. Qué recibe el equipo
+
+:::term Símbolo del sistema · PC-0610
+$ ipconfig /all | findstr /i "DHCP DNS IPv4"
+   Sufijo DNS específico para la conexión. . : contoso.local
+   DHCP habilitado . . . . . . . . . . . . . : sí
+   Dirección IPv4. . . . . . . . . . . . . . : 10.20.60.23(Preferido)
+   Servidor DHCP . . . . . . . . . . . . . . : 10.20.1.10
+$ ipconfig /renew
+:::
+
+- Falta la línea **Servidores DNS**: el equipo ha pedido la opción 6 y no se la han dado.
+- Si aparece un DNS que no es el tuyo, mira **Servidor DHCP**: quizá contesta otro, como un router doméstico enchufado a la red.
+- Si el DNS está puesto a mano en la tarjeta, gana sobre DHCP. `Get-DnsClientServerAddress -AddressFamily IPv4` muestra el que usa de verdad.
+
+## 4. Corregirlo
+
+:::term PowerShell · DHCP-01
+$ Set-DhcpServerv4OptionValue -ScopeId 10.20.60.0 -DnsServer 10.20.1.11, 10.20.1.12 -DnsDomain contoso.local
+$ Remove-DhcpServerv4OptionValue -ScopeId 10.20.60.0 -OptionId 5
+$ Invoke-DhcpServerv4FailoverReplication -ScopeId 10.20.60.0
+:::
+
+- `Set-DhcpServerv4OptionValue` comprueba que en esas direcciones responda un DNS. Si el servidor todavía no está encendido, falla; `-Force` se salta la comprobación.
+- Con dos servidores en **conmutación por error**, las opciones no se copian solas: la tercera línea las replica.
+- El equipo lo coge al renovar: `ipconfig /renew`, o esperar a la mitad de la concesión.
+
+**Qué valor gana** si la opción está en varios sitios, de más a menos: la **reserva**, la **directiva** del ámbito, el **ámbito** y el **servidor**. Lo habitual es poner en el servidor lo común (DNS y dominio) y en el ámbito solo la puerta de enlace.
+
+! En un dominio, la opción 6 lleva solo DNS internos. Un DNS público como segundo no es un respaldo: Windows puede quedarse usándolo, y entonces no encuentra ni el dominio ni la intranet.
+
+## 5. Otras opciones que se confunden
+
+| Opción | Para qué es | Se confunde con |
+|---|---|---|
+| 3 | Puerta de enlace | Ninguna, pero es la que falta cuando hay IP y no hay salida |
+| 4 | Servidor de hora antiguo (RFC 868) | La **42**, que es la de NTP |
+| 15 | Sufijo DNS de la conexión, uno solo | La **119**, lista de sufijos de búsqueda |
+| 43 | Datos propios de cada fabricante, como la controladora de los puntos de acceso | La **60**, con la que el equipo dice qué es |
+| 66 y 67 | Servidor y archivo de arranque por red | La **150**, que usan los teléfonos Cisco para su TFTP |
+
+Los equipos unidos al dominio no toman la hora de DHCP: la toman del controlador de dominio.
+
+## 6. El ticket: "en la sala nueva hay red, pero no se abre nada"
+
+Martes, 9:30. La VLAN 60 se estrenó ayer. Los equipos cogen IP y hacen ping a la puerta de enlace, pero ni se abre una web ni se puede iniciar sesión con un usuario nuevo.
+
+1. `ping 10.20.1.11` responde; `ping srv-ficheros` dice que no encuentra el host. Hay red, pero no hay **resolución de nombres**.
+2. `ipconfig /all` no tiene la línea *Servidores DNS*.
+3. En el servidor, el ámbito tiene la opción **005** con las direcciones correctas y le falta la **006**. Quien lo creó marcó la casilla de arriba.
+4. En las opciones del servidor tampoco había 006: cada ámbito llevaba la suya, y por eso los demás funcionaban.
+5. Se pone la 006, se quita la 005, se replica al segundo servidor y `ipconfig /renew` en un equipo. Funciona.
+6. Para que no se repita, la 006 pasa también a las opciones del servidor.
+
+En el ticket: el ámbito, qué opción tenía y cuál tiene, la comprobación en un equipo y el cambio en las opciones del servidor.
+
+## Siguientes pasos
+
+- La guía de [DNS y DHCP en Windows Server](dns-y-dhcp-en-windows-server-zonas-ambitos-conmutacion-y-un-equipo-sin-ip.html) sigue con zonas, conmutación por error y el equipo con una IP 169.254.
+- Si hay DNS y aun así algo no abre, [diagnóstico de red en Windows 11](windows-11-diagnostico-de-red-ipconfig-test-netconnection-dns-puertos-proxy-wifi-e-internet-si-intranet-no.html).
+- Si el servidor DHCP está en otra VLAN, el relay está en la de [EtherChannel, HSRP y relay DHCP en Cisco](cisco-etherchannel-lacp-hsrp-relay-dhcp-y-un-miembro-del-port-channel-suspendido.html).
+""",
+  en=r"""
+## What you'll get
+
+Knowing which option to fill in, and checking what a device is receiving. The short answer: DNS goes in **option 6** (*006 DNS Servers*). **Option 5** (*005 Name Servers*) is for **IEN 116** servers, a naming system older than DNS that nobody uses any more. People mix them up because in the console one sits right above the other and both ask for IP addresses.
+
+## Before you start
+
+- **DHCP Administrators** permissions on the server, and the DHCP tools from RSAT.
+- A device on the affected network to test with.
+- The guide on [DNS and DHCP on Windows Server](dns-y-dhcp-en-windows-server-zonas-ambitos-conmutacion-y-un-equipo-sin-ip.html) explains how to create a scope from scratch.
+
+## 1. What each option says
+
+| | Option 5 | Option 6 |
+|---|---|---|
+| Name in Windows Server | 005 Name Servers | 006 DNS Servers |
+| What it was defined for | IEN 116 servers | DNS servers |
+| Does Windows use it? | No | Yes |
+| PowerShell parameter | `-OptionId 5` | `-DnsServer` or `-OptionId 6` |
+| What to do | Leave it empty | Two internal DNS servers, in order of preference |
+
+Both are in the same standard, RFC 2132, which is why they still show up in every console. On some routers and firewalls the field is just called *Name server*: check in the vendor's help which number it maps to.
+
+## 2. See what the server hands out
+
+:::term PowerShell · DHCP-01
+$ Get-DhcpServerv4OptionValue -ScopeId 10.20.60.0 | Sort-Object OptionId | Format-Table OptionId, Name, Value -AutoSize
+OptionId Name         Value
+-------- ----         -----
+       3 Router       {10.20.60.1}
+       5 Name Servers {10.20.1.11, 10.20.1.12}
+      15 DNS Domain Name {contoso.local}
+      51 Lease        {28800}
+$ Get-DhcpServerv4OptionValue | Sort-Object OptionId | Format-Table OptionId, Name, Value -AutoSize
+:::
+
+- With `-ScopeId`, the scope's options. Without it, the **server's**, which apply to every scope that does not say otherwise.
+- The fault is in this example: there is a 5 and no 6.
+
+To find it in every scope at once:
+
+:::term PowerShell · DHCP-01
+$ Get-DhcpServerv4Scope | ForEach-Object {
+$     $o = (Get-DhcpServerv4OptionValue -ScopeId $_.ScopeId).OptionId
+$     [pscustomobject]@{ Scope = $_.ScopeId; Name = $_.Name; Has5 = 5 -in $o; Has6 = 6 -in $o }
+$ } | Where-Object { $_.Has5 -or -not $_.Has6 }
+Scope      Name             Has5  Has6
+-----      ----             ----  ----
+10.20.60.0 VLAN60 New room  True False
+:::
+
+> A scope with no option 6 is not wrong if the option is set on the server. That is why the list is for reviewing, not for fixing without looking.
+
+## 3. What the device receives
+
+:::term Command Prompt · PC-0610
+$ ipconfig /all | findstr /i "DHCP DNS IPv4"
+   Connection-specific DNS Suffix  . : contoso.local
+   DHCP Enabled. . . . . . . . . . . : Yes
+   IPv4 Address. . . . . . . . . . . : 10.20.60.23(Preferred)
+   DHCP Server . . . . . . . . . . . : 10.20.1.10
+$ ipconfig /renew
+:::
+
+- The **DNS Servers** line is missing: the device asked for option 6 and was not given it.
+- If a DNS server shows up that is not yours, look at **DHCP Server**: something else may be answering, such as a home router plugged into the network.
+- If DNS is set by hand on the adapter, it wins over DHCP. `Get-DnsClientServerAddress -AddressFamily IPv4` shows the one really in use.
+
+## 4. Fix it
+
+:::term PowerShell · DHCP-01
+$ Set-DhcpServerv4OptionValue -ScopeId 10.20.60.0 -DnsServer 10.20.1.11, 10.20.1.12 -DnsDomain contoso.local
+$ Remove-DhcpServerv4OptionValue -ScopeId 10.20.60.0 -OptionId 5
+$ Invoke-DhcpServerv4FailoverReplication -ScopeId 10.20.60.0
+:::
+
+- `Set-DhcpServerv4OptionValue` checks that a DNS server answers at those addresses. If the server is not up yet, it fails; `-Force` skips the check.
+- With two servers in **failover**, options are not copied on their own: the third line replicates them.
+- The device picks it up on renewal: `ipconfig /renew`, or wait for half of the lease.
+
+**Which value wins** if the option is set in several places, from most to least: the **reservation**, the scope **policy**, the **scope** and the **server**. The usual approach is to put what is common (DNS and domain) on the server, and only the gateway on the scope.
+
+! In a domain, option 6 holds internal DNS servers only. A public DNS server as the second one is not a backup: Windows can stay on it, and then it finds neither the domain nor the intranet.
+
+## 5. Other options people mix up
+
+| Option | What it is for | Mixed up with |
+|---|---|---|
+| 3 | Default gateway | None, but it is the one missing when there is an IP and no way out |
+| 4 | Old time server (RFC 868) | **42**, which is the NTP one |
+| 15 | The connection's DNS suffix, a single one | **119**, the search suffix list |
+| 43 | Vendor-specific data, such as the controller for access points | **60**, with which the device says what it is |
+| 66 and 67 | Network boot server and file | **150**, which Cisco phones use for their TFTP |
+
+Domain-joined computers do not take the time from DHCP: they take it from the domain controller.
+
+## 6. The ticket: "there is network in the new room, but nothing opens"
+
+Tuesday, 9:30. VLAN 60 went live yesterday. The computers get an IP and can ping the gateway, but no website opens and a new user cannot sign in.
+
+1. `ping 10.20.1.11` answers; `ping srv-files` says it could not find the host. There is network, but no **name resolution**.
+2. `ipconfig /all` has no *DNS Servers* line.
+3. On the server, the scope has option **005** with the right addresses, and **006** is missing. Whoever created it ticked the box above.
+4. The server options had no 006 either: each scope carried its own, which is why the others worked.
+5. 006 is set, 005 is removed, it is replicated to the second server, and `ipconfig /renew` on one computer. It works.
+6. So it does not happen again, 006 also goes into the server options.
+
+In the ticket: the scope, which option it had and which one it has now, the check on one computer and the change to the server options.
+
+## Next steps
+
+- The guide on [DNS and DHCP on Windows Server](dns-y-dhcp-en-windows-server-zonas-ambitos-conmutacion-y-un-equipo-sin-ip.html) goes on to zones, failover and the computer with a 169.254 address.
+- If there is DNS and something still does not open, see [network diagnosis on Windows 11](windows-11-diagnostico-de-red-ipconfig-test-netconnection-dns-puertos-proxy-wifi-e-internet-si-intranet-no.html).
+- If the DHCP server is in another VLAN, the relay is in [EtherChannel, HSRP and DHCP relay on Cisco](cisco-etherchannel-lacp-hsrp-relay-dhcp-y-un-miembro-del-port-channel-suspendido.html).
+""")
+
+g(slug="gpresult-informe-html-que-gpo-se-aplican-y-por-que-una-se-deniega", topic="gpo", date="2026-12-23",
+  title_es="gpresult: sacar el informe HTML, ver qué GPO se aplican y entender por qué una se deniega",
+  title_en="gpresult: get the HTML report, see which GPOs apply and understand why one is denied",
+  seo_title_en="gpresult /h: read the GPO report · Iñigo González",
+  seo_title_es="gpresult /h: leer el informe de GPO · Iñigo González",
+  dek_es="Los tres comandos que hacen falta, por qué falta la parte del equipo, cómo leer el informe HTML de arriba abajo, qué significa cada motivo de denegación, sacarlo de un equipo remoto y en qué se diferencia de Get-GPOReport.",
+  dek_en="The three commands you need, why the computer part is missing, how to read the HTML report from top to bottom, what each denial reason means, getting it from a remote computer and how it differs from Get-GPOReport.",
+  seo_desc="gpresult /h saves the Group Policy report of a computer and user. How to run it, read applied and denied GPOs, fix each denial reason and run it remotely.",
+  es=r"""
+## Qué vas a conseguir
+
+Responder con un solo comando a "¿por qué no me llega esta directiva?". `gpresult /h informe.html /f` guarda un informe con todas las GPO que ha procesado un equipo y un usuario, las que se han descartado y el motivo. Aquí está cómo sacarlo completo, qué parte mirar primero y qué hacer con cada motivo.
+
+## Antes de empezar
+
+- Un equipo unido al dominio donde se note el problema, con la sesión del usuario afectado abierta.
+- Una cuenta de administrador de ese equipo, para la parte del equipo.
+- Para sacarlo a distancia, GPMC o el módulo **GroupPolicy** de RSAT.
+
+## 1. Los tres comandos
+
+:::term Símbolo del sistema (administrador) · PC-0533
+$ gpresult /h C:\Temp\gp-PC-0533.html /f
+$ gpresult /r
+$ gpresult /r /scope computer
+:::
+
+| Opción | Qué hace |
+|---|---|
+| `/h fichero` | Informe HTML completo. Es el que se adjunta al ticket |
+| `/f` | Sobrescribe el fichero si ya existe |
+| `/r` | Resumen en la consola: GPO aplicadas, filtradas y grupos |
+| `/scope user` o `/scope computer` | Solo una de las dos partes |
+| `/user DOMINIO\usuario` | Otro usuario que haya iniciado sesión en ese equipo |
+| `/x fichero` | Lo mismo en XML, para tratarlo con un script |
+| `/v` y `/z` | Detalle en texto. Largos: mejor el HTML |
+
+`/h` no se combina con `/r`, `/v` ni `/z`. En Windows para ARM64, `/h` solo funciona con la versión de `C:\Windows\SysWOW64\gpresult.exe`.
+
+## 2. Falta la parte del equipo, o no hay datos
+
+- **Solo sale la configuración de usuario**: la consola no se abrió como administrador. Sin elevar, Windows no deja leer la parte del equipo.
+- **Sale el administrador y no el usuario**: al elevar con otra cuenta, el informe es de esa cuenta. Añade `/user CONTOSO\amorales`.
+- ***El usuario no tiene datos RSoP***: esa cuenta nunca ha iniciado sesión en ese equipo. Es lo normal si has elevado con tu cuenta de administración: usa `/user` con la del usuario, o `/scope computer`.
+- **Datos viejos**: el informe cuenta la **última** vez que se procesaron las directivas. Antes, `gpupdate /force`, y cierre de sesión o reinicio si la directiva lo necesita.
+
+## 3. Leer el informe de arriba abajo
+
+El HTML tiene dos mitades iguales, **Detalles del equipo** y **Detalles del usuario**. En cada una:
+
+1. **General**: el dominio, el controlador que respondió, la **OU** y si el vínculo se detectó como lento. Si la OU no es la que esperabas, ya tienes la respuesta.
+2. **Estado de los componentes**: cada extensión (registro, unidades de red, instalación de software) con su resultado y su tiempo. Un error aquí es distinto de una GPO denegada: la GPO llegó, pero su contenido falló.
+3. **Configuración**: cada ajuste con su valor y la columna **GPO ganadora**. Es lo que se mira cuando la directiva se aplica pero con otro valor.
+4. **Objetos de directiva de grupo**: las **aplicadas** y las **denegadas**, con el motivo.
+
+> Si una GPO no está ni en las aplicadas ni en las denegadas, no le llega a ese equipo: está vinculada a otra OU, o la OU bloquea la herencia. No es un problema de permisos.
+
+## 4. Qué significa cada motivo
+
+| Motivo | Qué pasa | Qué hacer |
+|---|---|---|
+| **Denegado (Seguridad)** | El usuario o el equipo no está en el filtrado de seguridad | Añadirlo al grupo y cerrar sesión, o reiniciar si el grupo es de equipos |
+| **Inaccesible** | El equipo no puede leer la GPO | En **Delegación**, permiso de *Lectura* para *Usuarios autentificados* o *Equipos del dominio* |
+| **Denegado (Filtro WMI)** | La consulta del filtro no se cumple en ese equipo | Ejecutar la consulta allí con `Get-CimInstance -Query` |
+| **No aplicado (vacío)** | Esa mitad de la GPO no tiene ajustes | Suele ser correcto. Si no, los ajustes están en la otra mitad |
+| **Deshabilitado (Vínculo)** | El vínculo o la GPO están deshabilitados | GPMC, pestañas **Ámbito** y **Detalles** |
+
+La más confusa es *No aplicado (vacío)*: una GPO con ajustes **de usuario** vinculada a una OU de **equipos** no hace nada. O se vincula a la OU de los usuarios, o se activa el **procesamiento de bucle invertido**, que es lo habitual en salas y servidores de Escritorio remoto.
+
+! Al añadir a alguien a un grupo, el cambio no cuenta hasta que vuelve a iniciar sesión, porque los grupos se leen en ese momento. Para un equipo, hasta que se reinicia. Es el motivo de que *Denegado (Seguridad)* siga saliendo cuando "ya está en el grupo".
+
+## 5. Sacarlo de otro equipo
+
+:::term PowerShell · equipo de administración
+$ Get-GPResultantSetOfPolicy -Computer PC-0533 -User CONTOSO\amorales -ReportType Html -Path C:\Temp\gp-PC-0533.html
+$ Invoke-Command PC-0533 { gpresult /scope computer /r } | Select-String 'GPO|CMP-|Filtrado'
+:::
+
+- El primero necesita que el equipo esté encendido, que el firewall permita WMI y que ese usuario haya iniciado sesión allí alguna vez. Es lo mismo que el **Asistente de resultados de directivas de grupo** de GPMC.
+- El segundo va por PowerShell remoto y basta para la parte del equipo.
+- Si quieres saber qué **pasaría** al mover un equipo de OU, eso no lo dice gpresult: es el **Asistente para modelado** de GPMC.
+
+**gpresult no es Get-GPOReport.** `Get-GPOReport -Name CMP-Edge -ReportType Html -Path C:\Temp\CMP-Edge.html` documenta qué contiene una GPO, y con `-All`, todas las del dominio. No dice a quién se le aplica. El primero responde "qué ha recibido este equipo"; el segundo, "qué hay configurado".
+
+## 6. Si gpresult no basta
+
+El registro operativo tiene la misma información, con la hora de cada paso:
+
+:::term PowerShell (administrador) · PC-0533
+$ Get-WinEvent -FilterHashtable @{ LogName = 'Microsoft-Windows-GroupPolicy/Operational'; Id = 5312, 5313 } -MaxEvents 4 | Format-List TimeCreated, Id, Message
+:::
+
+El **5312** lista las GPO aplicables, y el **5313**, las que se han filtrado y por qué. Si dos equipos de la misma OU dan listas distintas, compara a qué controlador preguntó cada uno: puede que uno todavía no tenga la GPO por [un problema de replicación](active-directory-comprobar-la-salud-dcdiag-repadmin-dns-sysvol-y-un-dc-que-no-replica.html).
+
+## 7. El ticket: "la directiva del salvapantallas no llega a Contabilidad"
+
+Lunes, 12:05. La GPO `USR-Bloqueo-Pantalla` funciona en toda la empresa menos en los ocho equipos de Contabilidad.
+
+1. En el equipo de Ana, `gpresult /h` con su usuario. La GPO está entre las denegadas: **Denegado (Seguridad)**.
+2. El filtrado de seguridad de la GPO es `GG-Usuarios-Oficina`. `whoami /groups` en su sesión no lo muestra.
+3. En Active Directory, Ana **sí** está: la añadieron esta mañana, con todo el departamento, tras un cambio de organización. Iniciaron sesión a las 8:00 y el cambio se hizo a las 9:20.
+4. Cierra sesión y vuelve a entrar. `gpresult /r /scope user` ya la lista entre las aplicadas.
+5. Se avisa al resto para que cierren sesión al irse a comer.
+
+En el ticket: el informe HTML de antes, el motivo, la hora del cambio de grupo y el resumen de después.
+
+## Siguientes pasos
+
+- La guía de [unidades de red e impresoras con preferencias](gpo-unidades-de-red-e-impresoras-con-preferencias-filtrado-y-una-unidad-que-no-aparece.html) usa gpresult con un filtro WMI que no se cumple.
+- Si la directiva se aplica, pero tras dos reinicios, la de [plantillas ADMX, Edge y Office](gpo-plantillas-admx-almacen-central-edge-office-instalacion-de-msi-y-directivas-que-tardan-en-aplicarse.html).
+- Si procesar las GPO alarga el inicio de sesión, [inicio de sesión lento en Windows 11](windows-11-inicio-de-sesion-lento-eventos-de-directiva-de-grupo-scripts-unidades-perfil-y-aplicaciones-de-inicio.html).
+""",
+  en=r"""
+## What you'll get
+
+Answering "why am I not getting this policy?" with a single command. `gpresult /h report.html /f` saves a report with every GPO that a computer and a user have processed, the ones that were discarded and the reason. Here is how to get it complete, which part to look at first and what to do with each reason.
+
+## Before you start
+
+- A domain-joined computer that shows the problem, with the affected user signed in.
+- An administrator account on that computer, for the computer part.
+- To get it remotely, GPMC or the **GroupPolicy** module from RSAT.
+
+## 1. The three commands
+
+:::term Command Prompt (administrator) · PC-0533
+$ gpresult /h C:\Temp\gp-PC-0533.html /f
+$ gpresult /r
+$ gpresult /r /scope computer
+:::
+
+| Option | What it does |
+|---|---|
+| `/h file` | Full HTML report. It is the one you attach to the ticket |
+| `/f` | Overwrites the file if it already exists |
+| `/r` | Summary in the console: applied GPOs, filtered GPOs and groups |
+| `/scope user` or `/scope computer` | Only one of the two parts |
+| `/user DOMAIN\user` | Another user who has signed in on that computer |
+| `/x file` | The same in XML, to process it with a script |
+| `/v` and `/z` | Detail in text. Long: the HTML is better |
+
+`/h` cannot be combined with `/r`, `/v` or `/z`. On Windows for ARM64, `/h` only works with the version in `C:\Windows\SysWOW64\gpresult.exe`.
+
+## 2. The computer part is missing, or there is no data
+
+- **Only the user settings come out**: the console was not opened as administrator. Without elevation, Windows does not let you read the computer part.
+- **It shows the administrator and not the user**: when you elevate with another account, the report is about that account. Add `/user CONTOSO\amorales`.
+- ***The user does not have RSoP data***: that account has never signed in on that computer. It is normal if you elevated with your admin account: use `/user` with the user's, or `/scope computer`.
+- **Old data**: the report tells you about the **last** time policies were processed. Run `gpupdate /force` first, and sign out or restart if the policy needs it.
+
+## 3. Read the report from top to bottom
+
+The HTML has two equal halves, **Computer Details** and **User Details**. In each one:
+
+1. **General**: the domain, the domain controller that answered, the **OU** and whether the link was detected as slow. If the OU is not the one you expected, you already have the answer.
+2. **Component Status**: each extension (registry, drive maps, software installation) with its result and its time. An error here is not the same as a denied GPO: the GPO arrived, but its content failed.
+3. **Settings**: each setting with its value and the **Winning GPO** column. This is what you look at when the policy applies but with another value.
+4. **Group Policy Objects**: the **applied** ones and the **denied** ones, with the reason.
+
+> If a GPO is in neither the applied nor the denied list, it does not reach that computer: it is linked to another OU, or the OU blocks inheritance. It is not a permissions problem.
+
+## 4. What each reason means
+
+| Reason | What happens | What to do |
+|---|---|---|
+| **Denied (Security)** | The user or computer is not in the security filtering | Add them to the group and sign out, or restart if it is a group of computers |
+| **Inaccessible** | The computer cannot read the GPO | In **Delegation**, *Read* permission for *Authenticated Users* or *Domain Computers* |
+| **Denied (WMI Filter)** | The filter's query is not met on that computer | Run the query there with `Get-CimInstance -Query` |
+| **Not Applied (Empty)** | That half of the GPO has no settings | Usually correct. If not, the settings are in the other half |
+| **Disabled (Link)** | The link or the GPO is disabled | GPMC, **Scope** and **Details** tabs |
+
+The most confusing one is *Not Applied (Empty)*: a GPO with **user** settings linked to an OU of **computers** does nothing. Either link it to the users' OU, or turn on **loopback processing**, which is the usual choice for meeting rooms and Remote Desktop servers.
+
+! When you add someone to a group, the change does not count until they sign in again, because groups are read at that moment. For a computer, until it restarts. That is why *Denied (Security)* still shows up when "they are already in the group".
+
+## 5. Get it from another computer
+
+:::term PowerShell · admin workstation
+$ Get-GPResultantSetOfPolicy -Computer PC-0533 -User CONTOSO\amorales -ReportType Html -Path C:\Temp\gp-PC-0533.html
+$ Invoke-Command PC-0533 { gpresult /scope computer /r } | Select-String 'GPO|CMP-|Filtering'
+:::
+
+- The first one needs the computer to be on, the firewall to allow WMI and that user to have signed in there at some point. It is the same as the **Group Policy Results Wizard** in GPMC.
+- The second one goes over PowerShell remoting and is enough for the computer part.
+- If you want to know what **would happen** if you moved a computer to another OU, gpresult does not say: that is the **Group Policy Modeling Wizard** in GPMC.
+
+**gpresult is not Get-GPOReport.** `Get-GPOReport -Name CMP-Edge -ReportType Html -Path C:\Temp\CMP-Edge.html` documents what a GPO contains and, with `-All`, every GPO in the domain. It does not say who it applies to. The first one answers "what has this computer received"; the second one, "what is configured".
+
+## 6. If gpresult is not enough
+
+The operational log has the same information, with the time of each step:
+
+:::term PowerShell (administrator) · PC-0533
+$ Get-WinEvent -FilterHashtable @{ LogName = 'Microsoft-Windows-GroupPolicy/Operational'; Id = 5312, 5313 } -MaxEvents 4 | Format-List TimeCreated, Id, Message
+:::
+
+**5312** lists the applicable GPOs, and **5313** the ones that were filtered out and why. If two computers in the same OU give different lists, compare which domain controller each one asked: one may not have the GPO yet because of [a replication problem](active-directory-comprobar-la-salud-dcdiag-repadmin-dns-sysvol-y-un-dc-que-no-replica.html).
+
+## 7. The ticket: "the screen lock policy does not reach Accounting"
+
+Monday, 12:05. The `USR-Screen-Lock` GPO works across the company except on the eight computers in Accounting.
+
+1. On Ana's computer, `gpresult /h` with her user. The GPO is among the denied ones: **Denied (Security)**.
+2. The GPO's security filtering is `GG-Office-Users`. `whoami /groups` in her session does not show it.
+3. In Active Directory, Ana **is** there: she was added this morning, with the whole department, after a reorganisation. They signed in at 8:00 and the change was made at 9:20.
+4. She signs out and back in. `gpresult /r /scope user` now lists it among the applied ones.
+5. The others are told to sign out when they leave for lunch.
+
+In the ticket: the HTML report from before, the reason, the time of the group change and the summary from after.
+
+## Next steps
+
+- The guide on [mapped drives and printers with preferences](gpo-unidades-de-red-e-impresoras-con-preferencias-filtrado-y-una-unidad-que-no-aparece.html) uses gpresult with a WMI filter that is not met.
+- If the policy applies, but after two restarts, see [ADMX templates, Edge and Office](gpo-plantillas-admx-almacen-central-edge-office-instalacion-de-msi-y-directivas-que-tardan-en-aplicarse.html).
+- If processing GPOs makes sign-in long, see [slow sign-in on Windows 11](windows-11-inicio-de-sesion-lento-eventos-de-directiva-de-grupo-scripts-unidades-perfil-y-aplicaciones-de-inicio.html).
+""")
+
+g(slug="journald-failed-to-write-entry-despite-vacuuming-disco-lleno-y-journal-danado", topic="ubuntu", date="2026-12-23",
+  title_es="systemd-journald: «Failed to write entry… despite vacuuming, ignoring», qué falla y cómo arreglarlo",
+  title_en="systemd-journald: \"Failed to write entry… despite vacuuming, ignoring\", what fails and how to fix it",
+  seo_title_en="journald: Failed to write entry, fixed · Iñigo González",
+  seo_title_es="Error «Failed to write entry» de journald · Iñigo González",
+  dek_es="El journal no puede escribir y se están perdiendo registros. Lo que decide el arreglo es el final de la línea: No space left on device, Read-only file system o un fichero dañado. Cómo distinguirlos, liberar espacio, apartar el fichero malo y poner un límite.",
+  dek_en="The journal cannot write and log entries are being lost. What decides the fix is the end of the line: No space left on device, Read-only file system or a damaged file. How to tell them apart, free space, set the bad file aside and put a limit.",
+  seo_desc="journald says Failed to write entry despite vacuuming: read the end of the line. Fix a full disk or inodes, a read-only file system or a corrupted journal.",
+  es=r"""
+## Qué vas a conseguir
+
+Entender y resolver este mensaje de `systemd-journald`:
+
+`Failed to write entry to /var/log/journal/…/system.journal (22 items, 756 bytes) despite vacuuming, ignoring: No space left on device`
+
+Dice tres cosas: journald no pudo guardar una línea de registro, ya intentó borrar ficheros antiguos para hacer sitio (*vacuuming*) y, como no bastó, **descarta esa línea** y sigue. El servidor funciona, pero está perdiendo registros. La causa está siempre **al final de la línea**, después de `ignoring:`.
+
+## Antes de empezar
+
+- Acceso con `sudo`. Los ejemplos son de Ubuntu Server 24.04; en Debian, RHEL o Rocky es igual.
+- La guía de [disco lleno en Ubuntu Server](ubuntu-server-disco-lleno-journald-logrotate-y-un-servicio-que-no-arranca.html) explica cómo encontrar qué ocupa el disco. Esta se centra en el journal.
+
+## 1. Leer el motivo
+
+Si el journal no se puede escribir, este aviso tampoco queda en él. Está en el búfer del núcleo:
+
+:::term bash · srv-app-05
+$ sudo dmesg -T | grep -i journald | tail -n 3
+[Wed Dec 23 07:41:18 2026] systemd-journald[412]: Failed to write entry to /var/log/journal/4c1f0e8a…/system.journal (22 items, 756 bytes) despite vacuuming, ignoring: No space left on device
+[Wed Dec 23 07:41:48 2026] systemd-journald[412]: /var/log/journal/4c1f0e8a…/system.journal: Journal file corrupted, rotating.
+:::
+
+| Al final de la línea | Qué pasa | Punto |
+|---|---|---|
+| `No space left on device` | Disco lleno, o se han acabado los inodos | 2 |
+| `Read-only file system` | El sistema de ficheros se ha montado en solo lectura | 3 |
+| `Journal file corrupted, rotating` | El fichero está dañado; journald lo aparta y abre otro | 4 |
+| `Input/output error` | El disco falla | 3 |
+
+## 2. No space left on device
+
+:::term bash · srv-app-05
+$ df -h /var/log && df -i /var/log
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv   38G   38G     0 100% /
+Filesystem                         Inodes  IUsed   IFree IUse% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv 2490368 301122 2189246   13% /
+$ journalctl --disk-usage
+Archived and active journals take up 240.0M in the file system.
+$ sudo du -xh --max-depth=2 /var | sort -h | tail -n 5
+:::
+
+Aquí se ve por qué el *vacuuming* no sirvió: el journal ocupa 240 MB y el disco tiene 38 GB. **journald solo puede borrar lo suyo.** Lo que llena el disco es otra cosa, y hasta que no se libere seguirá saliendo el mensaje.
+
+- Si `df -h` da 100 %, busca al culpable con `du`, nivel a nivel. Suele ser el log de una aplicación, copias de seguridad en local o imágenes de Docker.
+- Si es `df -i` el que da 100 %, hay sitio pero no se pueden crear ficheros: son millones de ficheros pequeños.
+- Si el que ocupa es el journal, se recorta. `--rotate` primero, porque *vacuum* solo borra ficheros **archivados** y no toca el activo:
+
+:::term bash · srv-app-05
+$ sudo journalctl --rotate --vacuum-size=200M
+$ sudo systemctl restart systemd-journald
+$ logger "prueba de escritura" && journalctl -n 1 --no-pager
+Dec 23 08:02:11 srv-app-05 adm-lmartin[3120]: prueba de escritura
+:::
+
+> Que `--vacuum-size` diga *freed 0B* no es un fallo: no había nada archivado que borrar. Con `--rotate` delante, sí lo hay.
+
+## 3. Read-only file system o Input/output error
+
+El problema no es el journal. Ext4 se pone en solo lectura cuando encuentra un error, para no empeorarlo:
+
+:::term bash · srv-app-05
+$ findmnt -no SOURCE,FSTYPE,OPTIONS /
+/dev/mapper/ubuntu--vg-ubuntu--lv ext4 ro,relatime,errors=remount-ro
+$ sudo dmesg -T | grep -iE 'ext4-fs error|i/o error|remount' | tail -n 5
+$ sudo smartctl -H /dev/sda
+:::
+
+1. **No reinicies todavía.** Comprueba que la última copia de seguridad es buena y saca lo que haga falta.
+2. En una máquina virtual, mira antes el almacenamiento del hipervisor: un *datastore* lleno o una ruta caída se ven así desde dentro.
+3. En una física, los errores de disco se confirman con `smartctl` o en la controladora RAID.
+4. Con el disco sano, se revisa el sistema de ficheros en el arranque, con `fsck.mode=force` en la línea del núcleo.
+
+! `mount -o remount,rw /` hace desaparecer el mensaje y sigue escribiendo sobre un sistema de ficheros con errores. No es el arreglo.
+
+## 4. Journal file corrupted
+
+Tras un corte de luz o un disco lleno es habitual, y casi nunca hay que hacer nada: journald renombra el fichero con una `~` al final y empieza otro. Para ver qué hay dañado:
+
+:::term bash · srv-app-05
+$ sudo journalctl --verify 2>&1 | grep -v PASS
+FAIL: /var/log/journal/4c1f0e8a…/system@0006…-….journal~ (Bad message)
+$ ls /var/log/journal/*/*.journal~
+:::
+
+- Los ficheros con `~` se siguen leyendo hasta donde se pueda. Si los registros de ese día no hacen falta, se borran.
+- Si el mensaje se repite cada pocos segundos, el fichero activo es el dañado: `sudo journalctl --rotate`. Si no basta, se aparta la carpeta y journald crea una nueva:
+
+:::term bash · srv-app-05
+$ sudo mv /var/log/journal/$(cat /etc/machine-id) /var/log/journal-danado
+$ sudo systemd-tmpfiles --create --prefix /var/log/journal
+$ sudo systemctl restart systemd-journald
+:::
+
+## 5. Que no vuelva a pasar
+
+Un límite para el journal y un hueco que nunca toque:
+
+:::term /etc/systemd/journald.conf.d/10-limites.conf
+[Journal]
+SystemMaxUse=500M
+SystemKeepFree=2G
+MaxRetentionSec=1month
+:::
+
+`sudo systemctl restart systemd-journald` lo aplica. `SystemKeepFree` hace que journald deje siempre 2 GB libres, pero no impide que los ocupe otro. Para eso:
+
+- **/var en su propio volumen** en los servidores que escriben mucho, o al menos `/var/log`.
+- Un **aviso** de disco al 80 % y al 90 %, y otro de inodos. Este mensaje no debería ser la primera noticia.
+- Los registros importantes, enviados a otro servidor: si el disco se llena, son los que faltan.
+
+`Suppressed 1523 messages from…` es otro asunto: un servicio escribe tanto que journald lo frena. Se arregla el servicio, o se ajusta `RateLimitBurst` si de verdad hace falta todo.
+
+## 6. El ticket: "no hay registros del servidor desde las 7:41"
+
+Miércoles, 8:30. Seguridad avisa de que `srv-app-05` ha dejado de enviar registros. El servidor responde y la aplicación funciona.
+
+1. `journalctl --since 07:41` no devuelve nada. `dmesg` tiene cientos de líneas *despite vacuuming, ignoring: No space left on device*.
+2. `df -h` da el 100 %, pero el journal son 240 MB. `du` lleva a `/var/backups/api`: 27 GB de volcados diarios.
+3. El script que los hacía borraba los de más de siete días. Desde un cambio de la semana pasada escribe en otra carpeta, y allí no borra nadie.
+4. Se mueven los volcados al recurso de copias, se corrige la ruta de borrado y se reinicia journald. `logger` confirma que escribe.
+5. Se añade el límite del punto 5 y un aviso de disco al 80 %.
+
+En el ticket: la línea completa del error, qué llenaba el disco, desde cuándo y **el hueco de registros, de 7:41 a 8:52**, que Seguridad necesita saber que existe.
+
+## Siguientes pasos
+
+- La guía de [disco lleno en Ubuntu Server](ubuntu-server-disco-lleno-journald-logrotate-y-un-servicio-que-no-arranca.html) sigue con logrotate, los kernels antiguos y el servicio que no arranca.
+- Para que los registros no dependan del disco del servidor, [centralizar logs con ELK](elk-centralizar-logs-de-servidores-y-buscar-un-error-en-kibana.html).
+- Para el aviso de disco e inodos, [Zabbix en Windows y Linux](zabbix-windows-y-linux-a-fondo-servicios-eventlog-logs-procesos-userparameter-psk-y-un-elemento-no-soportado.html).
+""",
+  en=r"""
+## What you'll get
+
+Understanding and fixing this message from `systemd-journald`:
+
+`Failed to write entry to /var/log/journal/…/system.journal (22 items, 756 bytes) despite vacuuming, ignoring: No space left on device`
+
+It says three things: journald could not save a log line, it already tried deleting old files to make room (*vacuuming*) and, as that was not enough, it **drops that line** and carries on. The server works, but it is losing log entries. The cause is always **at the end of the line**, after `ignoring:`.
+
+## Before you start
+
+- Access with `sudo`. The examples are from Ubuntu Server 24.04; Debian, RHEL and Rocky are the same.
+- The guide on [a full disk on Ubuntu Server](ubuntu-server-disco-lleno-journald-logrotate-y-un-servicio-que-no-arranca.html) explains how to find what fills the disk. This one is about the journal.
+
+## 1. Read the reason
+
+If the journal cannot be written, this warning does not stay in it either. It is in the kernel buffer:
+
+:::term bash · srv-app-05
+$ sudo dmesg -T | grep -i journald | tail -n 3
+[Wed Dec 23 07:41:18 2026] systemd-journald[412]: Failed to write entry to /var/log/journal/4c1f0e8a…/system.journal (22 items, 756 bytes) despite vacuuming, ignoring: No space left on device
+[Wed Dec 23 07:41:48 2026] systemd-journald[412]: /var/log/journal/4c1f0e8a…/system.journal: Journal file corrupted, rotating.
+:::
+
+| At the end of the line | What happens | Step |
+|---|---|---|
+| `No space left on device` | Full disk, or no inodes left | 2 |
+| `Read-only file system` | The file system was mounted read-only | 3 |
+| `Journal file corrupted, rotating` | The file is damaged; journald sets it aside and opens another | 4 |
+| `Input/output error` | The disk is failing | 3 |
+
+## 2. No space left on device
+
+:::term bash · srv-app-05
+$ df -h /var/log && df -i /var/log
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv   38G   38G     0 100% /
+Filesystem                         Inodes  IUsed   IFree IUse% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv 2490368 301122 2189246   13% /
+$ journalctl --disk-usage
+Archived and active journals take up 240.0M in the file system.
+$ sudo du -xh --max-depth=2 /var | sort -h | tail -n 5
+:::
+
+Here you can see why vacuuming did not help: the journal takes 240 MB and the disk is 38 GB. **journald can only delete its own files.** Something else is filling the disk, and until that is freed the message will keep coming.
+
+- If `df -h` shows 100%, look for the culprit with `du`, level by level. It is usually an application log, local backups or Docker images.
+- If it is `df -i` that shows 100%, there is room but no files can be created: there are millions of small files.
+- If it is the journal that takes the space, trim it. `--rotate` first, because vacuum only deletes **archived** files and leaves the active one alone:
+
+:::term bash · srv-app-05
+$ sudo journalctl --rotate --vacuum-size=200M
+$ sudo systemctl restart systemd-journald
+$ logger "write test" && journalctl -n 1 --no-pager
+Dec 23 08:02:11 srv-app-05 adm-lmartin[3120]: write test
+:::
+
+> `--vacuum-size` saying *freed 0B* is not a fault: there was nothing archived to delete. With `--rotate` in front, there is.
+
+## 3. Read-only file system or Input/output error
+
+The problem is not the journal. Ext4 goes read-only when it finds an error, so as not to make it worse:
+
+:::term bash · srv-app-05
+$ findmnt -no SOURCE,FSTYPE,OPTIONS /
+/dev/mapper/ubuntu--vg-ubuntu--lv ext4 ro,relatime,errors=remount-ro
+$ sudo dmesg -T | grep -iE 'ext4-fs error|i/o error|remount' | tail -n 5
+$ sudo smartctl -H /dev/sda
+:::
+
+1. **Do not restart yet.** Check that the last backup is good and get out whatever you need.
+2. On a virtual machine, look at the hypervisor's storage first: a full datastore or a path that went down looks like this from the inside.
+3. On a physical one, disk errors are confirmed with `smartctl` or on the RAID controller.
+4. With a healthy disk, the file system is checked at boot, with `fsck.mode=force` on the kernel line.
+
+! `mount -o remount,rw /` makes the message go away and keeps writing to a file system with errors. It is not the fix.
+
+## 4. Journal file corrupted
+
+After a power cut or a full disk it is common, and there is hardly ever anything to do: journald renames the file with a `~` at the end and starts another. To see what is damaged:
+
+:::term bash · srv-app-05
+$ sudo journalctl --verify 2>&1 | grep -v PASS
+FAIL: /var/log/journal/4c1f0e8a…/system@0006…-….journal~ (Bad message)
+$ ls /var/log/journal/*/*.journal~
+:::
+
+- Files ending in `~` are still read as far as possible. If you do not need that day's entries, delete them.
+- If the message repeats every few seconds, the active file is the damaged one: `sudo journalctl --rotate`. If that is not enough, set the folder aside and journald creates a new one:
+
+:::term bash · srv-app-05
+$ sudo mv /var/log/journal/$(cat /etc/machine-id) /var/log/journal-damaged
+$ sudo systemd-tmpfiles --create --prefix /var/log/journal
+$ sudo systemctl restart systemd-journald
+:::
+
+## 5. Stop it from happening again
+
+A limit for the journal and a gap it never touches:
+
+:::term /etc/systemd/journald.conf.d/10-limits.conf
+[Journal]
+SystemMaxUse=500M
+SystemKeepFree=2G
+MaxRetentionSec=1month
+:::
+
+`sudo systemctl restart systemd-journald` applies it. `SystemKeepFree` makes journald always leave 2 GB free, but it does not stop something else from taking them. For that:
+
+- **/var on its own volume** on servers that write a lot, or at least `/var/log`.
+- An **alert** for the disk at 80% and 90%, and another for inodes. This message should not be the first you hear of it.
+- Important logs sent to another server: if the disk fills up, those are the ones you miss.
+
+`Suppressed 1523 messages from…` is a different matter: a service writes so much that journald holds it back. Fix the service, or adjust `RateLimitBurst` if you really need all of it.
+
+## 6. The ticket: "there are no logs from the server since 7:41"
+
+Wednesday, 8:30. Security says `srv-app-05` has stopped sending logs. The server responds and the application works.
+
+1. `journalctl --since 07:41` returns nothing. `dmesg` has hundreds of *despite vacuuming, ignoring: No space left on device* lines.
+2. `df -h` shows 100%, but the journal is 240 MB. `du` leads to `/var/backups/api`: 27 GB of daily dumps.
+3. The script that made them deleted those older than seven days. Since a change last week it writes to another folder, and nobody deletes anything there.
+4. The dumps are moved to the backup share, the clean-up path is corrected and journald is restarted. `logger` confirms that it writes.
+5. The limit from step 5 is added, with a disk alert at 80%.
+
+In the ticket: the full error line, what was filling the disk, since when, and **the gap in the logs, from 7:41 to 8:52**, which Security needs to know about.
+
+## Next steps
+
+- The guide on [a full disk on Ubuntu Server](ubuntu-server-disco-lleno-journald-logrotate-y-un-servicio-que-no-arranca.html) goes on to logrotate, old kernels and the service that will not start.
+- So that logs do not depend on the server's disk, [centralise logs with ELK](elk-centralizar-logs-de-servidores-y-buscar-un-error-en-kibana.html).
+- For the disk and inode alert, [Zabbix on Windows and Linux](zabbix-windows-y-linux-a-fondo-servicios-eventlog-logs-procesos-userparameter-psk-y-un-elemento-no-soportado.html).
 """)

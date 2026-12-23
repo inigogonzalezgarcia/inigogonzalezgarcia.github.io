@@ -1652,6 +1652,8 @@ _DESK = {
 
 }
 PRACTICE = {
+    "gpresult-informe-html-que-gpo-se-aplican-y-por-que-una-se-deniega": ["gpo-drive-missing", "gpo-msi-not-installed"],
+    "dhcp-opcion-5-o-6-cual-entrega-el-dns-y-como-comprobarlo": ["dns-intranet", "dhcp-scope-full"],
     "incidencia-grave-major-incident-declarar-roles-puente-comunicaciones-cronologia-y-revision-posterior": ["major-incident-mail"],
     "gestion-de-cambios-y-cab-tipos-de-cambio-riesgo-ventana-vuelta-atras-congelacion-y-cambios-de-emergencia": ["risky-change-close"],
     "gestion-de-problemas-de-incidencias-repetidas-a-la-causa-raiz-5-porques-ishikawa-errores-conocidos-y-soluciones-temporales": ["monday-problem"],

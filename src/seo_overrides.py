@@ -128,6 +128,21 @@ GUIDES_SEO = {
     "windows-server-cuentas-de-servicio-gmsa-tareas-programadas-y-un-servicio-que-no-arranca": {
         "es": "Cuentas gMSA en Windows Server: clave raíz KDS, crear, instalar y probar una gMSA, usarla en servicios y tareas, y el error de inicio 7000/7038.",
     },
+    "intune-error-0x87d1041c-la-aplicacion-no-se-detecto-despues-de-instalarse": {
+        "es": "0x87D1041C en Intune: el instalador acabó bien, pero la regla de detección no encontró la aplicación. Siete causas, cómo probar la regla y cómo reintentar.",
+    },
+    "intune-error-0x80070643-y-0x8007ea61-traducir-el-codigo-al-del-instalador": {
+        "es": "Los errores 0x8007 de Intune son el código del instalador en hexadecimal: 0x80070643 es 1603 y 0x8007EA61 es 60001. Tabla, comandos y registros.",
+    },
+    "dhcp-opcion-5-o-6-cual-entrega-el-dns-y-como-comprobarlo": {
+        "es": "La opción 6 de DHCP entrega los DNS; la 5 es de un sistema anterior y no se usa. Cómo comprobarlas en Windows Server y arreglar un ámbito sin DNS.",
+    },
+    "gpresult-informe-html-que-gpo-se-aplican-y-por-que-una-se-deniega": {
+        "es": "gpresult /h guarda el informe de GPO de un equipo y un usuario. Cómo sacarlo, leer las aplicadas y las denegadas, y resolver cada motivo de denegación.",
+    },
+    "journald-failed-to-write-entry-despite-vacuuming-disco-lleno-y-journal-danado": {
+        "es": "journald avisa de Failed to write entry despite vacuuming: disco o inodos llenos, sistema en solo lectura o journal dañado. Cómo distinguirlo y arreglarlo.",
+    },
 }
 
 KEYS = {"en": "seo_desc", "es": "seo_desc_es"}
