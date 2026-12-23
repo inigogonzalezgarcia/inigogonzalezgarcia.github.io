@@ -39368,7 +39368,7 @@ In the ticket: KB, code, the lines from both logs, what was repaired and with wh
 """)
 
 # ---------------------------------------------------------------- 2.x · PowerShell: remoting for IT operations
-g(slug="powershell-remoto-winrm-invoke-command-en-lote-segundo-salto-jea-y-acceso-denegado", topic="powershell", date="2026-11-04", updated="2026-12-20",
+g(slug="powershell-remoto-winrm-invoke-command-en-lote-segundo-salto-jea-y-acceso-denegado", topic="powershell", date="2026-11-04", updated="2026-12-23",
   title_es="PowerShell remoto: WinRM, Invoke-Command contra muchos equipos, Enter-PSSession, el segundo salto, JEA, registro y un acceso denegado",
   title_en="PowerShell remoting: WinRM, Invoke-Command against many computers, Enter-PSSession, the second hop, JEA, logging and an access denied",
   seo_title_en="PowerShell remoting: WinRM, JEA and errors · Iñigo González",
@@ -39377,6 +39377,17 @@ g(slug="powershell-remoto-winrm-invoke-command-en-lote-segundo-salto-jea-y-acces
   dek_en="What sits under WinRM (ports 5985 and 5986, Kerberos, TrustedHosts only outside the domain), Invoke-Command against hundreds of computers with -ThrottleLimit and the errors collected, interactive sessions, the second hop without CredSSP, JEA in brief, transcripts and logging, and the ticket about servers that return access denied.",
   seo_desc="PowerShell remoting for IT operations: WinRM, Invoke-Command at scale with -ThrottleLimit, the second hop, JEA, logging and fixing WinRM access denied errors.",
   es="""
+## Respuesta rápida: activar y usar PowerShell remoto
+
+| Paso | Comando |
+|---|---|
+| Activarlo en el equipo de destino (como administrador) | `Enable-PSRemoting -Force` |
+| Probar que responde desde tu equipo | `Test-WSMan srv-app07` |
+| Abrir una consola en el servidor | `Enter-PSSession -ComputerName srv-app07` |
+| Lanzar un comando en varios a la vez | `Invoke-Command -ComputerName srv-app07, srv-app09 -ScriptBlock { Get-Service Spooler }` |
+
+En Windows Server ya viene activado; en Windows 11, no. Usa el puerto **5985** (HTTP) o **5986** (HTTPS), y la cuenta tiene que ser administradora del destino o estar en su grupo **Usuarios de administración remota**.
+
 ## Qué vas a conseguir
 
 Usar PowerShell remoto como herramienta diaria de operaciones: saber qué tiene que estar en su sitio para que funcione, lanzar un comando contra cien servidores y quedarte con los resultados y con la lista de los que fallaron, trabajar en una sesión interactiva, resolver el "acceso denegado" al recurso compartido desde dentro de la sesión, dar a soporte solo los comandos que necesita y diagnosticar los servidores que responden **WinRM cannot complete the operation** o **Access is denied**.
@@ -39506,6 +39517,24 @@ Un sexto caso que aparece en servidores fuera del dominio: con una cuenta **loca
 
 En el ticket: cada servidor con su error, la causa, el cambio y la repetición del comando con 63 de 63.
 
+## Preguntas frecuentes
+
+### ¿Qué es WinRM y qué relación tiene con PowerShell?
+
+**WinRM** (Administración remota de Windows) es el servicio que escucha en el equipo de destino, y PowerShell remoto viaja por él. Si el servicio está parado o el puerto 5985 cerrado, fallan `Enter-PSSession` e `Invoke-Command`, aunque el equipo responda a ping.
+
+### ¿winrm quickconfig o Enable-PSRemoting?
+
+`winrm quickconfig` arranca el servicio, crea el agente de escucha y abre el firewall. `Enable-PSRemoting` hace eso y además registra los puntos de conexión de PowerShell. Para usar PowerShell remoto, el segundo.
+
+### ¿Es seguro si va por HTTP?
+
+Dentro del dominio, sí: Kerberos autentica y el contenido viaja cifrado aunque el puerto sea el de HTTP. Fuera del dominio, mejor HTTPS por el 5986 con un certificado. En los dos casos, la regla de firewall se limita a la red de administración.
+
+### ¿Cuándo merece la pena JEA?
+
+Cuando alguien necesita hacer una tarea concreta en un servidor, como reiniciar la cola de impresión, y no debe ser administrador de él. El apartado 5 tiene el ejemplo completo.
+
 ## Siguientes pasos
 
 - El [informe semanal de Active Directory](powershell-informe-semanal-de-active-directory-inactivos-contrasenas-y-cuentas-deshabilitadas.html) es la otra guía de este tema: se programa con una gMSA y se puede combinar con la consulta remota de este artículo.
@@ -39513,6 +39542,17 @@ En el ticket: cada servidor con su error, la causa, el cambio y la repetición d
 - Las cuentas de servicio sin contraseña que caduca están en la guía de [gMSA y tareas programadas](windows-server-cuentas-de-servicio-gmsa-tareas-programadas-y-un-servicio-que-no-arranca.html).
 """,
   en="""
+## Quick answer: enable and use PowerShell remoting
+
+| Step | Command |
+|---|---|
+| Enable it on the target (as administrator) | `Enable-PSRemoting -Force` |
+| Test that it answers from your machine | `Test-WSMan srv-app07` |
+| Open a console on the server | `Enter-PSSession -ComputerName srv-app07` |
+| Run a command on several at once | `Invoke-Command -ComputerName srv-app07, srv-app09 -ScriptBlock { Get-Service Spooler }` |
+
+On Windows Server it is already enabled; on Windows 11 it is not. It uses port **5985** (HTTP) or **5986** (HTTPS), and the account has to be an administrator of the target or a member of its **Remote Management Users** group.
+
 ## What you'll get
 
 Using PowerShell remoting as a daily operations tool: knowing what has to be in place for it to work, running a command against a hundred servers and keeping both the results and the list of those that failed, working in an interactive session, solving the "access denied" to a share from inside the session, giving support only the commands it needs, and diagnosing servers that answer **WinRM cannot complete the operation** or **Access is denied**.
@@ -39642,6 +39682,24 @@ A sixth case shows up on servers outside the domain: with a **local** account th
 
 In the ticket: each server with its error, the cause, the change and the command rerun with 63 of 63.
 
+## Frequently asked questions
+
+### What is WinRM and how does it relate to PowerShell?
+
+**WinRM** (Windows Remote Management) is the service that listens on the target, and PowerShell remoting travels over it. If the service is stopped or port 5985 is closed, `Enter-PSSession` and `Invoke-Command` fail even if the machine answers a ping.
+
+### winrm quickconfig or Enable-PSRemoting?
+
+`winrm quickconfig` starts the service, creates the listener and opens the firewall. `Enable-PSRemoting` does that and also registers the PowerShell endpoints. To use PowerShell remoting, the second one.
+
+### Is it safe over HTTP?
+
+Inside the domain, yes: Kerberos authenticates and the content travels encrypted even though the port is the HTTP one. Outside the domain, HTTPS on 5986 with a certificate is better. In both cases, the firewall rule is limited to the management network.
+
+### When is JEA worth it?
+
+When someone needs to do one specific task on a server, such as restarting the print spooler, and should not be an administrator of it. Section 5 has the full example.
+
 ## Next steps
 
 - The [weekly Active Directory report](powershell-informe-semanal-de-active-directory-inactivos-contrasenas-y-cuentas-deshabilitadas.html) is the other guide in this topic: it is scheduled with a gMSA and can be combined with the remote query in this article.
@@ -39659,6 +39717,16 @@ g(slug="gpo-plantillas-admx-almacen-central-edge-office-instalacion-de-msi-y-dir
   dek_en="Creating and maintaining the template central store in SYSVOL, adding the Edge and Microsoft 365 Apps ADMX files, setting the home page and the extension allow list, configuring Office, assigning an MSI and its limits against MECM and Intune, and why a policy takes two restarts: asynchronous processing, waiting for the network, slow links and the operational log.",
   seo_desc="Group Policy for software and browsers: ADMX central store, Edge and Microsoft 365 Apps settings, MSI Software Installation, and policies needing two restarts.",
   es="""
+## Respuesta rápida: instalar las plantillas ADMX de Edge
+
+1. Descarga las plantillas de directiva desde la página de Edge para empresas (`https://aka.ms/EdgeEnterprise`) y descomprime *MicrosoftEdgePolicyTemplates*.
+2. De `windows\\admx`, copia `msedge.admx` a `\\\\contoso.local\\SYSVOL\\contoso.local\\Policies\\PolicyDefinitions`.
+3. De `windows\\admx\\es-ES`, copia `msedge.adml` a la carpeta `es-ES` del mismo sitio.
+4. Abre una GPO: en *Configuración del equipo › Directivas › Plantillas administrativas* aparece **Microsoft Edge**.
+5. En un equipo, `gpupdate /force`, reinicia Edge y abre `edge://policy`.
+
+Para un solo equipo sin dominio, los mismos archivos van a `C:\\Windows\\PolicyDefinitions` y se editan con `gpedit.msc`.
+
 ## Qué vas a conseguir
 
 Configurar el navegador y Office de todos los equipos desde Active Directory con las plantillas oficiales en un único sitio, instalar una aplicación MSI sencilla sin herramienta de despliegue sabiendo hasta dónde llega, y entender el ticket que confunde a medio equipo de soporte: "la directiva no se aplica hasta el segundo reinicio" o "tarda una eternidad".
@@ -39777,6 +39845,28 @@ $ gpresult /scope computer /r | Select-String 'vínculo lento|aplicó desde'
 
 En el ticket: equipos, evento 1112, tiempos de 8000, la directiva añadida y la comprobación: 7-Zip instalado en el primer reinicio en los cinco equipos del piloto.
 
+## Preguntas frecuentes sobre las plantillas de Edge
+
+### ¿Qué diferencia hay entre msedge.admx y msedgeupdate.admx?
+
+`msedge.admx` configura el navegador: página de inicio, extensiones, contraseñas. `msedgeupdate.admx` controla cómo y cuándo se actualiza. Son dos archivos independientes y cada uno necesita su `.adml`.
+
+### He copiado msedge.admx y no aparece Microsoft Edge en el editor
+
+Casi siempre es una de tres: el archivo está en una subcarpeta en vez de en la raíz de `PolicyDefinitions`; se copió a `C:\\Windows\\PolicyDefinitions` cuando el dominio tiene almacén central, y entonces el editor no mira ahí; o SYSVOL todavía no ha replicado al controlador que usa el editor. Lo último se comprueba con la guía de [salud de Active Directory](active-directory-comprobar-la-salud-dcdiag-repadmin-dns-sysvol-y-un-dc-que-no-replica.html). Después, cierra y vuelve a abrir el editor.
+
+### ¿Obligatoria o recomendada?
+
+Las obligatorias se guardan en `HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge` y el usuario no puede cambiarlas. Las recomendadas van a la subclave `Recommended` y son solo un valor inicial. Si se configuran las dos, gana la obligatoria. No todas las directivas tienen versión recomendada.
+
+### ¿Hay que actualizar las plantillas con cada versión de Edge?
+
+No es obligatorio: las GPO que ya tienes siguen funcionando. Actualízalas cuando necesites una directiva nueva que tu `msedge.admx` todavía no conoce, con copia del almacén antes.
+
+### ¿Y si los equipos están en Intune?
+
+No hacen falta los ADMX: las mismas directivas de Edge están en el **catálogo de configuración** de Intune. Lo que no conviene es fijar el mismo ajuste por GPO y por Intune. Para Chrome y Firefox, la guía de [plantillas de Chrome y Firefox](gpo-google-chrome-y-firefox-plantillas-extensiones-proxy-pac-navegador-predeterminado-y-una-directiva-con-error.html).
+
 ## Siguientes pasos
 
 - La guía de [unidades de red e impresoras con preferencias](gpo-unidades-de-red-e-impresoras-con-preferencias-filtrado-y-una-unidad-que-no-aparece.html) es la primera de este tema y usa el mismo gpresult y el mismo registro operativo.
@@ -39786,6 +39876,16 @@ En el ticket: equipos, evento 1112, tiempos de 8000, la directiva añadida y la 
 - Si después de aplicar las directivas el inicio de sesión se hace largo, [inicio de sesión lento en Windows 11](windows-11-inicio-de-sesion-lento-eventos-de-directiva-de-grupo-scripts-unidades-perfil-y-aplicaciones-de-inicio.html) mide cuánto tarda cada extensión con los eventos 8001 y 5016.
 """,
   en="""
+## Quick answer: install the Edge ADMX templates
+
+1. Download the policy templates from the Edge for Business page (`https://aka.ms/EdgeEnterprise`) and extract *MicrosoftEdgePolicyTemplates*.
+2. From `windows\\admx`, copy `msedge.admx` to `\\\\contoso.local\\SYSVOL\\contoso.local\\Policies\\PolicyDefinitions`.
+3. From `windows\\admx\\en-US`, copy `msedge.adml` to the `en-US` folder in the same place.
+4. Open a GPO: **Microsoft Edge** appears under *Computer Configuration › Policies › Administrative Templates*.
+5. On a device, `gpupdate /force`, restart Edge and open `edge://policy`.
+
+For a single device with no domain, the same files go to `C:\\Windows\\PolicyDefinitions` and you edit them with `gpedit.msc`.
+
 ## What you'll get
 
 Configuring the browser and Office on every device from Active Directory with the official templates in a single place, installing a simple MSI application without a deployment tool while knowing how far that goes, and understanding the ticket that confuses half the support team: "the policy doesn't apply until the second restart" or "it takes forever".
@@ -39903,6 +40003,28 @@ $ gpresult /scope computer /r | Select-String 'slow link|applied from'
 5. **"It takes hours" on the other floor**: not a fault. Background refresh runs every **90 minutes with up to a 30-minute random offset**, and only once the change has replicated to that site's domain controller. To test, `gpupdate /force`; for several devices at once, in GPMC, right-click the OU › **Group Policy Update**. If event 8000 shows minutes, the operational log says which extension is slow (event 5016 with milliseconds per extension): often a heavy WMI filter or a printer that does not respond.
 
 In the ticket: devices, event 1112, the 8000 timings, the policy added and the check: 7-Zip installed on the first restart on all five pilot devices.
+
+## Frequently asked questions about the Edge templates
+
+### What is the difference between msedge.admx and msedgeupdate.admx?
+
+`msedge.admx` configures the browser: home page, extensions, passwords. `msedgeupdate.admx` controls how and when it updates. They are two separate files and each one needs its `.adml`.
+
+### I copied msedge.admx and Microsoft Edge does not appear in the editor
+
+It is nearly always one of three: the file is in a subfolder instead of the root of `PolicyDefinitions`; it was copied to `C:\\Windows\\PolicyDefinitions` when the domain has a central store, and then the editor does not look there; or SYSVOL has not yet replicated to the domain controller the editor uses. The last one is checked with the [Active Directory health](active-directory-comprobar-la-salud-dcdiag-repadmin-dns-sysvol-y-un-dc-que-no-replica.html) guide. Then close the editor and open it again.
+
+### Mandatory or recommended?
+
+Mandatory policies are stored in `HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge` and the user cannot change them. Recommended ones go to the `Recommended` subkey and are only a starting value. If both are set, the mandatory one wins. Not every policy has a recommended version.
+
+### Do the templates have to be updated with every Edge version?
+
+It is not required: the GPOs you already have keep working. Update them when you need a new policy that your `msedge.admx` does not know yet, with a copy of the store first.
+
+### And if the devices are in Intune?
+
+The ADMX files are not needed: the same Edge policies are in the Intune **settings catalog**. What to avoid is setting the same thing through GPO and through Intune. For Chrome and Firefox, see the [Chrome and Firefox templates](gpo-google-chrome-y-firefox-plantillas-extensiones-proxy-pac-navegador-predeterminado-y-una-directiva-con-error.html) guide.
 
 ## Next steps
 
@@ -54783,7 +54905,7 @@ In the ticket: symptom, process and connection, way in (Redis exposed without a 
 """)
 
 
-g(slug="active-directory-comprobar-la-salud-dcdiag-repadmin-dns-sysvol-y-un-dc-que-no-replica", topic="ad-delegacion", date="2026-11-07", updated="2026-11-28",
+g(slug="active-directory-comprobar-la-salud-dcdiag-repadmin-dns-sysvol-y-un-dc-que-no-replica", topic="ad-delegacion", date="2026-11-07", updated="2026-12-23",
   title_es="Comandos de salud de Active Directory: dcdiag, repadmin, DNS, SYSVOL y un DC que no replica",
   title_en="Active Directory health check commands: dcdiag, repadmin, DNS, SYSVOL and a DC not replicating",
   seo_title_en="Active Directory health check commands · Iñigo González",
@@ -54792,6 +54914,19 @@ g(slug="active-directory-comprobar-la-salud-dcdiag-repadmin-dns-sysvol-y-un-dc-q
   dek_en="The command checklist for reviewing a domain and how to read each output: dcdiag, repadmin /replsummary, /showrepl and /queue, the DNS tests, SYSVOL state with DFSR, time and FSMO roles, a scheduled script that writes a summary, and what errors 8524, 1722, 8453 and 8606 and event 2213 mean when a DC stops replicating.",
   seo_desc="Active Directory health check commands: dcdiag, repadmin, DNS tests, DFSR SYSVOL, FSMO, a scheduled summary and errors 8524, 1722, 8453, 8606 and event 2213.",
   es="""
+## Respuesta rápida: los comandos
+
+| Qué quieres saber | Comando | Bien si |
+|---|---|---|
+| Salud general de todos los DC | `dcdiag /e /q` | No devuelve nada |
+| Lo mismo, completo y con detalle | `dcdiag /e /c /v /f:C:\\Informes\\dcdiag.txt` | Todas las pruebas dicen *superó la prueba* |
+| Resumen de la replicación de AD | `repadmin /replsummary` | 0 errores y delta de minutos u horas |
+| Cada vínculo de un DC | `repadmin /showrepl DC03` | *se realizó correctamente* en cada partición |
+| DNS de los controladores | `dcdiag /test:dns /e /v` | `PASS` en la tabla resumen |
+| Estado de la replicación de SYSVOL | consulta DFSR del apartado 4 | `State` = 4 en todos los DC |
+
+`repadmin` mira la base de datos de Active Directory; SYSVOL (las GPO y los scripts) replica aparte, con DFSR. Uno puede estar bien y el otro no.
+
 ## Qué vas a conseguir
 
 Una lista corta de comandos para saber, en cinco minutos, si el dominio está sano: controladores que responden, replicación al día, DNS correcto, SYSVOL compartido y replicando, hora y roles en su sitio. Para cada uno, qué aspecto tiene una salida buena y qué significa una línea de error. Y el ticket que llega cuando un controlador deja de replicar: los usuarios nuevos "no existen" en una sede y las GPO cambiadas no llegan.
@@ -55094,6 +55229,33 @@ En servidores donde WMIC ya no está instalado, lo mismo con CIM: `Get-CimInstan
 
 En el ticket: salida de `/replsummary` antes y después, código 1722 y el puerto dinámico bloqueado, el cambio de firewall que lo causó, el evento 2213 de DC03 con el comando de reanudación, y la comprobación final: el usuario inicia sesión en Barcelona y la GPO aparece en `gpresult /r`.
 
+## Preguntas frecuentes
+
+### ¿Cómo compruebo si SYSVOL está replicando?
+
+En tres pasos: `net share` en cada DC para ver que SYSVOL y NETLOGON existen, la consulta de estado del apartado 4 (tiene que dar 4) y la cola de ficheros pendientes entre dos controladores, en los dos sentidos:
+
+:::term PowerShell (administrador) · DC01
+$ Get-DfsrBacklog -GroupName 'Domain System Volume' -FolderName 'SYSVOL Share' -SourceComputerName DC01 -DestinationComputerName DC03 -Verbose
+$ Get-DfsrBacklog -GroupName 'Domain System Volume' -FolderName 'SYSVOL Share' -SourceComputerName DC03 -DestinationComputerName DC01 -Verbose
+# Sin herramientas de PowerShell para DFSR:
+$ dfsrdiag backlog /rgname:"Domain System Volume" /rfname:"SYSVOL Share" /smem:DC01 /rmem:DC03
+:::
+
+Sin ficheros pendientes, los dos están al día. Una cola que baja es retraso, no un fallo; la misma cola una hora después sí lo es, y la causa está en los eventos 2213 y 4012 de Replicación DFS. `Get-DfsrBacklog` lista 100 ficheros como máximo: el total sale con `-Verbose`.
+
+### ¿Qué diferencia hay entre dcdiag /q y dcdiag /e /c /v?
+
+`/q` enseña solo los errores; `/e` recorre todos los controladores del bosque; `/c` añade las pruebas que no se ejecutan por defecto y `/v` da el detalle de todas. Para cada mañana, `dcdiag /e /q`. Para investigar, `dcdiag /s:DC03 /c /v /f:fichero.txt` contra un solo DC, porque con `/e /c /v` la salida es larga y tarda.
+
+### ¿repadmin /showrepl o repadmin /replsummary?
+
+Primero `/replsummary`, que dice qué controlador falla. Después `/showrepl` en ese controlador, que dice con qué vecino, en qué partición, con qué código y desde cuándo.
+
+### ¿Cada cuánto replica Active Directory?
+
+Dentro de un sitio, en segundos tras el cambio. Entre sitios, según el intervalo del vínculo de sitio: 180 minutos por defecto, 15 como mínimo. Un delta de dos horas entre Madrid y Barcelona puede ser normal; uno de dos días no.
+
 ## Siguientes pasos
 
 - La guía de [la hora del dominio](active-directory-la-hora-del-dominio-emulador-de-pdc-ntp-dc-virtuales-y-un-equipo-con-seis-minutos-de-desfase.html) explica qué hacer cuando `w32tm /monitor` marca desfases, y por qué no se restauran DC desde instantáneas.
@@ -55102,6 +55264,19 @@ En el ticket: salida de `/replsummary` antes y después, código 1722 y el puert
 - Si los usuarios de una sede se bloquean o no cogen la contraseña nueva, la guía de [directiva de contraseñas y bloqueos](active-directory-directiva-de-contrasenas-pso-bloqueos-y-la-cuenta-que-se-bloquea-cada-manana.html) explica el papel del emulador de PDC.
 """,
   en="""
+## Quick answer: the commands
+
+| What you want to know | Command | Good if |
+|---|---|---|
+| General health of every DC | `dcdiag /e /q` | It returns nothing |
+| The same, complete and detailed | `dcdiag /e /c /v /f:C:\\Reports\\dcdiag.txt` | Every test says *passed test* |
+| AD replication summary | `repadmin /replsummary` | 0 errors and a delta of minutes or hours |
+| Every link of one DC | `repadmin /showrepl DC03` | *was successful* on every partition |
+| DNS on the domain controllers | `dcdiag /test:dns /e /v` | `PASS` in the summary table |
+| SYSVOL replication status | the DFSR query in section 4 | `State` = 4 on every DC |
+
+`repadmin` looks at the Active Directory database; SYSVOL (GPOs and scripts) replicates separately, with DFSR. One can be fine while the other is not.
+
 ## What you'll get
 
 A short list of commands to know, in five minutes, whether the domain is healthy: domain controllers that respond, replication up to date, DNS correct, SYSVOL shared and replicating, time and roles where they should be. For each one, what good output looks like and what an error line means. And the ticket that arrives when a domain controller stops replicating: new users "don't exist" at one site and changed GPOs never arrive.
@@ -55403,6 +55578,37 @@ On servers where WMIC is no longer installed, the same with CIM: `Get-CimInstanc
 - **USN rollback**. It happens when a DC is restored from a disk copy or a snapshot in an unsupported way. Signs: event **2095** (or **2103**) in the Directory Service log, **Netlogon paused**, inbound and outbound replication disabled and the `Dsa Not Writable` value = `4` in `HKLM\\System\\CurrentControlSet\\Services\\NTDS\\Parameters`. You do not touch that value: isolate the DC from the network, demote it and promote it again.
 
 In the ticket: `/replsummary` output before and after, code 1722 and the blocked dynamic port, the firewall change that caused it, DC03's event 2213 with the resume command, and the final check: the user signs in at Barcelona and the GPO shows in `gpresult /r`.
+
+## Frequently asked questions
+
+### How do I check whether SYSVOL is replicating?
+
+In three steps: `net share` on each DC to see that SYSVOL and NETLOGON exist, the state query in section 4 (it has to return 4), and the queue of pending files between two domain controllers, in both directions:
+
+:::term PowerShell (administrator) · DC01
+$ Get-DfsrBacklog -GroupName 'Domain System Volume' -FolderName 'SYSVOL Share' -SourceComputerName DC01 -DestinationComputerName DC03 -Verbose
+$ Get-DfsrBacklog -GroupName 'Domain System Volume' -FolderName 'SYSVOL Share' -SourceComputerName DC03 -DestinationComputerName DC01 -Verbose
+# Without the DFSR PowerShell tools:
+$ dfsrdiag backlog /rgname:"Domain System Volume" /rfname:"SYSVOL Share" /smem:DC01 /rmem:DC03
+:::
+
+With no pending files, both are up to date. A queue that goes down is latency, not a fault; the same queue an hour later is one, and the cause is in events 2213 and 4012 of DFS Replication. `Get-DfsrBacklog` lists 100 files at most: `-Verbose` gives the total.
+
+### What is the difference between dcdiag /q and dcdiag /e /c /v?
+
+`/q` shows only the errors; `/e` goes through every domain controller in the forest; `/c` adds the tests that do not run by default and `/v` gives the detail of all of them. For every morning, `dcdiag /e /q`. To investigate, `dcdiag /s:DC03 /c /v /f:file.txt` against a single DC, because with `/e /c /v` the output is long and slow.
+
+### repadmin /showrepl or repadmin /replsummary?
+
+`/replsummary` first: it says which domain controller is failing. Then `/showrepl` on that one: it says with which neighbour, on which partition, with which code and since when.
+
+### What does repadmin /syncall do?
+
+It asks a domain controller to synchronise with its replication partners now instead of waiting. `repadmin /syncall DC01 /AdeP` covers every partition and every site and pushes the changes out from DC01. It is for checking a fix, not for a scheduled script.
+
+### How often does Active Directory replicate?
+
+Within a site, seconds after the change. Between sites, at the site link interval: 180 minutes by default, 15 at the least. A two-hour delta between Madrid and Barcelona can be normal; a two-day one is not.
 
 ## Next steps
 
@@ -57957,7 +58163,7 @@ $ end
 - For network configuration inventory and compliance, see the [Cisco switches and routers](cisco-vlans-troncales-router-de-la-sede-y-un-puerto-que-no-da-red.html) guide.
 """)
 
-g(slug="fslogix-contenedores-de-perfil-en-avd-y-citrix-vhdlocations-registros-perfil-bloqueado-y-tamano", topic="avd-w365", date="2026-12-04", updated="2026-12-09",
+g(slug="fslogix-contenedores-de-perfil-en-avd-y-citrix-vhdlocations-registros-perfil-bloqueado-y-tamano", topic="avd-w365", date="2026-12-04", updated="2026-12-23",
   title_es="FSLogix: contenedores de perfil en Azure Virtual Desktop y Citrix, con VHDLocations, permisos del recurso, los registros, un perfil bloqueado por otra sesión, el perfil temporal y el tamaño del disco",
   title_en="FSLogix: profile containers in Azure Virtual Desktop and Citrix, with VHDLocations, share permissions, the logs, a profile locked by another session, the temporary profile and disk size",
   seo_title_en="FSLogix profile containers: troubleshooting · Iñigo González",
@@ -57966,6 +58172,14 @@ g(slug="fslogix-contenedores-de-perfil-en-avd-y-citrix-vhdlocations-registros-pe
   dek_en="What FSLogix does and why it mounts fast, the minimum registry configuration, NTFS permissions on the share, reading the Profile logs and frx, the container in use by another session, stopping users signing in with a temporary profile, the size limit and compaction.",
   seo_desc="FSLogix profile containers for AVD and Citrix: VHDLocations, share permissions, logs, profile locked by another session, temporary profile and VHDX size.",
   es="""
+## Respuesta rápida: qué es FSLogix
+
+**FSLogix** es el componente de Microsoft que guarda el perfil de cada usuario en un disco virtual (VHDX) en un recurso compartido y lo monta al iniciar sesión. Se usa sobre todo en **Azure Virtual Desktop**, **Citrix** y Escritorio remoto, donde el usuario entra cada día en un servidor distinto y tiene que encontrar su escritorio, su Outlook y su OneDrive igual que ayer.
+
+- **Qué necesita**: el agente en cada host, un recurso SMB rápido y dos valores del registro, `Enabled` = 1 y `VHDLocations` con la ruta.
+- **Qué licencia pide**: ninguna aparte. Está incluido con Microsoft 365 E3/E5, A3/A5, F1/F3 y Business, con Windows Enterprise E3/E5 y con las CAL de Servicios de Escritorio remoto, entre otras.
+- **Dónde mirar si falla**: `C:\\ProgramData\\FSLogix\\Logs\\Profile`, en el host donde el usuario intentó entrar.
+
 ## Qué vas a conseguir
 
 Poner en marcha **FSLogix** para que los usuarios tengan su perfil en cualquier host de sesión de Azure Virtual Desktop o de Citrix, y saber resolver los tres tickets que más llegan: "entro con un escritorio vacío", "no me deja entrar porque ya tengo una sesión" y "el disco del perfil está lleno".
@@ -58007,6 +58221,8 @@ Cada usuario debe poder crear **su** carpeta y no ver las demás. Los permisos N
 
 En Azure Files con identidades de AD, además, el permiso de recurso compartido *Colaborador con privilegios elevados de recursos compartidos SMB de datos de archivos de almacenamiento* para los administradores y *Colaborador* para los usuarios.
 
+! La actualización de Windows Server de abril de 2026 cambia el cifrado Kerberos por defecto de RC4 a AES. Si el recurso compartido de los perfiles aún depende de RC4, los contenedores pueden dejar de montarse: pásalo a AES antes de instalarla.
+
 ## 4. Los registros
 
 En el host, `C:\\ProgramData\\FSLogix\\Logs\\Profile` tiene un fichero por día. Cada inicio de sesión deja un bloque con el resultado:
@@ -58019,7 +58235,7 @@ $ Select-String -Path "C:\\ProgramData\\FSLogix\\Logs\\Profile\\Profile-$(Get-Da
 [08:41:12.905][INFO] ===== End Session: Logon  CONTOSO\\pmolina
 :::
 
-La consola `frx.exe` (en `C:\\Program Files\\FSLogix\\Apps`) y el icono de bandeja de FSLogix también muestran el estado del contenedor en la sesión actual.
+La consola `frx.exe` (en `C:\\Program Files\\FSLogix\\Apps`) también da información del agente y de los contenedores. El icono de bandeja (`frxtray.exe`) que citan muchas guías está retirado desde febrero de 2025.
 
 ## 5. "Ya tengo una sesión": el contenedor en uso
 
@@ -58059,6 +58275,24 @@ $ Get-ChildItem \\\\perfiles.contoso.local\\fslogix -Recurse -Filter *.VHDX | So
 3. Vuelve a entrar en `AVD-HOST-03`: el contenedor monta y entra con su perfil.
 4. El grupo de hosts no tenía límite para las sesiones desconectadas: se pone a 2 horas.
 
+## Preguntas frecuentes
+
+### ¿Contenedor de perfil o contenedor de Office (ODFC)?
+
+El **contenedor de perfil** guarda el perfil entero, incluidos los datos de Office. El **ODFC** guarda solo la parte de Office (Outlook, OneDrive, Teams) y es para quien ya tiene otra solución de perfiles y no la va a cambiar. En una instalación nueva, basta el de perfil.
+
+### ¿En qué se diferencia de un perfil móvil?
+
+El perfil móvil se **copia** al entrar y al salir; cuanto más grande, más tarda. FSLogix **monta** el disco y no copia nada, así que Windows y las aplicaciones lo ven como un perfil local.
+
+### El usuario entra con un perfil vacío, pero no es temporal
+
+Si la carpeta de `C:\\Users` tiene su nombre normal, mira si alguien cambió `FlipFlopProfileDirectoryName` u otro ajuste de nombres después de crear los perfiles. FSLogix busca la carpeta con el formato nuevo, no la encuentra y crea un contenedor vacío. Los datos siguen en la carpeta antigua: vuelve al valor anterior, o renombra las carpetas con los usuarios fuera.
+
+### ¿Cómo veo el estado sin abrir el registro de texto?
+
+En `HKLM\\SOFTWARE\\FSLogix\\Profiles\\Sessions\\<SID del usuario>`, los valores **Status**, **Reason** y **Error** resumen el último inicio de sesión. También hay eventos en *Registros de aplicaciones y servicios › FSLogix*.
+
 ## Siguientes pasos
 
 - La guía de [Azure Virtual Desktop y Windows 365](azure-virtual-desktop-y-windows-365-host-pool-cloud-pc-y-conexion-que-falla.html) explica el grupo de hosts y la conexión.
@@ -58066,6 +58300,14 @@ $ Get-ChildItem \\\\perfiles.contoso.local\\fslogix -Recurse -Filter *.VHDX | So
 - Si el perfil no está en un contenedor y Windows 11 entra con un perfil temporal, la guía de [perfil temporal o dañado](windows-11-perfil-temporal-o-danado-diagnostico-reparacion-y-datos-del-usuario.html) explica el registro, la copia de los datos y la reparación.
 """,
   en="""
+## Quick answer: what FSLogix is
+
+**FSLogix** is the Microsoft component that keeps each user's profile in a virtual disk (VHDX) on a file share and mounts it at sign-in. It is used mostly in **Azure Virtual Desktop**, **Citrix** and Remote Desktop, where the user lands on a different server each day and has to find their desktop, Outlook and OneDrive as they left them.
+
+- **What it needs**: the agent on each host, a fast SMB share and two registry values, `Enabled` = 1 and `VHDLocations` with the path.
+- **What licence it asks for**: no separate one. It is included with Microsoft 365 E3/E5, A3/A5, F1/F3 and Business, with Windows Enterprise E3/E5 and with Remote Desktop Services CALs, among others.
+- **Where to look if it fails**: `C:\\ProgramData\\FSLogix\\Logs\\Profile`, on the host where the user tried to sign in.
+
 ## What you will achieve
 
 Set up **FSLogix** so users have their profile on any Azure Virtual Desktop or Citrix session host, and know how to fix the three tickets that arrive most: "I sign in to an empty desktop", "it won't let me in because I already have a session" and "the profile disk is full".
@@ -58107,6 +58349,8 @@ Each user must be able to create **their** folder and not see the others. NTFS p
 
 On Azure Files with AD identities, also the share permission *Storage File Data SMB Share Elevated Contributor* for administrators and *Contributor* for users.
 
+! The April 2026 Windows Server update changes the default Kerberos encryption from RC4 to AES. If the profile share still depends on RC4, the containers may stop mounting: move it to AES before installing it.
+
 ## 4. The logs
 
 On the host, `C:\\ProgramData\\FSLogix\\Logs\\Profile` has one file per day. Each sign-in leaves a block with the result:
@@ -58119,7 +58363,7 @@ $ Select-String -Path "C:\\ProgramData\\FSLogix\\Logs\\Profile\\Profile-$(Get-Da
 [08:41:12.905][INFO] ===== End Session: Logon  CONTOSO\\pmolina
 :::
 
-The `frx.exe` console (in `C:\\Program Files\\FSLogix\\Apps`) and the FSLogix tray icon also show the container's state in the current session.
+The `frx.exe` console (in `C:\\Program Files\\FSLogix\\Apps`) also gives information about the agent and the containers. The tray icon (`frxtray.exe`) that many guides mention has been retired since February 2025.
 
 ## 5. "I already have a session": the container in use
 
@@ -58158,6 +58402,24 @@ $ Get-ChildItem \\\\profiles.contoso.local\\fslogix -Recurse -Filter *.VHDX | So
 2. In AVD, Pilar has a session disconnected since yesterday on `AVD-HOST-01`. It is signed out.
 3. She signs in again on `AVD-HOST-03`: the container mounts and she gets her profile.
 4. The host pool had no limit for disconnected sessions: it is set to 2 hours.
+
+## Frequently asked questions
+
+### Profile container or Office container (ODFC)?
+
+The **profile container** keeps the whole profile, Office data included. The **ODFC** keeps only the Office part (Outlook, OneDrive, Teams) and is for those who already have another profile solution and are not going to change it. In a new deployment, the profile container is enough.
+
+### How is it different from a roaming profile?
+
+A roaming profile is **copied** at sign-in and sign-out; the bigger it is, the longer it takes. FSLogix **mounts** the disk and copies nothing, so Windows and the applications see it as a local profile.
+
+### The user gets an empty profile, but it is not a temporary one
+
+If the folder in `C:\\Users` has their normal name, check whether someone changed `FlipFlopProfileDirectoryName` or another naming setting after the profiles were created. FSLogix looks for the folder in the new format, does not find it and creates an empty container. The data is still in the old folder: go back to the previous value, or rename the folders with the users signed out.
+
+### How do I see the state without opening the text log?
+
+In `HKLM\\SOFTWARE\\FSLogix\\Profiles\\Sessions\\<user SID>`, the **Status**, **Reason** and **Error** values sum up the last sign-in. There are also events in *Applications and Services Logs › FSLogix*.
 
 ## Next steps
 

@@ -1807,7 +1807,7 @@ El repositorio incluye un exportador de solo lectura en PowerShell para Active D
 ## De dónde sale
 
 La herramienta nace de administrar Active Directory y Entra ID con PIM y acceso just-in-time, de gestionar cuentas privilegiadas en CyberArk y ManageEngine Password Manager Pro, de ser responsable del proceso de altas y de responder a auditorías bajo ISO 27001. Dos lecciones le dan forma: la cuenta de una baja es un hallazgo aunque nadie la haya usado, y el cambio de puesto es el momento en que el acceso se tuerce, no la siguiente campaña."""),
-dict(n="37b", label="SD", repo="sysadmindesksbyigg", app="https://sysadmindesksbyigg.pages.dev/", date="2026-10-29", updated="2026-12-14", cat="sim",
+dict(n="37b", label="SD", repo="sysadmindesksbyigg", app="https://sysadmindesksbyigg.pages.dev/", date="2026-10-29", updated="2026-12-23", cat="sim",
  title_en="The fix that looks right and does not close the ticket: SysAdmin Desks, a free simulator to practise IT support",
  title_es="El arreglo que parece bueno y no cierra el ticket: SysAdmin Desks, un simulador gratuito para practicar soporte IT",
  seo_title_en="SysAdmin Desks: free IT support simulator · Iñigo González",
@@ -1847,6 +1847,12 @@ A static site with plain JavaScript and a small database for accounts and result
 ## What I learned
 From working tickets and teaching others to work them: the work note is part of the fix, a ticket is not closed until the user confirms it works, and the fix that looks right is the most common way to reopen one.
 
+## Frequently asked questions
+- What is SysAdmin Desks? An IT support ticket simulator: a queue of incidents from a made-up company that you solve in the browser, with a console, an SLA and a work note.
+- Is it free? Yes, in English and Spanish, and there is nothing to install: you only need to create an account.
+- Who is it for? For people starting on a service desk or helpdesk and for those who want to practise as a sysadmin: the levels go from intern to CIO.
+- How is it different from a lab? A lab teaches the command. Here you have to understand the user, find the cause, check it and write it down to close the ticket.
+
 ## Next steps
 - A fuller internal mailbox: folders, replying to the requester and writing new messages.
 - Levels by points, weekly goals with a reward and badges by area in the profile, and a full shift of four tickets at the end of each lab.
@@ -1882,6 +1888,12 @@ Un sitio estático con JavaScript sin frameworks y una pequeña base de datos pa
 
 ## Qué aprendí
 De trabajar tickets y enseñar a otros a trabajarlos: la nota de trabajo es parte del arreglo, un ticket no está cerrado hasta que el usuario confirma que funciona, y el arreglo que parece bueno es la forma más habitual de reabrirlo.
+
+## Preguntas frecuentes
+- ¿Qué es SysAdmin Desks? Un simulador de tickets de soporte IT: una cola de incidencias de una empresa inventada que se resuelven en el navegador, con consola, SLA y nota de trabajo.
+- ¿Es gratis? Sí, en español y en inglés, y no hay que instalar nada: basta con crear una cuenta.
+- ¿Para quién es? Para quien empieza en service desk o helpdesk y para quien quiere practicar administración de sistemas: los niveles van de becario/a a CIO.
+- ¿En qué se diferencia de un laboratorio? El laboratorio enseña el comando. Aquí hay que entender al usuario, encontrar la causa, comprobarla y dejarlo escrito para cerrar el ticket.
 
 ## Siguientes pasos
 - Un buzón interno más completo: carpetas, responder al solicitante y redactar mensajes.
@@ -2814,7 +2826,7 @@ El análisis funciona con Python y solo la librería estándar, y genera `report
 ## De dónde sale
 
 La hice a partir de gestionar equipos Windows, macOS, iOS y Android con Intune, el cifrado con BitLocker y el cumplimiento, dirigir una migración a Windows 11 y trabajar con Endpoint Privilege Management, Defender y Entra ID. Detrás hay dos lecciones: el equipo más peligroso es el que ninguna herramienta conoce, así que el cruce va antes que cualquier porcentaje; y un instalador que se aprueba a mano decenas de veces al mes es una regla que nadie ha escrito todavía."""),
-dict(n="53", repo="53-dns-dhcp-ipam-review", date="2026-11-14", updated="2026-11-29", cat="tools",
+dict(n="53", repo="53-dns-dhcp-ipam-review", date="2026-11-14", updated="2026-12-23", cat="tools",
  title_en="An eight-day lease leaves a guest Wi-Fi at 94 %, and a retired domain controller is still handed out in five scopes",
  title_es="Una concesión de ocho días deja la wifi de invitados al 94 %, y cinco ámbitos aún reparten un controlador retirado",
  seo_title_en="DNS, DHCP and IPAM review on Windows Server · Iñigo González",
@@ -2846,6 +2858,16 @@ The export only reads, with the standard DhcpServer and DnsServer PowerShell cmd
 
 Every finding has a severity, an owner and a due date, and valid exceptions remove the item while expired or incomplete ones do not. The analysis runs on Python with the standard library only and produces `report.html`, with every scope, its growth and its days to full; `review-pack.md`, one page with the decisions and the evidence for ISO 27001 and NIS2 audits; and CSV files per scope, reservation, zone, stale record, subnet, exception, finding and action. It comes with 13 tests and a runbook for changing leases, scopes, secure updates and scavenging without surprises, and is meant to run on the first working day of every month and before and after every network change at a site.
 
+## DNS, DHCP and IPAM: what each one does
+
+DHCP hands out the addresses, DNS gives them names and IPAM (IP address management) is the plan that says which subnet belongs to whom. All three describe the same network, and the problems appear where they disagree:
+
+- DHCP and DNS: the scope hands out a DNS server that no longer exists, or a record points to an address another device uses now.
+- DHCP and the IP plan: there is an active scope nobody wrote down, or a planned subnet with no scope.
+- DNS and the IP plan: the subnet is in use, but it has no reverse lookup zone.
+
+Windows Server includes its own IPAM feature to manage these servers from one console. This review does not need it: it reads DHCP and DNS with PowerShell and compares the result with an IP plan in CSV. To set the services up from scratch, there is the [DNS and DHCP on Windows Server](../guias/dns-y-dhcp-en-windows-server-zonas-ambitos-conmutacion-y-un-equipo-sin-ip.html) guide.
+
 ## Where it comes from
 
 I built it from administering Windows Server DNS and DHCP and Active Directory since early in my career, and from running Cisco switches and routers, FortiGate firewalls and multi-site networks. Two lessons are behind it: a scope's percentage matters less than its pace, because the one that fills up is the one that is growing; and retiring a domain controller is not finished until DHCP and DNS stop pointing to it.""",
@@ -2871,6 +2893,16 @@ Las comprobaciones de DNS encuentran también una zona que un proveedor dejó ac
 La exportación solo lee, con los cmdlets estándar de PowerShell DhcpServer y DnsServer: ámbitos, opciones, reservas y concesiones por servidor, y zonas y registros. Un ámbito en conmutación se exporta una sola vez, para no contar dos veces sus estadísticas. El plan IP se compara con ambos para encontrar ámbitos que no están en el plan, subredes planificadas sin ámbito, subredes que se solapan y subredes sin responsable o sin zona de búsqueda inversa.
 
 Cada hallazgo tiene una gravedad, un responsable y una fecha, y las excepciones válidas quitan el punto mientras que las caducadas o incompletas no. El análisis funciona con Python y solo la librería estándar, y genera `report.html`, con cada ámbito, su crecimiento y los días que le quedan; `review-pack.md`, una página con las decisiones y las evidencias para las auditorías de ISO 27001 y NIS2; y ficheros CSV por ámbito, reserva, zona, registro obsoleto, subred, excepción, hallazgo y acción. Incluye 13 tests y un runbook para cambiar concesiones, ámbitos, actualizaciones seguras y limpieza sin sorpresas, y está pensado para ejecutarse el primer día laborable de cada mes y antes y después de cada cambio de red en una sede.
+
+## DNS, DHCP e IPAM: qué hace cada uno
+
+DHCP reparte las direcciones, DNS les pone nombre e IPAM (gestión de direcciones IP) es el plan que dice qué subred es de quién. Los tres describen la misma red, y los problemas aparecen donde no coinciden:
+
+- DHCP y DNS: el ámbito entrega como servidor DNS uno que ya no existe, o un registro apunta a una dirección que ahora usa otro equipo.
+- DHCP y el plan IP: hay un ámbito activo que nadie apuntó, o una subred planificada que no tiene ámbito.
+- DNS y el plan IP: la subred está en uso, pero no tiene zona de búsqueda inversa.
+
+Windows Server incluye su propia característica IPAM para gestionar estos servidores desde una consola. Esta revisión no la necesita: lee DHCP y DNS con PowerShell y compara el resultado con un plan IP en CSV. Para configurar los servicios desde cero está la guía de [DNS y DHCP en Windows Server](../guias/dns-y-dhcp-en-windows-server-zonas-ambitos-conmutacion-y-un-equipo-sin-ip.html).
 
 ## De dónde sale
 
@@ -3164,7 +3196,7 @@ El repositorio incluye un script de PowerShell que solo lee el estado de Hyper-V
 ## De dónde sale
 
 La herramienta nace de supervisar pruebas de recuperación ante desastres y de continuidad de negocio, de diseñar y probar planes de copias y de DR, de aplicar ISO 22301 e ISO 27001, de trabajar con Veeam, Commvault, Hyper-V y vSphere, y de llevar la gestión de disponibilidad y capacidad como práctica formal."""),
-dict(n="59", repo="59-market-data-entitlement-review", date="2026-11-20", updated="2026-11-21", cat="tools",
+dict(n="59", repo="59-market-data-entitlement-review", date="2026-11-20", updated="2026-12-23", cat="tools",
  title_en="A trader who left in October still had four market data packages, and nobody had opened commodity futures since July",
  title_es="Un trader que se fue en octubre seguía con cuatro paquetes de datos de mercado, y nadie abría los futuros de materias primas desde julio",
  seo_title_en="Market data entitlements: LSEG and Bloomberg · Iñigo González",
@@ -3192,6 +3224,19 @@ The invoice charges for eleven credit index users when nine are entitled, a cred
 
 The demo scores 78.4% clean entitlements, seven points up on the last review, with five red and 16 amber findings and six decisions: switch off the 16 entitlements, cancel the idle package, correct one declaration, licence or stop the pricing engine, claim the credit and have the desk heads approve or remove what is outside policy.
 
+## The questions an entitlement review answers
+
+Market data entitlement management means that each person sees only the data they need, have approved and is paid for. The review brings it down to six questions:
+
+- Who still has entitlements in DACS or EMRS after leaving or changing desk?
+- Which packages has nobody opened in the last 90 days?
+- Who has the same content on LSEG and on Bloomberg and only uses one?
+- Does the invoice charge for the same units the entitlement system shows?
+- Are as many users declared to the vendor as have access?
+- Which applications read data without a screen (non-display), and under which licence?
+
+The last two are the ones a vendor audit looks at. The tool does not compare vendors or replace DACS or EMRS: it reads their exports and says what to change.
+
 ## How to use it with real data
 
 The repository includes a PowerShell script that only reads Active Directory for the people who hold an entitlement; the DACS and EMRS exports, the packages with their fees, the invoice and the desk policies go in CSV files. The periods, the cut-off date and the fees are the organisation's own policy and contracts in a settings file. It runs on Python with no external dependencies and produces a web report, a one-page pack for the desk heads and CSV files with every entitlement, the switch-off list, packages, invoice lines and actions. The demo data is fictional: names, packages, fees and dates, and the fees are not any vendor's prices.
@@ -3217,6 +3262,19 @@ Cinco permisos llevan más de 90 días sin usarse y uno concedido en julio no se
 La factura cobra once usuarios de índices de crédito cuando hay nueve con permiso: un abono que reclamar. Al revés es lo arriesgado: seis personas ven la profundidad de renta variable europea y hay cuatro declaradas, la diferencia que encontraría una auditoría. Un motor de precios de bonos lee datos de Bloomberg sin pantalla y no hay licencia non-display para ello; otra aplicación no tiene responsable de negocio, y una antigua alimentación de riesgos dejó de leer en agosto.
 
 La demo saca un 78,4% de permisos limpios, siete puntos más que en la revisión anterior, con cinco hallazgos rojos y 16 ámbar, y seis decisiones: dar de baja los 16 permisos, cancelar el paquete que nadie usa, corregir una declaración, licenciar o parar el motor de precios, reclamar el abono y que los jefes de mesa aprueben o quiten lo que está fuera de política.
+
+## Qué preguntas responde una revisión de permisos
+
+La gestión de permisos de datos de mercado (market data entitlement management) consiste en que cada persona vea solo los datos que necesita, tiene aprobados y se pagan. La revisión la reduce a seis preguntas:
+
+- ¿Quién sigue con permisos en DACS o EMRS después de irse o de cambiar de mesa?
+- ¿Qué paquetes no ha abierto nadie en los últimos 90 días?
+- ¿Quién tiene el mismo contenido en LSEG y en Bloomberg y solo usa uno?
+- ¿Cobra la factura las mismas unidades que figuran en el sistema de permisos?
+- ¿Se declaran al proveedor tantos usuarios como tienen acceso?
+- ¿Qué aplicaciones leen datos sin pantalla (non-display) y con qué licencia?
+
+Las dos últimas son las que mira una auditoría del proveedor. La herramienta no compara proveedores ni sustituye a DACS o EMRS: lee sus exportaciones y dice qué cambiar.
 
 ## Cómo usarlo con datos reales
 
@@ -3348,7 +3406,7 @@ Un script de PowerShell de solo lectura saca de ServiceNow los cambios de las se
 
 La herramienta nace de llevar la gestión de cambios y releases: responsable de los procesos de incidencias, cambios y problemas, CAB y revisiones de puesta en producción, planificación de releases con marcha atrás, runbooks y formación, respuesta a incidentes graves y pruebas de DR/BCP."""),
 
-dict(n="62", repo="62-conditional-access-policy-review", date="2026-11-24", cat="tools",
+dict(n="62", repo="62-conditional-access-policy-review", date="2026-11-24", updated="2026-12-23", cat="tools",
  title_en="A /10 range in the office trusted location let 74 sign-ins through with no Conditional Access policy at all",
  title_es="Un rango /10 en la ubicación de confianza de la oficina dejó pasar 74 accesos sin ninguna política de acceso condicional",
  seo_title_en="Conditional Access policy review · Iñigo González",
@@ -3376,6 +3434,19 @@ The group excluded from MFA started with two service accounts and now has 14 mem
 
 The demo scores 86.8% of sign-ins under an enforced policy, 2.8 points down on the last review, with 37.4% using MFA, five red and eight amber findings and six decisions: fix the break-glass exclusion today, move the legacy clients and switch the block on, clean up the exclusions and the trusted location, decide on three policies that do nothing today, bring every admin under the stronger method and cover guests.
 
+## How to review Conditional Access policies, step by step
+
+The same order works by hand in the Entra admin center:
+
+- State: which policies are on, in report-only or off, and since when.
+- Baseline: MFA for everyone, legacy authentication blocked, a stronger method for admins and guests covered.
+- Exclusions: who is in each excluded group and why. Emergency access accounts belong outside every policy; people, hardly ever.
+- Trusted locations: that each range really is the office.
+- Sign-in log: the successful sign-ins where no policy applied.
+- Test: the What If tool with a normal user, an admin and a guest, and report-only mode before switching any change on.
+
+What If answers what would happen in a case you have already thought of; the log shows the ones you have not. To create the policies, there is the [baseline Conditional Access policies](../guias/entra-conditional-access-politicas-base-y-usuario-bloqueado.html) guide.
+
 ## How to use it with real data
 
 A read-only PowerShell script exports the policies with names instead of ids, the named locations, the sign-ins of the period with the result of each policy, the users with their roles and the members of the groups the policies use. The baseline, the limits and the owners are the organisation's own policy in a settings file. It runs on Python with no external dependencies and produces a web report, a one-page pack for the identity and security review and CSV files with every policy, exclusion, user, app, finding and action. The demo data is fictional: names, addresses, apps and figures.
@@ -3401,6 +3472,19 @@ El grupo excluido de MFA empezó con dos cuentas de servicio y hoy tiene 14 miem
 121 inicios de sesión correctos de 33 usuarios no pasaron por ninguna política aplicada: 74 desde la ubicación de confianza, 32 de invitados y 15 de cuentas excluidas. La cobertura se calcula por aplicación, así que los huecos se ven donde están: los portales de gastos y de RR. HH., que la política de dispositivo conforme no cubre.
 
 La demo saca un 86,8% de inicios de sesión bajo una política aplicada, 2,8 puntos menos que en la revisión anterior, con un 37,4% usando MFA, cinco hallazgos rojos y ocho ámbar y seis decisiones: arreglar hoy la exclusión de la break-glass, mover los clientes heredados y activar el bloqueo, limpiar las exclusiones y la ubicación de confianza, decidir sobre tres políticas que hoy no hacen nada, meter a todos los administradores en la política del método fuerte y cubrir a los invitados.
+
+## Cómo revisar las políticas de acceso condicional, paso a paso
+
+El mismo orden sirve para hacerlo a mano en el centro de administración de Entra:
+
+- Estado: qué políticas están activadas, en modo informe o desactivadas, y desde cuándo.
+- Base: MFA para todos, autenticación heredada bloqueada, método más fuerte para administradores e invitados cubiertos.
+- Exclusiones: quién está en cada grupo excluido y por qué. Las cuentas de emergencia deben estar fuera de todas las políticas; las personas, casi nunca.
+- Ubicaciones de confianza: que cada rango sea de verdad de la oficina.
+- Registro de inicios de sesión: los accesos correctos en los que ninguna política se aplicó.
+- Prueba: la herramienta What If con un usuario normal, un administrador y un invitado, y el modo informe antes de activar cualquier cambio.
+
+What If responde qué pasaría en un caso que ya se te ha ocurrido; el registro enseña los que no. Para crear las políticas está la guía de [políticas base de acceso condicional](../guias/entra-conditional-access-politicas-base-y-usuario-bloqueado.html).
 
 ## Cómo usarlo con datos reales
 

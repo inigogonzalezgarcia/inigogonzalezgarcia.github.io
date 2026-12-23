@@ -1931,7 +1931,7 @@ for i, q in enumerate(G_ORDER):
     def gnav(x, label_es, label_en, cls):
         if not x: return "<span></span>"
         return f'<a class="post-nav-link {cls}" href="{x["slug"]}.html"><span class="label muted">{bi(label_es, label_en)}</span><span>{bi(html.escape(x["title_es"]), html.escape(x["title_en"]))}</span></a>'
-    meta = f'{bi(L["n_es"], L["n_en"])} · {bi(html.escape(t[2]), html.escape(t[3]))} · {bi(str(minutes(q["es"])) + " min", str(minutes(q["en"])) + " min read")} · {bi("Actualizado", "Updated")} {fdate(q["date"])}'
+    meta = f'{bi(L["n_es"], L["n_en"])} · {bi(html.escape(t[2]), html.escape(t[3]))} · {bi(str(minutes(q["es"])) + " min", str(minutes(q["en"])) + " min read")} · {bi("Actualizado", "Updated")} {fdate(q.get("updated") or q["date"])}'
     body = page_hero(f'<a href="../guias.html">{bi("Guías", "Guides")}</a> · <a href="{L["key"]}.html">{bi(L["n_es"], L["n_en"])}</a>',
                      bi(html.escape(q["title_es"]), html.escape(q["title_en"])),
                      bi(html.escape(q["dek_es"]), html.escape(q["dek_en"])), f'<p class="label post-meta">{meta}</p>').replace('class="page-hero"', 'class="page-hero post-hero"', 1) + f"""

@@ -445,7 +445,7 @@ def fdate(iso):
 
 def inline(s):
     s = html.escape(s)
-    s = re.sub(r"\[([^\]]+)\]\((https://[^)\s]+)\)", r'<a href="\2">\1</a>', s)
+    s = re.sub(r"\[([^\]]+)\]\(((?:https://|\.\./guias/)[^)\s]+)\)", r'<a href="\2">\1</a>', s)
     return re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
 
 def md(text):
