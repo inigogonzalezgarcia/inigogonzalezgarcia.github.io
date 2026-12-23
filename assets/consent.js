@@ -17,7 +17,7 @@
       policy: "Política de cookies y privacidad ↗",
       reject: "Rechazar opcionales", config: "Configurar", accept: "Aceptar todo", save: "Guardar elección",
       necTitle: "Necesarias", necText: "Recuerdan tu idioma y tu elección sobre cookies. Siempre activas.",
-      anTitle: "Analítica (Google Analytics)", anText: "Visitas, páginas vistas, país y de dónde llegas, de forma agregada. Cookies _ga y _ga_*, hasta 2 años.",
+      anTitle: "Analítica (Google Analytics)", anText: "Visitas, páginas vistas, país, de dónde llegas y clics en enlaces y botones, de forma agregada. Cookies _ga y _ga_*, hasta 2 años.",
       always: "Siempre activas"
     },
     en: {
@@ -27,7 +27,7 @@
       policy: "Cookie and privacy policy ↗",
       reject: "Reject optional", config: "Settings", accept: "Accept all", save: "Save choice",
       necTitle: "Necessary", necText: "They remember your language and your cookie choice. Always on.",
-      anTitle: "Analytics (Google Analytics)", anText: "Visits, page views, country and where you came from, in aggregate. Cookies _ga and _ga_*, up to 2 years.",
+      anTitle: "Analytics (Google Analytics)", anText: "Visits, page views, country, where you came from and clicks on links and buttons, in aggregate. Cookies _ga and _ga_*, up to 2 years.",
       always: "Always on"
     }
   };
@@ -78,6 +78,38 @@
     if (c && c.analytics) loadGA();
     else { clearGA(); if (gaLoaded) location.reload(); }
   }
+
+  /* ---- Events: what a visit does next. Sent only when Google Analytics is already loaded, that is, after consent; a click
+     made before accepting is never kept or sent later. No text the visitor writes is included (not even searches). ---- */
+  function track(name, params) {
+    if (!gaLoaded) return;
+    var p = { page_language: L() };
+    Object.keys(params || {}).forEach(function (k) { p[k] = params[k]; });
+    gtag("event", name, p);
+  }
+  function linkEvent(a) {
+    var u;
+    try { u = new URL(a.href, location.href); } catch (e) { return null; }
+    if (/^sysadmindesksbyigg\.pages\.dev$/.test(u.hostname)) return ["simulator_click", u];
+    if (/(^|\.)github\.com$/.test(u.hostname)) return ["github_click", u];
+    if (/(^|\.)linkedin\.com$/.test(u.hostname)) return ["linkedin_click", u];
+    if (u.origin === location.origin && /\/feed(-intune)?\.xml$/.test(u.pathname)) return ["rss_click", u];
+    if (u.origin === location.origin && /\/recursos\.html$/.test(u.pathname) && a.classList.contains("btn")) return ["newsletter_click", u];
+    return null;
+  }
+  function onLink(e) {
+    var a = e.target.closest && e.target.closest("a[href]"), ev = a && linkEvent(a);
+    if (ev) track(ev[0], { link_url: ev[1].origin + ev[1].pathname, transport_type: "beacon" });
+    if (e.target.closest && e.target.closest("[data-load-comments]")) track("comments_open");
+  }
+  document.addEventListener("click", onLink, true);
+  document.addEventListener("auxclick", function (e) { if (e.button === 1) onLink(e); }, true);
+  // a form that was sent (assets/app.js): newsletter_signup, contact_sent or booking_sent
+  document.addEventListener("site:sent", function (e) { track(e.detail); });
+  // the site search: once per page, without what was typed
+  document.addEventListener("input", function once(e) {
+    if (e.target && e.target.id === "sq") { document.removeEventListener("input", once, true); track("search_use"); }
+  }, true);
 
   /* ---- Banner ---- */
   var box;

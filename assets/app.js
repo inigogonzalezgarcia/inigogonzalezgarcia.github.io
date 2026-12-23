@@ -222,6 +222,7 @@
       var l = lang(), d = new FormData(form), t = T[l];
       var done = function () { form.reset(); status.className = "form-status ok"; status.textContent = news ? (brevo ? t.nbrevo : t.nok) : t.ok; };
       var fail = function () { status.className = "form-status err"; status.textContent = t.err; };
+      var sent = function (n) { document.dispatchEvent(new CustomEvent("site:sent", { detail: n })); };  // counted in consent.js, only with consent
       var reset = function () { if (ts && window.turnstile) { window.turnstile.reset(ts); sendBtn.disabled = true; } };
       if (news) {
         var nm = (d.get("NOMBRE") || "").trim(), em = (d.get("EMAIL") || "").trim(), ok = $("#n-consent", form);
@@ -233,11 +234,11 @@
           var body = new URLSearchParams();
           body.set("NOMBRE", nm); body.set("EMAIL", em); body.set("IDIOMA", l);
           body.set("email_address_check", ""); body.set("locale", l); body.set("html_type", "simple");
-          fetch(form.action, { method: "POST", mode: "no-cors", body: body }).then(done, fail).then(reset);
+          fetch(form.action, { method: "POST", mode: "no-cors", body: body }).then(function () { done(); sent("newsletter_signup"); }, fail).then(reset);
         } else {
           d.set("lang", l);
           fetch(form.action, { method: "POST", body: d, headers: { Accept: "application/json" } })
-            .then(function (r) { if (!r.ok) throw 0; done(); }).catch(fail).then(reset);
+            .then(function (r) { if (!r.ok) throw 0; done(); sent("newsletter_signup"); }).catch(fail).then(reset);
         }
         return;
       }
@@ -251,7 +252,7 @@
       if (ts && !d.get("cf-turnstile-response")) { status.className = "form-status err"; status.textContent = t.captcha; return; }
       status.className = "form-status"; status.textContent = t.sending;
       fetch(form.action, { method: "POST", body: d, headers: { Accept: "application/json" } })
-        .then(function (r) { if (!r.ok) throw 0; done(); }).catch(fail).then(reset);
+        .then(function (r) { if (!r.ok) throw 0; done(); sent(booking ? "booking_sent" : "contact_sent"); }).catch(fail).then(reset);
     });
   });
 
