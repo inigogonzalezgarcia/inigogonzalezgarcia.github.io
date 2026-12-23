@@ -10,7 +10,7 @@
      Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
      No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
      (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com https://giscus.app; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- sec:end -->
 <title>Privacidad y cookies · Iñigo González</title>
@@ -62,6 +62,7 @@
     <tr><td>Analítica con Google Analytics 4, solo si la aceptas</td><td>Saber cuántas personas visitan la web, qué secciones ven, desde qué país y de dónde llegan, de forma agregada</td><td>Tu consentimiento</td><td>2 meses en Google Analytics</td></tr>
     <tr><td>Registros técnicos del alojamiento (GitHub Pages)</td><td>Seguridad y funcionamiento del servicio. GitHub puede registrar la dirección IP de las visitas</td><td>Interés legítimo de GitHub en la seguridad del servicio</td><td>Según la política de GitHub</td></tr>
     <tr><td>Verificación antibots del formulario (Cloudflare Turnstile)</td><td>Evitar el spam y el abuso del formulario de contacto</td><td>Interés legítimo en proteger el formulario</td><td>Según la política de Cloudflare</td></tr>
+    <tr><td>Comentarios en posts y guías: tu usuario de GitHub y lo que escribas</td><td>Mostrar los comentarios. Se guardan en GitHub Discussions, en el repositorio público de esta web, y los ve cualquiera</td><td>Tu consentimiento al pulsar «Cargar los comentarios» y al publicar</td><td>Hasta que borres el comentario en GitHub o me pidas que lo retire</td></tr>
     <tr><td>Reserva de sesiones adicionales (Calendly): nombre, email y las respuestas que des al reservar</td><td>Organizar más sesiones si decides continuar. Solo si usas el enlace de reserva que te envío por email; la web no carga nada de Calendly</td><td>El contrato o tu solicitud al reservar</td><td>El necesario para las sesiones; Calendly según su política</td></tr>
   </table></div>
   <p>No vendo ni cedo datos a nadie y no uso publicidad ni perfiles publicitarios. En Google Analytics están desactivadas las señales de Google y la personalización de anuncios.</p>
@@ -82,6 +83,7 @@
     <li><strong>Formspree, Inc.</strong> (envío del formulario de contacto).</li>
     <li><strong>Sendinblue SAS (Brevo)</strong>, Francia (altas y envío de la newsletter <em>Tech Career Lab</em>).</li>
     <li><strong>Cloudflare, Inc.</strong> (Turnstile, la verificación antibots del formulario de contacto. Solo se carga en las páginas con formulario y trata datos técnicos del navegador, como la dirección IP, para comprobar que no eres un bot).</li>
+    <li><strong>giscus y GitHub, Inc.</strong> (comentarios. No se carga nada de ellos hasta que pulsas «Cargar los comentarios»; a partir de ahí reciben datos técnicos del navegador, como la dirección IP, y para escribir hace falta iniciar sesión en GitHub).</li>
     <li><strong>Calendly LLC</strong> (reserva de sesiones adicionales, solo si usas el enlace que te envío).</li>
     <li><strong>Entidad de pago</strong> (pago de la sesión; te indico cuál en el email con el enlace de pago. Trata los datos de tu pago como responsable independiente, según su propia política de privacidad).</li>
     <li><strong>Google Ireland Ltd. / Google LLC</strong> (Google Analytics, solo con tu consentimiento).</li>

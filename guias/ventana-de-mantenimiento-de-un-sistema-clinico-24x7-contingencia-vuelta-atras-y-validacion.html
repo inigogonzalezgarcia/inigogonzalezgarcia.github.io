@@ -9,7 +9,7 @@
      Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
      No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
      (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com https://giscus.app; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Maintenance window on a 24x7 clinical system · Iñigo González</title>
 <meta name="description" content="Planned downtime on a 24x7 EHR: agree the window, downtime procedures, timed plan with go/no-go points, rollback and validation with clinical users.">
@@ -137,7 +137,7 @@
         <p class="news-box-t"><span class="en">Found this useful? Every two weeks I send one practical idea for IT professionals: LinkedIn, projects, networking and hiring processes.</span></p>
         <a class="btn" href="../recursos.html"><span class="en">Sign up and get the 33 ideas</span> →</a>
       </div>
-      
+      <div class="comments" id="comments" data-repo="inigogonzalezgarcia/inigogonzalezgarcia.github.io" data-repo-id="R_kgDOVCsNKA" data-category="Announcements" data-category-id="DIC_kwDOVCsNKM4DONm9" data-term="guias/ventana-de-mantenimiento-de-un-sistema-clinico-24x7-contingencia-vuelta-atras-y-validacion"><p class="label kicker"><span class="en">Comments</span></p><p class="small muted"><span class="en">Comments run on GitHub Discussions (giscus). They load only when you press the button, and writing one needs a GitHub account.</span></p><button class="btn" type="button" data-load-comments><span class="en">Load comments</span></button></div><script src="../assets/comments.js" defer></script>
     </article>
     <aside class="post-aside">
       <p class="label muted"><span class="en">This guide</span></p>
