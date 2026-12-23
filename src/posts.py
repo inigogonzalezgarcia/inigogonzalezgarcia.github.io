@@ -4468,4 +4468,58 @@ Un exportador de solo lectura saca de Microsoft Graph los equipos, los grupos de
 
 La herramienta nace de liderar la migración a Windows 11 de las oficinas de Madrid y de mi trabajo con Microsoft Intune y Configuration Manager, el empaquetado de aplicaciones, PowerShell, BitLocker, los comités de cambios (CAB) y las revisiones de puesta en marcha. La lección que me quedo: los equipos de sustitución se piden según las fechas de las oleadas, no cuando la oleada los descubre."""),
 
+dict(n="81", repo="81-privileged-account-vault-review", date="2026-12-23", cat="tools",
+ title_en="A domain admin signed in at two in the morning, and nobody had checked its password out",
+ title_es="Un administrador del dominio inició sesión a las dos de la madrugada, y nadie había sacado su contraseña del vault",
+ seo_title_en="Privileged account vault review for CyberArk · Iñigo González",
+ seo_title_es="Revisión de cuentas privilegiadas en CyberArk · Iñigo González",
+ seo_desc="Monthly privileged access review: accounts outside the vault, failing rotations, logons with no checkout, leavers in safes and local admin rights.",
+ seo_desc_es="Revisión mensual del acceso privilegiado: cuentas fuera del vault, rotaciones que fallan, accesos sin checkout, bajas en safes y administradores locales.",
+ dek_en="The review, published with fictional data from a bicycle maker with 101 privileged accounts, finds which admin accounts are still outside the vault, which passwords in it are not really rotated, and who can still open the safes.",
+ dek_es="La revisión, publicada con datos ficticios de un fabricante de bicicletas con 101 cuentas privilegiadas, encuentra qué cuentas de administración siguen fuera del vault, qué contraseñas de dentro no se rotan de verdad y quién puede aún abrir los safes.",
+ en="""
+A domain admin account signed in on Saturday at 02:14. The last time anyone checked its password out of the vault was on 11 December, eight days earlier, so someone knows the password without the vault knowing. The privileged account vault review published with this post puts it at the top of its list. It is an open-source project that runs on sample data from a fictional bicycle maker.
+
+A vault is bought to hold the privileged passwords, and a year later it holds most of them. The review reads every month each privileged account with its safe, its rotation and its last logon, the checkouts of the month with who, why and whether the session was recorded, the safes and who can open them, and the local administrators of every workstation, and asks of every account whether the vault really controls it.
+
+## What the vault does not control
+
+Two domain admin accounts created for an Active Directory project this autumn were never onboarded, and one still has a password from June 2025. The second break-glass account is on paper in the office safe, last tested in March. The backup service account, a member of Domain Admins, has had its automatic rotation switched off since February 2024. And the vault has not been able to change the local Administrator passwords of the seven plant servers since 2 December.
+
+## Who can still open the safes
+
+Someone who has left the company can still retrieve the domain admin passwords, a disabled supplier is still in the vendors' safe, and nine people can retrieve tier 0 passwords where five would do. Nine checkouts in the last month have no ticket and three tier 0 sessions were not recorded. On the workstations, 38 users are local administrators of their own device, eight of them with elevation rules that already make it unnecessary, and 27 devices in Lisbon have no LAPS.
+
+The demo scores 57 of 101 accounts (56.4 %) with nothing to fix, 4.9 points up on the last review, with 7 red and 16 amber findings and six decisions: close the access nobody should have today, fix the rotations, bring the rest into the vault with an owner, make every checkout traceable, have each owner review who can open their safe, and take local admin rights off the users. An onboarding list gives each account outside the vault a safe, a rotation period and a priority.
+
+## How to use it with real data
+
+A read-only exporter reads the accounts, the safes and their members from the CyberArk PVWA REST API, and two PowerShell scripts read the privileged groups of Active Directory and the local administrators and LAPS of each workstation. It runs on Python with no external dependencies and produces a web report, a one-page pack for the review and CSV files with the accounts, the onboarding list, the safes, the checkouts, the workstations, the findings and the actions. The demo data is fictional: the company, the people, the systems and the figures.
+
+## Where it comes from
+
+The tool comes from working with privileged access: CyberArk and ManageEngine Password Manager Pro, Intune Endpoint Privilege Management, Global Admin of Microsoft 365, PIM and just-in-time access in Entra ID, Active Directory, and audits against ISO 27001 and NIS2. The lesson I keep: a logon with no checkout behind it is a security event, not a finding for next month.""",
+ es="""
+Una cuenta de administrador del dominio inició sesión el sábado a las 02:14. La última vez que alguien sacó su contraseña del vault fue el 11 de diciembre, ocho días antes, así que alguien conoce la contraseña sin que el vault lo sepa. La revisión de cuentas privilegiadas publicada con este artículo la pone en lo alto de su lista. Es un proyecto de código abierto que funciona con datos de ejemplo de un fabricante de bicicletas ficticio.
+
+Un vault se compra para guardar las contraseñas privilegiadas, y al cabo de un año guarda la mayoría. La revisión lee cada mes cada cuenta privilegiada con su safe, su rotación y su último inicio de sesión, los checkouts del mes con quién, por qué y si la sesión se grabó, los safes y quién puede abrirlos, y los administradores locales de cada puesto, y pregunta de cada cuenta si el vault la controla de verdad.
+
+## Lo que el vault no controla
+
+Dos cuentas de administrador del dominio creadas para un proyecto de Active Directory este otoño nunca se incorporaron al vault, y una sigue con una contraseña de junio de 2025. La segunda cuenta de emergencia (break-glass) está en papel en la caja fuerte de la oficina y se probó por última vez en marzo. La cuenta de servicio de las copias, miembro de Domain Admins, tiene la rotación automática apagada desde febrero de 2024. Y el vault no ha podido cambiar las contraseñas del Administrador local de los siete servidores de la planta desde el 2 de diciembre.
+
+## Quién puede aún abrir los safes
+
+Alguien que ya no está en la empresa puede seguir sacando las contraseñas de administrador del dominio, un proveedor desactivado sigue en el safe de proveedores y nueve personas pueden sacar contraseñas de nivel 0 donde bastarían cinco. Nueve checkouts del último mes no tienen ticket y tres sesiones de nivel 0 no se grabaron. En los puestos, 38 usuarios son administradores locales de su propio equipo, ocho de ellos con reglas de elevación que ya lo hacen innecesario, y 27 equipos de Lisboa no tienen LAPS.
+
+La demo saca 57 de 101 cuentas (56,4 %) sin nada que corregir, 4,9 puntos más que en la revisión anterior, con 7 hallazgos rojos y 16 ámbar y seis decisiones: cerrar hoy el acceso que nadie debería tener, arreglar las rotaciones, meter el resto en el vault con un dueño, hacer que cada checkout deje rastro, que cada dueño revise quién puede abrir su safe y quitar a los usuarios los permisos de administrador local. Una lista de incorporación da a cada cuenta que está fuera del vault un safe, un periodo de rotación y una prioridad.
+
+## Cómo usarlo con datos reales
+
+Un exportador de solo lectura saca de la API REST del PVWA de CyberArk las cuentas, los safes y sus miembros, y dos scripts de PowerShell leen los grupos privilegiados de Active Directory y los administradores locales y el LAPS de cada puesto. Funciona con Python y sin dependencias externas, y genera un informe web, un dosier de una página para la revisión y ficheros CSV con las cuentas, la lista de incorporación, los safes, los checkouts, los puestos, los hallazgos y las acciones. Los datos de la demo son ficticios: la empresa, las personas, los sistemas y las cifras.
+
+## De dónde sale
+
+La herramienta nace de trabajar con el acceso privilegiado: CyberArk y ManageEngine Password Manager Pro, Intune Endpoint Privilege Management, la administración global de Microsoft 365, PIM y el acceso just-in-time en Entra ID, Active Directory y auditorías frente a ISO 27001 y NIS2. La lección que me quedo: un inicio de sesión sin checkout detrás es un incidente de seguridad, no un hallazgo para el mes que viene."""),
+
 ]
