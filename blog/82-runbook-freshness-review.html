@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com https://giscus.app; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Runbook review: stale, ownerless, missing · Iñigo González</title>
+<meta name="description" content="Monthly runbook review: critical services with none, runbooks that failed in an incident, owners who left, broken links and passwords on the page.">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/blog/82-runbook-freshness-review.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/blog/82-runbook-freshness-review.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/blog/82-runbook-freshness-review.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/blog/82-runbook-freshness-review.html">
+<link rel="alternate" type="application/rss+xml" title="Iñigo González · IT tools and guides" href="https://inigogonzalezgarcia.github.io/feed.xml">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Runbook review: stale, ownerless, missing · Iñigo González">
+<meta property="og:description" content="Monthly runbook review: critical services with none, runbooks that failed in an incident, owners who left, broken links and passwords on the page.">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/blog/82-runbook-freshness-review.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/82-runbook-freshness-review.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Runbook review: stale, ownerless, missing · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"The on-call runbook named a server retired in March, and 58 cafés went 94 minutes without card payments","alternativeHeadline":"El runbook de guardia nombraba un servidor retirado en marzo, y 58 cafeterías estuvieron 94 minutos sin cobrar con tarjeta","description":"The review, published with fictional data from a coffee roaster with 58 runbooks and 24 services, finds which runbooks are no longer true, which services have none, and who should correct each one.","datePublished":"2026-12-24","dateModified":"2026-12-24","inLanguage":"en","image":"https://inigogonzalezgarcia.github.io/assets/og/82-runbook-freshness-review.png","url":"https://inigogonzalezgarcia.github.io/blog/82-runbook-freshness-review.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/blog/82-runbook-freshness-review.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"isPartOf":{"@id":"https://inigogonzalezgarcia.github.io/blog/#blog"},"articleSection":"IT Ops tools"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://inigogonzalezgarcia.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://inigogonzalezgarcia.github.io/blog/"},{"@type":"ListItem","position":3,"name":"The on-call runbook named a server retired in March, and 58 cafés went 94 minutes without card payments","item":"https://inigogonzalezgarcia.github.io/blog/82-runbook-freshness-review.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="en">Skip to content</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Main"><a href="../journey.html"><span class="en">Journey</span></a><a href="../about.html"><span class="en">About</span></a><a href="../blog/" aria-current="page"><span class="en">Blog</span></a><a href="../guias.html"><span class="en">Guides</span></a><a href="../store.html"><span class="en">Services</span></a><a href="../recursos.html"><span class="en">Resources</span></a><a href="../links.html"><span class="en">Links</span></a></nav>
+    <div class="head-actions">
+      <a class="search-btn" href="../search.html" aria-label="Search the site"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="en">Menu</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../es/blog/82-runbook-freshness-review.html" hreflang="es" aria-label="Leer esta página en español" lang="es"><span data-l="es">ES</span> · <span data-l="en" class="on">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="en">Close ×</span></button>
+  </div>
+  <nav aria-label="Menu"><a href="../journey.html"><span class="label">01</span><span class="en">Journey</span></a><a href="../about.html"><span class="label">02</span><span class="en">About</span></a><a href="../blog/"><span class="label">03</span><span class="en">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="en">Guides</span></a><a href="../store.html"><span class="label">05</span><span class="en">Services</span></a><a href="../recursos.html"><span class="label">06</span><span class="en">Resources</span></a><a href="../links.html"><span class="label">07</span><span class="en">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="en">Contact</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="./">Blog</a> · 82</p>
+    <h1><span class="en"><span class="h1-kw">Runbook review: stale, ownerless, missing</span> The on-call runbook named a server retired in March, and 58 cafés went 94 minutes without card payments</span></h1>
+    <p class="lede"><span class="en">The review, published with fictional data from a coffee roaster with 58 runbooks and 24 services, finds which runbooks are no longer true, which services have none, and who should correct each one.</span></p><p class="label post-meta"><span class="en">IT Ops tools</span> · <span class="en">24 Dec 2026</span> · <span class="en">3 min read</span></p>
+  </div>
+</section>
+
+<section class="section post">
+  <div class="wrap post-grid">
+    <article class="prose">
+      <figure class="post-fig"><a href="https://github.com/inigogonzalezgarcia/82-runbook-freshness-review" target="_blank" rel="noopener noreferrer"><img src="../assets/blog/82.webp" alt="Report of 82-runbook-freshness-review from the fictional demo data" width="1000" height="820" decoding="async"></a><figcaption class="small muted"><span class="en">Report the repo builds from the fictional demo data.</span></figcaption></figure>
+      
+      <div class="en" lang="en">
+<p>On Saturday 12 December, at 11:52, card payments stopped in all 58 cafés of a coffee chain. The engineer on call opened the right runbook, and it sent them to a server that had been retired in March. The payments took 94 minutes to come back. Twelve days later, the page still says the same. The runbook freshness review published with this post puts it at the top of its list. It is an open-source project that runs on sample data from a fictional coffee roaster.</p>
+<p>A runbook is right on the day it is written, and nobody is told the day it stops being right. The review reads every month each runbook with its owner, its dates and the systems it names, the incidents with the runbook used and whether it worked, and the changes on each service, and asks two questions: if this service fails tonight, is there a runbook, and is it still true?</p>
+<h2>What is no longer true</h2>
+<p>Besides the payments one, the runbook for the coffee roaster also failed in November, and two more worked only in part. Four runbooks name systems that no longer exist. Twelve have not been read since their service changed, and eleven are past their review date, which is six months for the critical services and longer for the rest. Two recovery runbooks have not been rehearsed for more than a year, one of them the failover of the payments gateway.</p>
+<h2>What nobody has written</h2>
+<p>Online orders is a critical service with five incidents and 390 minutes of outage in 90 days, and it has no runbook, only a draft from August. The ERP is in the recovery plan with no recovery runbook. On the pages there is also a password, the one of the local administrator of the tills, together with 15 links to a wiki that no longer exists and two current copies of the VPN runbook. Nine runbooks have nobody to answer for them, five of them because their owner has left.</p>
+<p>The demo scores 40 of 58 runbooks (69.0 %) with nothing to fix, 10.1 points up on the last review, with 9 red and 20 amber findings and six decisions: take the password off the page today, correct what would make an incident worse, write the three that are missing, give every runbook an owner who works there, review what the changes left behind and tidy the pages. A calendar gives each reviewer two runbooks a week, the critical ones first.</p>
+<h2>How to use it with real data</h2>
+<p>A read-only exporter reads the pages from Confluence Cloud with their owners, headings and links, looks for the names of the retired systems, and says whether a password seems to be on the page without ever saving it. The incidents and the changes come from the ticketing tool in CSV. It runs on Python with no external dependencies and produces a web report, a one-page pack for the review and CSV files with the runbooks, the services, what to write, the calendar, the broken links, the findings and the actions. The repository also has a runbook template with the parts the review looks for. The demo data is fictional: the company, the people, the systems and the figures.</p>
+<h2>Where it comes from</h2>
+<p>The tool comes from writing runbooks and procedures and training others to use them, from being the process owner of incidents, changes and problems, from leading the technical response in major incidents, and from administering Confluence and Jira. The lesson I keep: a runbook that failed is corrected before the incident is closed, because the next person on call will open the same page.</p>
+<p>Want to bring it to your environment or adapt it to your case? <a href="../about.html#contacto">Get in touch</a> and we can look at it together.</p>
+      </div>
+      <div class="news-box">
+        <p class="label kicker">Tech Career Lab · newsletter</p>
+        <p class="news-box-t"><span class="en">Found this useful? Every two weeks I send one practical idea for IT professionals: LinkedIn, projects, networking and hiring processes.</span></p>
+        <a class="btn" href="../recursos.html"><span class="en">Sign up and get the 33 ideas</span> →</a>
+      </div>
+      <div class="comments" id="comments" data-repo="inigogonzalezgarcia/inigogonzalezgarcia.github.io" data-repo-id="R_kgDOVCsNKA" data-category="Announcements" data-category-id="DIC_kwDOVCsNKM4DONm9" data-term="blog/82-runbook-freshness-review"><p class="label kicker"><span class="en">Comments</span></p><p class="small muted"><span class="en">Comments run on GitHub Discussions (giscus). They load only when you press the button, and writing one needs a GitHub account.</span></p><button class="btn" type="button" data-load-comments><span class="en">Load comments</span></button></div><script src="../assets/comments.js" defer></script>
+    </article>
+    <aside class="post-aside">
+      <p class="label muted"><span class="en">The repository</span></p>
+      <p class="repo-name">82-runbook-freshness-review</p>
+      <a class="btn" href="https://github.com/inigogonzalezgarcia/82-runbook-freshness-review" target="_blank" rel="noopener noreferrer"><span class="en">View on GitHub</span> ↗</a>
+      <p class="muted small"><span class="en">Synthetic data. No employer code, data or systems.</span></p>
+      <div class="share">
+        <p class="label muted"><span class="en">Share</span></p>
+        
+        <div class="share-row en" lang="en"><a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Finigogonzalezgarcia.github.io%2Fblog%2F82-runbook-freshness-review.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">LinkedIn</a><a class="share-btn" href="https://x.com/intent/post?url=https%3A%2F%2Finigogonzalezgarcia.github.io%2Fblog%2F82-runbook-freshness-review.html&amp;text=The%20on-call%20runbook%20named%20a%20server%20retired%20in%20March%2C%20and%2058%20caf%C3%A9s%20went%2094%20minutes%20without%20card%20payments%20%C2%B7%20I%C3%B1igo%20Gonz%C3%A1lez" target="_blank" rel="noopener noreferrer" aria-label="Share on X">X</a><a class="share-btn" href="https://wa.me/?text=The%20on-call%20runbook%20named%20a%20server%20retired%20in%20March%2C%20and%2058%20caf%C3%A9s%20went%2094%20minutes%20without%20card%20payments%20%C2%B7%20I%C3%B1igo%20Gonz%C3%A1lez%20https%3A%2F%2Finigogonzalezgarcia.github.io%2Fblog%2F82-runbook-freshness-review.html" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp">WhatsApp</a><a class="share-btn" href="mailto:?subject=The%20on-call%20runbook%20named%20a%20server%20retired%20in%20March%2C%20and%2058%20caf%C3%A9s%20went%2094%20minutes%20without%20card%20payments%20%C2%B7%20I%C3%B1igo%20Gonz%C3%A1lez&amp;body=https%3A%2F%2Finigogonzalezgarcia.github.io%2Fblog%2F82-runbook-freshness-review.html" aria-label="Share on Email">Email</a><button class="share-btn" type="button" data-copy="https://inigogonzalezgarcia.github.io/blog/82-runbook-freshness-review.html" data-copied="Link copied">Copy link</button><button class="share-btn" type="button" data-share="https://inigogonzalezgarcia.github.io/blog/82-runbook-freshness-review.html" data-title="The on-call runbook named a server retired in March, and 58 cafés went 94 minutes without card payments" hidden>More…</button></div>
+        <p class="share-msg small muted" role="status" aria-live="polite"></p>
+      </div>
+    </aside>
+  </div>
+  
+  <div class="wrap related">
+    <h2 class="label kicker related-h"><span class="en">Related</span></h2>
+    <div class="related-grid"><a class="related-link" href="30-jira-confluence-admin-kit.html"><span class="label muted"><span class="en">Blog · 30</span></span><span class="related-t"><span class="en">A monthly Jira and Confluence review finds 128 unused licences and a sprint still open nine days late</span></span></a><a class="related-link" href="36-major-incident-command-kit.html"><span class="label muted"><span class="en">Blog · 36</span></span><span class="related-t"><span class="en">Users reported an outage 40 minutes before monitoring did, the kind of gap a major incident kit measures</span></span></a><a class="related-link" href="65-application-operations-review.html"><span class="label muted"><span class="en">Blog · 65</span></span><span class="related-t"><span class="en">The sanctions list stopped updating on a Tuesday, nothing failed, and the screening ran against old data for three days</span></span></a><a class="related-link" href="../guias/confluence-espacio-de-it-y-runbooks-que-se-usan.html"><span class="label muted"><span class="en">Guide · Level 2</span></span><span class="related-t"><span class="en">Confluence: setting up the IT space and writing runbooks the team actually uses</span></span></a><a class="related-link" href="../guias/incidencia-grave-major-incident-declarar-roles-puente-comunicaciones-cronologia-y-revision-posterior.html"><span class="label muted"><span class="en">Guide · Level 4</span></span><span class="related-t"><span class="en">Major incident: when to declare it, the roles, the bridge, updates every 30 minutes, the timeline and a blameless review afterwards</span></span></a><a class="related-link" href="../guias/backlog-del-service-desk-antiguedad-de-los-tickets-rebotes-entre-grupos-reaperturas-y-un-plan-para-reducirlo.html"><span class="label muted"><span class="en">Guide · Level 4</span></span><span class="related-t"><span class="en">The service desk backlog: ticket age, bouncing between groups, reopens, load per team and a four-week plan to bring it down</span></span></a><a class="related-link" href="../guias/gestion-de-cambios-y-cab-tipos-de-cambio-riesgo-ventana-vuelta-atras-congelacion-y-cambios-de-emergencia.html"><span class="label muted"><span class="en">Guide · Level 4</span></span><span class="related-t"><span class="en">Change management and the CAB: change types, a request with risk and rollback, the window, the calendar and freezes, the emergency CAB and the post-change review</span></span></a></div>
+  </div>
+  <div class="wrap post-nav">
+    <a class="post-nav-link prev" href="81-privileged-account-vault-review.html"><span class="label muted"><span class="en">Previous</span></span><span><span class="en">A domain admin signed in at two in the morning, and nobody had checked its password out</span></span></a>
+    <span></span>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="en">IT operations, Modern Workplace and infrastructure from Madrid. Open tools, guides and a free simulator to practise.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="en">Get in touch</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="en">Tools</span></dt><dd>82</dd></div><div><dt><span class="en">Guides</span></dt><dd>213</dd></div><div><dt><span class="en">In IT since</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div class="foot-col"><p class="foot-h label"><span class="en">The site</span></p><ul><li><a href="../journey.html"><span class="en">Journey</span></a></li><li><a href="../about.html"><span class="en">About</span></a></li><li><a href="../blog/"><span class="en">Blog</span></a></li><li><a href="../guias.html"><span class="en">Guides</span></a></li><li><a href="../store.html"><span class="en">Services</span></a></li><li><a href="../recursos.html"><span class="en">Resources</span></a></li><li><a href="../search.html"><span class="en">Search</span></a></li><li><a href="https://inigogonzalezgarcia.github.io/feed.xml">RSS</a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="en">Projects</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://fx-trading-lab.pages.dev/" target="_blank" rel="noopener noreferrer">Lab de Inversión <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://fx-trading-lab.pages.dev/backtests/leer-un-informe" target="_blank" rel="noopener noreferrer"><span class="en">Lab · how to read a backtest</span> <span aria-hidden="true">↗</span></a></li><li><a href="https://emss-studio.pages.dev/" target="_blank" rel="noopener noreferrer">EMSS <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/makina" target="_blank" rel="noopener noreferrer"><span class="en">EMSS · màkina sets</span> <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/hard-techno" target="_blank" rel="noopener noreferrer"><span class="en">EMSS · hard techno set</span> <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/hardcore" target="_blank" rel="noopener noreferrer"><span class="en">EMSS · hardcore set</span> <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="en">Tools on GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="en">Free</span></p><ul><li><a href="../guias.html"><span class="en">Step-by-step IT guides</span></a></li><li><a href="../recursos.html"><span class="en">33 ideas and newsletter</span></a></li><li><span class="en"><a href="https://sysadmindesksbyigg.pages.dev/about#en" target="_blank" rel="noopener noreferrer">SysAdmin Desks: about <span aria-hidden="true">↗</span></a></span></li><li><span class="en"><a href="https://sysadmindesksbyigg.pages.dev/faq#en" target="_blank" rel="noopener noreferrer">Questions and answers <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="en">Legal notice</span></a></li><li><a href="../privacidad.html"><span class="en">Privacy and cookies</span></a></li><li><a href="../condiciones.html"><span class="en">Terms</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="en">Cookie settings</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="en">Hand-built in HTML, CSS and Python · Analytics only if you accept</span></span>
+      <a class="foot-up" href="#top"><span class="en">Back to top</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/consent.js"></script>
+<script src="../assets/xmas.js" defer></script>
+</body>
+</html>

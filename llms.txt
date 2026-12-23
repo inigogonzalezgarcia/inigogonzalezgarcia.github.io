@@ -232,6 +232,7 @@ Every page exists in English and in Spanish (the Spanish copy is the same path u
 
 ## Tools (blog)
 
+- [Runbook review: stale, ownerless, missing](https://inigogonzalezgarcia.github.io/blog/82-runbook-freshness-review.html): Monthly runbook review: critical services with none, runbooks that failed in an incident, owners who left, broken links and passwords on the page.
 - [Privileged account vault review for CyberArk](https://inigogonzalezgarcia.github.io/blog/81-privileged-account-vault-review.html): Monthly privileged access review: accounts outside the vault, failing rotations, logons with no checkout, leavers in safes and local admin rights.
 - [Windows 11 migration waves tracker](https://inigogonzalezgarcia.github.io/blog/80-windows-11-migration-waves.html): Weekly Windows 11 migration review: devices to replace, firmware and disk, app blockers, wave progress and failures, ESU and releases out of servicing.
 - [Firewall rule review for FortiGate](https://inigogonzalezgarcia.github.io/blog/79-firewall-rule-review.html): Monthly FortiGate rule review: rules open to the Internet, any-any and expired rules, logging, unused and shadowed rules, owners and recertification.
