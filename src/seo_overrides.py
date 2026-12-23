@@ -119,6 +119,15 @@ GUIDES_SEO = {
         "en": "SharePoint Online team site with a Microsoft 365 group: the three permission levels, external sharing, versioning, the recycle bin and PowerShell.",
         "es": "SharePoint Online: sitio de equipo con grupo de Microsoft 365, tres niveles de permiso, uso compartido externo, versiones, papelera y PowerShell.",
     },
+    "switches-hp-aruba-vlan-de-voz-lldp-med-trunk-lacp-enrutamiento-y-telefonos-en-la-vlan-de-datos": {
+        "es": "ArubaOS-Switch 2530/2930F: VLAN de voz con LLDP-MED, trunks LACP, enrutamiento entre VLANs, relay DHCP, SNMPv3 y teléfonos IP en la VLAN de datos.",
+    },
+    "fortigate-revision-de-reglas-contador-de-usos-reglas-sin-uso-any-any-reglas-tapadas-dueno-y-caducidad": {
+        "es": "Revisión de políticas de FortiGate: Hit Count y Last Used, reglas sin uso y any-any, reglas tapadas, Policy Lookup, dueños y horarios que caducan.",
+    },
+    "windows-server-cuentas-de-servicio-gmsa-tareas-programadas-y-un-servicio-que-no-arranca": {
+        "es": "Cuentas gMSA en Windows Server: clave raíz KDS, crear, instalar y probar una gMSA, usarla en servicios y tareas, y el error de inicio 7000/7038.",
+    },
 }
 
 KEYS = {"en": "seo_desc", "es": "seo_desc_es"}

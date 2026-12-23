@@ -30049,7 +30049,7 @@ The fix: `Install-WindowsFeature RSAT-AD-PowerShell` on `srv-mgmt02`, the versio
 """)
 
 # ---------------------------------------------------------------- 2.x · Windows Server: service accounts and gMSA
-g(slug="windows-server-cuentas-de-servicio-gmsa-tareas-programadas-y-un-servicio-que-no-arranca", topic="windows-server", date="2026-11-03",
+g(slug="windows-server-cuentas-de-servicio-gmsa-tareas-programadas-y-un-servicio-que-no-arranca", topic="windows-server", date="2026-11-03", updated="2026-12-23",
   title_es="Windows Server: servicios y tareas programadas con cuentas de servicio administradas (gMSA) y un servicio que no arranca tras un cambio de contraseña",
   title_en="Windows Server: services and scheduled tasks with group Managed Service Accounts (gMSA), and a service that won't start after a password change",
   seo_title_en="Windows Server: gMSA, services and tasks · Iñigo González",
@@ -42502,7 +42502,7 @@ In the ticket: port-channel and members with their state before and after, count
 - The [LAN, WAN and WiFi across floors and sites](lan-wan-y-wifi-conectar-plantas-y-sedes-de-varios-paises.html) guide describes the core and access design all of this fits into.
 """)
 
-g(slug="switches-hp-aruba-vlan-de-voz-lldp-med-trunk-lacp-enrutamiento-y-telefonos-en-la-vlan-de-datos", topic="switch-hp", date="2026-11-06",
+g(slug="switches-hp-aruba-vlan-de-voz-lldp-med-trunk-lacp-enrutamiento-y-telefonos-en-la-vlan-de-datos", topic="switch-hp", date="2026-11-06", updated="2026-12-23",
   title_es="Switches HP y Aruba: VLAN de voz con LLDP-MED, trunk LACP, enrutamiento entre VLANs, relay DHCP, SNMPv3 y teléfonos que arrancan en la VLAN de datos",
   title_en="HP and Aruba switches: voice VLAN with LLDP-MED, LACP trunk, inter-VLAN routing, DHCP relay, SNMPv3 and phones that boot into the data VLAN",
   seo_title_en="Aruba switches: voice VLAN, LACP and routing · Iñigo González",
@@ -57746,7 +57746,7 @@ Hidden forwarding with deletion is a **security incident**, not a mail ticket:
 - To turn detection of these rules into an alert, see [Microsoft Sentinel](microsoft-sentinel-conectores-una-regla-en-kql-y-un-incidente-de-principio-a-fin.html).
 """)
 
-g(slug="fortigate-revision-de-reglas-contador-de-usos-reglas-sin-uso-any-any-reglas-tapadas-dueno-y-caducidad", topic="fortigate", date="2026-12-04",
+g(slug="fortigate-revision-de-reglas-contador-de-usos-reglas-sin-uso-any-any-reglas-tapadas-dueno-y-caducidad", topic="fortigate", date="2026-12-04", updated="2026-12-23",
   title_es="FortiGate: revisión de las reglas del cortafuegos, con el contador de usos, reglas sin uso, any-any, reglas tapadas por otras, dueño en el comentario y caducidad con un horario",
   title_en="FortiGate: firewall policy review, with hit counts, unused policies, any-any, policies shadowed by others, owner in the comment and expiry with a schedule",
   seo_title_en="FortiGate firewall policy review · Iñigo González",
