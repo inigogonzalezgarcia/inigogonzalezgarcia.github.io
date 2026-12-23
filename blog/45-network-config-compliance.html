@@ -11,7 +11,7 @@
      (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com https://giscus.app; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Network configuration compliance review · Iñigo González</title>
+<title>Network configuration compliance report · Iñigo González</title>
 <meta name="description" content="Network configuration compliance report for Cisco, Aruba and FortiGate: backups, unsaved changes, telnet and SNMP, VLANs, firewall policies and end of support.">
 <meta name="author" content="Iñigo González">
 <meta name="theme-color" content="#0e1a24">
@@ -26,18 +26,18 @@
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="es_ES">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Network configuration compliance review · Iñigo González">
+<meta property="og:title" content="Network configuration compliance report · Iñigo González">
 <meta property="og:description" content="Network configuration compliance report for Cisco, Aruba and FortiGate: backups, unsaved changes, telnet and SNMP, VLANs, firewall policies and end of support.">
 <meta property="og:url" content="https://inigogonzalezgarcia.github.io/blog/45-network-config-compliance.html">
 <meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/45-network-config-compliance.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Network configuration compliance review · Iñigo González">
+<meta property="og:image:alt" content="Network configuration compliance report · Iñigo González">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/boot.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Weekly network review rates 8 of 34 devices non-compliant and finds telnet still open and a change never saved","alternativeHeadline":"La revisión semanal de la red da por no conformes 8 de 34 equipos y halla telnet abierto y un cambio sin guardar","description":"The weekly network compliance review, published with fictional data from a logistics company with three comms rooms and 34 devices, cross-checks Cisco, Aruba and FortiGate configuration backups, the Device42 inventory, a baseline and the approved changes to give each device and site a status.","datePublished":"2026-11-06","dateModified":"2026-11-06","inLanguage":"en","image":"https://inigogonzalezgarcia.github.io/assets/og/45-network-config-compliance.png","url":"https://inigogonzalezgarcia.github.io/blog/45-network-config-compliance.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/blog/45-network-config-compliance.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"isPartOf":{"@id":"https://inigogonzalezgarcia.github.io/blog/#blog"},"articleSection":"IT Ops tools"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://inigogonzalezgarcia.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://inigogonzalezgarcia.github.io/blog/"},{"@type":"ListItem","position":3,"name":"Weekly network review rates 8 of 34 devices non-compliant and finds telnet still open and a change never saved","item":"https://inigogonzalezgarcia.github.io/blog/45-network-config-compliance.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Weekly network review rates 8 of 34 devices non-compliant and finds telnet still open and a change never saved","alternativeHeadline":"La revisión semanal de la red da por no conformes 8 de 34 equipos y halla telnet abierto y un cambio sin guardar","description":"The weekly network compliance review, published with fictional data from a logistics company with three comms rooms and 34 devices, cross-checks Cisco, Aruba and FortiGate configuration backups, the Device42 inventory, a baseline and the approved changes to give each device and site a status.","datePublished":"2026-11-06","dateModified":"2026-12-23","inLanguage":"en","image":"https://inigogonzalezgarcia.github.io/assets/og/45-network-config-compliance.png","url":"https://inigogonzalezgarcia.github.io/blog/45-network-config-compliance.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/blog/45-network-config-compliance.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"isPartOf":{"@id":"https://inigogonzalezgarcia.github.io/blog/#blog"},"articleSection":"IT Ops tools"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://inigogonzalezgarcia.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://inigogonzalezgarcia.github.io/blog/"},{"@type":"ListItem","position":3,"name":"Weekly network review rates 8 of 34 devices non-compliant and finds telnet still open and a change never saved","item":"https://inigogonzalezgarcia.github.io/blog/45-network-config-compliance.html"}]}]}</script>
 </head>
 <body id="top">
 <a class="skip" href="#main"><span class="en">Skip to content</span></a>
@@ -75,7 +75,7 @@
 <section class="page-hero post-hero">
   <div class="wrap">
     <p class="label kicker"><a href="./">Blog</a> · 45</p>
-    <h1><span class="en"><span class="h1-kw">Network configuration compliance review</span> Weekly network review rates 8 of 34 devices non-compliant and finds telnet still open and a change never saved</span></h1>
+    <h1><span class="en"><span class="h1-kw">Network configuration compliance report</span> Weekly network review rates 8 of 34 devices non-compliant and finds telnet still open and a change never saved</span></h1>
     <p class="lede"><span class="en">The weekly network compliance review, published with fictional data from a logistics company with three comms rooms and 34 devices, cross-checks Cisco, Aruba and FortiGate configuration backups, the Device42 inventory, a baseline and the approved changes to give each device and site a status.</span></p><p class="label post-meta"><span class="en">IT Ops tools</span> · <span class="en">6 Nov 2026</span> · <span class="en">4 min read</span></p>
   </div>
 </section>

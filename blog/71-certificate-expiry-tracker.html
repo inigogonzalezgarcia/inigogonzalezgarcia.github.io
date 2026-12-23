@@ -11,7 +11,7 @@
      (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com https://giscus.app; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Certificate expiry tracker: TLS, apps, PKI · Iñigo González</title>
+<title>Certificate expiry tracking: TLS, apps, PKI · Iñigo González</title>
 <meta name="description" content="Monthly certificate review: TLS endpoints, Entra ID app secrets and SAML signing certificates, the internal CA, owners and a week-by-week renewal calendar.">
 <meta name="author" content="Iñigo González">
 <meta name="theme-color" content="#0e1a24">
@@ -26,18 +26,18 @@
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="es_ES">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Certificate expiry tracker: TLS, apps, PKI · Iñigo González">
+<meta property="og:title" content="Certificate expiry tracking: TLS, apps, PKI · Iñigo González">
 <meta property="og:description" content="Monthly certificate review: TLS endpoints, Entra ID app secrets and SAML signing certificates, the internal CA, owners and a week-by-week renewal calendar.">
 <meta property="og:url" content="https://inigogonzalezgarcia.github.io/blog/71-certificate-expiry-tracker.html">
 <meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/71-certificate-expiry-tracker.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Certificate expiry tracker: TLS, apps, PKI · Iñigo González">
+<meta property="og:image:alt" content="Certificate expiry tracking: TLS, apps, PKI · Iñigo González">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/boot.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"The web shop renews its certificate automatically, and it still ends in five days","alternativeHeadline":"La tienda online renueva su certificado sola, y aun así caduca en cinco días","description":"The review, published with fictional data from a food wholesaler with 34 TLS endpoints, 14 Entra ID apps with credentials and an internal CA, reads them together once a month.","datePublished":"2026-12-04","dateModified":"2026-12-04","inLanguage":"en","image":"https://inigogonzalezgarcia.github.io/assets/og/71-certificate-expiry-tracker.png","url":"https://inigogonzalezgarcia.github.io/blog/71-certificate-expiry-tracker.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/blog/71-certificate-expiry-tracker.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"isPartOf":{"@id":"https://inigogonzalezgarcia.github.io/blog/#blog"},"articleSection":"IT Ops tools"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://inigogonzalezgarcia.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://inigogonzalezgarcia.github.io/blog/"},{"@type":"ListItem","position":3,"name":"The web shop renews its certificate automatically, and it still ends in five days","item":"https://inigogonzalezgarcia.github.io/blog/71-certificate-expiry-tracker.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"The web shop renews its certificate automatically, and it still ends in five days","alternativeHeadline":"La tienda online renueva su certificado sola, y aun así caduca en cinco días","description":"The review, published with fictional data from a food wholesaler with 34 TLS endpoints, 14 Entra ID apps with credentials and an internal CA, reads them together once a month.","datePublished":"2026-12-04","dateModified":"2026-12-23","inLanguage":"en","image":"https://inigogonzalezgarcia.github.io/assets/og/71-certificate-expiry-tracker.png","url":"https://inigogonzalezgarcia.github.io/blog/71-certificate-expiry-tracker.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/blog/71-certificate-expiry-tracker.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/"},"isPartOf":{"@id":"https://inigogonzalezgarcia.github.io/blog/#blog"},"articleSection":"IT Ops tools"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://inigogonzalezgarcia.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://inigogonzalezgarcia.github.io/blog/"},{"@type":"ListItem","position":3,"name":"The web shop renews its certificate automatically, and it still ends in five days","item":"https://inigogonzalezgarcia.github.io/blog/71-certificate-expiry-tracker.html"}]}]}</script>
 </head>
 <body id="top">
 <a class="skip" href="#main"><span class="en">Skip to content</span></a>
@@ -75,7 +75,7 @@
 <section class="page-hero post-hero">
   <div class="wrap">
     <p class="label kicker"><a href="./">Blog</a> · 71</p>
-    <h1><span class="en"><span class="h1-kw">Certificate expiry tracker: TLS, apps, PKI</span> The web shop renews its certificate automatically, and it still ends in five days</span></h1>
+    <h1><span class="en"><span class="h1-kw">Certificate expiry tracking: TLS, apps, PKI</span> The web shop renews its certificate automatically, and it still ends in five days</span></h1>
     <p class="lede"><span class="en">The review, published with fictional data from a food wholesaler with 34 TLS endpoints, 14 Entra ID apps with credentials and an internal CA, reads them together once a month.</span></p><p class="label post-meta"><span class="en">IT Ops tools</span> · <span class="en">4 Dec 2026</span> · <span class="en">3 min read</span></p>
   </div>
 </section>
