@@ -761,12 +761,12 @@ Los clústeres y las versiones se describen en `fleet.toml`. Flux se instala en 
 
 Este laboratorio se apoya en Git, pipelines de CI/CD y gestión de releases, y une varios de mis laboratorios anteriores."""),
 
-dict(n="17", repo="17-teams-rooms-fleet-health", date="2026-10-15", cat="tools",
+dict(n="17", repo="17-teams-rooms-fleet-health", date="2026-10-15", updated="2026-12-23", cat="tools",
  title_en="A morning check ranks 25 Teams Rooms devices so the boardroom with the next meeting is fixed first",
  title_es="Una revisión matinal ordena 25 dispositivos de Teams Rooms para arreglar antes la sala con la próxima reunión",
  seo_title_en="Teams Rooms device health check with Graph · Iñigo González",
  seo_title_es="Salud de Teams Rooms con Microsoft Graph · Iñigo González",
- seo_desc="Teams Rooms health from Microsoft Graph, a room register and today's bookings, turned into a morning walk-round.",
+ seo_desc="Check Teams Rooms device health before the first meeting: offline consoles, failing cameras or microphones and old software, from Microsoft Graph data.",
  seo_desc_es="La salud de Teams Rooms desde Microsoft Graph, un registro de salas y las reservas del día, convertidos en la ronda de primera hora.",
  dek_en="The tool, published with a made-up company with 25 devices in three offices, combines Teams Rooms health from Microsoft Graph, a room register and today's bookings into a morning walk-round list.",
  dek_es="La herramienta, publicada con una empresa inventada con 25 dispositivos en tres oficinas, cruza la salud de Teams Rooms desde Microsoft Graph, un registro de salas y las reservas del día en la lista de la ronda de primera hora.",
@@ -2290,10 +2290,10 @@ El uso sale del informe de Copilot por usuario de Microsoft Graph, los datos de 
 ## De dónde sale
 
 La herramienta nace de desplegar Microsoft 365 Copilot e impulsar su adopción, de administrar agentes de Copilot Studio, de ser administrador global de Microsoft 365, de trabajar con Purview, DLP y etiquetas de confidencialidad, y de la gestión del cambio con Prosci, ADKAR y Kotter. La lección que me quedo: los permisos hay que arreglarlos antes de la oleada, no después."""),
-dict(n="45", repo="45-network-config-compliance", date="2026-11-06", cat="tools",
+dict(n="45", repo="45-network-config-compliance", date="2026-11-06", updated="2026-12-23", cat="tools",
  title_en="Weekly network review rates 8 of 34 devices non-compliant and finds telnet still open and a change never saved",
  title_es="La revisión semanal de la red da por no conformes 8 de 34 equipos y halla telnet abierto y un cambio sin guardar",
- seo_title_en="Network configuration compliance review · Iñigo González",
+ seo_title_en="Network configuration compliance report · Iñigo González",
  seo_title_es="Cumplimiento de configuración de red · Iñigo González",
  seo_desc="Weekly compliance review of Cisco, Aruba and FortiGate configs: backups, unsaved changes, management plane, SNMP, VLANs, policies and end of support.",
  seo_desc_es="Revisión semanal de configuraciones Cisco, Aruba y FortiGate: copias, cambios sin guardar, gestión, SNMP, VLAN, políticas y fin de soporte.",
@@ -3804,10 +3804,10 @@ Un script de Python de solo lectura exporta de Microsoft Graph las aplicaciones 
 La herramienta nace de la gestión de puestos: empaquetar y desplegar aplicaciones con SCCM e Intune, gestionar equipos Windows con Intune y MECM, y dirigir la migración a Windows 11 de las oficinas de Madrid."""),
 
 
-dict(n="69", repo="69-pim-role-activation-review", date="2026-12-03", cat="tools",
+dict(n="69", repo="69-pim-role-activation-review", date="2026-12-03", updated="2026-12-23", cat="tools",
  title_en="One administrator activated Exchange Administrator 58 times in a quarter, and the role did not ask for MFA",
  title_es="Un administrador activó Exchange Administrator 58 veces en un trimestre, y el rol no pedía MFA",
- seo_title_en="PIM role activation review for Entra ID · Iñigo González",
+ seo_title_en="Entra ID PIM role activation review · Iñigo González",
  seo_title_es="Revisión de activaciones de roles PIM en Entra ID · Iñigo González",
  seo_desc="Quarterly Entra ID PIM review: permanent admin roles, apps and guests with roles, weak reasons, long activations, role settings and emergency accounts.",
  seo_desc_es="Revisión trimestral de PIM en Entra ID: roles permanentes, apps e invitados con roles, motivos vacíos, activaciones largas y cuentas de emergencia.",
@@ -3924,10 +3924,10 @@ Un script de PowerShell de solo lectura exporta, con consultas SELECT a las vist
 
 La herramienta nace de trabajar con bases de datos: administración y copias de SQL Server, PostgreSQL y MySQL, ajuste de rendimiento, alta disponibilidad y recuperación ante desastres, seguridad de bases de datos, y diseñar y probar planes de copia y DR."""),
 
-dict(n="71", repo="71-certificate-expiry-tracker", date="2026-12-04", cat="tools",
+dict(n="71", repo="71-certificate-expiry-tracker", date="2026-12-04", updated="2026-12-23", cat="tools",
  title_en="The web shop renews its certificate automatically, and it still ends in five days",
  title_es="La tienda online renueva su certificado sola, y aun así caduca en cinco días",
- seo_title_en="Certificate expiry tracker: TLS, apps, PKI · Iñigo González",
+ seo_title_en="Certificate expiry tracking: TLS, apps, PKI · Iñigo González",
  seo_title_es="Control de caducidad de certificados · Iñigo González",
  seo_desc="Monthly certificate review: TLS endpoints, Entra ID app secrets and SAML signing certificates, the internal CA, owners and a week-by-week renewal calendar.",
  seo_desc_es="Revisión mensual de certificados: endpoints TLS, secretos de apps y SAML en Entra ID, la CA interna, responsables y un calendario de renovaciones.",

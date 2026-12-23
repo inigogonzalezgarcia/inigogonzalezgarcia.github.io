@@ -92,8 +92,24 @@ def _items(posts, guides, lang, site_url):
     return rows
 
 
+# The Intune feed (feed-intune.xml): only what is about Intune and the devices it manages, for directories on that subject
+INTUNE_TOPICS = {"intune", "intune-anillos", "intune-epm", "android", "ios", "ndes-pki", "mdm-moviles", "mecm-sccm", "windows11-migracion"}
+INTUNE_POSTS = {"02", "18", "41", "52", "67", "68", "80"}
+
+
 def write_feeds(site, posts, guides, site_url, n=60):
-    """RSS 2.0, one feed per language: the newest posts and guides by publication date."""
+    """RSS 2.0, two feeds per language: the newest posts and guides by publication date, and the ones about Intune."""
+    _feeds(site, posts, guides, site_url, n, "feed.xml",
+           ("Iñigo González · IT operations tools and guides", "Iñigo González · herramientas y guías de operaciones IT"),
+           ("Open tools and step-by-step guides on IT operations, Modern Workplace and infrastructure.",
+            "Herramientas abiertas y guías paso a paso de operaciones IT, Modern Workplace e infraestructura."))
+    _feeds(site, [p for p in posts if p["n"] in INTUNE_POSTS], [q for q in guides if q["topic"] in INTUNE_TOPICS], site_url, n, "feed-intune.xml",
+           ("Iñigo González · Intune guides and tools", "Iñigo González · guías y herramientas de Intune"),
+           ("Step-by-step Intune guides and open-source reporting tools for Intune and the devices it manages.",
+            "Guías de Intune paso a paso y herramientas abiertas de informes para Intune y los dispositivos que gestiona."))
+
+
+def _feeds(site, posts, guides, site_url, n, name, titles, descs):
     for lang in ("en", "es"):
         pre = site_url + ("es/" if lang == "es" else "")
         rows = sorted(_items(posts, guides, lang, site_url), key=lambda r: (r[1], r[5]), reverse=True)[:n]
@@ -105,14 +121,12 @@ def write_feeds(site, posts, guides, site_url, n=60):
             f"<category>{kind[k][lang == 'es']}</category><description>{x(dek)}</description></item>\n"
             for upd, pub, short, headline, dek, url, k in rows)
         last = format_datetime(datetime.fromisoformat(max(r[1] for r in rows)).replace(hour=9, tzinfo=timezone.utc))
-        title = "Iñigo González · herramientas y guías de operaciones IT" if lang == "es" else "Iñigo González · IT operations tools and guides"
-        desc = ("Herramientas abiertas y guías paso a paso de operaciones IT, Modern Workplace e infraestructura." if lang == "es" else
-                "Open tools and step-by-step guides on IT operations, Modern Workplace and infrastructure.")
+        title, desc = titles[lang == "es"], descs[lang == "es"]
         feed = (f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n'
                 f"<title>{x(title)}</title><link>{pre}</link><description>{x(desc)}</description><language>{lang}</language>\n"
-                f'<lastBuildDate>{last}</lastBuildDate><atom:link href="{pre}feed.xml" rel="self" type="application/rss+xml"/>\n'
+                f'<lastBuildDate>{last}</lastBuildDate><atom:link href="{pre}{name}" rel="self" type="application/rss+xml"/>\n'
                 f"{items}</channel>\n</rss>\n")
-        f = site / ("es/feed.xml" if lang == "es" else "feed.xml")
+        f = site / (f"es/{name}" if lang == "es" else name)
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(feed)
 
@@ -132,7 +146,8 @@ def write_llms(site, posts, guides, site_url, topic_name):
          f"- [Blog]({site_url}blog/): one story per open-source tool",
          f"- [Guides]({site_url}guias.html): step-by-step IT guides by level and by sector",
          f"- [SysAdmin Desks](https://sysadmindesksbyigg.pages.dev/): free IT support ticket simulator linked from the guides",
-         f"- [RSS feed]({site_url}feed.xml)", "",
+         f"- [RSS feed]({site_url}feed.xml)",
+         f"- [RSS feed, Intune only]({site_url}feed-intune.xml)", "",
          "## Guides", ""]
     for q in sorted(guides, key=lambda q: (topic_name(q), q["slug"])):
         o.append(f'- [{short_title(q, "en")}]({site_url}guias/{q["slug"]}.html): {q.get("seo_desc") or q["dek_en"]}')

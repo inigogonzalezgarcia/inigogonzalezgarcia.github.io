@@ -3805,10 +3805,10 @@ Application name, collection, device name and the `AppDiscovery` and `AppEnforce
 """)
 
 # ---------------------------------------------------------------- 2.8 · Microsoft Teams Rooms
-g(slug="teams-rooms-poner-en-marcha-una-sala", topic="teams-rooms", date="2026-10-21", updated="2026-12-17",
+g(slug="teams-rooms-poner-en-marcha-una-sala", topic="teams-rooms", date="2026-10-21", updated="2026-12-23",
   title_es="Microsoft Teams Rooms: poner en marcha una sala y supervisarla",
   title_en="Microsoft Teams Rooms: bringing a room online and keeping an eye on it",
-  seo_title_en="Microsoft Teams Rooms: set up a room · Iñigo González",
+  seo_title_en="Microsoft Teams Rooms setup: step by step · Iñigo González",
   seo_title_es="Teams Rooms: poner en marcha una sala · Iñigo González",
   dek_es="Cuenta de recurso, licencia, inicio de sesión del dispositivo, periféricos y el Pro Management Portal. Y los fallos típicos de una sala el lunes por la mañana.",
   dek_en="Resource account, licence, device sign-in, peripherals and the Pro Management Portal. Plus the typical Monday-morning room failures.",
@@ -29723,10 +29723,10 @@ In this case, the WMI filter. It is removed, `gpupdate /force`, sign out and in,
 """)
 
 # ---------------------------------------------------------------- 2.x · PowerShell: weekly AD report
-g(slug="powershell-informe-semanal-de-active-directory-inactivos-contrasenas-y-cuentas-deshabilitadas", topic="powershell", date="2026-11-03",
+g(slug="powershell-informe-semanal-de-active-directory-inactivos-contrasenas-y-cuentas-deshabilitadas", topic="powershell", date="2026-11-03", updated="2026-12-23",
   title_es="PowerShell: un informe semanal de Active Directory con cuentas inactivas, contraseñas a punto de caducar y cuentas deshabilitadas con grupos",
   title_en="PowerShell: a weekly Active Directory report with inactive accounts, passwords about to expire and disabled accounts still in groups",
-  seo_title_en="PowerShell: weekly Active Directory report · Iñigo González",
+  seo_title_en="AD inactive users report with PowerShell · Iñigo González",
   seo_title_es="PowerShell: informe semanal de AD · Iñigo González",
   dek_es="Usuarios y equipos inactivos con LastLogonTimestamp y sus límites, contraseñas que caducan en 14 días con msDS-UserPasswordExpiryTimeComputed, cuentas deshabilitadas que siguen en grupos, CSV y HTML, una tarea programada con una gMSA de mínimo privilegio y el informe que sale vacío.",
   dek_en="Inactive users and computers with LastLogonTimestamp and its limits, passwords expiring within 14 days with msDS-UserPasswordExpiryTimeComputed, disabled accounts still in groups, CSV and HTML, a scheduled task with a least-privilege gMSA, and the report that comes out empty.",
@@ -39650,10 +39650,10 @@ In the ticket: each server with its error, the cause, the change and the command
 """)
 
 # ---------------------------------------------------------------- 2.x · GPO: ADMX, Edge, Office and software installation
-g(slug="gpo-plantillas-admx-almacen-central-edge-office-instalacion-de-msi-y-directivas-que-tardan-en-aplicarse", topic="gpo", date="2026-11-04",
+g(slug="gpo-plantillas-admx-almacen-central-edge-office-instalacion-de-msi-y-directivas-que-tardan-en-aplicarse", topic="gpo", date="2026-11-04", updated="2026-12-23",
   title_es="GPO: almacén central de ADMX, Microsoft Edge y Microsoft 365 Apps, instalar un MSI con Instalación de software y la directiva que solo se aplica tras dos reinicios",
   title_en="GPO: the ADMX central store, Microsoft Edge and Microsoft 365 Apps, assigning an MSI with Software Installation, and the policy that only applies after two restarts",
-  seo_title_en="GPO: Edge, Office ADMX and MSI deployment · Iñigo González",
+  seo_title_en="Microsoft Edge ADMX templates, Office and GPO · Iñigo González",
   seo_title_es="GPO: Edge, Office, ADMX e instalar un MSI · Iñigo González",
   dek_es="Crear y mantener el almacén central de plantillas en SYSVOL, añadir las ADMX de Edge y de Microsoft 365 Apps, fijar página de inicio y lista de extensiones permitidas, configurar Office, asignar un MSI con sus límites frente a MECM e Intune, y por qué una directiva tarda dos reinicios: procesamiento asíncrono, esperar a la red, vínculos lentos y el registro operativo.",
   dek_en="Creating and maintaining the template central store in SYSVOL, adding the Edge and Microsoft 365 Apps ADMX files, setting the home page and the extension allow list, configuring Office, assigning an MSI and its limits against MECM and Intune, and why a policy takes two restarts: asynchronous processing, waiting for the network, slow links and the operational log.",
