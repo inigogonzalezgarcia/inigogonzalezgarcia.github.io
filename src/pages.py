@@ -25,14 +25,19 @@ NAV = [  # key, href (relative to site root), es, en
 # Google Analytics 4 (loaded by consent.js only after the visitor accepts), Cloudflare Turnstile (contact and newsletter
 # forms), Formspree (contact form) and Brevo (newsletter form). GA4 needs the *.google-analytics.com wildcard because it
 # sends hits to regional hosts (region1.google-analytics.com, ...), as Google documents for CSP.
+# Comments: giscus (GitHub Discussions). Off until src/config.json has the repository and category ids; only then does
+# the CSP allow giscus.app (its script, its stylesheet and its frame), and only on the visitor's click (assets/comments.js).
+GISCUS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.json"))).get("giscus") or {}
+COMMENTS_ON = bool(GISCUS.get("repo_id") and GISCUS.get("category_id"))
+_G = " https://giscus.app" if COMMENTS_ON else ""
 CSP = "; ".join([
     "default-src 'self'",
-    "script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com",
-    "style-src 'self'",
+    f"script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com{_G}",
+    f"style-src 'self'{_G}",
     "img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com",
     "font-src 'self'",
     "connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
-    "frame-src https://challenges.cloudflare.com",
+    f"frame-src https://challenges.cloudflare.com{_G}",
     "form-action 'self' https://formspree.io https://b6aad168.sibforms.com",
     "object-src 'none'",
     "base-uri 'self'",
@@ -244,7 +249,7 @@ def layout(*, single=False, **kw):
     if single: return _layout(None, **kw)
     return page(lambda lang: _layout(lang, **kw))
 
-def _layout(lang, *, R, path, active, title_en, title_es, desc, desc_es, body, home=False, og_type="website", og_image=OG_DEFAULT, ld=None, robots=None, gsap=()):
+def _layout(lang, *, R, path, active, title_en, title_es, desc, desc_es, body, home=False, og_type="website", og_image=OG_DEFAULT, ld=None, robots=None, noindex=False, gsap=()):
     """lang: "en" or "es" (one language per URL), or None for the single bilingual 404."""
     l = lang or "en"
     t_en = html.escape(title_en); t_es = html.escape(title_es)
@@ -260,7 +265,8 @@ def _layout(lang, *, R, path, active, title_en, title_es, desc, desc_es, body, h
     html_tag = (f'<html lang="{lang}" class="{cls}">' if lang else
                 f'<html lang="en" class="{cls}" data-i18n="auto" data-title-en="{t_en}" data-title-es="{t_es}">')
     canon = (f'<meta name="robots" content="{robots}">' if robots else
-             f'<link rel="canonical" href="{lurl(path, l)}">\n{hreflang_tags(path)}')
+             f'<link rel="canonical" href="{lurl(path, l)}">\n{hreflang_tags(path)}'
+             + ('\n<meta name="robots" content="noindex, follow">' if noindex else ""))  # noindex: a page in both languages kept out of search (the site search)
     btn = lang_btn(lang, R, path) if lang else (f'<a class="lang-btn" id="langBtn" href="/es/" hreflang="es">'
                                                 f'<span data-l="es">ES</span> · <span data-l="en" class="on">EN</span></a>')
     return f'''<!doctype html>
@@ -274,6 +280,7 @@ def _layout(lang, *, R, path, active, title_en, title_es, desc, desc_es, body, h
 <meta name="author" content="Iñigo González">
 {f'<meta name="google-site-verification" content="{GSC_VERIFY}">' + chr(10) if home else ''}<meta name="theme-color" content="#0e1a24">
 {canon}
+<link rel="alternate" type="application/rss+xml" title="{pick(l, "Iñigo González · herramientas y guías de IT", "Iñigo González · IT tools and guides")}" href="{SITE_URL}{pick(l, "es/", "")}feed.xml">
 <link rel="icon" href="{R}assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{R}assets/apple-touch-icon.png">
 <meta property="og:site_name" content="Iñigo González">
@@ -304,6 +311,7 @@ def _layout(lang, *, R, path, active, title_en, title_es, desc, desc_es, body, h
     </a>
     <nav class="top-nav label" aria-label="{pick(l, "Principal", "Main")}">{nav_top}</nav>
     <div class="head-actions">
+      <a class="search-btn" href="{R}search.html" aria-label="{pick(l, "Buscar en la web", "Search the site")}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
       <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu">{bi("Menú", "Menu")}</button>
       <span class="sep" aria-hidden="true"></span>
       {btn}
@@ -358,6 +366,7 @@ def site_footer(R="", home_link=False, lang=None):
         return (f'<div class="foot-col"><p class="foot-h label">{title}</p><ul>'
                 + "".join(f"<li>{x}</li>" for x in items) + "</ul></div>")
     site = [f'<a href="{R}{h}">{bi(es, en)}</a>' for k, h, es, en in NAV if k != "links"]
+    site += [f'<a href="{R}search.html">{bi("Buscar", "Search")}</a>', f'<a href="{SITE_URL}{pick(lang, "es/", "") if lang else ""}feed.xml">RSS</a>']
     projects = [f'<a href="{SD_URL}"{ext}>SysAdmin Desks{arrow}</a>']
     if FOOTER_SIDE_PROJECTS:
         projects += [f'<a href="{LAB_URL}"{ext}>Lab de Inversión{arrow}</a>', f'<a href="{EMSS_URL}"{ext}>EMSS{arrow}</a>']

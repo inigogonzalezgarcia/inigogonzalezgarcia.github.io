@@ -674,6 +674,31 @@ def post_figure(p):
             f'<img src="../{img[0]}" alt="[es]Informe de {html.escape(p['repo'])} con los datos ficticios de la demo[en]Report of {html.escape(p['repo'])} from the fictional demo data" width="{img[1]}" height="{img[2]}" decoding="async"></a>'
             f'<figcaption class="small muted">{bi("Informe que genera el repo con los datos ficticios de la demo.", "Report the repo builds from the fictional demo data.")}</figcaption></figure>')
 
+import extras
+from pages import GISCUS, COMMENTS_ON
+# Posts and guides whose title and text stay as they are (decided 2-dic-2026), and the guide being measured until 28-dic-2026
+KEEP_POSTS = {"19", "22", "44", "14", "32", "10"}
+KEEP_GUIDES = {"active-directory-directiva-de-contrasenas-pso-bloqueos-y-la-cuenta-que-se-bloquea-cada-manana",
+               "windows-11-perfil-temporal-o-danado-diagnostico-reparacion-y-datos-del-usuario"}
+
+def post_h1(p):
+    """The headline of a post, with what people search for (its search title) on a line above it, inside the same <h1>."""
+    if p["n"] in KEEP_POSTS or p.get("app"):
+        return bi(html.escape(p["title_es"]), html.escape(p["title_en"]))
+    return bi(f'<span class="h1-kw">{html.escape(extras.short_title(p, "es"))}</span> {html.escape(p["title_es"])}',
+              f'<span class="h1-kw">{html.escape(extras.short_title(p, "en"))}</span> {html.escape(p["title_en"])}')
+
+def comments_html(term, R="../"):
+    """The comments box of a post or guide; empty until giscus is configured in src/config.json."""
+    if not COMMENTS_ON: return ""
+    a = html.escape
+    return (f'<div class="comments" id="comments" data-repo="{a(GISCUS["repo"])}" data-repo-id="{a(GISCUS["repo_id"])}" '
+            f'data-category="{a(GISCUS["category"])}" data-category-id="{a(GISCUS["category_id"])}" data-term="{a(term)}">'
+            f'<p class="label kicker">{bi("Comentarios", "Comments")}</p>'
+            f'<p class="small muted">{bi("Los comentarios funcionan con GitHub Discussions (giscus). Solo se cargan si pulsas el botón, y para escribir hace falta una cuenta de GitHub.", "Comments run on GitHub Discussions (giscus). They load only when you press the button, and writing one needs a GitHub account.")}</p>'
+            f'<button class="btn" type="button" data-load-comments>{bi("Cargar los comentarios", "Load comments")}</button></div>'
+            f'<script src="{R}assets/comments.js" defer></script>')
+
 order = sorted(POSTS, key=lambda p: p["n"])
 # previous / next follow the numbered project stories only; the SysAdmin Desks page (it has "app") sits outside the sequence
 nav_order = [q for q in order if not q.get("app")]
@@ -686,7 +711,7 @@ for p in order:
         if not q: return "<span></span>"
         return f'<a class="post-nav-link {cls}" href="{q["repo"]}.html"><span class="label muted">{bi(label_es, label_en)}</span><span>{bi(html.escape(q["title_es"]), html.escape(q["title_en"]))}</span></a>'
     meta = f'{bi(*c)} · {fdate(p["date"])} · {bi(str(minutes(p["es"])) + " min", str(minutes(p["en"])) + " min read")}'
-    body = page_hero(f'<a href="./">Blog</a> · {p.get("label", p["n"])}', bi(html.escape(p["title_es"]), html.escape(p["title_en"])),
+    body = page_hero(f'<a href="./">Blog</a> · {p.get("label", p["n"])}', post_h1(p),
                      bi(html.escape(p["dek_es"]), html.escape(p["dek_en"])), f'<p class="label post-meta">{meta}</p>').replace('class="page-hero"', 'class="page-hero post-hero"', 1) + f'''
 
 <section class="section post">
@@ -706,6 +731,7 @@ for p in order:
         <p class="news-box-t">{bi("¿Te ha servido? Cada dos semanas envío una idea práctica para perfiles IT: LinkedIn, proyectos, networking y procesos de selección.", "Found this useful? Every two weeks I send one practical idea for IT professionals: LinkedIn, projects, networking and hiring processes.")}</p>
         <a class="btn" href="../recursos.html">{bi("Apúntate y llévate las 33 ideas", "Sign up and get the 33 ideas")} →</a>
       </div>
+      {comments_html("blog/" + p["repo"])}
     </article>
     <aside class="post-aside">
       {aside_cta(p)}
@@ -1375,6 +1401,16 @@ def _ui(title, lines):
     return (f'<figure class="ui"><figcaption class="ui-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span>'
             f'<span class="t-title">{html.escape(title)}</span></figcaption><div class="ui-body">' + "".join(rows) + "</div></figure>")
 
+def _shot(name, lines):
+    """A real screenshot in a guide (":::img file.webp", then the alt text and, optionally, a caption): a WebP in assets/guides/shots/."""
+    from pages import webp_size
+    f = SITE / "assets" / "guides" / "shots" / name.strip()
+    assert f.suffix == ".webp" and f.exists() and lines and lines[0].strip(), f"guide screenshot: {name}"
+    w, h = webp_size(str(f))
+    cap = f'<figcaption class="small muted">{_ginline(lines[1])}</figcaption>' if len(lines) > 1 and lines[1].strip() else ""
+    return (f'<figure class="g-shot"><img src="../assets/guides/shots/{html.escape(name.strip())}" alt="{html.escape(lines[0].strip())}" '
+            f'width="{w}" height="{h}" loading="lazy" decoding="async">{cap}</figure>')
+
 def gmd(text, lang):
     out, para, ul, ol = [], [], [], []
     def flush():
@@ -1391,7 +1427,7 @@ def gmd(text, lang):
             while i < len(lines) and lines[i].rstrip() != ":::":
                 body.append(lines[i].rstrip()); i += 1
             i += 1
-            out.append(_term(title, body, lang) if kind == "term" else _ui(title, body))
+            out.append(_term(title, body, lang) if kind == "term" else _shot(title, body) if kind == "img" else _ui(title, body))
             continue
         if not line: flush(); continue
         if line.startswith("|"):
@@ -1867,6 +1903,24 @@ TOPIC = {t[1]: t for t in TOPICS}
 TKEYS = [t[1] for t in TOPICS]
 G_ORDER = sorted(GUIDES, key=lambda q: (TKEYS.index(q["topic"]), q["slug"]))
 LVL_OF = {q["slug"]: TOPIC[q["topic"]][0] for q in GUIDES}
+GUIDE_MAPS = extras.write_guide_maps(SITE, GUIDES)
+
+def guide_map(q, lang):
+    """The image with the steps of the guide, placed just before step 1."""
+    m = GUIDE_MAPS.get((q["slug"], lang))
+    if not m or q["slug"] in KEEP_GUIDES: return ""
+    n = len(extras.guide_steps(q[lang]))
+    alt = (f'Mapa de la guía «{extras.short_title(q, "es")}»: sus {n} pasos, en orden' if lang == "es" else
+           f'Map of the guide "{extras.short_title(q, "en")}": its {n} steps, in order')
+    cap = "Los pasos de esta guía, de un vistazo." if lang == "es" else "The steps of this guide at a glance."
+    return (f'<figure class="g-map"><img src="../{m[0]}" alt="{html.escape(alt)}" width="{m[1]}" height="{m[2]}" loading="lazy" decoding="async">'
+            f'<figcaption class="small muted">{cap}</figcaption></figure>\n')
+
+def guide_body(q, lang):
+    h = gmd(q[lang], lang)
+    fig = guide_map(q, lang)
+    return h.replace("<h2>1. ", fig + "<h2>1. ", 1) if fig and "<h2>1. " in h else h
+
 for i, q in enumerate(G_ORDER):
     t = TOPIC[q["topic"]]
     L = LEVELS[t[0]]
@@ -1886,11 +1940,11 @@ for i, q in enumerate(G_ORDER):
   <div class="wrap post-grid">
     <article class="prose guide">
       <div class="es" lang="es">
-{practice_strip(q["slug"], "es")}{gmd(q["es"], "es")}
+{practice_strip(q["slug"], "es")}{guide_body(q, "es")}
 {practice_end(q["slug"], "es")}<p>¿Falta algo o en tu entorno es distinto? <a href="../about.html#contacto">Escríbeme</a> y lo corrijo.</p>
       </div>
       <div class="en" lang="en">
-{practice_strip(q["slug"], "en")}{gmd(q["en"], "en")}
+{practice_strip(q["slug"], "en")}{guide_body(q, "en")}
 {practice_end(q["slug"], "en")}<p>Is something missing, or different in your environment? <a href="../about.html#contacto">Get in touch</a> and I'll fix it.</p>
       </div>
       <div class="news-box">
@@ -1898,6 +1952,7 @@ for i, q in enumerate(G_ORDER):
         <p class="news-box-t">{bi("¿Te ha servido? Cada dos semanas envío una idea práctica para perfiles IT: LinkedIn, proyectos, networking y procesos de selección.", "Found this useful? Every two weeks I send one practical idea for IT professionals: LinkedIn, projects, networking and hiring processes.")}</p>
         <a class="btn" href="../recursos.html">{bi("Apúntate y llévate las 33 ideas", "Sign up and get the 33 ideas")} →</a>
       </div>
+      {comments_html("guias/" + q["slug"])}
     </article>
     <aside class="post-aside">
       <p class="label muted">{bi("Esta guía", "This guide")}</p>
@@ -1921,6 +1976,7 @@ for i, q in enumerate(G_ORDER):
         ld=lambda l, q=q, t=t, L=L: [{"@type": "TechArticle", "headline": pick(l, q["title_es"], q["title_en"]), "alternativeHeadline": pick(l, q["title_en"], q["title_es"]),
              "description": pick(l, q["dek_es"], q["dek_en"]),
              "datePublished": q["date"], "dateModified": q.get("updated") or q["date"], "inLanguage": l, "proficiencyLevel": "Beginner" if t[0] == "nivel-1" else "Expert",
+             **({"image": SITE_URL + GUIDE_MAPS[(q["slug"], l)][0]} if (q["slug"], l) in GUIDE_MAPS and q["slug"] not in KEEP_GUIDES else {}),
              "url": lurl(f'guias/{q["slug"]}.html', l), "mainEntityOfPage": lurl(f'guias/{q["slug"]}.html', l),
              "author": PERSON_REF, "publisher": PERSON_REF, "articleSection": pick(l, t[2], t[3])},
             crumbs((HOME, ""), (("Guías", "Guides"), "guias.html"), ((L["n_es"], L["n_en"]), f'guias/{L["key"]}.html'),
@@ -1993,7 +2049,32 @@ sizes["404.html"] = write("404.html", layout(R="/", path="404.html", active="", 
 
 # sitemap.xml + robots.txt: every indexable page (not noindex, not redirects); lastmod = post date, or the newest
 # post date for pages that list posts, so the file only changes when content does
-NOINDEX = {"404.html", "asesoria.html", "privacidad.html"} | set(legal.PAGES)
+# search: a page with a box and its results, filled in the browser from assets/search-<lang>.json
+sizes["search.html"] = write("search.html", layout(R="", path="search.html", active="", noindex=True,
+    title_en="Search · Iñigo González", title_es="Buscar · Iñigo González",
+    desc="Search the IT guides and the tools of the blog.", desc_es="Busca en las guías de IT y en las herramientas del blog.",
+    body=page_hero(bi("Buscar", "Search"), bi("Busca en las guías y en el blog", "Search the guides and the blog"),
+                   bi(f"{len(GUIDES)} guías y {len(POSTS)} artículos. La búsqueda se hace en tu navegador: no se envía nada.",
+                      f"{len(GUIDES)} guides and {len(POSTS)} posts. The search runs in your browser: nothing is sent anywhere.")) + f"""
+
+<section class="section">
+  <div class="wrap">
+    <form class="search-form" id="sform" role="search" action="search.html" method="get">
+      <label class="skip" for="sq">{bi("Buscar", "Search")}</label>
+      <input id="sq" name="q" type="search" autocomplete="off" spellcheck="false" maxlength="120" placeholder="[es]Por ejemplo: perfil temporal, BitLocker, 0x80070005[en]For example: temp profile, BitLocker, 0x80070005">
+      <button class="btn" type="submit">{bi("Buscar", "Search")}</button>
+    </form>
+    <p class="small muted" id="sstat" role="status" aria-live="polite">{bi("El buscador necesita JavaScript. Sin él, usa el índice de <a href='guias.html'>guías</a> o el <a href='blog/'>blog</a>.", "The search needs JavaScript. Without it, use the <a href='guias.html'>guides</a> index or the <a href='blog/'>blog</a>.")}</p>
+    <ol class="search-res" id="sres"></ol>
+  </div>
+</section>
+<script src="assets/search.js" defer></script>"""))
+_topic_name = lambda q, lang="en": TOPIC[q["topic"]][3 if lang == "en" else 2]
+extras.write_search(SITE, POSTS, GUIDES, _topic_name)
+extras.write_feeds(SITE, POSTS, GUIDES, SITE_URL)
+extras.write_llms(SITE, POSTS, GUIDES, SITE_URL, _topic_name)
+
+NOINDEX = {"404.html", "asesoria.html", "privacidad.html", "search.html"} | set(legal.PAGES)
 NOINDEX |= {lpath(r, "es") for r in NOINDEX}
 newest = max(q["date"] for q in POSTS)
 # optional "updated" (YYYY-MM-DD) on a post or guide: set it when its description, related links or text change, so lastmod moves
