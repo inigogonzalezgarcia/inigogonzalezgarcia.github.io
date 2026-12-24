@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com https://giscus.app; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Windows 11 migration checklist · Iñigo González</title>
+<meta name="description" content="Printable checklist for a Windows 11 migration: requirements, applications, pilot, waves, the day after and the way back. No sign-up.">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/guias/checklist-migracion-windows-11.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/guias/checklist-migracion-windows-11.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/guias/checklist-migracion-windows-11.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/guias/checklist-migracion-windows-11.html">
+<link rel="alternate" type="application/rss+xml" title="Iñigo González · IT tools and guides" href="https://inigogonzalezgarcia.github.io/feed.xml">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Windows 11 migration checklist · Iñigo González">
+<meta property="og:description" content="Printable checklist for a Windows 11 migration: requirements, applications, pilot, waves, the day after and the way back. No sign-up.">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/guias/checklist-migracion-windows-11.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/site.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Windows 11 migration checklist · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ItemList","@id":"https://inigogonzalezgarcia.github.io/guias/checklist-migracion-windows-11.html","url":"https://inigogonzalezgarcia.github.io/guias/checklist-migracion-windows-11.html","name":"Windows 11 migration checklist","inLanguage":"en","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/about.html","sameAs":["https://www.linkedin.com/in/igonzalez93","https://github.com/inigogonzalezgarcia"]},"numberOfItems":20,"itemListElement":[{"@type":"ListItem","position":1,"name":"Inventory with the model, processor, TPM and user of each device"},{"@type":"ListItem","position":2,"name":"TPM 2.0 present and ready"},{"@type":"ListItem","position":3,"name":"Secure Boot turned on"},{"@type":"ListItem","position":4,"name":"Processor on Microsoft's list, 4 GB of RAM and 64 GB of disk"},{"@type":"ListItem","position":5,"name":"Devices that do not qualify have a replacement date"},{"@type":"ListItem","position":6,"name":"List of applications per team, with the person who approves each one"},{"@type":"ListItem","position":7,"name":"The vendor's support statement for the exact Windows 11 version"},{"@type":"ListItem","position":8,"name":"Excel add-ins, printing and .NET Framework 3.5 tested"},{"@type":"ListItem","position":9,"name":"Two or three devices per user group, with the same method you will use later"},{"@type":"ListItem","position":10,"name":"One or two weeks of real work"},{"@type":"ListItem","position":11,"name":"Faults closed or accepted in writing"},{"@type":"ListItem","position":12,"name":"Users told the date, how long it takes and who to call"},{"@type":"ListItem","position":13,"name":"A copy of the data that is not in OneDrive or on the network"},{"@type":"ListItem","position":14,"name":"Approved drivers in the package, above all the graphics one"},{"@type":"ListItem","position":15,"name":"A photo of the desks with several monitors"},{"@type":"ListItem","position":16,"name":"Someone walks the desks before the users arrive"},{"@type":"ListItem","position":17,"name":"No device is using the generic display adapter"},{"@type":"ListItem","position":18,"name":"The way back is still available and you know until when"},{"@type":"ListItem","position":19,"name":"Devices updated, pending and failed, reviewed every morning"},{"@type":"ListItem","position":20,"name":"The remaining Windows 10 devices have ESU or a retirement date"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://inigogonzalezgarcia.github.io/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://inigogonzalezgarcia.github.io/guias.html"},{"@type":"ListItem","position":3,"name":"Windows 11 migration checklist","item":"https://inigogonzalezgarcia.github.io/guias/checklist-migracion-windows-11.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="en">Skip to content</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Main"><a href="../journey.html"><span class="en">Journey</span></a><a href="../about.html"><span class="en">About</span></a><a href="../blog/"><span class="en">Blog</span></a><a href="../guias.html" aria-current="page"><span class="en">Guides</span></a><a href="../store.html"><span class="en">Services</span></a><a href="../recursos.html"><span class="en">Resources</span></a><a href="../links.html"><span class="en">Links</span></a></nav>
+    <div class="head-actions">
+      <a class="search-btn" href="../search.html" aria-label="Search the site"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="en">Menu</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../es/guias/checklist-migracion-windows-11.html" hreflang="es" aria-label="Leer esta página en español" lang="es"><span data-l="es">ES</span> · <span data-l="en" class="on">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="en">Close ×</span></button>
+  </div>
+  <nav aria-label="Menu"><a href="../journey.html"><span class="label">01</span><span class="en">Journey</span></a><a href="../about.html"><span class="label">02</span><span class="en">About</span></a><a href="../blog/"><span class="label">03</span><span class="en">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="en">Guides</span></a><a href="../store.html"><span class="label">05</span><span class="en">Services</span></a><a href="../recursos.html"><span class="label">06</span><span class="en">Resources</span></a><a href="../links.html"><span class="label">07</span><span class="en">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="en">Contact</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="../guias.html"><span class="en">Guides</span></a> · <span class="en">Printable checklist</span></p>
+    <h1><span class="en">Windows 11 migration checklist</span></h1>
+    <p class="lede"><span class="en">Twenty points, from the inventory to retiring the last Windows 10. Print one per site or per wave.</span></p><p class="label post-meta"><span class="en">20 checks</span> · <span class="en">24 Dec 2026</span></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap t-page k-page">
+    <div class="k-bar" id="kbar" hidden><button class="btn" id="kprint" type="button"><span class="en">Print or save as PDF</span></button><button class="k-clear" id="kclear" type="button"><span class="en">Clear all</span></button><p class="k-stat" id="kstat" role="status" aria-live="polite"></p></div>
+    <ul class="k-fields"><li><span class="en">Site or wave</span></li><li><span class="en">Date</span></li><li><span class="en">Owner</span></li></ul>
+    <section class="t-group"><h2><span class="en">Hardware</span></h2><p class="t-why k-more"><span class="en"><a class="k-more" href="windows-11-migrar-los-equipos-de-una-sede-con-sala-de-trading.html#hardware-which-pcs-can-upgrade">How to do it, step by step</a></span></p><ul class="k-list"><li><label><input type="checkbox"><span><span class="k-t"><span class="en">Inventory with the model, processor, TPM and user of each device</span></span><span class="k-ok"><span class="en">Right if: No device is left without an owner</span></span></span></label></li><li><label><input type="checkbox"><span><span class="k-t"><span class="en">TPM 2.0 present and ready</span></span><code>Get-Tpm | Select-Object TpmPresent, TpmReady</code><span class="k-ok"><span class="en">Right if: True and True</span></span></span></label></li><li><label><input type="checkbox"><span><span class="k-t"><span class="en">Secure Boot turned on</span></span><code>Confirm-SecureBootUEFI</code><span class="k-ok"><span class="en">Right if: True</span></span></span></label></li><li><label><input type="checkbox"><span><span class="k-t"><span class="en">Processor on Microsoft&#x27;s list, 4 GB of RAM and 64 GB of disk</span></span><span class="k-ok"><span class="en">Right if: The Intune readiness report marks it as capable</span></span></span></label></li><li><label><input type="checkbox"><span><span class="k-t"><span class="en">Devices that do not qualify have a replacement date</span></span><span class="k-ok"><span class="en">Right if: None is forced</span></span></span></label></li></ul></section>
+<section class="t-group"><h2><span class="en">Applications</span></h2><p class="t-why k-more"><span class="en"><a class="k-more" href="windows-11-migrar-los-equipos-de-una-sede-con-sala-de-trading.html#applications-the-list-business-signs-off">How to do it, step by step</a></span></p><ul class="k-list"><li><label><input type="checkbox"><span><span class="k-t"><span class="en">List of applications per team, with the person who approves each one</span></span><span class="k-ok"><span class="en">Right if: One name per application</span></span></span></label></li><li><label><input type="checkbox"><span><span class="k-t"><span class="en">The vendor&#x27;s support statement for the exact Windows 11 version</span></span><span class="k-ok"><span class="en">Right if: Filed with the list</span></span></span></label></li><li><label><input type="checkbox"><span><span class="k-t"><span class="en">Excel add-ins, printing and .NET Framework 3.5 tested</span></span><span class="k-ok"><span class="en">Right if: Tested by a user, not by IT</span></span></span></label></li></ul></section>
+<section class="t-group"><h2><span class="en">Pilot</span></h2><p class="t-why k-more"><span class="en"><a class="k-more" href="windows-11-migrar-los-equipos-de-una-sede-con-sala-de-trading.html#the-pilot">How to do it, step by step</a></span></p><ul class="k-list"><li><label><input type="checkbox"><span><span class="k-t"><span class="en">Two or three devices per user group, with the same method you will use later</span></span><span class="k-ok"><span class="en">Right if: Nothing done by hand</span></span></span></label></li><li><label><input type="checkbox"><span><span class="k-t"><span class="en">One or two weeks of real work</span></span><span class="k-ok"><span class="en">Right if: Including a month end, if possible</span></span></span></label></li><li><label><input type="checkbox"><span><span class="k-t"><span class="en">Faults closed or accepted in writing</span></span><span class="k-ok"><span class="en">Right if: None open without a decision</span></span></span></label></li></ul></section>
+<section class="t-group"><h2><span class="en">Each wave</span></h2><p class="t-why k-more"><span class="en"><a class="k-more" href="windows-11-migrar-los-equipos-de-una-sede-con-sala-de-trading.html#scheduling-by-desk-outside-hours">How to do it, step by step</a></span></p><ul class="k-list"><li><label><input type="checkbox"><span><span class="k-t"><span class="en">Users told the date, how long it takes and who to call</span></span><span class="k-ok"><span class="en">Right if: A week before and the day before</span></span></span></label></li><li><label><input type="checkbox"><span><span class="k-t"><span class="en">A copy of the data that is not in OneDrive or on the network</span></span><span class="k-ok"><span class="en">Right if: Checked, not assumed</span></span></span></label></li><li><label><input type="checkbox"><span><span class="k-t"><span class="en">Approved drivers in the package, above all the graphics one</span></span><span class="k-ok"><span class="en">Right if: Same model already tested in the pilot</span></span></span></label></li><li><label><input type="checkbox"><span><span class="k-t"><span class="en">A photo of the desks with several monitors</span></span><span class="k-ok"><span class="en">Right if: Screens, cables and dock</span></span></span></label></li></ul></section>
+<section class="t-group"><h2><span class="en">The day after</span></h2><p class="t-why k-more"><span class="en"><a class="k-more" href="windows-11-migrar-los-equipos-de-una-sede-con-sala-de-trading.html#the-ticket-after-the-upgrade-a-desk-lost-its-four-monitors">How to do it, step by step</a></span></p><ul class="k-list"><li><label><input type="checkbox"><span><span class="k-t"><span class="en">Someone walks the desks before the users arrive</span></span><span class="k-ok"><span class="en">Right if: Sign-in, screens, printer and applications</span></span></span></label></li><li><label><input type="checkbox"><span><span class="k-t"><span class="en">No device is using the generic display adapter</span></span><code>Get-PnpDevice -Class Display</code><span class="k-ok"><span class="en">Right if: It shows the card, not Microsoft Basic Display Adapter</span></span></span></label></li><li><label><input type="checkbox"><span><span class="k-t"><span class="en">The way back is still available and you know until when</span></span><code>DISM /Online /Get-OSUninstallWindow</code><span class="k-ok"><span class="en">Right if: 10 days unless you extended it</span></span></span></label></li></ul></section>
+<section class="t-group"><h2><span class="en">Closing</span></h2><p class="t-why k-more"><span class="en"><a class="k-more" href="windows-11-migrar-los-equipos-de-una-sede-con-sala-de-trading.html#tracking-the-migration">How to do it, step by step</a></span></p><ul class="k-list"><li><label><input type="checkbox"><span><span class="k-t"><span class="en">Devices updated, pending and failed, reviewed every morning</span></span><span class="k-ok"><span class="en">Right if: Errors with their code and ticket</span></span></span></label></li><li><label><input type="checkbox"><span><span class="k-t"><span class="en">The remaining Windows 10 devices have ESU or a retirement date</span></span><span class="k-ok"><span class="en">Right if: None without security patches</span></span></span></label></li></ul></section>
+    <section class="t-group"><h2><span class="en">Notes and tickets</span></h2><div class="k-notes"></div></section>
+    <section class="t-group k-more"><h2><span class="en">Where it comes from</span></h2><p class="t-why"><span class="en">The ticks are not kept when you close the page: to keep it, print it or save it as a PDF.</span></p>
+    <ul class="t-links"><li><a href="windows-11-migrar-los-equipos-de-una-sede-con-sala-de-trading.html"><span class="en">Windows 11 migration of a trading-floor site</span></a> · <span class="en">the full guide</span></li><li><a href="../blog/80-windows-11-migration-waves.html"><span class="en">Windows 11 migration waves tracker</span></a> · <span class="en">the tool that checks it for you</span></li><li><a href="checklist-salud-active-directory.html"><span class="en">Checklist: Active Directory health</span></a></li></ul></section>
+  </div>
+</section>
+<script src="../assets/checklist.js" defer></script>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="en">IT operations, Modern Workplace and infrastructure from Madrid. Open tools, guides and a free simulator to practise.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="en">Get in touch</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="en">Tools</span></dt><dd>82</dd></div><div><dt><span class="en">Guides</span></dt><dd>219</dd></div><div><dt><span class="en">In IT since</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div class="foot-col"><p class="foot-h label"><span class="en">The site</span></p><ul><li><a href="../journey.html"><span class="en">Journey</span></a></li><li><a href="../about.html"><span class="en">About</span></a></li><li><a href="../blog/"><span class="en">Blog</span></a></li><li><a href="../guias.html"><span class="en">Guides</span></a></li><li><a href="../store.html"><span class="en">Services</span></a></li><li><a href="../recursos.html"><span class="en">Resources</span></a></li><li><a href="../search.html"><span class="en">Search</span></a></li><li><a href="https://inigogonzalezgarcia.github.io/feed.xml">RSS</a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="en">Projects</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://fx-trading-lab.pages.dev/" target="_blank" rel="noopener noreferrer">Lab de Inversión <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://fx-trading-lab.pages.dev/backtests/leer-un-informe" target="_blank" rel="noopener noreferrer"><span class="en">Lab · how to read a backtest</span> <span aria-hidden="true">↗</span></a></li><li><a href="https://emss-studio.pages.dev/" target="_blank" rel="noopener noreferrer">EMSS <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/makina" target="_blank" rel="noopener noreferrer"><span class="en">EMSS · màkina sets</span> <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/hard-techno" target="_blank" rel="noopener noreferrer"><span class="en">EMSS · hard techno set</span> <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/hardcore" target="_blank" rel="noopener noreferrer"><span class="en">EMSS · hardcore set</span> <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="en">Tools on GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="en">Free</span></p><ul><li><a href="../guias.html"><span class="en">Step-by-step IT guides</span></a></li><li><a href="../error-codes.html"><span class="en">Error codes and event IDs</span></a></li><li><a href="../recursos.html"><span class="en">33 ideas and newsletter</span></a></li><li><span class="en"><a href="https://sysadmindesksbyigg.pages.dev/about#en" target="_blank" rel="noopener noreferrer">SysAdmin Desks: about <span aria-hidden="true">↗</span></a></span></li><li><span class="en"><a href="https://sysadmindesksbyigg.pages.dev/faq#en" target="_blank" rel="noopener noreferrer">Questions and answers <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="en">Legal notice</span></a></li><li><a href="../privacidad.html"><span class="en">Privacy and cookies</span></a></li><li><a href="../condiciones.html"><span class="en">Terms</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="en">Cookie settings</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="en">Hand-built in HTML, CSS and Python · Analytics only if you accept</span></span>
+      <a class="foot-up" href="#top"><span class="en">Back to top</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/consent.js"></script>
+<script src="../assets/xmas.js" defer></script>
+</body>
+</html>

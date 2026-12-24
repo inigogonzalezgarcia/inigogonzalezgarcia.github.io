@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com https://giscus.app; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Checklist de salud de Active Directory · Iñigo González</title>
+<meta name="description" content="Checklist imprimible de Active Directory: dcdiag, replicación, DNS, SYSVOL, hora y roles FSMO, con el comando y el resultado correcto. Sin registro.">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/es/guias/checklist-salud-active-directory.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/guias/checklist-salud-active-directory.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/guias/checklist-salud-active-directory.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/guias/checklist-salud-active-directory.html">
+<link rel="alternate" type="application/rss+xml" title="Iñigo González · herramientas y guías de IT" href="https://inigogonzalezgarcia.github.io/es/feed.xml">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Checklist de salud de Active Directory · Iñigo González">
+<meta property="og:description" content="Checklist imprimible de Active Directory: dcdiag, replicación, DNS, SYSVOL, hora y roles FSMO, con el comando y el resultado correcto. Sin registro.">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/es/guias/checklist-salud-active-directory.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/site.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Checklist de salud de Active Directory · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="../../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ItemList","@id":"https://inigogonzalezgarcia.github.io/es/guias/checklist-salud-active-directory.html","url":"https://inigogonzalezgarcia.github.io/es/guias/checklist-salud-active-directory.html","name":"Checklist de salud de Active Directory","inLanguage":"es","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/about.html","sameAs":["https://www.linkedin.com/in/igonzalez93","https://github.com/inigogonzalezgarcia"]},"numberOfItems":16,"itemListElement":[{"@type":"ListItem","position":1,"name":"Todos los controladores responden, y no hay ninguno que no conozcas"},{"@type":"ListItem","position":2,"name":"Las pruebas generales pasan en todos"},{"@type":"ListItem","position":3,"name":"El resumen no tiene errores"},{"@type":"ListItem","position":4,"name":"Ningún vínculo falla"},{"@type":"ListItem","position":5,"name":"No hay cola en ningún controlador"},{"@type":"ListItem","position":6,"name":"El DNS pasa en todos los controladores"},{"@type":"ListItem","position":7,"name":"Ningún controlador usa un DNS externo en su tarjeta de red"},{"@type":"ListItem","position":8,"name":"Los registros de cada controlador existen"},{"@type":"ListItem","position":9,"name":"SYSVOL replica con DFSR, no con FRS"},{"@type":"ListItem","position":10,"name":"SYSVOL y NETLOGON están compartidos en cada uno"},{"@type":"ListItem","position":11,"name":"DFSR está en estado normal"},{"@type":"ListItem","position":12,"name":"Todos tienen la misma hora que el emulador de PDC"},{"@type":"ListItem","position":13,"name":"Los cinco roles FSMO están en servidores que existen"},{"@type":"ListItem","position":14,"name":"La revisión diaria se ejecuta sola y alguien lee el resultado"},{"@type":"ListItem","position":15,"name":"Hay una copia del estado del sistema reciente y probada"},{"@type":"ListItem","position":16,"name":"Lo que ha fallado tiene un ticket"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://inigogonzalezgarcia.github.io/es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://inigogonzalezgarcia.github.io/es/guias.html"},{"@type":"ListItem","position":3,"name":"Checklist de salud de Active Directory","item":"https://inigogonzalezgarcia.github.io/es/guias/checklist-salud-active-directory.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="es">Saltar al contenido</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Principal"><a href="../journey.html"><span class="es">Viaje</span></a><a href="../about.html"><span class="es">Sobre mí</span></a><a href="../blog/"><span class="es">Blog</span></a><a href="../guias.html" aria-current="page"><span class="es">Guías</span></a><a href="../store.html"><span class="es">Servicios</span></a><a href="../recursos.html"><span class="es">Recursos</span></a><a href="../links.html"><span class="es">Links</span></a></nav>
+    <div class="head-actions">
+      <a class="search-btn" href="../search.html" aria-label="Buscar en la web"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="es">Menú</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../../guias/checklist-salud-active-directory.html" hreflang="en" aria-label="Read this page in English" lang="en"><span data-l="es" class="on">ES</span> · <span data-l="en">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="es">Cerrar ×</span></button>
+  </div>
+  <nav aria-label="Menú"><a href="../journey.html"><span class="label">01</span><span class="es">Viaje</span></a><a href="../about.html"><span class="label">02</span><span class="es">Sobre mí</span></a><a href="../blog/"><span class="label">03</span><span class="es">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="es">Guías</span></a><a href="../store.html"><span class="label">05</span><span class="es">Servicios</span></a><a href="../recursos.html"><span class="label">06</span><span class="es">Recursos</span></a><a href="../links.html"><span class="label">07</span><span class="es">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="es">Contacto</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="../guias.html"><span class="es">Guías</span></a> · <span class="es">Lista para imprimir</span></p>
+    <h1><span class="es">Checklist de salud de Active Directory</span></h1>
+    <p class="lede"><span class="es">Dieciséis comprobaciones con su comando y lo que tiene que salir. Para la revisión semanal, o antes y después de tocar un controlador de dominio.</span></p><p class="label post-meta"><span class="es">16 comprobaciones</span> · <span class="es">24 dic 2026</span></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap t-page k-page">
+    <div class="k-bar" id="kbar" hidden><button class="btn" id="kprint" type="button"><span class="es">Imprimir o guardar en PDF</span></button><button class="k-clear" id="kclear" type="button"><span class="es">Desmarcar todo</span></button><p class="k-stat" id="kstat" role="status" aria-live="polite"></p></div>
+    <ul class="k-fields"><li><span class="es">Dominio</span></li><li><span class="es">Fecha</span></li><li><span class="es">Hecho por</span></li></ul>
+    <section class="t-group"><h2><span class="es">Estado general</span></h2><p class="t-why k-more"><span class="es"><a class="k-more" href="active-directory-comprobar-la-salud-dcdiag-repadmin-dns-sysvol-y-un-dc-que-no-replica.html#dcdiag-el-chequeo-general">Cómo se hace, paso a paso</a></span></p><ul class="k-list"><li><label><input type="checkbox"><span><span class="k-t"><span class="es">Todos los controladores responden, y no hay ninguno que no conozcas</span></span><code>Get-ADDomainController -Filter * | Select-Object Name, Site, IPv4Address</code><span class="k-ok"><span class="es">Bien si: La lista coincide con tu documentación</span></span></span></label></li><li><label><input type="checkbox"><span><span class="k-t"><span class="es">Las pruebas generales pasan en todos</span></span><code>dcdiag /e /q</code><span class="k-ok"><span class="es">Bien si: No devuelve nada</span></span></span></label></li></ul></section>
+<section class="t-group"><h2><span class="es">Replicación</span></h2><p class="t-why k-more"><span class="es"><a class="k-more" href="active-directory-comprobar-la-salud-dcdiag-repadmin-dns-sysvol-y-un-dc-que-no-replica.html#repadmin-la-replicacion-de-ad">Cómo se hace, paso a paso</a></span></p><ul class="k-list"><li><label><input type="checkbox"><span><span class="k-t"><span class="es">El resumen no tiene errores</span></span><code>repadmin /replsummary</code><span class="k-ok"><span class="es">Bien si: 0 errores y un delta de minutos u horas, no de días</span></span></span></label></li><li><label><input type="checkbox"><span><span class="k-t"><span class="es">Ningún vínculo falla</span></span><code>repadmin /showrepl * /csv</code><span class="k-ok"><span class="es">Bien si: Number of Failures = 0 en todas las filas</span></span></span></label></li><li><label><input type="checkbox"><span><span class="k-t"><span class="es">No hay cola en ningún controlador</span></span><code>repadmin /queue DC01</code><span class="k-ok"><span class="es">Bien si: Cero o pocas peticiones, y bajando</span></span></span></label></li></ul></section>
+<section class="t-group"><h2><span class="es">DNS</span></h2><p class="t-why k-more"><span class="es"><a class="k-more" href="active-directory-comprobar-la-salud-dcdiag-repadmin-dns-sysvol-y-un-dc-que-no-replica.html#dns-lo-que-necesita-ad">Cómo se hace, paso a paso</a></span></p><ul class="k-list"><li><label><input type="checkbox"><span><span class="k-t"><span class="es">El DNS pasa en todos los controladores</span></span><code>dcdiag /test:dns /e /v</code><span class="k-ok"><span class="es">Bien si: PASS en la tabla resumen</span></span></span></label></li><li><label><input type="checkbox"><span><span class="k-t"><span class="es">Ningún controlador usa un DNS externo en su tarjeta de red</span></span><code>ipconfig /all</code><span class="k-ok"><span class="es">Bien si: Solo otros controladores y él mismo</span></span></span></label></li><li><label><input type="checkbox"><span><span class="k-t"><span class="es">Los registros de cada controlador existen</span></span><code>dcdiag /test:dns /s:DC01 /DnsRecordRegistration</code><span class="k-ok"><span class="es">Bien si: PASS en la columna RReg</span></span></span></label></li></ul></section>
+<section class="t-group"><h2><span class="es">SYSVOL y directivas</span></h2><p class="t-why k-more"><span class="es"><a class="k-more" href="active-directory-comprobar-la-salud-dcdiag-repadmin-dns-sysvol-y-un-dc-que-no-replica.html#sysvol-y-netlogon-con-dfsr">Cómo se hace, paso a paso</a></span></p><ul class="k-list"><li><label><input type="checkbox"><span><span class="k-t"><span class="es">SYSVOL replica con DFSR, no con FRS</span></span><code>dfsrmig /getmigrationstate</code><span class="k-ok"><span class="es">Bien si: Eliminado en todos los controladores</span></span></span></label></li><li><label><input type="checkbox"><span><span class="k-t"><span class="es">SYSVOL y NETLOGON están compartidos en cada uno</span></span><code>net share</code><span class="k-ok"><span class="es">Bien si: Aparecen los dos</span></span></span></label></li><li><label><input type="checkbox"><span><span class="k-t"><span class="es">DFSR está en estado normal</span></span><code>Get-DfsrState -ComputerName DC01</code><span class="k-ok"><span class="es">Bien si: Vacío, o ficheros que desaparecen en minutos</span></span></span></label></li></ul></section>
+<section class="t-group"><h2><span class="es">Hora y roles</span></h2><p class="t-why k-more"><span class="es"><a class="k-more" href="active-directory-comprobar-la-salud-dcdiag-repadmin-dns-sysvol-y-un-dc-que-no-replica.html#hora-y-roles-fsmo">Cómo se hace, paso a paso</a></span></p><ul class="k-list"><li><label><input type="checkbox"><span><span class="k-t"><span class="es">Todos tienen la misma hora que el emulador de PDC</span></span><code>w32tm /monitor</code><span class="k-ok"><span class="es">Bien si: Desfase de pocos segundos como mucho</span></span></span></label></li><li><label><input type="checkbox"><span><span class="k-t"><span class="es">Los cinco roles FSMO están en servidores que existen</span></span><code>netdom query fsmo</code><span class="k-ok"><span class="es">Bien si: Cinco nombres de controladores vivos</span></span></span></label></li></ul></section>
+<section class="t-group"><h2><span class="es">Que no dependa de tu memoria</span></h2><p class="t-why k-more"><span class="es"><a class="k-more" href="active-directory-comprobar-la-salud-dcdiag-repadmin-dns-sysvol-y-un-dc-que-no-replica.html#un-resumen-programado-y-la-rutina">Cómo se hace, paso a paso</a></span></p><ul class="k-list"><li><label><input type="checkbox"><span><span class="k-t"><span class="es">La revisión diaria se ejecuta sola y alguien lee el resultado</span></span><span class="k-ok"><span class="es">Bien si: El fichero de hoy existe</span></span></span></label></li><li><label><input type="checkbox"><span><span class="k-t"><span class="es">Hay una copia del estado del sistema reciente y probada</span></span><code>repadmin /showbackup</code><span class="k-ok"><span class="es">Bien si: Una fecha reciente en cada partición</span></span></span></label></li><li><label><input type="checkbox"><span><span class="k-t"><span class="es">Lo que ha fallado tiene un ticket</span></span><span class="k-ok"><span class="es">Bien si: Número de ticket anotado abajo</span></span></span></label></li></ul></section>
+    <section class="t-group"><h2><span class="es">Notas y tickets</span></h2><div class="k-notes"></div></section>
+    <section class="t-group k-more"><h2><span class="es">De dónde sale</span></h2><p class="t-why"><span class="es">Las casillas no se guardan al cerrar la página: si quieres conservarla, imprímela o guárdala en PDF.</span></p>
+    <ul class="t-links"><li><a href="active-directory-comprobar-la-salud-dcdiag-repadmin-dns-sysvol-y-un-dc-que-no-replica.html"><span class="es">Salud de Active Directory: dcdiag y repadmin</span></a> · <span class="es">la guía completa</span></li><li><a href="../blog/19-ad-infra-health-check.html"><span class="es">Chequeo de salud de Active Directory con PowerShell</span></a> · <span class="es">la herramienta que lo comprueba por ti</span></li><li><a href="checklist-migracion-windows-11.html"><span class="es">Checklist: Migración a Windows 11</span></a></li></ul></section>
+  </div>
+</section>
+<script src="../../assets/checklist.js" defer></script>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="es">Operaciones IT, Modern Workplace e infraestructura desde Madrid. Herramientas abiertas, guías y un simulador gratis para practicar.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="es">Escríbeme</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="es">Herramientas</span></dt><dd>82</dd></div><div><dt><span class="es">Guías</span></dt><dd>219</dd></div><div><dt><span class="es">En IT desde</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Pie de página">
+      <div class="foot-col"><p class="foot-h label"><span class="es">La web</span></p><ul><li><a href="../journey.html"><span class="es">Viaje</span></a></li><li><a href="../about.html"><span class="es">Sobre mí</span></a></li><li><a href="../blog/"><span class="es">Blog</span></a></li><li><a href="../guias.html"><span class="es">Guías</span></a></li><li><a href="../store.html"><span class="es">Servicios</span></a></li><li><a href="../recursos.html"><span class="es">Recursos</span></a></li><li><a href="../search.html"><span class="es">Buscar</span></a></li><li><a href="https://inigogonzalezgarcia.github.io/es/feed.xml">RSS</a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Proyectos</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://fx-trading-lab.pages.dev/" target="_blank" rel="noopener noreferrer">Lab de Inversión <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://fx-trading-lab.pages.dev/backtests/leer-un-informe" target="_blank" rel="noopener noreferrer"><span class="es">Lab · cómo leer un backtest</span> <span aria-hidden="true">↗</span></a></li><li><a href="https://emss-studio.pages.dev/" target="_blank" rel="noopener noreferrer">EMSS <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/makina" target="_blank" rel="noopener noreferrer"><span class="es">EMSS · sesiones de màkina</span> <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/hard-techno" target="_blank" rel="noopener noreferrer"><span class="es">EMSS · set de hard techno</span> <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/hardcore" target="_blank" rel="noopener noreferrer"><span class="es">EMSS · set de hardcore</span> <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="es">Herramientas en GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Gratis</span></p><ul><li><a href="../guias.html"><span class="es">Guías IT paso a paso</span></a></li><li><a href="../error-codes.html"><span class="es">Códigos de error y eventos</span></a></li><li><a href="../recursos.html"><span class="es">33 ideas y newsletter</span></a></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/about" target="_blank" rel="noopener noreferrer">SysAdmin Desks: qué es <span aria-hidden="true">↗</span></a></span></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/faq" target="_blank" rel="noopener noreferrer">Preguntas frecuentes <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="es">Aviso legal</span></a></li><li><a href="../privacidad.html"><span class="es">Privacidad y cookies</span></a></li><li><a href="../condiciones.html"><span class="es">Condiciones</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="es">Preferencias de cookies</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="es">Hecha a mano en HTML, CSS y Python · Analítica solo si la aceptas</span></span>
+      <a class="foot-up" href="#top"><span class="es">Volver arriba</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../../assets/data.js"></script>
+<script src="../../assets/app.js"></script>
+<script src="../../assets/consent.js"></script>
+<script src="../../assets/xmas.js" defer></script>
+</body>
+</html>
