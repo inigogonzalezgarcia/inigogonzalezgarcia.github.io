@@ -85,31 +85,32 @@
     <article class="prose guide">
       <div class="es" lang="es">
 <a class="practice-strip" href="https://sysadmindesksbyigg.pages.dev/?lang=es#/desk/servicedesk-backlog" target="_blank" rel="noopener noreferrer"><b>¿Prefieres practicarlo?</b><span>Resuelve el ticket simulado «El backlog del service desk no para de crecer» en SysAdmin Desks ↗</span></a>
-<h2>Qué vas a conseguir</h2>
+<details class="g-toc"><summary>Contenido <span>10 apartados</span></summary><nav aria-label="Contenido"><ul><li><a href="#que-vas-a-conseguir">Qué vas a conseguir</a></li><li><a href="#antes-de-empezar">Antes de empezar</a></li><li><a href="#las-cifras-que-importan">1. Las cifras que importan</a></li><li><a href="#donde-se-atascan">2. Dónde se atascan</a></li><li><a href="#limpiar">3. Limpiar</a></li><li><a href="#el-plan-de-cuatro-semanas">4. El plan de cuatro semanas</a></li><li><a href="#equipos-externos">5. Equipos externos</a></li><li><a href="#mantenerlo">6. Mantenerlo</a></li><li><a href="#el-ticket-el-backlog-del-service-desk-no-para-de-crecer">7. El ticket: &quot;el backlog del service desk no para de crecer&quot;</a></li><li><a href="#siguientes-pasos">Siguientes pasos</a></li></ul></nav></details>
+<h2 id="que-vas-a-conseguir">Qué vas a conseguir</h2>
 <p>Entender por qué crece el backlog del service desk y bajarlo de forma que no vuelva a crecer. No se trata de cerrar tickets a toda prisa un viernes: se trata de saber cuánto entra y cuánto sale, dónde se atasca y quién tiene qué.</p>
-<h2>Antes de empezar</h2>
+<h2 id="antes-de-empezar">Antes de empezar</h2>
 <ul><li>Un informe de la herramienta de tickets con todos los abiertos: grupo asignado, estado, fecha de creación, fecha de la última actualización, número de reasignaciones y reaperturas.</li><li>Las entradas y salidas de las últimas 12 semanas.</li><li>Una lista de los grupos de resolución con su dueño, incluidos los de proveedores externos.</li></ul>
 <figure class="g-map"><img src="../../assets/guides/backlog-del-service-desk-antiguedad-de-los-tickets-rebotes-entre-grupos-reaperturas-y-un-plan-para-reducirlo-es.svg" alt="Mapa de la guía «Backlog del service desk: antigüedad y plan»: sus 7 pasos, en orden" width="760" height="528" loading="lazy" decoding="async"><figcaption class="small muted">Los pasos de esta guía, de un vistazo.</figcaption></figure>
-<h2>1. Las cifras que importan</h2>
+<h2 id="las-cifras-que-importan">1. Las cifras que importan</h2>
 <ul><li><strong>Entradas frente a salidas por semana</strong>. Si entran 420 y salen 390, el backlog crece 30 a la semana pase lo que pase. Es la primera gráfica.</li><li><strong>Tramos de antigüedad</strong>: menos de 7 días, de 7 a 30, de 30 a 90, más de 90. Un backlog grande pero joven es carga; uno pequeño pero viejo es abandono.</li><li><strong>En espera</strong> (del usuario, de un proveedor, de un cambio): cuántos y desde cuándo. Muchos tickets &quot;en espera del usuario&quot; durante semanas son tickets que deberían haberse cerrado.</li><li><strong>Por grupo</strong>: dónde está el volumen y dónde la antigüedad.</li></ul>
-<h2>2. Dónde se atascan</h2>
+<h2 id="donde-se-atascan">2. Dónde se atascan</h2>
 <div class="g-table"><table><thead><tr><th>Señal</th><th>Qué suele significar</th></tr></thead><tbody><tr><td>Tickets con 3 o más reasignaciones</td><td>Categorías confusas o grupos que se devuelven el trabajo</td></tr><tr><td>Reaperturas altas</td><td>Se cierra sin confirmar con el usuario o sin resolver la causa</td></tr><tr><td>Una cola sin dueño</td><td>Nadie la mira; los tickets envejecen ahí</td></tr><tr><td>Muchos tickets del mismo tipo</td><td>Un problema sin abrir o una petición que se podría automatizar</td></tr><tr><td>Antigüedad alta en un proveedor</td><td>El contrato no tiene objetivos o no se revisan</td></tr></tbody></table></div>
 <p>Para los rebotes, mira los pares de grupos: si Redes devuelve a Puestos de trabajo y Puestos de trabajo a Redes, falta un criterio claro de quién se queda qué. Se arregla con una regla escrita y un ejemplo, no con un correo enfadado.</p>
-<h2>3. Limpiar</h2>
+<h2 id="limpiar">3. Limpiar</h2>
 <p>Antes de trabajar el backlog, quita lo que no es trabajo:</p>
 <ul><li><strong>Duplicados</strong> del mismo usuario o de la misma incidencia general.</li><li><strong>Peticiones obsoletas</strong>: altas de alguien que ya empezó, accesos que ya tiene, equipos ya entregados.</li><li><strong>En espera del usuario</strong> más de 10 días con tres recordatorios: se cierran con un mensaje claro de cómo reabrir.</li></ul>
 <p>Hazlo con criterios escritos y que los apruebe el responsable del servicio. La limpieza suele quitar entre el 10 y el 20 % del backlog sin resolver nada, y eso es bueno: eran números falsos.</p>
-<h2>4. El plan de cuatro semanas</h2>
+<h2 id="el-plan-de-cuatro-semanas">4. El plan de cuatro semanas</h2>
 <ol><li><strong>Semana 1</strong>: limpieza (punto 3) y reglas de asignación para los pares de grupos que más rebotan.</li><li><strong>Semana 2</strong>: los <strong>más antiguos primero</strong>. Cada grupo revisa sus tickets de más de 90 días en una reunión de una hora: resolver, escalar al dueño o cerrar con explicación.</li><li><strong>Semana 3</strong>: los tipos que más se repiten. Si una petición llega 40 veces al mes, se convierte en un formulario con aprobación automática o en un artículo de autoservicio. Si es una incidencia que se repite, un <strong>problema</strong> (la guía de <a href="gestion-de-problemas-de-incidencias-repetidas-a-la-causa-raiz-5-porques-ishikawa-errores-conocidos-y-soluciones-temporales.html">gestión de problemas</a> explica cómo).</li><li><strong>Semana 4</strong>: carga por persona y por equipo. Si un grupo tiene el doble de tickets por persona que el resto de forma sostenida, es falta de capacidad o de formación, y se decide con datos.</li></ol>
-<h2>5. Equipos externos</h2>
+<h2 id="equipos-externos">5. Equipos externos</h2>
 <p>Con un proveedor o un equipo en otro país, el backlog compartido necesita:</p>
 <ul><li>Objetivos en el contrato por <strong>antigüedad</strong>, no solo por tiempo de primera respuesta.</li><li>Una revisión semanal conjunta de sus tickets más antiguos, con nombres.</li><li>Un camino de escalado conocido por los dos lados.</li><li>El mismo criterio de cierre: el usuario confirma o pasan los días acordados sin respuesta.</li></ul>
-<h2>6. Mantenerlo</h2>
+<h2 id="mantenerlo">6. Mantenerlo</h2>
 <p>Una revisión <strong>semanal de 30 minutos</strong> con los responsables de cada grupo:</p>
 <ul><li>Entradas frente a salidas de la semana.</li><li>Tickets de más de 30 días por grupo, con los cinco más viejos por nombre.</li><li>Reasignaciones y reaperturas.</li><li>Una decisión o acción por semana, con dueño.</li></ul>
-<h2>7. El ticket: &quot;el backlog del service desk no para de crecer&quot;</h2>
+<h2 id="el-ticket-el-backlog-del-service-desk-no-para-de-crecer">7. El ticket: &quot;el backlog del service desk no para de crecer&quot;</h2>
 <ol><li>1.140 tickets abiertos. Entradas 420 a la semana, salidas 390.</li><li>Limpieza: 160 duplicados, obsoletos y en espera abandonados. Quedan 980.</li><li>El par Puestos de trabajo ↔ Aplicaciones concentra el 30 % de las reasignaciones: se escribe quién se queda las incidencias de impresión desde aplicaciones.</li><li>Las altas de acceso a carpetas son 60 a la semana: se convierten en un formulario con aprobación del dueño de la carpeta.</li><li>A las cuatro semanas: 610 abiertos, salidas por encima de entradas, y la revisión semanal en marcha.</li></ol>
-<h2>Siguientes pasos</h2>
+<h2 id="siguientes-pasos">Siguientes pasos</h2>
 <ul><li>La guía de <a href="jira-service-management-un-ticket-bien-hecho.html">Jira Service Management: un ticket bien hecho</a>, porque un buen ticket rebota menos.</li><li>La de <a href="incidencia-grave-major-incident-declarar-roles-puente-comunicaciones-cronologia-y-revision-posterior.html">incidencia grave</a>, para lo que no puede esperar en la cola.</li></ul>
 <p class="practica">¿Quieres practicarlo? Resuelve el ticket <a href="https://sysadmindesksbyigg.pages.dev/tickets/servicedesk-backlog">«El backlog del service desk no para de crecer»</a> en SysAdmin Desks, gratis y en el navegador.</p>
 <p>¿Falta algo o en tu entorno es distinto? <a href="../about.html#contacto">Escríbeme</a> y lo corrijo.</p>

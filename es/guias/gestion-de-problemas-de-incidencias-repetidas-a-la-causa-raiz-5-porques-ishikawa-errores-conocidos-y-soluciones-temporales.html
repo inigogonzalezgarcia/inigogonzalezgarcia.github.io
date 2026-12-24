@@ -85,38 +85,39 @@
     <article class="prose guide">
       <div class="es" lang="es">
 <a class="practice-strip" href="https://sysadmindesksbyigg.pages.dev/?lang=es#/desk/monday-problem" target="_blank" rel="noopener noreferrer"><b>¿Prefieres practicarlo?</b><span>Resuelve el ticket simulado «El mismo incidente cada lunes» en SysAdmin Desks ↗</span></a>
-<h2>Qué vas a conseguir</h2>
+<details class="g-toc"><summary>Contenido <span>11 apartados</span></summary><nav aria-label="Contenido"><ul><li><a href="#que-vas-a-conseguir">Qué vas a conseguir</a></li><li><a href="#antes-de-empezar">Antes de empezar</a></li><li><a href="#encontrar-los-problemas">1. Encontrar los problemas</a></li><li><a href="#abrir-el-problema">2. Abrir el problema</a></li><li><a href="#los-5-porques">3. Los 5 porqués</a></li><li><a href="#ishikawa-cuando-hay-muchas-causas-posibles">4. Ishikawa, cuando hay muchas causas posibles</a></li><li><a href="#error-conocido-y-solucion-temporal">5. Error conocido y solución temporal</a></li><li><a href="#la-solucion-definitiva">6. La solución definitiva</a></li><li><a href="#cerrar-con-numeros">7. Cerrar con números</a></li><li><a href="#el-ticket-el-mismo-incidente-cada-lunes">8. El ticket: &quot;el mismo incidente cada lunes&quot;</a></li><li><a href="#siguientes-pasos">Siguientes pasos</a></li></ul></nav></details>
+<h2 id="que-vas-a-conseguir">Qué vas a conseguir</h2>
 <p>Dejar de resolver la misma incidencia cada lunes. La gestión de problemas busca <strong>por qué</strong> se repiten las incidencias y lo arregla una vez. Aquí tienes cómo encontrarlas en los datos, cómo llegar a la causa sin reuniones eternas y cómo demostrar que se ha arreglado.</p>
-<h2>Antes de empezar</h2>
+<h2 id="antes-de-empezar">Antes de empezar</h2>
 <ul><li>Los datos de incidencias de los últimos tres meses con categoría, servicio, configuración afectada (CI) y fecha, exportados de la herramienta de tickets.</li><li>Un <strong>responsable de problemas</strong> (puede ser una persona a tiempo parcial) que dé seguimiento, aunque no los resuelva todos.</li><li>En la herramienta, el registro de <em>problema</em> y de <em>error conocido</em> enlazable con incidencias y cambios.</li></ul>
 <figure class="g-map"><img src="../../assets/guides/gestion-de-problemas-de-incidencias-repetidas-a-la-causa-raiz-5-porques-ishikawa-errores-conocidos-y-soluciones-temporales-es.svg" alt="Mapa de la guía «Gestión de problemas y causa raíz (RCA)»: sus 8 pasos, en orden" width="760" height="586" loading="lazy" decoding="async"><figcaption class="small muted">Los pasos de esta guía, de un vistazo.</figcaption></figure>
-<h2>1. Encontrar los problemas</h2>
+<h2 id="encontrar-los-problemas">1. Encontrar los problemas</h2>
 <p>Tres fuentes:</p>
 <ul><li><strong>Reactiva</strong>: después de cada incidencia grave se abre un problema, siempre.</li><li><strong>Tendencias</strong>: agrupa las incidencias por servicio, CI y categoría. Lo que se repite más de unas pocas veces al mes con la misma solución es un candidato.</li><li><strong>El service desk</strong>: pregunta qué tickets están hartos de resolver. Saben la respuesta sin mirar ningún informe.</li></ul>
 <p>Prioriza por <strong>horas perdidas</strong> (número de incidencias por tiempo de resolución por usuarios afectados), no por número de tickets: veinte tickets de cinco minutos pesan menos que tres de una mañana entera.</p>
-<h2>2. Abrir el problema</h2>
+<h2 id="abrir-el-problema">2. Abrir el problema</h2>
 <figure class="ui"><figcaption class="ui-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">Problema · PRB-2026-0042</span></figcaption><div class="ui-body"><div class="ui-field"><span class="ui-k">Título</span><span class="ui-v">La aplicación de nóminas no abre los lunes a primera hora</span></div><div class="ui-field"><span class="ui-k">Alcance</span><span class="ui-v">9 incidencias en 6 semanas, todas lunes entre 8:00 y 9:30, 40 usuarios</span></div><div class="ui-field"><span class="ui-k">Servicio / CI</span><span class="ui-v">Nóminas · servidor APP-NOM-01</span></div><div class="ui-field"><span class="ui-k">Solución temporal actual</span><span class="ui-v">reiniciar el servicio de la aplicación (lo hace el service desk)</span></div><div class="ui-field"><span class="ui-k">Dueño</span><span class="ui-v">equipo de aplicaciones</span></div><div class="ui-field"><span class="ui-k">Incidencias enlazadas</span><span class="ui-v">9</span></div></div></figure>
-<h2>3. Los 5 porqués</h2>
+<h2 id="los-5-porques">3. Los 5 porqués</h2>
 <p>Preguntar &quot;¿por qué?&quot; hasta llegar a algo que se pueda <strong>cambiar</strong>. No siempre son cinco; se para cuando la respuesta es una acción:</p>
 <ol><li>¿Por qué no abre la aplicación? Porque el servicio no responde.</li><li>¿Por qué no responde? Porque se queda sin memoria.</li><li>¿Por qué se queda sin memoria los lunes? Porque el domingo por la noche se ejecuta un proceso de recálculo que carga todo el histórico.</li><li>¿Por qué carga todo el histórico? Porque el proceso se configuró así en la migración y nadie lo revisó.</li><li>¿Por qué nadie lo revisó? Porque no estaba en la lista de pruebas de la migración.</li></ol>
 <p>Causa raíz: <strong>la configuración del proceso de recálculo</strong>. Y una causa del proceso: la lista de pruebas de migraciones no incluye los trabajos programados.</p>
-<h2>4. Ishikawa, cuando hay muchas causas posibles</h2>
+<h2 id="ishikawa-cuando-hay-muchas-causas-posibles">4. Ishikawa, cuando hay muchas causas posibles</h2>
 <p>Si el problema es difuso (la VPN va lenta, a veces, a algunos), el diagrama de espina de pescado ayuda a no quedarse en la primera hipótesis. Se ponen las categorías y, en cada una, las posibles causas:</p>
 <div class="g-table"><table><thead><tr><th>Categoría</th><th>Posibles causas</th></tr></thead><tbody><tr><td>Personas</td><td>Usuarios en redes domésticas con wifi saturado</td></tr><tr><td>Proceso</td><td>Copias de OneDrive en horario laboral por el túnel</td></tr><tr><td>Tecnología</td><td>Concentrador de VPN al 90 % de CPU en horas punta</td></tr><tr><td>Proveedor</td><td>Ancho de banda del circuito de internet contratado</td></tr><tr><td>Entorno</td><td>Zona horaria: dos sedes conectando a la vez</td></tr><tr><td>Datos</td><td>Rutas de túnel completo cuando podrían ser divididas</td></tr></tbody></table></div>
 <p>Cada causa se comprueba con un dato, no con una opinión. Las que se confirman pasan a las acciones.</p>
-<h2>5. Error conocido y solución temporal</h2>
+<h2 id="error-conocido-y-solucion-temporal">5. Error conocido y solución temporal</h2>
 <p>Mientras llega la solución definitiva, el service desk necesita saber qué hacer. Se registra el <strong>error conocido</strong>:</p>
 <ul><li><strong>Síntoma</strong>, tal como lo describe el usuario (&quot;nóminas no abre el lunes&quot;).</li><li><strong>Causa</strong> conocida, en una línea.</li><li><strong>Solución temporal</strong> paso a paso, la que funciona hoy.</li><li>Enlace al problema, para que cada nueva incidencia se asocie y se cuente.</li></ul>
 <p>Con eso, el service desk resuelve en minutos y no escala lo que ya se sabe.</p>
-<h2>6. La solución definitiva</h2>
+<h2 id="la-solucion-definitiva">6. La solución definitiva</h2>
 <p>La corrección va por <strong>gestión de cambios</strong>: el problema no cambia producción por su cuenta. En el ejemplo, un cambio para que el recálculo procese solo el mes en curso y otro (de proceso, sin tocar sistemas) para añadir los trabajos programados a la lista de pruebas de migraciones. La guía de <a href="gestion-de-cambios-y-cab-tipos-de-cambio-riesgo-ventana-vuelta-atras-congelacion-y-cambios-de-emergencia.html">gestión de cambios y CAB</a> cubre ese paso.</p>
-<h2>7. Cerrar con números</h2>
+<h2 id="cerrar-con-numeros">7. Cerrar con números</h2>
 <p>Un problema se cierra cuando se comprueba, no cuando se aplica el cambio:</p>
 <ul><li>Se fija un periodo de observación (por ejemplo, seis lunes).</li><li>Se cuentan las incidencias enlazadas en ese periodo. Objetivo: cero, o una reducción acordada.</li><li>Si vuelven, el problema se reabre: la causa no era esa, o no era la única.</li></ul>
 <p>Una vez al mes, al comité de servicio: problemas abiertos, antigüedad, horas ahorradas por los cerrados. Es el argumento para que la gestión de problemas tenga tiempo.</p>
-<h2>8. El ticket: &quot;el mismo incidente cada lunes&quot;</h2>
+<h2 id="el-ticket-el-mismo-incidente-cada-lunes">8. El ticket: &quot;el mismo incidente cada lunes&quot;</h2>
 <ol><li>El service desk lo saca en la reunión de equipo: nóminas, cada lunes. Se abre PRB-2026-0042 con nueve incidencias enlazadas.</li><li>Error conocido publicado el mismo día con la solución temporal (reiniciar el servicio).</li><li>5 porqués con el equipo de aplicaciones en 30 minutos: el recálculo del domingo carga todo el histórico.</li><li>Cambio aprobado y aplicado el martes. Seis lunes sin incidencias: problema cerrado. Unas 14 horas de usuarios recuperadas al mes.</li></ol>
-<h2>Siguientes pasos</h2>
+<h2 id="siguientes-pasos">Siguientes pasos</h2>
 <ul><li>La guía de <a href="incidencia-grave-major-incident-declarar-roles-puente-comunicaciones-cronologia-y-revision-posterior.html">incidencia grave</a>, de donde salen muchos problemas.</li><li>Para que el service desk encuentre las soluciones temporales, la de <a href="confluence-espacio-de-it-y-runbooks-que-se-usan.html">runbooks en Confluence</a>.</li></ul>
 <p class="practica">¿Quieres practicarlo? Resuelve el ticket <a href="https://sysadmindesksbyigg.pages.dev/tickets/monday-problem">«El mismo incidente cada lunes»</a> en SysAdmin Desks, gratis y en el navegador.</p>
 <p>¿Falta algo o en tu entorno es distinto? <a href="../about.html#contacto">Escríbeme</a> y lo corrijo.</p>

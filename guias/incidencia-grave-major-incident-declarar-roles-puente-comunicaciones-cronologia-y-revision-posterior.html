@@ -86,37 +86,38 @@
       
       <div class="en" lang="en">
 <a class="practice-strip" href="https://sysadmindesksbyigg.pages.dev/?lang=en#/desk/major-incident-mail" target="_blank" rel="noopener noreferrer"><b>Rather practise it?</b><span>Solve the simulated ticket "Mail is down: you lead the major incident" in SysAdmin Desks ↗</span></a>
-<h2>What you will achieve</h2>
+<details class="g-toc"><summary>Contents <span>11 sections</span></summary><nav aria-label="Contents"><ul><li><a href="#what-you-will-achieve">What you will achieve</a></li><li><a href="#before-you-start">Before you start</a></li><li><a href="#when-to-declare-it">1. When to declare it</a></li><li><a href="#the-roles">2. The roles</a></li><li><a href="#the-first-15-minutes">3. The first 15 minutes</a></li><li><a href="#communications">4. Communications</a></li><li><a href="#the-timeline">5. The timeline</a></li><li><a href="#when-it-counts-as-resolved">6. When it counts as resolved</a></li><li><a href="#the-review">7. The review</a></li><li><a href="#the-ticket-email-is-not-going-out">8. The ticket: &quot;email is not going out&quot;</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav></details>
+<h2 id="what-you-will-achieve">What you will achieve</h2>
 <p>A procedure for when something important goes down: someone declares it quickly, one person coordinates while engineers fix, users and management know what is going on without calling every five minutes, and a useful review follows. The aim is not only to fix it sooner: it is to stop chaos from making the outage longer.</p>
-<h2>Before you start</h2>
+<h2 id="before-you-start">Before you start</h2>
 <ul><li>An agreed <strong>priority matrix</strong> (impact by urgency) that makes clear what a P1 is.</li><li>An <strong>on-call</strong> list of who answers for each service, nights and weekends included.</li><li>A fixed bridge channel (a permanent Teams meeting, a conference number) and a user communication channel (status page, mailing list, intranet banner).</li><li>The templates in this document, already copied into your ticketing tool or Confluence.</li></ul>
 <figure class="g-map"><img src="../assets/guides/incidencia-grave-major-incident-declarar-roles-puente-comunicaciones-cronologia-y-revision-posterior-en.svg" alt="Map of the guide &quot;Major incident management: roles, comms, review&quot;: its 8 steps, in order" width="760" height="586" loading="lazy" decoding="async"><figcaption class="small muted">The steps of this guide at a glance.</figcaption></figure>
-<h2>1. When to declare it</h2>
+<h2 id="when-to-declare-it">1. When to declare it</h2>
 <p>An incident is major when it meets <strong>any</strong> of these conditions, without waiting &quot;to see if it sorts itself out&quot;:</p>
 <ul><li>A critical service is down or so degraded it cannot be used (mail, ERP, the operations platform, a site&#x27;s network).</li><li>It affects many users at once or a critical group (a trading floor, the emergency department, stores before opening).</li><li>There is a security or data risk, or a risk of breaching a legal obligation or regulatory deadline.</li><li>The expected duration exceeds what the business can tolerate.</li></ul>
 <p class="g-tip">When in doubt, declare. Downgrading a major incident costs one message; declaring it late costs hours.</p>
-<h2>2. The roles</h2>
+<h2 id="the-roles">2. The roles</h2>
 <div class="g-table"><table><thead><tr><th>Role</th><th>What they do</th><th>What they do not do</th></tr></thead><tbody><tr><td>Incident manager</td><td>Coordinates, sets priorities, calls for help, keeps time</td><td>Fix it with their own hands</td></tr><tr><td>Technical lead</td><td>Leads diagnosis and the fix on the bridge</td><td>Write to users</td></tr><tr><td>Communications</td><td>Sends updates to users and management at the agreed cadence</td><td>Promise times nobody has given</td></tr><tr><td>Scribe</td><td>Keeps the timeline: time, what was seen, what was decided, by whom</td><td>Speculate on the cause</td></tr></tbody></table></div>
 <p>In a small team one person can hold two roles, but <strong>never</strong> incident manager and technical lead together: whoever is inside the problem cannot see the whole.</p>
-<h2>3. The first 15 minutes</h2>
+<h2 id="the-first-15-minutes">3. The first 15 minutes</h2>
 <ol><li><strong>Declare</strong>: P1 ticket, page the on-call manager and open the bridge.</li><li><strong>Confirm the impact</strong>: which service, which users or sites, since when. One look at monitoring and two calls are enough.</li><li><strong>First update</strong> to users and management, even before the cause is known.</li><li><strong>Call whoever is needed</strong>: vendor, network team, manufacturer. Better too many on the bridge than too few.</li><li><strong>Ask what changed</strong>: the change calendar is the first clue in half the cases.</li></ol>
-<h2>4. Communications</h2>
+<h2 id="communications">4. Communications</h2>
 <p>Every 30 minutes (or the agreed cadence), <strong>even with no news</strong>. Silence breeds calls and escalations.</p>
 <figure class="ui"><figcaption class="ui-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">User update · template</span></figcaption><div class="ui-body"><div class="ui-field"><span class="ui-k">Subject</span><span class="ui-v">[Incident] Email unavailable · update 10:30</span></div><div class="ui-field"><span class="ui-k">What is happening</span><span class="ui-v">Email cannot be sent or received since 9:12.</span></div><div class="ui-field"><span class="ui-k">Who is affected</span><span class="ui-v">The whole organisation. Teams and other apps work.</span></div><div class="ui-field"><span class="ui-k">What we are doing</span><span class="ui-v">The technical team and the vendor are working on the cause.</span></div><div class="ui-field"><span class="ui-k">What you can do</span><span class="ui-v">For anything urgent, use Teams or the phone.</span></div><div class="ui-field"><span class="ui-k">Next update</span><span class="ui-v">11:00</span></div></div></figure>
 <p>To management, the same with two more lines: <strong>business impact</strong> (orders not coming in, stores unable to take payments) and <strong>decisions that may be needed</strong> (activating a contingency plan, informing customers).</p>
-<h2>5. The timeline</h2>
+<h2 id="the-timeline">5. The timeline</h2>
 <p>The scribe writes in the ticket or a shared document, as it happens:</p>
 <div class="g-table"><table><thead><tr><th>Time</th><th>What</th></tr></thead><tbody><tr><td>09:12</td><td>First monitoring alert: mail send queue growing</td></tr><tr><td>09:20</td><td>Service desk takes 14 calls. Major incident declared</td></tr><tr><td>09:31</td><td>First user update</td></tr><tr><td>09:45</td><td>The vendor confirms an issue on their side in one region</td></tr><tr><td>10:40</td><td>Service restored. Watched for 30 minutes</td></tr><tr><td>11:10</td><td>Major incident closed. A problem record is opened</td></tr></tbody></table></div>
 <p>Without a timeline, the review is done from memory, and memory is wrong.</p>
-<h2>6. When it counts as resolved</h2>
+<h2 id="when-it-counts-as-resolved">6. When it counts as resolved</h2>
 <p>When the service works for users (not just &quot;the server is up&quot;), confirmed with someone from the business and after a period of watching. The <strong>last update</strong> says it is resolved, whether users need to do anything (restart Outlook, resend an order) and that a review will follow.</p>
 <p>You do not need the root cause to close the incident: that is what the <strong>problem</strong> record is for. The <a href="gestion-de-problemas-de-incidencias-repetidas-a-la-causa-raiz-5-porques-ishikawa-errores-conocidos-y-soluciones-temporales.html">problem management</a> guide continues from here.</p>
-<h2>7. The review</h2>
+<h2 id="the-review">7. The review</h2>
 <p>Within five days, a one-hour meeting with those who were on the bridge:</p>
 <ul><li><strong>Blameless</strong>: look for what allowed it to happen and what delayed the fix, not for who got it wrong.</li><li>The timeline reviewed and completed.</li><li><strong>What worked and what did not</strong>: detection, declaration, the bridge, the updates.</li><li><strong>Actions</strong>: each with an owner and a date, in the ticketing tool. A review with no actions is just a chat.</li></ul>
-<h2>8. The ticket: &quot;email is not going out&quot;</h2>
+<h2 id="the-ticket-email-is-not-going-out">8. The ticket: &quot;email is not going out&quot;</h2>
 <ol><li>9:20, 14 calls in eight minutes. The on-call person declares a P1 without waiting.</li><li>Bridge open at 9:22 with mail, network and the vendor. Incident manager: the service desk shift lead; technical lead: the Exchange administrator.</li><li>Updates at 9:31, 10:00, 10:30 and the closing one at 11:10.</li><li>Review on Thursday: monitoring caught the queue at 9:12, but the alert went to a mailbox nobody watched. Action: the alert moves to the on-call tool, owner the monitoring team, due on the 15th.</li></ol>
-<h2>Next steps</h2>
+<h2 id="next-steps">Next steps</h2>
 <ul><li>The <a href="monitorizacion-desplegar-alarmas-y-responder-en-plataformas-24x7.html">monitoring: deploy alarms and respond to them</a> guide covers detection.</li><li>To stop a change causing the next one, see <a href="gestion-de-cambios-y-cab-tipos-de-cambio-riesgo-ventana-vuelta-atras-congelacion-y-cambios-de-emergencia.html">change management and the CAB</a>.</li></ul>
 <p class="practica">Want to practise it? Solve the ticket <a href="https://sysadmindesksbyigg.pages.dev/tickets/major-incident-mail#en">“Mail is down: you lead the major incident”</a> in SysAdmin Desks, free and in your browser.</p>
 <p>Is something missing, or different in your environment? <a href="../about.html#contacto">Get in touch</a> and I'll fix it.</p>

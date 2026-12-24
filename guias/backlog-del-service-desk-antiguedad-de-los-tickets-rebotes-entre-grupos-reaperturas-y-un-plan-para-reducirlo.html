@@ -86,31 +86,32 @@
       
       <div class="en" lang="en">
 <a class="practice-strip" href="https://sysadmindesksbyigg.pages.dev/?lang=en#/desk/servicedesk-backlog" target="_blank" rel="noopener noreferrer"><b>Rather practise it?</b><span>Solve the simulated ticket "The service desk backlog keeps growing" in SysAdmin Desks ↗</span></a>
-<h2>What you will achieve</h2>
+<details class="g-toc"><summary>Contents <span>10 sections</span></summary><nav aria-label="Contents"><ul><li><a href="#what-you-will-achieve">What you will achieve</a></li><li><a href="#before-you-start">Before you start</a></li><li><a href="#the-numbers-that-matter">1. The numbers that matter</a></li><li><a href="#where-they-get-stuck">2. Where they get stuck</a></li><li><a href="#clean-up">3. Clean up</a></li><li><a href="#the-four-week-plan">4. The four-week plan</a></li><li><a href="#external-teams">5. External teams</a></li><li><a href="#keep-it-there">6. Keep it there</a></li><li><a href="#the-ticket-the-service-desk-backlog-keeps-growing">7. The ticket: &quot;the service desk backlog keeps growing&quot;</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav></details>
+<h2 id="what-you-will-achieve">What you will achieve</h2>
 <p>Understand why the service desk backlog grows and bring it down so it does not grow back. It is not about closing tickets in a rush on a Friday: it is about knowing how much comes in and goes out, where it gets stuck and who holds what.</p>
-<h2>Before you start</h2>
+<h2 id="before-you-start">Before you start</h2>
 <ul><li>A report from the ticketing tool with every open ticket: assigned group, state, creation date, last update date, number of reassignments and reopens.</li><li>Inflow and outflow for the last 12 weeks.</li><li>A list of resolver groups with their owner, including external suppliers&#x27; groups.</li></ul>
 <figure class="g-map"><img src="../assets/guides/backlog-del-service-desk-antiguedad-de-los-tickets-rebotes-entre-grupos-reaperturas-y-un-plan-para-reducirlo-en.svg" alt="Map of the guide &quot;Service desk backlog and ticket ageing: a plan&quot;: its 7 steps, in order" width="760" height="528" loading="lazy" decoding="async"><figcaption class="small muted">The steps of this guide at a glance.</figcaption></figure>
-<h2>1. The numbers that matter</h2>
+<h2 id="the-numbers-that-matter">1. The numbers that matter</h2>
 <ul><li><strong>Inflow versus outflow per week</strong>. If 420 come in and 390 go out, the backlog grows by 30 a week whatever else happens. It is the first chart.</li><li><strong>Age bands</strong>: under 7 days, 7 to 30, 30 to 90, over 90. A large but young backlog is load; a small but old one is neglect.</li><li><strong>On hold</strong> (waiting for the user, a supplier, a change): how many and since when. Many tickets &quot;waiting for user&quot; for weeks are tickets that should have been closed.</li><li><strong>By group</strong>: where the volume is and where the age is.</li></ul>
-<h2>2. Where they get stuck</h2>
+<h2 id="where-they-get-stuck">2. Where they get stuck</h2>
 <div class="g-table"><table><thead><tr><th>Signal</th><th>What it usually means</th></tr></thead><tbody><tr><td>Tickets with 3 or more reassignments</td><td>Confusing categories or groups passing work back</td></tr><tr><td>High reopens</td><td>Closed without confirming with the user or fixing the cause</td></tr><tr><td>A queue with no owner</td><td>Nobody looks at it; tickets age there</td></tr><tr><td>Many tickets of the same type</td><td>An unopened problem or a request that could be automated</td></tr><tr><td>High age at a supplier</td><td>The contract has no targets or nobody reviews them</td></tr></tbody></table></div>
 <p>For bouncing, look at group pairs: if Network sends back to End User Computing and EUC back to Network, a clear rule of who keeps what is missing. It is fixed with a written rule and an example, not an angry email.</p>
-<h2>3. Clean up</h2>
+<h2 id="clean-up">3. Clean up</h2>
 <p>Before working the backlog, remove what is not work:</p>
 <ul><li><strong>Duplicates</strong> from the same user or the same wider incident.</li><li><strong>Stale requests</strong>: accounts for someone who already started, access they already have, devices already delivered.</li><li><strong>Waiting for user</strong> over 10 days with three reminders: closed with a clear message on how to reopen.</li></ul>
 <p>Do it with written criteria approved by the service owner. Clean-up usually removes 10 to 20 % of the backlog without resolving anything, and that is good: they were false numbers.</p>
-<h2>4. The four-week plan</h2>
+<h2 id="the-four-week-plan">4. The four-week plan</h2>
 <ol><li><strong>Week 1</strong>: clean-up (step 3) and assignment rules for the group pairs that bounce most.</li><li><strong>Week 2</strong>: <strong>oldest first</strong>. Each group reviews its tickets over 90 days in a one-hour meeting: resolve, escalate to the owner or close with an explanation.</li><li><strong>Week 3</strong>: the most repeated types. If a request arrives 40 times a month, it becomes a form with automatic approval or a self-service article. If it is a repeating incident, a <strong>problem</strong> (the <a href="gestion-de-problemas-de-incidencias-repetidas-a-la-causa-raiz-5-porques-ishikawa-errores-conocidos-y-soluciones-temporales.html">problem management</a> guide explains how).</li><li><strong>Week 4</strong>: load per person and per team. If a group consistently has twice the tickets per person of the rest, it is a lack of capacity or training, and it is decided with data.</li></ol>
-<h2>5. External teams</h2>
+<h2 id="external-teams">5. External teams</h2>
 <p>With a supplier or a team in another country, a shared backlog needs:</p>
 <ul><li>Contract targets on <strong>age</strong>, not just on first response time.</li><li>A weekly joint review of their oldest tickets, by name.</li><li>An escalation path known on both sides.</li><li>The same closure rule: the user confirms or the agreed days pass without a reply.</li></ul>
-<h2>6. Keep it there</h2>
+<h2 id="keep-it-there">6. Keep it there</h2>
 <p>A <strong>weekly 30-minute review</strong> with each group&#x27;s lead:</p>
 <ul><li>The week&#x27;s inflow versus outflow.</li><li>Tickets over 30 days per group, with the five oldest by name.</li><li>Reassignments and reopens.</li><li>One decision or action per week, with an owner.</li></ul>
-<h2>7. The ticket: &quot;the service desk backlog keeps growing&quot;</h2>
+<h2 id="the-ticket-the-service-desk-backlog-keeps-growing">7. The ticket: &quot;the service desk backlog keeps growing&quot;</h2>
 <ol><li>1,140 open tickets. Inflow 420 a week, outflow 390.</li><li>Clean-up: 160 duplicates, stale and abandoned on-hold tickets. 980 left.</li><li>The End User Computing ↔ Applications pair accounts for 30 % of reassignments: a rule is written on who keeps printing incidents from applications.</li><li>Folder access requests are 60 a week: they become a form approved by the folder owner.</li><li>After four weeks: 610 open, outflow above inflow, and the weekly review running.</li></ol>
-<h2>Next steps</h2>
+<h2 id="next-steps">Next steps</h2>
 <ul><li>The <a href="jira-service-management-un-ticket-bien-hecho.html">Jira Service Management: a well-written ticket</a> guide, because a good ticket bounces less.</li><li>The <a href="incidencia-grave-major-incident-declarar-roles-puente-comunicaciones-cronologia-y-revision-posterior.html">major incident</a> guide, for what cannot wait in the queue.</li></ul>
 <p class="practica">Want to practise it? Solve the ticket <a href="https://sysadmindesksbyigg.pages.dev/tickets/servicedesk-backlog#en">“The service desk backlog keeps growing”</a> in SysAdmin Desks, free and in your browser.</p>
 <p>Is something missing, or different in your environment? <a href="../about.html#contacto">Get in touch</a> and I'll fix it.</p>

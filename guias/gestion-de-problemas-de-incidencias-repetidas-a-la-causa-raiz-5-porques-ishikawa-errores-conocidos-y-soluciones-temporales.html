@@ -86,38 +86,39 @@
       
       <div class="en" lang="en">
 <a class="practice-strip" href="https://sysadmindesksbyigg.pages.dev/?lang=en#/desk/monday-problem" target="_blank" rel="noopener noreferrer"><b>Rather practise it?</b><span>Solve the simulated ticket "The same incident every Monday" in SysAdmin Desks ↗</span></a>
-<h2>What you will achieve</h2>
+<details class="g-toc"><summary>Contents <span>11 sections</span></summary><nav aria-label="Contents"><ul><li><a href="#what-you-will-achieve">What you will achieve</a></li><li><a href="#before-you-start">Before you start</a></li><li><a href="#find-the-problems">1. Find the problems</a></li><li><a href="#open-the-problem">2. Open the problem</a></li><li><a href="#the-5-whys">3. The 5 whys</a></li><li><a href="#ishikawa-when-there-are-many-possible-causes">4. Ishikawa, when there are many possible causes</a></li><li><a href="#known-error-and-workaround">5. Known error and workaround</a></li><li><a href="#the-permanent-fix">6. The permanent fix</a></li><li><a href="#close-it-with-numbers">7. Close it with numbers</a></li><li><a href="#the-ticket-the-same-incident-every-monday">8. The ticket: &quot;the same incident every Monday&quot;</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav></details>
+<h2 id="what-you-will-achieve">What you will achieve</h2>
 <p>Stop fixing the same incident every Monday. Problem management looks for <strong>why</strong> incidents repeat and fixes it once. Here is how to find them in the data, how to reach the cause without endless meetings and how to prove it is fixed.</p>
-<h2>Before you start</h2>
+<h2 id="before-you-start">Before you start</h2>
 <ul><li>The last three months of incident data with category, service, affected configuration item (CI) and date, exported from the ticketing tool.</li><li>A <strong>problem manager</strong> (it can be a part-time role) who follows up, even if they do not solve every problem.</li><li>In the tool, <em>problem</em> and <em>known error</em> records that can be linked to incidents and changes.</li></ul>
 <figure class="g-map"><img src="../assets/guides/gestion-de-problemas-de-incidencias-repetidas-a-la-causa-raiz-5-porques-ishikawa-errores-conocidos-y-soluciones-temporales-en.svg" alt="Map of the guide &quot;Problem management: root cause and 5 whys&quot;: its 8 steps, in order" width="760" height="586" loading="lazy" decoding="async"><figcaption class="small muted">The steps of this guide at a glance.</figcaption></figure>
-<h2>1. Find the problems</h2>
+<h2 id="find-the-problems">1. Find the problems</h2>
 <p>Three sources:</p>
 <ul><li><strong>Reactive</strong>: after every major incident a problem is opened, always.</li><li><strong>Trends</strong>: group incidents by service, CI and category. Whatever repeats more than a few times a month with the same fix is a candidate.</li><li><strong>The service desk</strong>: ask which tickets they are sick of fixing. They know the answer without looking at a report.</li></ul>
 <p>Prioritise by <strong>hours lost</strong> (number of incidents times resolution time times users affected), not by ticket count: twenty five-minute tickets weigh less than three that take a whole morning.</p>
-<h2>2. Open the problem</h2>
+<h2 id="open-the-problem">2. Open the problem</h2>
 <figure class="ui"><figcaption class="ui-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">Problem · PRB-2026-0042</span></figcaption><div class="ui-body"><div class="ui-field"><span class="ui-k">Title</span><span class="ui-v">The payroll app will not open first thing on Mondays</span></div><div class="ui-field"><span class="ui-k">Scope</span><span class="ui-v">9 incidents in 6 weeks, all Mondays between 8:00 and 9:30, 40 users</span></div><div class="ui-field"><span class="ui-k">Service / CI</span><span class="ui-v">Payroll · server APP-PAY-01</span></div><div class="ui-field"><span class="ui-k">Current workaround</span><span class="ui-v">restart the app service (done by the service desk)</span></div><div class="ui-field"><span class="ui-k">Owner</span><span class="ui-v">applications team</span></div><div class="ui-field"><span class="ui-k">Linked incidents</span><span class="ui-v">9</span></div></div></figure>
-<h2>3. The 5 whys</h2>
+<h2 id="the-5-whys">3. The 5 whys</h2>
 <p>Ask &quot;why?&quot; until you reach something you can <strong>change</strong>. It is not always five; stop when the answer is an action:</p>
 <ol><li>Why does the app not open? Because the service does not respond.</li><li>Why does it not respond? Because it runs out of memory.</li><li>Why does it run out of memory on Mondays? Because a recalculation job runs on Sunday night and loads the whole history.</li><li>Why does it load the whole history? Because the job was set up that way during the migration and nobody reviewed it.</li><li>Why did nobody review it? Because it was not on the migration test list.</li></ol>
 <p>Root cause: <strong>the recalculation job&#x27;s configuration</strong>. And a process cause: the migration test list does not include scheduled jobs.</p>
-<h2>4. Ishikawa, when there are many possible causes</h2>
+<h2 id="ishikawa-when-there-are-many-possible-causes">4. Ishikawa, when there are many possible causes</h2>
 <p>If the problem is fuzzy (the VPN is slow, sometimes, for some people), the fishbone diagram helps you not stop at the first hypothesis. List the categories and, under each, the possible causes:</p>
 <div class="g-table"><table><thead><tr><th>Category</th><th>Possible causes</th></tr></thead><tbody><tr><td>People</td><td>Users on home networks with saturated wifi</td></tr><tr><td>Process</td><td>OneDrive backups during working hours through the tunnel</td></tr><tr><td>Technology</td><td>VPN concentrator at 90 % CPU at peak hours</td></tr><tr><td>Supplier</td><td>Contracted internet circuit bandwidth</td></tr><tr><td>Environment</td><td>Time zones: two sites connecting at once</td></tr><tr><td>Data</td><td>Full tunnel routes where split tunnel would do</td></tr></tbody></table></div>
 <p>Each cause is checked with data, not opinion. The confirmed ones become actions.</p>
-<h2>5. Known error and workaround</h2>
+<h2 id="known-error-and-workaround">5. Known error and workaround</h2>
 <p>Until the permanent fix arrives, the service desk needs to know what to do. Record the <strong>known error</strong>:</p>
 <ul><li>The <strong>symptom</strong>, as the user describes it (&quot;payroll won&#x27;t open on Monday&quot;).</li><li>The known <strong>cause</strong>, in one line.</li><li>The <strong>workaround</strong> step by step, the one that works today.</li><li>A link to the problem, so each new incident is associated and counted.</li></ul>
 <p>With that, the service desk resolves in minutes and does not escalate what is already known.</p>
-<h2>6. The permanent fix</h2>
+<h2 id="the-permanent-fix">6. The permanent fix</h2>
 <p>The fix goes through <strong>change management</strong>: the problem does not change production on its own. In the example, one change so the recalculation only processes the current month and another (a process change, no systems touched) to add scheduled jobs to the migration test list. The <a href="gestion-de-cambios-y-cab-tipos-de-cambio-riesgo-ventana-vuelta-atras-congelacion-y-cambios-de-emergencia.html">change management and CAB</a> guide covers that step.</p>
-<h2>7. Close it with numbers</h2>
+<h2 id="close-it-with-numbers">7. Close it with numbers</h2>
 <p>A problem is closed when it is proven, not when the change is applied:</p>
 <ul><li>Set an observation period (for example, six Mondays).</li><li>Count the linked incidents in that period. Target: zero, or an agreed reduction.</li><li>If they come back, the problem is reopened: that was not the cause, or not the only one.</li></ul>
 <p>Once a month, to the service review: open problems, their age, hours saved by the closed ones. That is the argument for giving problem management time.</p>
-<h2>8. The ticket: &quot;the same incident every Monday&quot;</h2>
+<h2 id="the-ticket-the-same-incident-every-monday">8. The ticket: &quot;the same incident every Monday&quot;</h2>
 <ol><li>The service desk raises it at the team meeting: payroll, every Monday. PRB-2026-0042 is opened with nine linked incidents.</li><li>A known error is published the same day with the workaround (restart the service).</li><li>5 whys with the applications team in 30 minutes: Sunday&#x27;s recalculation loads the whole history.</li><li>A change is approved and applied on Tuesday. Six Mondays with no incidents: problem closed. About 14 user hours a month recovered.</li></ol>
-<h2>Next steps</h2>
+<h2 id="next-steps">Next steps</h2>
 <ul><li>The <a href="incidencia-grave-major-incident-declarar-roles-puente-comunicaciones-cronologia-y-revision-posterior.html">major incident</a> guide, where many problems start.</li><li>So the service desk can find workarounds, see <a href="confluence-espacio-de-it-y-runbooks-que-se-usan.html">runbooks in Confluence</a>.</li></ul>
 <p class="practica">Want to practise it? Solve the ticket <a href="https://sysadmindesksbyigg.pages.dev/tickets/monday-problem#en">“The same incident every Monday”</a> in SysAdmin Desks, free and in your browser.</p>
 <p>Is something missing, or different in your environment? <a href="../about.html#contacto">Get in touch</a> and I'll fix it.</p>
