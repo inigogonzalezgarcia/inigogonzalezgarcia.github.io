@@ -136,9 +136,9 @@ TOPICS = [
     ("nivel-2", "jamf-pro", "Jamf Pro", "Jamf Pro",
      "Enrolar un Mac y desplegar una política con un grupo inteligente.",
      "Enrol a Mac and deploy a policy with a smart group."),
-    ("nivel-2", "mecm-sccm", "MECM / SCCM: empaquetado de aplicaciones", "MECM / SCCM: app packaging",
-     "Crear una aplicación, su método de detección y desplegarla a una colección.",
-     "Create an application, its detection method, and deploy it to a collection."),
+    ("nivel-2", "mecm-sccm", "MECM / SCCM: aplicaciones y parches", "MECM / SCCM: apps and patches",
+     "Crear una aplicación y desplegarla, y parchear los servidores cada mes.",
+     "Create an application and deploy it, and patch the servers every month."),
     ("nivel-2", "teams-rooms", "Microsoft Teams Rooms", "Microsoft Teams Rooms",
      "Poner en marcha una sala: cuenta de recurso, licencia, inicio de sesión y supervisión.",
      "Bring a room online: resource account, licence, sign-in and monitoring."),
@@ -18373,7 +18373,7 @@ The data disk (`sdb`) is saturated, when yesterday at the same time it was at 12
 """)
 
 # ---------------------------------------------------------------- Sector 3 · Windows Server - Planned updates without downtime
-g(slug="windows-server-actualizaciones-planificadas-sin-cortar-el-servicio", topic="winserver-parches", date="2026-10-28",
+g(slug="windows-server-actualizaciones-planificadas-sin-cortar-el-servicio", topic="winserver-parches", date="2026-10-28", updated="2026-12-24",
   title_es="Windows Server: actualizaciones planificadas sin cortar el servicio",
   title_en="Windows Server: planned updates without interrupting the service",
   seo_title_en="Windows Server patching without downtime · Iñigo González",
@@ -18468,7 +18468,7 @@ C:       18.4
 ## Siguientes pasos
 
 - La guía de **Windows Server** del Nivel 2 cubre la administración básica de los servidores.
-- La guía de **MECM / SCCM** detalla despliegues y ventanas de mantenimiento.
+- Con Configuration Manager, la guía de [parches con MECM / SCCM](mecm-sccm-desplegar-parches-regla-automatica-ventanas-de-mantenimiento-y-un-servidor-que-no-se-parchea.html) detalla la regla automática y las ventanas de mantenimiento.
 - La guía de **Hyper-V** explica los clústeres sobre los que corre CAU.
 - La guía de **Azure Monitor y Log Analytics** sirve para alertar de servicios parados tras la ventana.
 """,
@@ -18560,7 +18560,7 @@ C:       18.4
 ## Next steps
 
 - The Level 2 **Windows Server** guide covers basic server administration.
-- The **MECM / SCCM** guide details deployments and maintenance windows.
+- With Configuration Manager, the [MECM / SCCM patching](mecm-sccm-desplegar-parches-regla-automatica-ventanas-de-mantenimiento-y-un-servidor-que-no-se-parchea.html) guide covers the automatic rule and the maintenance windows.
 - The **Hyper-V** guide explains the clusters CAU runs on.
 - The **Azure Monitor and Log Analytics** guide helps you alert on stopped services after the window.
 """)
@@ -22310,7 +22310,7 @@ $ Start-Service "Tanium Client"
 ## Siguientes pasos
 
 - La guía de **Qualys** cubre el escaneo de vulnerabilidades con agente y la priorización con KEV; con Tanium al lado, decide cuál es la fuente de verdad.
-- **MECM / SCCM: empaquetado de aplicaciones** es útil para el instalador del cliente y para comparar Deploy con lo que ya haces en MECM.
+- **MECM / SCCM: empaquetar una aplicación** es útil para el instalador del cliente y para comparar Deploy con lo que ya haces en MECM.
 - El informe de cumplimiento de parches por grupo es evidencia de auditoría. Es la idea del repositorio **25-security-controls-evidence** de mi GitHub: reunir en un sitio la prueba de que cada control se cumple.
 """,
   en="""
@@ -22429,7 +22429,7 @@ $ Start-Service "Tanium Client"
 ## Next steps
 
 - The **Qualys** guide covers agent-based vulnerability scanning and prioritising with KEV; with Tanium alongside, decide which one is the source of truth.
-- **MECM / SCCM: app packaging** helps with the client installer and with comparing Deploy to what you already do in MECM.
+- **MECM / SCCM: packaging an application** helps with the client installer and with comparing Deploy to what you already do in MECM.
 - The patch compliance report per group is audit evidence. That is the idea behind the **25-security-controls-evidence** repository on my GitHub: gathering in one place the proof that each control is met.
 """)
 
@@ -22804,7 +22804,7 @@ Si ni la GPO ni MECM explican nada, `Get-WindowsUpdateLog` genera en el escritor
 
 ## Siguientes pasos
 
-- **MECM / SCCM: empaquetado de aplicaciones** y la guía de **Windows 11 - Migrar los equipos de una sede** cubren el otro lado: qué sigue en MECM durante la co-gestión y cómo se mueve una sede entera de versión.
+- **MECM / SCCM: empaquetar una aplicación** y la guía de **Windows 11 - Migrar los equipos de una sede** cubren el otro lado: qué sigue en MECM durante la co-gestión y cómo se mueve una sede entera de versión.
 - **Intune: Windows, macOS, iOS y Android**: el cumplimiento puede exigir una versión mínima del sistema operativo, y un equipo sin parchear acaba sin acceso por acceso condicional.
 - Saber qué carga de trabajo está en cada lado y para qué colección es la mitad de este ticket. Es lo que lleva el repositorio **18-mecm-intune-comanagement-tracker** de mi GitHub, y el informe de cumplimiento por equipo está en **02-intune-compliance-report**.
 """,
@@ -22904,7 +22904,7 @@ If neither the GPO nor MECM explains anything, `Get-WindowsUpdateLog` writes a r
 
 ## Next steps
 
-- **MECM / SCCM: app packaging** and the **Windows 11 - Migrating a site's devices** guide cover the other side: what stays in MECM during co-management and how a whole site moves version.
+- **MECM / SCCM: packaging an application** and the **Windows 11 - Migrating a site's devices** guide cover the other side: what stays in MECM during co-management and how a whole site moves version.
 - **Intune: Windows, macOS, iOS and Android**: compliance can require a minimum OS version, and an unpatched device ends up without access through Conditional Access.
 - Knowing which workload sits on which side, and for which collection, is half of this ticket. That is what the **18-mecm-intune-comanagement-tracker** repository on my GitHub keeps track of, and the per-device compliance report is in **02-intune-compliance-report**.
 """)
@@ -61818,4 +61818,367 @@ In the ticket: the table before and after, who approved it, the date of the test
 - The [backup and disaster recovery](dr-bcp-rpo-y-rto-por-servicio-plan-de-recuperacion-y-prueba-completa.html) guide turns these numbers into a plan and a test.
 - An RTO is proved by measuring it: [preparing a recovery test](dr-bcp-preparar-y-supervisar-una-prueba-de-recuperacion-en-una-sede-financiera.html).
 - The **58-business-impact-analysis** repository on my GitHub reviews a table like the one in step 5 and follows the dependencies.
+""")
+
+g(slug="mecm-sccm-desplegar-parches-regla-automatica-ventanas-de-mantenimiento-y-un-servidor-que-no-se-parchea",
+  topic="mecm-sccm", date="2026-12-24",
+  title_es="MECM / SCCM: desplegar los parches de cada mes con una regla automática y ventanas de mantenimiento",
+  title_en="MECM / SCCM: deploying each month's patches with an automatic rule and maintenance windows",
+  seo_title_en="SCCM patch deployment with ADRs, step by step · Iñigo González",
+  seo_title_es="Despliegue de parches con SCCM (MECM) · Iñigo González",
+  dek_es="Sincronizar, crear la regla de implementación automática, probar en un piloto, respetar la ventana de cada servidor y leer los registros del cliente. Y el servidor que lleva dos meses sin parchear aunque el despliegue sea obligatorio.",
+  dek_en="Sync, create the automatic deployment rule, test on a pilot, respect each server's window and read the client logs. And the server that has gone two months without patches although the deployment is required.",
+  seo_desc="Deploy monthly patches with SCCM / MECM: automatic deployment rule, pilot, maintenance windows, client logs and a server that never gets patched.",
+  seo_desc_es="Desplegar parches con SCCM / MECM: regla automática, piloto, ventanas de mantenimiento, registros del cliente y el servidor que nunca se parchea.",
+  es="""
+## Qué vas a conseguir
+
+Un despliegue de parches que se repite solo cada mes: Configuration Manager (MECM, antes SCCM) sincroniza las actualizaciones, una **regla de implementación automática** las reúne y las despliega primero a un piloto y después al resto, y cada servidor se parchea dentro de su **ventana de mantenimiento**. Y el ticket de siempre: un servidor que no se parchea aunque el despliegue sea obligatorio y la fecha límite haya pasado.
+
+## Antes de empezar
+
+- Un **punto de actualización de software** (SUP) instalado y sincronizando. Es el rol que se apoya en WSUS.
+- Dos colecciones de servidores: `SRV - Parches - Piloto`, con pocos servidores y de poco riesgo, y `SRV - Parches - Producción`.
+- Una **copia comprobada** de lo que vas a parchear. La guía de [actualizaciones planificadas de Windows Server](windows-server-actualizaciones-planificadas-sin-cortar-el-servicio.html) explica los anillos, los clústeres y la vuelta atrás.
+- Si los equipos están en **cogestión**, mira quién tiene la carga de trabajo *Directivas de Windows Update*. Si la tiene Intune, los parches de Windows llegan desde Intune y esta guía no aplica a esos equipos: usa la de [anillos de Windows Update](intune-anillos-de-windows-update-plazos-actualizaciones-urgentes-y-un-equipo-que-no-se-parchea.html).
+
+## 1. Sincronizar solo lo que usas
+
+En **Administración › Configuración del sitio › Sitios › Configurar componentes de sitio › Punto de actualización de software** eliges clasificaciones y productos. Cada producto de más son miles de actualizaciones que no vas a desplegar.
+
+:::ui Configuration Manager · Propiedades del punto de actualización de software
+> Clasificaciones
+[x] Actualizaciones críticas
+[x] Actualizaciones de seguridad
+[x] Paquetes acumulativos de actualizaciones
+[ ] Controladores
+> Productos
+[x] Windows Server 2019
+[x] Microsoft Server operating system-21H2
+> Programación de sincronización
+= Cada 1 día
+[Aplicar] [Aceptar]
+:::
+
+El resultado se ve en **Supervisión › Estado de sincronización del punto de actualización de software**. Si falla, el detalle está en `wsyncmgr.log`, en el servidor de sitio.
+
+## 2. La ventana de mantenimiento, por colección
+
+En las propiedades de la colección, pestaña **Ventanas de mantenimiento**. Tres reglas que evitan casi todos los disgustos:
+
+- Si creas una ventana del tipo **Actualizaciones de software**, el cliente usa solo esa para los parches e ignora las generales, salvo que cambies la configuración de cliente.
+- Una actualización solo empieza si su **tiempo máximo de ejecución** cabe en lo que queda de ventana. Si no cabe, espera a la siguiente.
+- Un servidor **sin ninguna ventana** instala y se reinicia al llegar la fecha límite, sea la hora que sea.
+
+:::ui Configuration Manager · SRV - Parches - Producción › Ventanas de mantenimiento
+= Nombre: Parches sábado noche
+= Inicio: 22:00 · Fin: 02:00 (4 horas)
+= Periodicidad: Semanal, sábado
+= Aplicar a: Actualizaciones de software
+[Aceptar]
+:::
+
+! Un servidor que está en dos colecciones suma las ventanas de las dos. Antes de añadirlo a una colección nueva, comprueba qué ventana trae.
+
+## 3. La regla de implementación automática
+
+En **Biblioteca de software › Actualizaciones de software › Reglas de implementación automática › Crear regla**:
+
+:::ui Configuration Manager · Crear regla de implementación automática
+> General
+= Nombre: ADR - Servidores - Mensual
+= Colección: SRV - Parches - Piloto
+(•) Crear un grupo de actualizaciones de software nuevo
+> Actualizaciones de software
+= Fecha de publicación o revisión: últimos 7 días
+= Producto: Windows Server 2019, Microsoft Server operating system-21H2
+= Clasificación: Actualizaciones críticas o de seguridad
+= Título: -Preview
+> Programación de evaluación
+= Segundo martes de cada mes, con 1 día de desplazamiento, 06:00
+> Programación de la implementación
+= Disponible: lo antes posible
+= Fecha límite: 2 días
+> Experiencia del usuario
+[ ] Instalar fuera de la ventana de mantenimiento
+[ ] Reiniciar fuera de la ventana de mantenimiento
+[Siguiente]
+:::
+
+- **Un grupo nuevo cada mes**: es lo que recomienda Microsoft para los parches mensuales, porque un despliegue no debe pasar de **1000** actualizaciones. Además, así ves el cumplimiento de cada mes por separado.
+- `-Preview` en el título excluye las versiones preliminares.
+- Pulsa **Vista previa** antes de guardar. Si salen cero actualizaciones, el filtro está mal; si salen doscientas, también.
+- La fecha límite real es la que ves **más un tiempo aleatorio de hasta dos horas**, para que no empiecen todos a la vez.
+
+## 4. Del piloto a producción
+
+La misma regla admite más de un despliegue. Botón derecho en la regla › **Agregar implementación**:
+
+| Despliegue | Colección | Disponible | Fecha límite |
+|---|---|---|---|
+| Piloto | `SRV - Parches - Piloto` | Al evaluar la regla | 2 días |
+| Producción | `SRV - Parches - Producción` | 7 días después | 10 días |
+
+Esa semana es para mirar el piloto: servicios arrancados, copias correctas y ninguna incidencia nueva. Si algo va mal, **deshabilita el despliegue de producción**; el del piloto no se toca.
+
+## 5. Comprobar el cumplimiento
+
+En **Supervisión › Implementaciones** abre el grupo del mes:
+
+- **Compatible**: instalado, o no lo necesita.
+- **En curso**: descargando, esperando ventana o esperando reinicio.
+- **Error**: trae el código. Los más habituales están en la [lista de códigos](../error-codes.html).
+- **Desconocido**: el cliente no ha informado. No es un problema de parches: el cliente está apagado, sin red o averiado.
+
+> El porcentaje solo sirve si miras los *desconocidos*. Un 98 % con 40 equipos desconocidos no es un 98 %.
+
+## 6. En el cliente: qué registro mirar
+
+Todos están en `C:\\Windows\\CCM\\Logs`:
+
+| Registro | Qué dice |
+|---|---|
+| `ScanAgent.log` | Si se ha pedido el análisis y contra qué servidor |
+| `WUAHandler.log` | Si el análisis ha terminado y con qué error |
+| `UpdatesDeployment.log` | Qué despliegues le llegan, su fecha límite y su estado |
+| `UpdatesStore.log` | Qué actualizaciones faltan |
+| `ServiceWindowManager.log` | Las ventanas que el cliente cree que tiene |
+| `CAS.log` y `ContentTransferManager.log` | La descarga desde el punto de distribución |
+
+Para no esperar al ciclo normal:
+
+:::term PowerShell (administrador) · FS02
+# Directiva de equipo, análisis de actualizaciones y evaluación de despliegues
+$ $c = @{ Namespace = 'root\\ccm'; ClassName = 'SMS_Client'; MethodName = 'TriggerSchedule' }
+$ Invoke-CimMethod @c -Arguments @{ sScheduleID = '{00000000-0000-0000-0000-000000000021}' }
+$ Invoke-CimMethod @c -Arguments @{ sScheduleID = '{00000000-0000-0000-0000-000000000113}' }
+$ Invoke-CimMethod @c -Arguments @{ sScheduleID = '{00000000-0000-0000-0000-000000000108}' }
+:::
+
+## 7. El ticket: "FS02 lleva dos meses sin parchear y el despliegue es obligatorio"
+
+El informe de seguridad señala a **FS02**. En la consola aparece *En curso* desde octubre, y la fecha límite pasó hace semanas.
+
+1. **¿Qué está esperando?** El cliente lo dice:
+
+:::term PowerShell (administrador) · FS02
+$ Get-CimInstance -Namespace root\\ccm\\ClientSDK -ClassName CCM_SoftwareUpdate | Select-Object ArticleID, EvaluationState, Deadline
+ArticleID EvaluationState Deadline
+--------- --------------- --------
+5071544                14 12/12/2026 6:00:00
+5072014                14 12/12/2026 6:00:00
+:::
+
+`EvaluationState` **14** es *esperando una ventana*. La actualización está descargada y lista; lo que falta es hueco.
+
+2. **¿Qué ventanas tiene?**
+
+:::term PowerShell (administrador) · FS02
+$ Get-CimInstance -Namespace root\\ccm\\ClientSDK -ClassName CCM_ServiceWindow | Where-Object Type -in 1,4 | Select-Object Type, StartTime, @{n='Minutos';e={$_.Duration/60}}
+Type StartTime            Minutos
+---- ---------            -------
+   4 26/12/2026 23:00:00       60
+:::
+
+Una ventana de actualizaciones (tipo **4**) de **60 minutos**.
+
+3. **¿Cabe la actualización?** En la consola, propiedades de la actualización, pestaña **Tiempo de ejecución máximo**: la acumulativa tiene **90 minutos**. No cabe en 60, así que el cliente la aplaza a la siguiente ventana. Y la siguiente también dura 60. Lleva así dos meses.
+
+4. **Arréglalo en la ventana, no en el servidor.** Amplía la ventana de esa colección a cuatro horas, con el visto bueno del responsable del servicio. Bajar el tiempo máximo de la actualización es peor idea: si la instalación tarda más, MECM la detiene a medias.
+
+5. **Comprueba.** Lanza la directiva de equipo, repite el paso 2 y verifica que la ventana nueva aparece. El lunes, el servidor tiene que estar en *Compatible*.
+
+Si el estado no es 14, la causa es otra:
+
+| Lo que ves | Qué pasa | Qué hacer |
+|---|---|---|
+| `EvaluationState` 8, 9 o 10 | Instalado, a falta de reiniciar | Reinicio en la ventana. Mira si el despliegue los suprime en servidores |
+| `WUAHandler.log`: *Group policy settings were overwritten by a higher authority* | Una GPO fija otro servidor WSUS | Quita la GPO de WSUS en los equipos que gestiona MECM |
+| Error `0x80244017` o `0x80244018` | El proxy o IIS rechazan el análisis (401 o 403) | `netsh winhttp show proxy` y los registros de IIS del WSUS |
+| Descarga parada en `CAS.log` | Sin punto de distribución para ese límite | Revisa el grupo de límites y el estado del contenido |
+| La consulta no devuelve nada | No le llega ningún despliegue o ya está al día | Comprueba la colección y `UpdatesDeployment.log` |
+
+En el ticket: servidor, estado que daba el cliente, duración de la ventana, tiempo máximo de la actualización, quién aprobó ampliar la ventana y la fecha en que quedó *Compatible*.
+
+## Siguientes pasos
+
+- Busca **otros servidores en la misma situación**: compara la duración de cada ventana con el tiempo máximo de la acumulativa. Donde hay uno suele haber más.
+- La guía de [empaquetar y desplegar una aplicación](mecm-sccm-empaquetar-una-aplicacion-y-desplegarla.html) usa las mismas colecciones y los mismos registros de contenido.
+- Para llevar los puestos de trabajo a la nube, la de [anillos de Windows Update en Intune](intune-anillos-de-windows-update-plazos-actualizaciones-urgentes-y-un-equipo-que-no-se-parchea.html).
+""",
+  en="""
+## What you'll get
+
+A patch deployment that repeats itself every month: Configuration Manager (MECM, formerly SCCM) synchronises the updates, an **automatic deployment rule** gathers them and deploys them to a pilot first and then to everyone else, and each server is patched inside its **maintenance window**. And the usual ticket: a server that does not get patched although the deployment is required and the deadline has passed.
+
+## Before you start
+
+- A **software update point** (SUP) installed and synchronising. It is the role that relies on WSUS.
+- Two server collections: `SRV - Patching - Pilot`, with a few low-risk servers, and `SRV - Patching - Production`.
+- A **tested backup** of what you are going to patch. The [planned Windows Server updates](windows-server-actualizaciones-planificadas-sin-cortar-el-servicio.html) guide covers rings, clusters and the way back.
+- If the devices are **co-managed**, check who holds the *Windows Update policies* workload. If it is Intune, Windows patches come from Intune and this guide does not apply to those devices: use the [update rings](intune-anillos-de-windows-update-plazos-actualizaciones-urgentes-y-un-equipo-que-no-se-parchea.html) one.
+
+## 1. Synchronise only what you use
+
+In **Administration › Site Configuration › Sites › Configure Site Components › Software Update Point** you choose classifications and products. Every extra product means thousands of updates you will never deploy.
+
+:::ui Configuration Manager · Software Update Point Component Properties
+> Classifications
+[x] Critical Updates
+[x] Security Updates
+[x] Update Rollups
+[ ] Drivers
+> Products
+[x] Windows Server 2019
+[x] Microsoft Server operating system-21H2
+> Sync Schedule
+= Every 1 day
+[Apply] [OK]
+:::
+
+The result shows in **Monitoring › Software Update Point Synchronization Status**. If it fails, the detail is in `wsyncmgr.log`, on the site server.
+
+## 2. The maintenance window, per collection
+
+In the collection's properties, **Maintenance Windows** tab. Three rules that prevent most unpleasant surprises:
+
+- If you create a window of the **Software updates** type, the client uses only that one for patches and ignores the general ones, unless you change the client setting.
+- An update only starts if its **maximum run time** fits in what is left of the window. If it does not fit, it waits for the next one.
+- A server with **no window at all** installs and restarts when the deadline arrives, whatever the time.
+
+:::ui Configuration Manager · SRV - Patching - Production › Maintenance Windows
+= Name: Saturday night patching
+= Start: 22:00 · End: 02:00 (4 hours)
+= Recurrence: Weekly, Saturday
+= Apply this schedule to: Software updates
+[OK]
+:::
+
+! A server in two collections gets the windows of both. Before you add it to a new collection, check which window comes with it.
+
+## 3. The automatic deployment rule
+
+In **Software Library › Software Updates › Automatic Deployment Rules › Create Automatic Deployment Rule**:
+
+:::ui Configuration Manager · Create Automatic Deployment Rule
+> General
+= Name: ADR - Servers - Monthly
+= Collection: SRV - Patching - Pilot
+(•) Create a new Software Update Group
+> Software Updates
+= Date Released or Revised: Last 7 days
+= Product: Windows Server 2019, Microsoft Server operating system-21H2
+= Update Classification: Critical Updates or Security Updates
+= Title: -Preview
+> Evaluation Schedule
+= Second Tuesday of each month, offset 1 day, 06:00
+> Deployment Schedule
+= Software available time: As soon as possible
+= Installation deadline: 2 days
+> User Experience
+[ ] Software Updates Installation outside the window
+[ ] System restart outside the window
+[Next]
+:::
+
+- **A new group each month**: this is what Microsoft recommends for monthly patches, because a deployment should not exceed **1000** updates. It also lets you see each month's compliance on its own.
+- `-Preview` in the title leaves preview releases out.
+- Press **Preview** before you save. If it returns zero updates, the filter is wrong; if it returns two hundred, it is wrong too.
+- The real deadline is the one you see **plus a random time of up to two hours**, so that they do not all start at once.
+
+## 4. From pilot to production
+
+One rule can hold more than one deployment. Right-click the rule › **Add Deployment**:
+
+| Deployment | Collection | Available | Deadline |
+|---|---|---|---|
+| Pilot | `SRV - Patching - Pilot` | When the rule runs | 2 days |
+| Production | `SRV - Patching - Production` | 7 days later | 10 days |
+
+That week is for watching the pilot: services running, backups fine and no new incidents. If something goes wrong, **disable the production deployment**; leave the pilot one alone.
+
+## 5. Check compliance
+
+In **Monitoring › Deployments** open this month's group:
+
+- **Compliant**: installed, or not needed.
+- **In Progress**: downloading, waiting for a window or waiting for a restart.
+- **Error**: it carries the code. The common ones are in the [list of codes](../error-codes.html).
+- **Unknown**: the client has not reported. It is not a patching problem: the client is off, has no network or is broken.
+
+> The percentage only means something if you look at the *unknown* ones. 98% with 40 unknown devices is not 98%.
+
+## 6. On the client: which log to read
+
+They are all in `C:\\Windows\\CCM\\Logs`:
+
+| Log | What it tells you |
+|---|---|
+| `ScanAgent.log` | Whether a scan was requested and against which server |
+| `WUAHandler.log` | Whether the scan finished, and with which error |
+| `UpdatesDeployment.log` | Which deployments reach it, their deadline and state |
+| `UpdatesStore.log` | Which updates are missing |
+| `ServiceWindowManager.log` | The windows the client believes it has |
+| `CAS.log` and `ContentTransferManager.log` | The download from the distribution point |
+
+To avoid waiting for the normal cycle:
+
+:::term PowerShell (administrator) · FS02
+# Machine policy, software updates scan and deployment evaluation
+$ $c = @{ Namespace = 'root\\ccm'; ClassName = 'SMS_Client'; MethodName = 'TriggerSchedule' }
+$ Invoke-CimMethod @c -Arguments @{ sScheduleID = '{00000000-0000-0000-0000-000000000021}' }
+$ Invoke-CimMethod @c -Arguments @{ sScheduleID = '{00000000-0000-0000-0000-000000000113}' }
+$ Invoke-CimMethod @c -Arguments @{ sScheduleID = '{00000000-0000-0000-0000-000000000108}' }
+:::
+
+## 7. The ticket: "FS02 has gone two months without patches and the deployment is required"
+
+The security report points at **FS02**. The console has shown it as *In Progress* since October, and the deadline passed weeks ago.
+
+1. **What is it waiting for?** The client says:
+
+:::term PowerShell (administrator) · FS02
+$ Get-CimInstance -Namespace root\\ccm\\ClientSDK -ClassName CCM_SoftwareUpdate | Select-Object ArticleID, EvaluationState, Deadline
+ArticleID EvaluationState Deadline
+--------- --------------- --------
+5071544                14 12/12/2026 6:00:00 AM
+5072014                14 12/12/2026 6:00:00 AM
+:::
+
+`EvaluationState` **14** is *waiting for a service window*. The update is downloaded and ready; what is missing is a slot.
+
+2. **Which windows does it have?**
+
+:::term PowerShell (administrator) · FS02
+$ Get-CimInstance -Namespace root\\ccm\\ClientSDK -ClassName CCM_ServiceWindow | Where-Object Type -in 1,4 | Select-Object Type, StartTime, @{n='Minutes';e={$_.Duration/60}}
+Type StartTime              Minutes
+---- ---------              -------
+   4 12/26/2026 11:00:00 PM      60
+:::
+
+One software updates window (type **4**) of **60 minutes**.
+
+3. **Does the update fit?** In the console, the update's properties, **Maximum Run Time** tab: the cumulative update has **90 minutes**. It does not fit in 60, so the client puts it off until the next window. And the next one also lasts 60. It has been doing that for two months.
+
+4. **Fix the window, not the server.** Extend that collection's window to four hours, with the service owner's approval. Lowering the update's maximum run time is a worse idea: if the installation takes longer, MECM stops it halfway.
+
+5. **Check.** Run the machine policy, repeat step 2 and make sure the new window shows up. On Monday the server has to be *Compliant*.
+
+If the state is not 14, the cause is a different one:
+
+| What you see | What is going on | What to do |
+|---|---|---|
+| `EvaluationState` 8, 9 or 10 | Installed, pending a restart | Restart inside the window. Check whether the deployment suppresses restarts on servers |
+| `WUAHandler.log`: *Group policy settings were overwritten by a higher authority* | A GPO sets another WSUS server | Remove the WSUS GPO from the devices MECM manages |
+| Error `0x80244017` or `0x80244018` | The proxy or IIS rejects the scan (401 or 403) | `netsh winhttp show proxy` and the IIS logs on the WSUS server |
+| Download stuck in `CAS.log` | No distribution point for that boundary | Check the boundary group and the content status |
+| The query returns nothing | No deployment reaches it, or it is up to date | Check the collection and `UpdatesDeployment.log` |
+
+In the ticket: the server, the state the client gave, the length of the window, the update's maximum run time, who approved extending the window and the date it became *Compliant*.
+
+## Next steps
+
+- Look for **other servers in the same situation**: compare the length of each window with the cumulative update's maximum run time. Where there is one, there are usually more.
+- The guide on [packaging and deploying an application](mecm-sccm-empaquetar-una-aplicacion-y-desplegarla.html) uses the same collections and the same content logs.
+- To move workstations to the cloud, see [Windows Update rings in Intune](intune-anillos-de-windows-update-plazos-actualizaciones-urgentes-y-un-equipo-que-no-se-parchea.html).
 """)

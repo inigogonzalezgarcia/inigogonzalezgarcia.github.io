@@ -709,3 +709,47 @@ a.practice-desk:hover{background:var(--accent)}
 .t-index h3{margin:0}
 .t-index .c-nav{margin-top:8px}
 @media (max-width:700px){.t-list>li{padding-left:32px}.t-codes{display:flex;margin:4px 0 0}}
+
+/* ---------- printable checklists ---------- */
+.k-page{max-width:900px}
+.k-bar{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin:0 0 28px}
+.k-bar[hidden]{display:none}
+.k-clear{font:inherit;cursor:pointer;background:none;border:0;padding:10px 0;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.k-stat{margin:0 0 0 auto;font-weight:700}
+.k-fields{display:flex;flex-wrap:wrap;gap:18px 28px;margin:0;padding:0;list-style:none}
+.k-fields li{flex:1 1 200px;display:flex;gap:10px;align-items:flex-end;font-size:15px;color:var(--muted)}
+.k-fields li::after{content:"";flex:1;border-bottom:1px solid var(--ink);height:26px}
+.k-list{list-style:none;margin:14px 0 0;padding:0}
+.k-list li{border-top:1px solid var(--line)}
+.k-list label{display:flex;gap:14px;align-items:flex-start;padding:13px 0;cursor:pointer}
+.k-list input{width:24px;height:24px;margin:1px 0 0;flex:none;accent-color:var(--accent-ink)}
+.k-list span{min-width:0}
+.k-t{display:block;font-weight:600;line-height:1.4}
+.k-ok{display:block;font-size:15px;color:var(--muted);line-height:1.45;margin-top:3px}
+.k-list code{display:block;font-family:var(--mono);font-size:14px;margin-top:5px;overflow-wrap:anywhere}
+.k-notes{border:1px solid var(--line);min-height:120px;margin-top:14px}
+.next-links{list-style:none;margin:18px 0 0;padding:0}
+.next-links li{padding:7px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4}
+.start-links{margin-top:22px}
+@media (max-width:700px){.k-stat{margin-left:0;width:100%}}
+@media print{
+body:has(.k-page) :is(.site-header,.menu,footer,.skip,.cc,.k-bar,.k-more,.page-hero>.bg){display:none!important}
+.k-page{max-width:none;font-size:10pt}
+body:has(.k-page){background:#fff;color:#000}
+body:has(.k-page) .page-hero{background:#fff!important;color:#000!important;padding:0 0 10pt!important;min-height:0!important}
+body:has(.k-page) .page-hero *{color:#000!important}
+body:has(.k-page) .page-hero h1{font-size:18pt;max-width:none}
+body:has(.k-page) .page-hero :is(p,h1){margin:0 0 4pt!important}
+body:has(.k-page) .section{padding:0!important}
+body:has(.k-page) .reveal{opacity:1!important;transform:none!important}
+.k-page .t-group{margin-top:9pt}
+.k-page .k-list{margin-top:3pt}
+.k-page .k-notes{min-height:60pt;margin-top:4pt}
+.k-page .k-list code,.k-page .k-ok{font-size:9pt;margin-top:1pt}
+.k-page .t-group h2{font-size:13pt;break-after:avoid}
+.k-list li{break-inside:avoid}
+.k-list label{padding:3pt 0}
+.k-list input{appearance:none;width:12pt;height:12pt;border:1pt solid #000}
+.k-list input:checked{background:#000;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.k-ok,.k-fields li{color:#333}
+}

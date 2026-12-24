@@ -52,6 +52,12 @@ SOURCES = {
  (ML, MS + "intune/configmgr/apps/deploy-use/management-tasks-applications", "Tareas de administración de aplicaciones", "Management tasks for applications"),
  (ML, MS + "intune/configmgr/core/plan-design/hierarchy/log-files", "Referencia de los archivos de registro", "Log file reference"),
 ],
+"mecm-sccm-desplegar-parches": [
+ (ML, MS + "intune/configmgr/sum/deploy-use/automatically-deploy-software-updates", "Crear una regla de implementación automática", "Create an automatic deployment rule"),
+ (ML, MS + "intune/configmgr/core/clients/manage/collections/use-maintenance-windows", "Cómo funcionan las ventanas de mantenimiento", "How maintenance windows work"),
+ (ML, MS + "intune/configmgr/sum/get-started/manage-settings-for-software-updates", "Tiempo máximo de ejecución de una actualización", "Maximum run time of a software update"),
+ (ML, MS + "troubleshoot/mem/configmgr/update-management/troubleshoot-software-update-management", "Resolver problemas de actualizaciones, paso a paso", "Troubleshoot software updates, step by step"),
+],
 "keycloak-sso": [
  ("Keycloak", "https://www.keycloak.org/server/configuration-production", "Configurar Keycloak para producción", "Configuring Keycloak for production"),
  ("Keycloak", "https://www.keycloak.org/server/reverseproxy", "Ponerlo detrás de un proxy inverso", "Configuring a reverse proxy"),

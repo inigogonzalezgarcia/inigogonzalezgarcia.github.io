@@ -209,6 +209,15 @@ def write(path, s):
 sizes = {}
 HOME = ("Inicio", "Home")
 
+from guides import GUIDES
+import tech, checklists
+CHECK_DATE = "2026-12-24"  # move it when src/checklists.py changes
+guide_paths = "\n".join(f'      <div class="guide-level reveal open"><p class="label kicker">{bi(f"{len(t[9])} guías", f"{len(t[9])} guides")}</p><h3>{bi(html.escape(t[1]), html.escape(t[2]))}</h3>'
+                        f'<p class="muted small">{bi(html.escape(t[7]), html.escape(t[8]))}</p><a class="btn" href="guias/{t[0]}.html">{bi("Ver la ruta", "See the route")} →</a></div>' for t in tech.PATHS)
+guide_checks = "".join(f'<li><a href="guias/{k[0]}.html">{bi(html.escape(k[1]), html.escape(k[2]))}</a></li>' for k in checklists.CHECKLISTS)
+guide_tech = "".join(f'<li><a href="guias/{t[0]}.html">{bi(html.escape(t[1]), html.escape(t[2]))}</a></li>' for t in tech.TECH)
+guide_checks_home = "".join(f'<li><a href="guias/{k[0]}.html">{bi("Checklist: " + html.escape(k[1]), "Checklist: " + html.escape(k[2]))}</a></li>' for k in checklists.CHECKLISTS)
+
 # home
 latest = "\n".join(card(p, CATS, "") for p in POSTS_SORTED[:3])
 home_body = "\n\n".join(x for x in [
@@ -225,6 +234,22 @@ home_body = "\n\n".join(x for x in [
     <div class="cards">
 {latest}
     </div>
+  </div>
+</section>''',
+    f'''<section class="section" id="guias">
+  <div class="wrap">
+    <div class="numbers-head reveal">
+      <div>
+        <p class="label kicker">{bi("Guías IT", "IT guides")}</p>
+        <h2 class="h2">{bi("Encuentra<br>tu guía.", "Find<br>your guide.")}</h2>
+      </div>
+      <a class="arrow-link" href="guias.html">{bi(f"Las {len(GUIDES)} guías", f"All {len(GUIDES)} guides")} →</a>
+    </div>
+    <div class="guide-levels three">
+{guide_paths}
+    </div>
+    <div class="t-index start-links"><h3>{bi("Por tecnología", "By technology")}</h3><ul class="c-nav">{guide_tech}</ul>
+    <h3 class="u-mt22">{bi("Para tener a mano", "Keep at hand")}</h3><ul class="c-nav"><li><a href="error-codes.html">{bi("Códigos de error y eventos", "Error codes and event IDs")}</a></li>{guide_checks_home}</ul></div>
   </div>
 </section>''',
     f'''<section class="section news-band">
@@ -671,6 +696,16 @@ def aside_cta(p):
       <a class="btn" href="{GITHUB}/{p["repo"]}" target="_blank" rel="noopener">{bi("Ver en GitHub", "View on GitHub")} ↗</a>
       <p class="muted small">{bi("Datos ficticios. Nada de código, datos ni sistemas de ninguna empresa.", "Synthetic data. No employer code, data or systems.")}</p>"""
 
+def next_links(p):
+    """From a post to the pages by technology that list its tool, its checklist, the paths by role and the error codes."""
+    ts = [t for t in tech.TECH if p["n"] in t[10].split()][:2]
+    rows = [(f"../guias/{k[0]}.html", f"Checklist: {k[1]}", f"Checklist: {k[2]}") for k in checklists.CHECKLISTS if k[12] == p["n"]]
+    rows += [(f"../guias/{t[0]}.html", f"Guías de {t[1]}", f"{t[2]} guides") for t in ts]
+    if not ts: rows.append(("../guias.html#por-tecnologia", "Guías por tecnología", "Guides by technology"))
+    rows += [("../guias.html#empieza-aqui", "Rutas para empezar en IT", "Routes to start in IT"), ("../error-codes.html", "Códigos de error y eventos", "Error codes and event IDs")]
+    return (f'<p class="label muted">{bi("Sigue por aquí", "Where to go next")}</p>'
+            f'<ul class="next-links">{"".join(f"<li><a href={chr(34)}{u}{chr(34)}>{bi(html.escape(a), html.escape(b))}</a></li>" for u, a, b in rows)}</ul>')
+
 def post_figure(p):
     """The report the repo generates from its demo data, at the top of the story."""
     img = blog_img(p["n"])
@@ -774,6 +809,7 @@ for p in order:
     </article>
     <aside class="post-aside">
       {aside_cta(p)}
+      {next_links(p)}
       {share_html(p)}
     </aside>
   </div>
@@ -1241,7 +1277,7 @@ GUIDE_LEVELS = [
      "Servidores, despliegue de aplicaciones y los primeros scripts.",
      "Servers, app deployment and your first scripts.",
      [("Azure AD Connect", "Azure AD Connect"), ("Bash", "Bash"), ("Citrix VDI", "Citrix VDI"), ("Confluence", "Confluence"),
-      ("Git", "Git"), ("Jamf Pro", "Jamf Pro"), ("MECM / SCCM: empaquetado de aplicaciones", "MECM / SCCM: app packaging"),
+      ("Git", "Git"), ("Jamf Pro", "Jamf Pro"), ("MECM / SCCM: aplicaciones y parches", "MECM / SCCM: apps and patches"),
       ("Microsoft Teams Rooms", "Microsoft Teams Rooms"), ("PDQ y MDT", "PDQ and MDT"), ("PowerShell", "PowerShell"),
       ("Red Hat Enterprise Linux", "Red Hat Enterprise Linux"), ("SharePoint", "SharePoint"), ("Ubuntu", "Ubuntu"),
       ("Veeam Backup", "Veeam Backup"), ("VMware Horizon", "VMware Horizon"), ("Windows Server", "Windows Server")]),
@@ -1339,10 +1375,6 @@ def guide_card(href, tes, ten, hes, hen, des, den):
     return (f'      <a class="etm-item reveal guide-card" href="{href}"{tgt}><p class="label muted">{bi(tes, ten)}</p>'
             f'<h3>{bi(hes, hen)} {"↗" if ext else "→"}</h3><p>{bi(des, den)}</p></a>')
 guide_cards = "\n".join(guide_card(*g) for g in GUIDE_LINKS)
-import tech
-guide_paths = "\n".join(f'      <div class="guide-level reveal open"><p class="label kicker">{bi(f"{len(t[9])} guías", f"{len(t[9])} guides")}</p><h3>{bi(html.escape(t[1]), html.escape(t[2]))}</h3>'
-                        f'<p class="muted small">{bi(html.escape(t[7]), html.escape(t[8]))}</p><a class="btn" href="guias/{t[0]}.html">{bi("Ver la ruta", "See the route")} →</a></div>' for t in tech.PATHS)
-guide_tech = "".join(f'<li><a href="guias/{t[0]}.html">{bi(html.escape(t[1]), html.escape(t[2]))}</a></li>' for t in tech.TECH)
 guides_body = page_hero(bi("Guías IT", "IT guides"),
     bi("Guías prácticas<br>para el día a día en IT.", "Practical guides<br>for everyday IT work."),
     bi("Paso a paso, con comandos y comprobaciones, sobre lo que uso en mi trabajo: Intune, Jamf Pro, Active Directory, GPO, Entra ID, MECM y operaciones en sede.",
@@ -1359,7 +1391,8 @@ guides_body = page_hero(bi("Guías IT", "IT guides"),
     <div class="guide-levels three">
 {guide_paths}
     </div>
-    <div class="t-index" id="por-tecnologia"><h3>{bi("Por tecnología", "By technology")}</h3><ul class="c-nav">{guide_tech}</ul></div>
+    <div class="t-index" id="por-tecnologia"><h3>{bi("Por tecnología", "By technology")}</h3><ul class="c-nav">{guide_tech}</ul>
+    <h3 class="u-mt22">{bi("Listas para imprimir", "Printable checklists")}</h3><ul class="c-nav">{guide_checks}</ul></div>
     <div class="numbers-head reveal u-mt34">
       <div>
         <p class="label kicker">{bi("Lo que vas a encontrar", "What you'll find")}</p>
@@ -1420,7 +1453,7 @@ def _ginline(t):
     t = _re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
     t = _re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
     # [text](other-guide.html): a link to another guide (local slugs only)
-    t = _re.sub(r"\[([^\[\]]+)\]\(([a-z0-9-]+\.html)\)", r'<a href="\2">\1</a>', t)
+    t = _re.sub(r"\[([^\[\]]+)\]\(((?:\.\./)?[a-z0-9-]+\.html)\)", r'<a href="\2">\1</a>', t)
     # [text](https://sysadmindesksbyigg.pages.dev/...): a link to practise the guide in SysAdmin Desks (that host only)
     t = _re.sub(r"\[([^\[\]]+)\]\((https://sysadmindesksbyigg\.pages\.dev/[a-z0-9/-]*)\)", r'<a href="\2">\1</a>', t)
     # *text* → italics (menu names, statuses), never inside <code>
@@ -1912,6 +1945,7 @@ PRACTICE = {
     "azure-ad-connect-forzar-sincronizacion-y-objetos-que-no-pasan": ["aadc-sync"],
     "veeam-crear-un-job-comprobar-copias-y-restaurar": ["veeam-job"],
     "mecm-sccm-empaquetar-una-aplicacion-y-desplegarla": ["mecm-app"],
+    "mecm-sccm-desplegar-parches-regla-automatica-ventanas-de-mantenimiento-y-un-servidor-que-no-se-parchea": ["winserver-patch-cluster"],
     "rhel-registrar-parchear-servicios-firewall-selinux": ["rhel-var-full"],
     "citrix-vdi-publicar-aplicacion-y-sesion-que-no-abre": ["citrix-session"],
     "entra-conditional-access-politicas-base-y-usuario-bloqueado": ["ca-blocked"],
@@ -1995,6 +2029,10 @@ for _t in tech.TECH:
     for _g in _t[9]:
         for _s in _g[4]: TECH_OF.setdefault(_guide(_s)["slug"], []).append(_t)
 assert not {t[0] for t in tech.TECH + tech.PATHS} & ({q["slug"] for q in GUIDES} | set(LEVELS)), "tech.py: a key repeats a page"
+def check_link(slug):
+    """From a guide to its printable checklist, if it has one."""
+    k = next((k for k in checklists.CHECKLISTS if slug.startswith(k[11])), None)
+    return f'\n      <a class="arrow-link" href="{k[0]}.html">{bi("Checklist para imprimir", "Printable checklist")} →</a>' if k else ""
 def tech_link(slug):
     """From a guide to the page of its technology."""
     if slug in KEEP_GUIDES or slug not in TECH_OF: return ""
@@ -2080,7 +2118,7 @@ for i, q in enumerate(G_ORDER):
       <p class="repo-name">{bi(L["n_es"], L["n_en"])} · {bi(html.escape(t[2]), html.escape(t[3]))}</p>
       <p class="muted small">{bi("Los ejemplos (dominios, usuarios, nombres) son ficticios. Las ventanas y terminales están simuladas para la guía.", "The examples (domains, users, names) are fictional. The windows and terminals are simulated for the guide.")}</p>
       {guide_facts(q) if q["slug"] not in KEEP_GUIDES else ""}
-      <a class="arrow-link" href="{L["key"]}.html">{bi("Todas las guías del " + L["n_es"], "All " + L["n_en"] + " guides")} →</a>{tech_link(q["slug"])}
+      <a class="arrow-link" href="{L["key"]}.html">{bi("Todas las guías del " + L["n_es"], "All " + L["n_en"] + " guides")} →</a>{tech_link(q["slug"])}{check_link(q["slug"])}
       {practice_box(q["slug"])}
       <p class="share-msg small muted" role="status" aria-live="polite"></p>
     </aside>
@@ -2223,6 +2261,39 @@ for t in tech.PATHS:
         rows += _t_row(q, bi(html.escape(es), html.escape(en)), f'<p class="t-ticket">{bi("Practícalo:", "Practise it:")} {tk}</p>' if tk else "")
     _t_page(t, "path", f'    <ol class="t-list t-steps">{rows}</ol>', [x[0] for x in steps], _nmeta([x[0] for x in steps]), tech.PATHS)
 
+def _k_page(k):
+    """A printable checklist: tick boxes in plain HTML, print styles in style.css, buttons in assets/checklist.js."""
+    key, nes, nen, tes, ten, des, den, les, len_, kes, ken, start, tool, fields, groups = k
+    q = _guide(start); path = f"guias/{key}.html"
+    secs = {l: {re.match(r"\d+", t).group(): i for i, t in re.findall(r'<h2 id="([^"]+)">(\d+\..*?)</h2>', guide_toc(gmd(q[l], l), l))} for l in LANGS}
+    e, out, n = html.escape, [], sum(len(g[3]) for g in groups)
+    for hes, hen, sec, items in groups:
+        rows = "".join(f'<li><label><input type="checkbox"><span><span class="k-t">{bi(e(a), e(b))}</span>' + (f"<code>{e(c)}</code>" if c else "")
+                       + f'<span class="k-ok">{bi("Bien si: " + e(oa), "Right if: " + e(ob))}</span></span></label></li>' for a, b, c, oa, ob in items)
+        why = bi(*(f'<a class="k-more" href="{q["slug"]}.html#{secs[l][str(sec)]}">{t}</a>' for l, t in (("es", "Cómo se hace, paso a paso"), ("en", "How to do it, step by step"))))
+        out.append(f'<section class="t-group"><h2>{bi(e(hes), e(hen))}</h2><p class="t-why k-more">{why}</p><ul class="k-list">{rows}</ul></section>')
+    p = _POST_N[tool]
+    others = "".join(f'<li><a href="{o[0]}.html">{bi("Checklist: " + e(o[1]), "Checklist: " + e(o[2]))}</a></li>' for o in checklists.CHECKLISTS if o[0] != key)
+    body = page_hero(f'<a href="../guias.html">{bi("Guías", "Guides")}</a> · {bi(e(kes), e(ken))}', bi(e(tes), e(ten)), bi(e(les), e(len_)),
+        f'<p class="label post-meta">{bi(f"{n} comprobaciones", f"{n} checks")} · {fdate(CHECK_DATE)}</p>').replace('class="page-hero"', 'class="page-hero post-hero"', 1) + f"""
+
+<section class="section">
+  <div class="wrap t-page k-page">
+    <div class="k-bar" id="kbar" hidden><button class="btn" id="kprint" type="button">{bi("Imprimir o guardar en PDF", "Print or save as PDF")}</button><button class="k-clear" id="kclear" type="button">{bi("Desmarcar todo", "Clear all")}</button><p class="k-stat" id="kstat" role="status" aria-live="polite"></p></div>
+    <ul class="k-fields">{"".join(f"<li>{bi(e(a), e(b))}</li>" for a, b in fields)}</ul>
+    {chr(10).join(out)}
+    <section class="t-group"><h2>{bi("Notas y tickets", "Notes and tickets")}</h2><div class="k-notes"></div></section>
+    <section class="t-group k-more"><h2>{bi("De dónde sale", "Where it comes from")}</h2><p class="t-why">{bi("Las casillas no se guardan al cerrar la página: si quieres conservarla, imprímela o guárdala en PDF.", "The ticks are not kept when you close the page: to keep it, print it or save it as a PDF.")}</p>
+    <ul class="t-links"><li><a href="{q["slug"]}.html">{bi(*(e(extras.short_title(q, l)) for l in ("es", "en")))}</a> · {bi("la guía completa", "the full guide")}</li><li><a href="../blog/{p["repo"]}.html">{bi(*(e(extras.short_title(p, l)) for l in ("es", "en")))}</a> · {bi("la herramienta que lo comprueba por ti", "the tool that checks it for you")}</li>{others}</ul></section>
+  </div>
+</section>
+<script src="../assets/checklist.js" defer></script>"""
+    sizes[path] = write(path, layout(R="../", path=path, active="guides", title_en=f"{ten} · Iñigo González", title_es=f"{tes} · Iñigo González", desc=den, desc_es=des, body=body,
+        ld=lambda l: [{"@type": "ItemList", "@id": lurl(path, l), "url": lurl(path, l), "name": pick(l, tes, ten), "inLanguage": l, "author": PERSON_REF, "numberOfItems": n,
+                       "itemListElement": [{"@type": "ListItem", "position": i, "name": pick(l, x[0], x[1])} for i, x in enumerate((x for g in groups for x in g[3]), 1)]},
+                      crumbs((HOME, ""), (("Guías", "Guides"), "guias.html"), ((tes, ten), path), lang=l)]))
+for k in checklists.CHECKLISTS: _k_page(k)
+
 # legal pages (legal notice, terms); privacidad.html stays hand-written
 import legal
 for path, kw in legal.PAGES.items():
@@ -2331,9 +2402,9 @@ sizes["search.html"] = write("search.html", layout(R="", path="search.html", act
 <script src="assets/search.js" defer></script>"""))
 _topic_name = lambda q, lang="en": TOPIC[q["topic"]][3 if lang == "en" else 2]
 extras.write_search(SITE, POSTS, GUIDES, _topic_name, extra=lambda i: [{"u": f"guias/{t[0]}.html", "k": "g", "t": t[4 - i], "a": t[2 - i], "s": ["By technology", "Por tecnología"][i] if t in tech.TECH else ["Start here", "Empieza aquí"][i],
-                    "d": t[6 - i], "h": ""} for t in tech.TECH + tech.PATHS])
+                    "d": t[6 - i], "h": ""} for t in tech.TECH + tech.PATHS] + [{"u": f"guias/{k[0]}.html", "k": "g", "t": k[4 - i], "a": k[2 - i], "s": ["Printable checklist", "Lista para imprimir"][i], "d": k[6 - i], "h": ""} for k in checklists.CHECKLISTS])
 extras.write_feeds(SITE, POSTS, GUIDES, SITE_URL)
-extras.write_llms(SITE, POSTS, GUIDES, SITE_URL, _topic_name, tech.TECH + tech.PATHS)
+extras.write_llms(SITE, POSTS, GUIDES, SITE_URL, _topic_name, tech.TECH + tech.PATHS + checklists.CHECKLISTS)
 
 NOINDEX = {"404.html", "asesoria.html", "privacidad.html", "search.html"} | set(legal.PAGES)
 NOINDEX |= {lpath(r, "es") for r in NOINDEX}
@@ -2346,6 +2417,7 @@ post_date["guias.html"] = max(["2026-12-24"] + [q["date"] for q in GUIDES])
 post_date["error-codes.html"] = "2026-12-24"  # move it when src/codes.py changes
 for _t in tech.TECH: post_date[f"guias/{_t[0]}.html"] = max(["2026-12-24"] + [_guide(s)["date"] for g in _t[9] for s in g[4]])
 for _t in tech.PATHS: post_date[f"guias/{_t[0]}.html"] = "2026-12-24"  # move it when its steps change
+for _k in checklists.CHECKLISTS: post_date[f"guias/{_k[0]}.html"] = CHECK_DATE
 for _k in LEVELS: post_date[f"guias/{_k}.html"] = max((q["date"] for q in GUIDES if LVL_OF[q["slug"]] == _k), default=post_date["guias.html"])
 # every page is listed in both languages, each <url> with its hreflang alternates (en, es, x-default = en)
 urls = []
