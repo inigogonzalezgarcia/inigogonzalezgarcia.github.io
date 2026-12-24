@@ -1,4 +1,5 @@
 """Build every page (index, journey, blog, about, store, resources, links, legal) and assets/data.js from src/. Run: python3 src/build.py"""
+import unicodedata
 import json, html, math, pathlib, re
 
 ROOT = pathlib.Path(__file__).parent
@@ -578,7 +579,7 @@ POST_RELATED = {
     "25-security-controls-evidence": ["39-vulnerability-remediation-sla", "37-iam-access-review", "57-ai-use-case-register"],
     "26-ot-segmentation-lab": ["25-security-controls-evidence", "39-vulnerability-remediation-sla", "79-firewall-rule-review"],
     "79-firewall-rule-review": ["45-network-config-compliance", "26-ot-segmentation-lab", "76-siem-log-source-health"],
-    "80-windows-11-migration-waves": ["41-windows-update-ring-tracker", "18-mecm-intune-comanagement-tracker", "38-it-asset-lifecycle-planner"],
+    "80-windows-11-migration-waves": ["41-windows-update-ring-tracker", "18-mecm-intune-comanagement-tracker", "67-bitlocker-recovery-key-audit", "38-it-asset-lifecycle-planner"],
     "81-privileged-account-vault-review": ["69-pim-role-activation-review", "37-iam-access-review", "62-conditional-access-policy-review"],
     "82-runbook-freshness-review": ["30-jira-confluence-admin-kit", "36-major-incident-command-kit", "65-application-operations-review"],
     "27-m365-tenant-governance-review": ["62-conditional-access-policy-review", "44-m365-copilot-readiness", "20-entra-sso-app-audit", "74-exchange-online-mail-flow-review"],
@@ -1966,10 +1967,34 @@ def guide_map(q, lang):
     return (f'<figure class="g-map"><img src="../{m[0]}" alt="{html.escape(alt)}" width="{m[1]}" height="{m[2]}" loading="lazy" decoding="async">'
             f'<figcaption class="small muted">{cap}</figcaption></figure>\n')
 
+def guide_toc(h, lang):
+    """Gives every h2 of a guide an id taken from its text (without the step number, so links survive a reorder)
+    and puts a closed list of contents at the top."""
+    items, used = [], set(TOC_RESERVED)
+    def head(m):
+        text = re.sub(r"<[^>]+>", "", m.group(1))
+        t = unicodedata.normalize("NFKD", re.sub(r"^\d+\.\s*", "", html.unescape(text))).encode("ascii", "ignore").decode().lower()
+        words, base = re.findall(r"[a-z0-9]+", t), ""
+        for w in words:
+            if base and len(base) + len(w) >= 60: break
+            base += ("-" if base else "") + w
+        base = base or "paso"; i, n = base, 2
+        while i in used: i = f"{base}-{n}"; n += 1
+        used.add(i); items.append((i, text))
+        return f'<h2 id="{i}">{m.group(1)}</h2>'
+    h = re.sub(r"<h2>(.*?)</h2>", head, h, flags=re.S)
+    if len(items) < 4: return h
+    lis = "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in items)
+    label, count = pick(lang, "Contenido", "Contents"), pick(lang, "apartados", "sections")
+    return f'<details class="g-toc"><summary>{label} <span>{len(items)} {count}</span></summary><nav aria-label="{label}"><ul>{lis}</ul></nav></details>\n{h}'
+
+TOC_RESERVED = {"main", "top", "menu", "comments", "contacto"}
+
 def guide_body(q, lang):
     h = gmd(q[lang], lang)
     fig = guide_map(q, lang)
-    return h.replace("<h2>1. ", fig + "<h2>1. ", 1) if fig and "<h2>1. " in h else h
+    h = h.replace("<h2>1. ", fig + "<h2>1. ", 1) if fig and "<h2>1. " in h else h
+    return h if q["slug"] in KEEP_GUIDES else guide_toc(h, lang)
 
 for i, q in enumerate(G_ORDER):
     t = TOPIC[q["topic"]]
