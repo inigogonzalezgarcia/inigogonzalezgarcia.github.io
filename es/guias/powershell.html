@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com https://giscus.app; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Guías de PowerShell para administradores · Iñigo González</title>
+<meta name="description" content="Guías de PowerShell en orden: inventario a CSV, conexión remota, altas masivas, informes, Graph, PowerCLI y scripts en producción, con sus errores.">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/es/guias/powershell.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/guias/powershell.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/guias/powershell.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/guias/powershell.html">
+<link rel="alternate" type="application/rss+xml" title="Iñigo González · herramientas y guías de IT" href="https://inigogonzalezgarcia.github.io/es/feed.xml">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Guías de PowerShell para administradores · Iñigo González">
+<meta property="og:description" content="Guías de PowerShell en orden: inventario a CSV, conexión remota, altas masivas, informes, Graph, PowerCLI y scripts en producción, con sus errores.">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/es/guias/powershell.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/site.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guías de PowerShell para administradores · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="../../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://inigogonzalezgarcia.github.io/es/guias/powershell.html","url":"https://inigogonzalezgarcia.github.io/es/guias/powershell.html","name":"Guías de PowerShell para administradores","inLanguage":"es","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/about.html","sameAs":["https://www.linkedin.com/in/igonzalez93","https://github.com/inigogonzalezgarcia"]},"isPartOf":{"@id":"https://inigogonzalezgarcia.github.io/#website"},"mainEntity":{"@type":"ItemList","itemListOrder":"https://schema.org/ItemListOrderAscending","numberOfItems":10,"itemListElement":[{"@type":"ListItem","position":1,"name":"PowerShell: inventario remoto a CSV","url":"https://inigogonzalezgarcia.github.io/es/guias/powershell-script-de-inventario-remoto-con-csv.html"},{"@type":"ListItem","position":2,"name":"Git para equipos de IT: scripts versionados","url":"https://inigogonzalezgarcia.github.io/es/guias/git-scripts-del-equipo-bajo-control-de-versiones.html"},{"@type":"ListItem","position":3,"name":"PowerShell remoto: WinRM, JEA y errores","url":"https://inigogonzalezgarcia.github.io/es/guias/powershell-remoto-winrm-invoke-command-en-lote-segundo-salto-jea-y-acceso-denegado.html"},{"@type":"ListItem","position":4,"name":"El cliente WinRM no puede procesar","url":"https://inigogonzalezgarcia.github.io/es/guias/winrm-client-cannot-process-the-request-trustedhosts-https-y-kerberos.html"},{"@type":"ListItem","position":5,"name":"PowerShell: altas masivas en AD y bajas","url":"https://inigogonzalezgarcia.github.io/es/guias/powershell-altas-masivas-en-active-directory-desde-csv-y-bajas-con-revision.html"},{"@type":"ListItem","position":6,"name":"PowerShell: informe semanal de AD","url":"https://inigogonzalezgarcia.github.io/es/guias/powershell-informe-semanal-de-active-directory-inactivos-contrasenas-y-cuentas-deshabilitadas.html"},{"@type":"ListItem","position":7,"name":"Microsoft Graph con PowerShell: inicio","url":"https://inigogonzalezgarcia.github.io/es/guias/microsoft-graph-primeras-consultas-con-powershell-y-un-informe-que-no-existe-en-el-portal.html"},{"@type":"ListItem","position":8,"name":"PowerCLI: informes, plantillas y discos","url":"https://inigogonzalezgarcia.github.io/es/guias/powercli-informes-a-csv-plantillas-especificaciones-de-personalizacion-ampliar-discos-y-consolidacion-pendiente.html"},{"@type":"ListItem","position":9,"name":"PowerShell en producción: tareas y firma","url":"https://inigogonzalezgarcia.github.io/es/guias/powershell-scripts-en-produccion-tarea-programada-firma-de-codigo-registro-avisos-y-una-tarea-que-no-termina.html"},{"@type":"ListItem","position":10,"name":"Windows Server: gMSA, servicios y tareas","url":"https://inigogonzalezgarcia.github.io/es/guias/windows-server-cuentas-de-servicio-gmsa-tareas-programadas-y-un-servicio-que-no-arranca.html"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://inigogonzalezgarcia.github.io/es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://inigogonzalezgarcia.github.io/es/guias.html"},{"@type":"ListItem","position":3,"name":"PowerShell","item":"https://inigogonzalezgarcia.github.io/es/guias/powershell.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="es">Saltar al contenido</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Principal"><a href="../journey.html"><span class="es">Viaje</span></a><a href="../about.html"><span class="es">Sobre mí</span></a><a href="../blog/"><span class="es">Blog</span></a><a href="../guias.html" aria-current="page"><span class="es">Guías</span></a><a href="../store.html"><span class="es">Servicios</span></a><a href="../recursos.html"><span class="es">Recursos</span></a><a href="../links.html"><span class="es">Links</span></a></nav>
+    <div class="head-actions">
+      <a class="search-btn" href="../search.html" aria-label="Buscar en la web"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="es">Menú</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../../guias/powershell.html" hreflang="en" aria-label="Read this page in English" lang="en"><span data-l="es" class="on">ES</span> · <span data-l="en">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="es">Cerrar ×</span></button>
+  </div>
+  <nav aria-label="Menú"><a href="../journey.html"><span class="label">01</span><span class="es">Viaje</span></a><a href="../about.html"><span class="label">02</span><span class="es">Sobre mí</span></a><a href="../blog/"><span class="label">03</span><span class="es">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="es">Guías</span></a><a href="../store.html"><span class="label">05</span><span class="es">Servicios</span></a><a href="../recursos.html"><span class="label">06</span><span class="es">Recursos</span></a><a href="../links.html"><span class="label">07</span><span class="es">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="es">Contacto</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="../guias.html"><span class="es">Guías</span></a> · <a href="../guias.html#por-tecnologia"><span class="es">Por tecnología</span></a></p>
+    <h1><span class="es">Guías de PowerShell, en orden</span></h1>
+    <p class="lede"><span class="es">Un primer script útil, después muchos equipos a la vez y por último dejarlo funcionando solo.</span></p><p class="label post-meta"><span class="es">10 guías · 69 min de lectura</span></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap t-page">
+    <ul class="c-nav"><li><a href="#g1"><span class="es">El primer script</span></a></li><li><a href="#g2"><span class="es">Muchos equipos a la vez</span></a></li><li><a href="#g3"><span class="es">Tareas de cada día</span></a></li><li><a href="#g4"><span class="es">Dejarlo en producción</span></a></li><li><a href="#tickets"><span class="es">Tickets para practicar</span></a></li><li><a href="#tools"><span class="es">Herramientas</span></a></li></ul>
+    <section class="t-group" id="g1"><h2><span class="es">El primer script</span></h2><p class="t-why"><span class="es">Un inventario es buen comienzo: solo lee, y se ve enseguida si funciona.</span></p><ol class="t-list"><li><h3><a href="powershell-script-de-inventario-remoto-con-csv.html"><span class="es">PowerShell: inventario remoto a CSV</span></a> <span class="t-min"><span class="es">4 min</span></span></h3><p><span class="es">Objetos en lugar de texto, Invoke-Command sobre una lista de equipos, try/catch para los que no responden, y un CSV que abre Excel. Con la política de ejecución y la firma explicadas.</span></p></li><li><h3><a href="git-scripts-del-equipo-bajo-control-de-versiones.html"><span class="es">Git para equipos de IT: scripts versionados</span></a> <span class="t-min"><span class="es">3 min</span></span></h3><p><span class="es">Repositorio, ramas, commits que se entienden, pull request con revisión, y lo que nunca debe entrar en un repo.</span></p></li></ol></section>
+    <section class="t-group" id="g2"><h2><span class="es">Muchos equipos a la vez</span></h2><p class="t-why"><span class="es">Activa y entiende WinRM antes de lanzar nada contra veinte servidores.</span></p><ol class="t-list"><li><h3><a href="powershell-remoto-winrm-invoke-command-en-lote-segundo-salto-jea-y-acceso-denegado.html"><span class="es">PowerShell remoto: WinRM, JEA y errores</span></a> <span class="t-min"><span class="es">10 min</span></span></h3><p><span class="es">PowerShell remoto con WinRM: puertos 5985 y 5986, Invoke-Command contra cientos de equipos, el segundo salto sin CredSSP, JEA, registro y un acceso denegado.</span></p></li><li><h3><a href="winrm-client-cannot-process-the-request-trustedhosts-https-y-kerberos.html"><span class="es">El cliente WinRM no puede procesar</span></a> <span class="t-min"><span class="es">6 min</span></span></h3><p><span class="es">El cliente WinRM no puede procesar la solicitud: qué arreglar según la segunda frase. Conectar por nombre, TrustedHosts con cuidado y HTTPS sin dominio.</span></p></li></ol></section>
+    <section class="t-group" id="g3"><h2><span class="es">Tareas de cada día</span></h2><p class="t-why"><span class="es">Altas, informes y datos de Microsoft 365 y vSphere que el portal no da.</span></p><ol class="t-list"><li><h3><a href="powershell-altas-masivas-en-active-directory-desde-csv-y-bajas-con-revision.html"><span class="es">PowerShell: altas masivas en AD y bajas</span></a> <span class="t-min"><span class="es">5 min</span></span></h3><p><span class="es">Un CSV bien hecho, New-ADUser con OU y grupos, contraseñas que no acaban en un correo, -WhatIf antes de crear nada, un script que se puede relanzar sin duplicar usuarios, un registro de lo hecho y las bajas con exportación de grupos y revisión antes de aplicar.</span></p></li><li><h3><a href="powershell-informe-semanal-de-active-directory-inactivos-contrasenas-y-cuentas-deshabilitadas.html"><span class="es">PowerShell: informe semanal de AD</span></a> <span class="t-min"><span class="es">7 min</span></span></h3><p><span class="es">Usuarios y equipos inactivos con LastLogonTimestamp y sus límites, contraseñas que caducan en 14 días con msDS-UserPasswordExpiryTimeComputed, cuentas deshabilitadas que siguen en grupos, CSV y HTML, una tarea programada con una gMSA de mínimo privilegio y el informe que sale vacío.</span></p></li><li><h3><a href="microsoft-graph-primeras-consultas-con-powershell-y-un-informe-que-no-existe-en-el-portal.html"><span class="es">Microsoft Graph con PowerShell: inicio</span></a> <span class="t-min"><span class="es">5 min</span></span></h3><p><span class="es">El SDK, los ámbitos de permiso y por qué pedir los mínimos, Graph Explorer para encontrar la consulta, paginación, y el informe de dispositivos sin check-in con su usuario y su manager en un CSV.</span></p></li><li><h3><a href="powercli-informes-a-csv-plantillas-especificaciones-de-personalizacion-ampliar-discos-y-consolidacion-pendiente.html"><span class="es">PowerCLI: informes, plantillas y discos</span></a> <span class="t-min"><span class="es">12 min</span></span></h3><p><span class="es">Instalar VCF.PowerCLI y conectar sin ignorar el certificado, cuatro informes semanales a CSV (snapshots antiguos, VMware Tools, espacio de datastores y VMs por host), plantillas que se parchean, especificaciones de personalización de Windows y Linux con IP fija, ampliar el disco de una VM Windows y de una Linux con LVM, y la VM que pide consolidación y cuyo disco no crece.</span></p></li></ol></section>
+    <section class="t-group" id="g4"><h2><span class="es">Dejarlo en producción</span></h2><p class="t-why"><span class="es">Cuenta de servicio, firma y registro, para que falle con aviso y no en silencio.</span></p><ol class="t-list"><li><h3><a href="powershell-scripts-en-produccion-tarea-programada-firma-de-codigo-registro-avisos-y-una-tarea-que-no-termina.html"><span class="es">PowerShell en producción: tareas y firma</span></a> <span class="t-min"><span class="es">10 min</span></span></h3><p><span class="es">La plantilla de un script que se puede dejar solo: códigos de salida, transcripción con retención, firma con un certificado de la CA interna y AllSigned por GPO, la tarea programada con sus ajustes, avisos por correo con Send-MgUserMail o a un canal de Teams, y la tarea que pone «En ejecución» sin hacer nada o termina con 0x1.</span></p></li><li><h3><a href="windows-server-cuentas-de-servicio-gmsa-tareas-programadas-y-un-servicio-que-no-arranca.html"><span class="es">Windows Server: gMSA, servicios y tareas</span></a> <span class="t-min"><span class="es">7 min</span></span></h3><p><span class="es">Cuentas gMSA en Windows Server: clave raíz KDS, crear, instalar y probar una gMSA, usarla en servicios y tareas, y el error de inicio 7000/7038.</span></p></li></ol></section>
+    <section class="t-group" id="tickets"><h2><span class="es">Practícalo en el simulador</span></h2><p class="t-why"><span class="es">Tickets de SysAdmin Desks sobre lo que explican estas guías. Gratis.</span></p><ul class="t-links"><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/tickets/ps-inventory-csv" target="_blank" rel="noopener noreferrer">El inventario remoto deja huecos en el CSV ↗</a></span></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/tickets/git-script-overwritten" target="_blank" rel="noopener noreferrer">Alguien pisó el script de altas del equipo ↗</a></span></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/tickets/ps-remoting-double-hop" target="_blank" rel="noopener noreferrer">Invoke-Command funciona, pero no llega al recurso compartido ↗</a></span></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/tickets/leaver-return" target="_blank" rel="noopener noreferrer">El portátil y el móvil de una baja: devolución, borrado y registro ↗</a></span></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/tickets/ps-ad-weekly-report" target="_blank" rel="noopener noreferrer">El informe semanal de AD no lista las cuentas inactivas ↗</a></span></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/tickets/graph-report-mfa" target="_blank" rel="noopener noreferrer">El informe de MFA que el portal no da ↗</a></span></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/tickets/powercli-report" target="_blank" rel="noopener noreferrer">El informe de VMs para auditoría en una hora ↗</a></span></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/tickets/ps-unsigned-script" target="_blank" rel="noopener noreferrer">El script programado ya no se ejecuta ↗</a></span></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/tickets/gmsa-service-fails" target="_blank" rel="noopener noreferrer">El servicio con gMSA no arranca en el servidor nuevo ↗</a></span></li></ul></section>
+    <section class="t-group" id="tools"><h2><span class="es">Herramientas de código abierto</span></h2><p class="t-why"><span class="es">Hechas por mí, con datos de ejemplo ficticios.</span></p><ul class="t-links"><li><a href="../blog/05-it-ops-console.html"><span class="es">Consola de operaciones IT: Flask + PowerShell</span></a></li><li><a href="../blog/19-ad-infra-health-check.html"><span class="es">Chequeo de salud de Active Directory con PowerShell</span></a></li><li><a href="../blog/02-intune-compliance-report.html"><span class="es">Informe de cumplimiento de Intune con Graph</span></a></li></ul></section>
+    <section class="t-group"><h2><span class="es">Otras tecnologías</span></h2><p class="t-more"><a href="intune.html"><span class="es">Intune</span></a> · <a href="active-directory.html"><span class="es">Active Directory y GPO</span></a> · <a href="entra-id.html"><span class="es">Entra ID</span></a> · <a href="windows-server.html"><span class="es">Windows Server</span></a> · <a href="redes.html"><span class="es">Redes</span></a> · <a href="sql-server.html"><span class="es">SQL Server</span></a> · <a href="citrix.html"><span class="es">Citrix y escritorios virtuales</span></a></p>
+    <p><a class="arrow-link" href="../guias.html"><span class="es">Todas las guías</span> →</a></p></section>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="es">Operaciones IT, Modern Workplace e infraestructura desde Madrid. Herramientas abiertas, guías y un simulador gratis para practicar.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="es">Escríbeme</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="es">Herramientas</span></dt><dd>82</dd></div><div><dt><span class="es">Guías</span></dt><dd>218</dd></div><div><dt><span class="es">En IT desde</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Pie de página">
+      <div class="foot-col"><p class="foot-h label"><span class="es">La web</span></p><ul><li><a href="../journey.html"><span class="es">Viaje</span></a></li><li><a href="../about.html"><span class="es">Sobre mí</span></a></li><li><a href="../blog/"><span class="es">Blog</span></a></li><li><a href="../guias.html"><span class="es">Guías</span></a></li><li><a href="../store.html"><span class="es">Servicios</span></a></li><li><a href="../recursos.html"><span class="es">Recursos</span></a></li><li><a href="../search.html"><span class="es">Buscar</span></a></li><li><a href="https://inigogonzalezgarcia.github.io/es/feed.xml">RSS</a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Proyectos</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://fx-trading-lab.pages.dev/" target="_blank" rel="noopener noreferrer">Lab de Inversión <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://fx-trading-lab.pages.dev/backtests/leer-un-informe" target="_blank" rel="noopener noreferrer"><span class="es">Lab · cómo leer un backtest</span> <span aria-hidden="true">↗</span></a></li><li><a href="https://emss-studio.pages.dev/" target="_blank" rel="noopener noreferrer">EMSS <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/makina" target="_blank" rel="noopener noreferrer"><span class="es">EMSS · sesiones de màkina</span> <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/hard-techno" target="_blank" rel="noopener noreferrer"><span class="es">EMSS · set de hard techno</span> <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/hardcore" target="_blank" rel="noopener noreferrer"><span class="es">EMSS · set de hardcore</span> <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="es">Herramientas en GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Gratis</span></p><ul><li><a href="../guias.html"><span class="es">Guías IT paso a paso</span></a></li><li><a href="../error-codes.html"><span class="es">Códigos de error y eventos</span></a></li><li><a href="../recursos.html"><span class="es">33 ideas y newsletter</span></a></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/about" target="_blank" rel="noopener noreferrer">SysAdmin Desks: qué es <span aria-hidden="true">↗</span></a></span></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/faq" target="_blank" rel="noopener noreferrer">Preguntas frecuentes <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="es">Aviso legal</span></a></li><li><a href="../privacidad.html"><span class="es">Privacidad y cookies</span></a></li><li><a href="../condiciones.html"><span class="es">Condiciones</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="es">Preferencias de cookies</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="es">Hecha a mano en HTML, CSS y Python · Analítica solo si la aceptas</span></span>
+      <a class="foot-up" href="#top"><span class="es">Volver arriba</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../../assets/data.js"></script>
+<script src="../../assets/app.js"></script>
+<script src="../../assets/consent.js"></script>
+<script src="../../assets/xmas.js" defer></script>
+</body>
+</html>

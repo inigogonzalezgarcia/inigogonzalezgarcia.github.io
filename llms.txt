@@ -15,6 +15,20 @@ Every page exists in English and in Spanish (the Spanish copy is the same path u
 - [RSS feed](https://inigogonzalezgarcia.github.io/feed.xml)
 - [RSS feed, Intune only](https://inigogonzalezgarcia.github.io/feed-intune.xml)
 
+## Guides by technology and by role
+
+- [Intune guides: apps, compliance, errors](https://inigogonzalezgarcia.github.io/guias/intune.html): Intune guides in reading order: compliance, mobiles, Win32 apps, update rings, EPM and certificates, with their error codes and tickets to practise.
+- [Active Directory and GPO guides, in order](https://inigogonzalezgarcia.github.io/guias/active-directory.html): Active Directory and GPO guides in order: users, lockouts, domain health, policies and auditing, with their error codes and tickets to practise.
+- [Entra ID guides: access, SSO and PIM](https://inigogonzalezgarcia.github.io/guias/entra-id.html): Entra ID guides in order: licences, sync, Conditional Access, SAML SSO, PIM and Microsoft Graph, with their AADSTS codes and tickets to practise.
+- [PowerShell guides for sysadmins](https://inigogonzalezgarcia.github.io/guias/powershell.html): PowerShell guides in order: inventory to CSV, remoting, bulk users, reports, Graph, PowerCLI and scripts in production, with their error codes.
+- [Windows Server guides, in reading order](https://inigogonzalezgarcia.github.io/guias/windows-server.html): Windows Server guides in order: roles, events, DNS and DHCP, NTFS permissions, IIS, patching and security, with their event IDs and tickets.
+- [Network guides: Cisco, Aruba, FortiGate](https://inigogonzalezgarcia.github.io/guias/redes.html): Network guides in order: diagnosis, Cisco and Aruba switches, VLANs, Wi-Fi, FortiGate, pfSense and OPNsense firewalls, and VPN, with tickets.
+- [SQL Server guides: backups and upkeep](https://inigogonzalezgarcia.github.io/guias/sql-server.html): SQL Server guides for whoever runs the server: basic tasks, backups and restores, maintenance, and a full transaction log, with tickets to practise.
+- [Citrix and VDI guides: logons, profiles](https://inigogonzalezgarcia.github.io/guias/citrix.html): Citrix and virtual desktop guides in order: publishing an app, slow logons, FSLogix profiles, Azure Virtual Desktop and Horizon, with tickets.
+- [Level 1 IT support: where to start](https://inigogonzalezgarcia.github.io/guias/empieza-soporte.html): A route into level 1 IT support: ten guides in order, the reason for each one, and a free ticket to practise what you have just read.
+- [Sysadmin: where to start, step by step](https://inigogonzalezgarcia.github.io/guias/empieza-sysadmin.html): A sysadmin route: eleven guides in order, from installing a role to monitoring the servers, with the reason for each and a free ticket to practise.
+- [Modern Workplace: where to start](https://inigogonzalezgarcia.github.io/guias/empieza-puesto-de-trabajo.html): A Modern Workplace route: ten guides in order on Intune, Conditional Access, Macs and meeting rooms, with the reason for each and free tickets.
+
 ## Guides
 
 - [Store offline before opening: 4G plan B](https://inigogonzalezgarcia.github.io/guias/router-4g-la-conexion-de-la-tienda-cae-dos-horas-antes-de-abrir.html): How to locate the fault in order (link, switch port, VLAN, DHCP and the floor's comms room), set up a 4G or 5G router as plan B, what works through it (POS, payment terminals, VPN) and what doesn't, how to secure the temporary link, and the follow-up with the building's technicians and the carrier.

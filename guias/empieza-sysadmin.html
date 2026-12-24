@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com https://giscus.app; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Sysadmin: where to start, step by step · Iñigo González</title>
+<meta name="description" content="A sysadmin route: eleven guides in order, from installing a role to monitoring the servers, with the reason for each and a free ticket to practise.">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/guias/empieza-sysadmin.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/guias/empieza-sysadmin.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/guias/empieza-sysadmin.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/guias/empieza-sysadmin.html">
+<link rel="alternate" type="application/rss+xml" title="Iñigo González · IT tools and guides" href="https://inigogonzalezgarcia.github.io/feed.xml">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sysadmin: where to start, step by step · Iñigo González">
+<meta property="og:description" content="A sysadmin route: eleven guides in order, from installing a role to monitoring the servers, with the reason for each and a free ticket to practise.">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/guias/empieza-sysadmin.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/site.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sysadmin: where to start, step by step · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://inigogonzalezgarcia.github.io/guias/empieza-sysadmin.html","url":"https://inigogonzalezgarcia.github.io/guias/empieza-sysadmin.html","name":"Sysadmin: where to start, step by step","inLanguage":"en","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/about.html","sameAs":["https://www.linkedin.com/in/igonzalez93","https://github.com/inigogonzalezgarcia"]},"isPartOf":{"@id":"https://inigogonzalezgarcia.github.io/#website"},"mainEntity":{"@type":"ItemList","itemListOrder":"https://schema.org/ItemListOrderAscending","numberOfItems":11,"itemListElement":[{"@type":"ListItem","position":1,"name":"Windows Server: roles, patching and events","url":"https://inigogonzalezgarcia.github.io/guias/windows-server-instalar-rol-parchear-y-leer-eventos.html"},{"@type":"ListItem","position":2,"name":"DNS and DHCP on Windows Server: 169.254 fix","url":"https://inigogonzalezgarcia.github.io/guias/dns-y-dhcp-en-windows-server-zonas-ambitos-conmutacion-y-un-equipo-sin-ip.html"},{"@type":"ListItem","position":3,"name":"Active Directory health check commands","url":"https://inigogonzalezgarcia.github.io/guias/active-directory-comprobar-la-salud-dcdiag-repadmin-dns-sysvol-y-un-dc-que-no-replica.html"},{"@type":"ListItem","position":4,"name":"GPO: mapped drives and printers with GPP","url":"https://inigogonzalezgarcia.github.io/guias/gpo-unidades-de-red-e-impresoras-con-preferencias-filtrado-y-una-unidad-que-no-aparece.html"},{"@type":"ListItem","position":5,"name":"Windows shares and NTFS permissions","url":"https://inigogonzalezgarcia.github.io/guias/windows-server-recursos-compartidos-y-permisos-ntfs-con-powershell-agdlp-informe-y-un-acceso-denegado.html"},{"@type":"ListItem","position":6,"name":"PowerShell: remote inventory script to CSV","url":"https://inigogonzalezgarcia.github.io/guias/powershell-script-de-inventario-remoto-con-csv.html"},{"@type":"ListItem","position":7,"name":"PowerShell remoting: WinRM, JEA and errors","url":"https://inigogonzalezgarcia.github.io/guias/powershell-remoto-winrm-invoke-command-en-lote-segundo-salto-jea-y-acceso-denegado.html"},{"@type":"ListItem","position":8,"name":"Veeam Backup: create a job and test a restore","url":"https://inigogonzalezgarcia.github.io/guias/veeam-crear-un-job-comprobar-copias-y-restaurar.html"},{"@type":"ListItem","position":9,"name":"Windows Server patching without downtime","url":"https://inigogonzalezgarcia.github.io/guias/windows-server-actualizaciones-planificadas-sin-cortar-el-servicio.html"},{"@type":"ListItem","position":10,"name":"vSphere and vCenter: VMs, snapshots, hosts","url":"https://inigogonzalezgarcia.github.io/guias/vsphere-vcenter-crear-vm-snapshots-con-caducidad-y-host-en-mantenimiento.html"},{"@type":"ListItem","position":11,"name":"Zabbix: server, agent 2 and templates","url":"https://inigogonzalezgarcia.github.io/guias/zabbix-servidor-agente-2-plantillas-macros-dependencias-avisos-y-un-agente-no-disponible.html"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://inigogonzalezgarcia.github.io/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://inigogonzalezgarcia.github.io/guias.html"},{"@type":"ListItem","position":3,"name":"Systems administration","item":"https://inigogonzalezgarcia.github.io/guias/empieza-sysadmin.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="en">Skip to content</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Main"><a href="../journey.html"><span class="en">Journey</span></a><a href="../about.html"><span class="en">About</span></a><a href="../blog/"><span class="en">Blog</span></a><a href="../guias.html" aria-current="page"><span class="en">Guides</span></a><a href="../store.html"><span class="en">Services</span></a><a href="../recursos.html"><span class="en">Resources</span></a><a href="../links.html"><span class="en">Links</span></a></nav>
+    <div class="head-actions">
+      <a class="search-btn" href="../search.html" aria-label="Search the site"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="en">Menu</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../es/guias/empieza-sysadmin.html" hreflang="es" aria-label="Leer esta página en español" lang="es"><span data-l="es">ES</span> · <span data-l="en" class="on">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="en">Close ×</span></button>
+  </div>
+  <nav aria-label="Menu"><a href="../journey.html"><span class="label">01</span><span class="en">Journey</span></a><a href="../about.html"><span class="label">02</span><span class="en">About</span></a><a href="../blog/"><span class="label">03</span><span class="en">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="en">Guides</span></a><a href="../store.html"><span class="label">05</span><span class="en">Services</span></a><a href="../recursos.html"><span class="label">06</span><span class="en">Resources</span></a><a href="../links.html"><span class="label">07</span><span class="en">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="en">Contact</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="../guias.html"><span class="en">Guides</span></a> · <a href="../guias.html#empieza-aqui"><span class="en">Start here</span></a></p>
+    <h1><span class="en">Systems administration: where to start</span></h1>
+    <p class="lede"><span class="en">Eleven guides, from one server to many. The first four are the base; read the rest according to what you run.</span></p><p class="label post-meta"><span class="en">11 guides · 83 min read</span></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap t-page">
+    <ol class="t-list t-steps"><li><h3><a href="windows-server-instalar-rol-parchear-y-leer-eventos.html"><span class="en">Windows Server: roles, patching and events</span></a> <span class="t-min"><span class="en">4 min</span></span></h3><p><span class="en">Roles, patches and, above all, reading the events.</span></p><p class="t-ticket"><span class="en">Practise it:</span> <span class="en"><a href="https://sysadmindesksbyigg.pages.dev/tickets/winserver-role-eventlog#en" target="_blank" rel="noopener noreferrer">The print role falls every night ↗</a></span></p></li><li><h3><a href="dns-y-dhcp-en-windows-server-zonas-ambitos-conmutacion-y-un-equipo-sin-ip.html"><span class="en">DNS and DHCP on Windows Server: 169.254 fix</span></a> <span class="t-min"><span class="en">5 min</span></span></h3><p><span class="en">When DNS fails, everything else seems to fail.</span></p><p class="t-ticket"><span class="en">Practise it:</span> <span class="en"><a href="https://sysadmindesksbyigg.pages.dev/tickets/dhcp-scope-full#en" target="_blank" rel="noopener noreferrer">Floor 3: the new laptops get no IP address ↗</a></span></p></li><li><h3><a href="active-directory-comprobar-la-salud-dcdiag-repadmin-dns-sysvol-y-un-dc-que-no-replica.html"><span class="en">Active Directory health check commands</span></a> <span class="t-min"><span class="en">18 min</span></span></h3><p><span class="en">A check worth doing while nothing is wrong.</span></p><p class="t-ticket"><span class="en">Practise it:</span> <span class="en"><a href="https://sysadmindesksbyigg.pages.dev/tickets/dc-no-replication#en" target="_blank" rel="noopener noreferrer">A domain controller does not replicate ↗</a></span></p></li><li><h3><a href="gpo-unidades-de-red-e-impresoras-con-preferencias-filtrado-y-una-unidad-que-no-aparece.html"><span class="en">GPO: mapped drives and printers with GPP</span></a> <span class="t-min"><span class="en">7 min</span></span></h3><p><span class="en">The first useful policy, and how to tell why it does not apply.</span></p><p class="t-ticket"><span class="en">Practise it:</span> <span class="en"><a href="https://sysadmindesksbyigg.pages.dev/tickets/gpo-drive-missing#en" target="_blank" rel="noopener noreferrer">The Projects drive P: is missing ↗</a></span></p></li><li><h3><a href="windows-server-recursos-compartidos-y-permisos-ntfs-con-powershell-agdlp-informe-y-un-acceso-denegado.html"><span class="en">Windows shares and NTFS permissions</span></a> <span class="t-min"><span class="en">9 min</span></span></h3><p><span class="en">Permissions by group, not by person.</span></p><p class="t-ticket"><span class="en">Practise it:</span> <span class="en"><a href="https://sysadmindesksbyigg.pages.dev/tickets/ntfs-access-denied#en" target="_blank" rel="noopener noreferrer">Access denied to the Accounting folder ↗</a></span></p></li><li><h3><a href="powershell-script-de-inventario-remoto-con-csv.html"><span class="en">PowerShell: remote inventory script to CSV</span></a> <span class="t-min"><span class="en">4 min</span></span></h3><p><span class="en">Stop looking at servers one by one.</span></p><p class="t-ticket"><span class="en">Practise it:</span> <span class="en"><a href="https://sysadmindesksbyigg.pages.dev/en/tickets/ps-inventory-csv" target="_blank" rel="noopener noreferrer">The remote inventory leaves gaps in the CSV ↗</a></span></p></li><li><h3><a href="powershell-remoto-winrm-invoke-command-en-lote-segundo-salto-jea-y-acceso-denegado.html"><span class="en">PowerShell remoting: WinRM, JEA and errors</span></a> <span class="t-min"><span class="en">10 min</span></span></h3><p><span class="en">The same command on twenty devices.</span></p><p class="t-ticket"><span class="en">Practise it:</span> <span class="en"><a href="https://sysadmindesksbyigg.pages.dev/tickets/ps-remoting-double-hop#en" target="_blank" rel="noopener noreferrer">Invoke-Command works, but it cannot reach the share ↗</a></span></p></li><li><h3><a href="veeam-crear-un-job-comprobar-copias-y-restaurar.html"><span class="en">Veeam Backup: create a job and test a restore</span></a> <span class="t-min"><span class="en">5 min</span></span></h3><p><span class="en">A backup is worth what its last tested restore was worth.</span></p><p class="t-ticket"><span class="en">Practise it:</span> <span class="en"><a href="https://sysadmindesksbyigg.pages.dev/tickets/veeam-job#en" target="_blank" rel="noopener noreferrer">Three nights without a backup of the file server ↗</a></span></p></li><li><h3><a href="windows-server-actualizaciones-planificadas-sin-cortar-el-servicio.html"><span class="en">Windows Server patching without downtime</span></a> <span class="t-min"><span class="en">5 min</span></span></h3><p><span class="en">With a tested backup you can patch with a window and a way back.</span></p><p class="t-ticket"><span class="en">Practise it:</span> <span class="en"><a href="https://sysadmindesksbyigg.pages.dev/tickets/winserver-patch-cluster#en" target="_blank" rel="noopener noreferrer">Patch the servers without cutting the service ↗</a></span></p></li><li><h3><a href="vsphere-vcenter-crear-vm-snapshots-con-caducidad-y-host-en-mantenimiento.html"><span class="en">vSphere and vCenter: VMs, snapshots, hosts</span></a> <span class="t-min"><span class="en">6 min</span></span></h3><p><span class="en">Virtual machines, their snapshots and the host in maintenance.</span></p><p class="t-ticket"><span class="en">Practise it:</span> <span class="en"><a href="https://sysadmindesksbyigg.pages.dev/tickets/vcenter-snapshot-aged#en" target="_blank" rel="noopener noreferrer">The vCenter datastore at 97 % ↗</a></span></p></li><li><h3><a href="zabbix-servidor-agente-2-plantillas-macros-dependencias-avisos-y-un-agente-no-disponible.html"><span class="en">Zabbix: server, agent 2 and templates</span></a> <span class="t-min"><span class="en">10 min</span></span></h3><p><span class="en">Finding out before the user does.</span></p><p class="t-ticket"><span class="en">Practise it:</span> <span class="en"><a href="https://sysadmindesksbyigg.pages.dev/en/tickets/zabbix-agent-unreachable" target="_blank" rel="noopener noreferrer">Zabbix: a server&#x27;s agent does not answer ↗</a></span></p></li></ol>
+    <section class="t-group"><h2><span class="en">Other routes</span></h2><p class="t-more"><a href="empieza-soporte.html"><span class="en">Level 1 IT support</span></a> · <a href="empieza-puesto-de-trabajo.html"><span class="en">Modern Workplace</span></a></p>
+    <p><a class="arrow-link" href="../guias.html"><span class="en">All the guides</span> →</a></p></section>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="en">IT operations, Modern Workplace and infrastructure from Madrid. Open tools, guides and a free simulator to practise.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="en">Get in touch</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="en">Tools</span></dt><dd>82</dd></div><div><dt><span class="en">Guides</span></dt><dd>218</dd></div><div><dt><span class="en">In IT since</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div class="foot-col"><p class="foot-h label"><span class="en">The site</span></p><ul><li><a href="../journey.html"><span class="en">Journey</span></a></li><li><a href="../about.html"><span class="en">About</span></a></li><li><a href="../blog/"><span class="en">Blog</span></a></li><li><a href="../guias.html"><span class="en">Guides</span></a></li><li><a href="../store.html"><span class="en">Services</span></a></li><li><a href="../recursos.html"><span class="en">Resources</span></a></li><li><a href="../search.html"><span class="en">Search</span></a></li><li><a href="https://inigogonzalezgarcia.github.io/feed.xml">RSS</a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="en">Projects</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://fx-trading-lab.pages.dev/" target="_blank" rel="noopener noreferrer">Lab de Inversión <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://fx-trading-lab.pages.dev/backtests/leer-un-informe" target="_blank" rel="noopener noreferrer"><span class="en">Lab · how to read a backtest</span> <span aria-hidden="true">↗</span></a></li><li><a href="https://emss-studio.pages.dev/" target="_blank" rel="noopener noreferrer">EMSS <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/makina" target="_blank" rel="noopener noreferrer"><span class="en">EMSS · màkina sets</span> <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/hard-techno" target="_blank" rel="noopener noreferrer"><span class="en">EMSS · hard techno set</span> <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/hardcore" target="_blank" rel="noopener noreferrer"><span class="en">EMSS · hardcore set</span> <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="en">Tools on GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="en">Free</span></p><ul><li><a href="../guias.html"><span class="en">Step-by-step IT guides</span></a></li><li><a href="../error-codes.html"><span class="en">Error codes and event IDs</span></a></li><li><a href="../recursos.html"><span class="en">33 ideas and newsletter</span></a></li><li><span class="en"><a href="https://sysadmindesksbyigg.pages.dev/about#en" target="_blank" rel="noopener noreferrer">SysAdmin Desks: about <span aria-hidden="true">↗</span></a></span></li><li><span class="en"><a href="https://sysadmindesksbyigg.pages.dev/faq#en" target="_blank" rel="noopener noreferrer">Questions and answers <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="en">Legal notice</span></a></li><li><a href="../privacidad.html"><span class="en">Privacy and cookies</span></a></li><li><a href="../condiciones.html"><span class="en">Terms</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="en">Cookie settings</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="en">Hand-built in HTML, CSS and Python · Analytics only if you accept</span></span>
+      <a class="foot-up" href="#top"><span class="en">Back to top</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/consent.js"></script>
+<script src="../assets/xmas.js" defer></script>
+</body>
+</html>
