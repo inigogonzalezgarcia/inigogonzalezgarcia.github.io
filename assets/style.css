@@ -628,3 +628,20 @@ a.practice-desk:hover{background:var(--accent)}
 .comments{margin-top:40px;border-top:1px solid var(--line);padding-top:26px}
 .comments .kicker{margin:0 0 8px}
 .comments .btn{margin-top:6px}
+/* P16: long words must not widen the page on narrow phones */
+.post-nav{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.post-nav-link,.post-hero h1,.crumbs{overflow-wrap:anywhere}
+@media (max-width:420px){.page-hero h1{font-size:clamp(28px,10vw,40px)}}
+.lang-btn{white-space:nowrap}
+.prose{overflow-wrap:break-word}
+.prose li,.prose h2,.prose h3,.prose a{overflow-wrap:anywhere}
+@media (max-width:480px){
+.cc{left:10px;right:10px;bottom:10px;padding:14px 14px 12px}
+.cc-k{display:none}
+.cc-t{font-size:18px;margin:0 0 4px}
+.cc-x{font-size:13.5px;line-height:1.4;margin:0 0 4px}
+.cc-p{display:inline-block;font-size:13px;padding:4px 0}
+.cc-b{gap:8px;margin-top:8px}
+.cc-btn{font-size:11px;letter-spacing:.06em;padding:12px 6px;min-height:44px}
+}
+@media (max-width:380px){.head-actions{gap:12px}}
