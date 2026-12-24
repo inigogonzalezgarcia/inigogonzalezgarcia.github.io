@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com https://giscus.app; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>log_reuse_wait_desc OLDEST_PAGE, explained · Iñigo González</title>
+<meta name="description" content="OLDEST_PAGE means a dirty page not yet on disk holds the log. When it is normal, how to check checkpoints and disk, and every log_reuse_wait_desc value.">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/guias/sql-server-log-reuse-wait-desc-oldest-page-y-los-demas-motivos.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/guias/sql-server-log-reuse-wait-desc-oldest-page-y-los-demas-motivos.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/guias/sql-server-log-reuse-wait-desc-oldest-page-y-los-demas-motivos.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/guias/sql-server-log-reuse-wait-desc-oldest-page-y-los-demas-motivos.html">
+<link rel="alternate" type="application/rss+xml" title="Iñigo González · IT tools and guides" href="https://inigogonzalezgarcia.github.io/feed.xml">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:type" content="article">
+<meta property="og:title" content="log_reuse_wait_desc OLDEST_PAGE, explained · Iñigo González">
+<meta property="og:description" content="OLDEST_PAGE means a dirty page not yet on disk holds the log. When it is normal, how to check checkpoints and disk, and every log_reuse_wait_desc value.">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/guias/sql-server-log-reuse-wait-desc-oldest-page-y-los-demas-motivos.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/guias-nivel-3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="log_reuse_wait_desc OLDEST_PAGE, explained · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"log_reuse_wait_desc = OLDEST_PAGE in SQL Server: what it means, when to worry and what to do about each reason","alternativeHeadline":"log_reuse_wait_desc = OLDEST_PAGE en SQL Server: qué significa, cuándo preocuparse y qué hacer con cada motivo","description":"The log is not emptying because a modified page is still in memory, not yet written to disk. How to tell a passing state from a problem, what to look at in indirect checkpoints and the disk, and a table with the other reasons.","datePublished":"2026-12-24","dateModified":"2026-12-24","inLanguage":"en","proficiencyLevel":"Expert","image":"https://inigogonzalezgarcia.github.io/assets/guides/sql-server-log-reuse-wait-desc-oldest-page-y-los-demas-motivos-en.svg","url":"https://inigogonzalezgarcia.github.io/guias/sql-server-log-reuse-wait-desc-oldest-page-y-los-demas-motivos.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/guias/sql-server-log-reuse-wait-desc-oldest-page-y-los-demas-motivos.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/about.html","sameAs":["https://www.linkedin.com/in/igonzalez93","https://github.com/inigogonzalezgarcia"]},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/about.html","sameAs":["https://www.linkedin.com/in/igonzalez93","https://github.com/inigogonzalezgarcia"]},"publishingPrinciples":"https://inigogonzalezgarcia.github.io/guias.html#como-se-hacen","articleSection":"PostgreSQL, MySQL and SQL Server"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://inigogonzalezgarcia.github.io/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://inigogonzalezgarcia.github.io/guias.html"},{"@type":"ListItem","position":3,"name":"Level 3","item":"https://inigogonzalezgarcia.github.io/guias/nivel-3.html"},{"@type":"ListItem","position":4,"name":"log_reuse_wait_desc = OLDEST_PAGE in SQL Server: what it means, when to worry and what to do about each reason","item":"https://inigogonzalezgarcia.github.io/guias/sql-server-log-reuse-wait-desc-oldest-page-y-los-demas-motivos.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="en">Skip to content</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Main"><a href="../journey.html"><span class="en">Journey</span></a><a href="../about.html"><span class="en">About</span></a><a href="../blog/"><span class="en">Blog</span></a><a href="../guias.html" aria-current="page"><span class="en">Guides</span></a><a href="../store.html"><span class="en">Services</span></a><a href="../recursos.html"><span class="en">Resources</span></a><a href="../links.html"><span class="en">Links</span></a></nav>
+    <div class="head-actions">
+      <a class="search-btn" href="../search.html" aria-label="Search the site"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="en">Menu</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../es/guias/sql-server-log-reuse-wait-desc-oldest-page-y-los-demas-motivos.html" hreflang="es" aria-label="Leer esta página en español" lang="es"><span data-l="es">ES</span> · <span data-l="en" class="on">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="en">Close ×</span></button>
+  </div>
+  <nav aria-label="Menu"><a href="../journey.html"><span class="label">01</span><span class="en">Journey</span></a><a href="../about.html"><span class="label">02</span><span class="en">About</span></a><a href="../blog/"><span class="label">03</span><span class="en">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="en">Guides</span></a><a href="../store.html"><span class="label">05</span><span class="en">Services</span></a><a href="../recursos.html"><span class="label">06</span><span class="en">Resources</span></a><a href="../links.html"><span class="label">07</span><span class="en">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="en">Contact</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="../guias.html"><span class="en">Guides</span></a> · <a href="nivel-3.html"><span class="en">Level 3</span></a></p>
+    <h1><span class="en">log_reuse_wait_desc = OLDEST_PAGE in SQL Server: what it means, when to worry and what to do about each reason</span></h1>
+    <p class="lede"><span class="en">The log is not emptying because a modified page is still in memory, not yet written to disk. How to tell a passing state from a problem, what to look at in indirect checkpoints and the disk, and a table with the other reasons.</span></p><p class="label post-meta"><span class="en">Level 3</span> · <span class="en">PostgreSQL, MySQL and SQL Server</span> · <span class="en">6 min read</span> · <span class="en">Updated</span> <span class="en">24 Dec 2026</span></p>
+  </div>
+</section>
+
+<section class="section post">
+  <div class="wrap post-grid">
+    <article class="prose guide">
+      
+      <div class="en" lang="en">
+<a class="practice-strip" href="https://sysadmindesksbyigg.pages.dev/?lang=en#/desk/sql-log-full" target="_blank" rel="noopener noreferrer"><b>Rather practise it?</b><span>Solve the simulated ticket "The ERP cannot save: transaction log full" in SysAdmin Desks ↗</span></a>
+<h2>What you&#x27;ll get</h2>
+<p>Understanding what holds the transaction log when <code>log_reuse_wait_desc</code> says <strong>OLDEST_PAGE</strong>, knowing whether you have to do anything, and having at hand what to do about the other values. The short answer: there are modified pages in memory that have not been written to disk yet, and SQL Server keeps the log until they are. It usually lasts seconds.</p>
+<h2>Before you start</h2>
+<ul><li>The <code>VIEW SERVER STATE</code> permission on the instance (<code>VIEW SERVER PERFORMANCE STATE</code> from SQL Server 2022).</li><li>Knowing which <strong>recovery model</strong> the database uses and how often its log is backed up.</li><li>If the log is already full and the application cannot save (error 9002), start with the ticket in the <a href="sql-server-mantenimiento-dbcc-checkdb-indices-estadisticas-copias-de-log-y-trabajos-del-agente.html">SQL Server maintenance</a> guide and come back later.</li></ul>
+<figure class="g-map"><img src="../assets/guides/sql-server-log-reuse-wait-desc-oldest-page-y-los-demas-motivos-en.svg" alt="Map of the guide &quot;log_reuse_wait_desc OLDEST_PAGE, explained&quot;: its 6 steps, in order" width="760" height="470" loading="lazy" decoding="async"><figcaption class="small muted">The steps of this guide at a glance.</figcaption></figure>
+<h2>1. Look at the reason and the space together</h2>
+<p>The reason alone does not tell you whether there is a problem. You need how much of the log is in use:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">T-SQL · SQLPROD01</span><button class="t-copy" type="button" data-copy="SELECT d.name, d.recovery_model_desc, d.log_reuse_wait_desc, d.target_recovery_time_in_seconds AS target_s, CAST(s.total_log_size_mb AS int) AS log_mb, CAST(s.active_log_size_mb AS int) AS active_mb FROM sys.databases d CROSS APPLY sys.dm_db_log_stats(d.database_id) s WHERE d.database_id &gt; 4;" data-copied="Commands copied">Copy commands</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>SELECT d.name, d.recovery_model_desc, d.log_reuse_wait_desc, d.target_recovery_time_in_seconds AS target_s, CAST(s.total_log_size_mb AS int) AS log_mb, CAST(s.active_log_size_mb AS int) AS active_mb FROM sys.databases d CROSS APPLY sys.dm_db_log_stats(d.database_id) s WHERE d.database_id &gt; 4;</span><span class="t-out">name     recovery_model_desc log_reuse_wait_desc target_s log_mb active_mb</span><span class="t-out">Sales    FULL                OLDEST_PAGE         60       20480  310</span><span class="t-out">HR       FULL                NOTHING             60       4096   12</span><span class="t-out">Archive  SIMPLE              NOTHING             0        2048   3</span></code></pre></figure>
+<p><code>sys.dm_db_log_stats</code> exists from SQL Server 2016 SP2. On earlier versions, <code>DBCC SQLPERF(LOGSPACE)</code> gives the percentage used.</p>
+<p>Here <code>Sales</code> shows OLDEST_PAGE, but only 310 MB of 20 GB are active: <strong>nothing is wrong</strong>.</p>
+<h2>2. What OLDEST_PAGE is</h2>
+<p>SQL Server changes data pages in memory and writes them to disk later. While a modified page is not on disk, the log that explains the change is needed to recover the database if the server goes down, so that stretch cannot be reused.</p>
+<p>With <strong>indirect checkpoints</strong>, those pages are written little by little to meet a recovery time. The oldest page still pending can be older than the last checkpoint, and then it is the one holding the log. That is OLDEST_PAGE.</p>
+<div class="g-table"><table><thead><tr><th><code>target_recovery_time_in_seconds</code></th><th>Type of checkpoint</th><th>Where it comes from</th></tr></thead><tbody><tr><td><code>60</code></td><td>Indirect</td><td>Databases created on SQL Server 2016 or later</td></tr><tr><td><code>0</code></td><td>Automatic</td><td>Databases upgraded or restored from earlier versions, unless somebody changed it</td></tr></tbody></table></div>
+<h2>3. Is it passing, or does it stay?</h2>
+<p>Repeat the query from step 1 several times over a few minutes:</p>
+<ul><li>It <strong>changes</strong> to <code>NOTHING</code> or <code>LOG_BACKUP</code>, and the active part does not grow: this is normal. Leave it alone.</li><li>It <strong>stays</strong> on OLDEST_PAGE and <code>active_mb</code> rises: pages are not reaching the disk as fast as they are modified. Step 4.</li></ul>
+<p class="g-tip">The value is the reason from the <strong>last time</strong> SQL Server tried to reuse the log. That is why it can stay there for a while after the cause has gone.</p>
+<h2>4. If it stays: checkpoint, log backup and disk</h2>
+<p>Force a checkpoint in that database and, if it is in FULL, take the log backup that would be due:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">T-SQL · SQLPROD01</span><button class="t-copy" type="button" data-copy="USE Sales;&#10;CHECKPOINT;&#10;BACKUP LOG Sales TO DISK = N&#x27;R:\Backup\Log\Sales_20261224_1140.trn&#x27; WITH CHECKSUM, COMPRESSION;&#10;SELECT log_reuse_wait_desc FROM sys.databases WHERE name = N&#x27;Sales&#x27;;" data-copied="Commands copied">Copy commands</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>USE Sales;</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>CHECKPOINT;</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>BACKUP LOG Sales TO DISK = N&#x27;R:\Backup\Log\Sales_20261224_1140.trn&#x27; WITH CHECKSUM, COMPRESSION;</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>SELECT log_reuse_wait_desc FROM sys.databases WHERE name = N&#x27;Sales&#x27;;</span><span class="t-out">log_reuse_wait_desc</span><span class="t-out">NOTHING</span></code></pre></figure>
+<p>Keep that backup with the others: it is part of the chain, and without it you cannot restore the ones that follow.</p>
+<p>If it comes back shortly after, look at how long the disk takes to write:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">T-SQL · SQLPROD01</span><button class="t-copy" type="button" data-copy="SELECT f.type_desc, f.physical_name, v.num_of_writes, v.io_stall_write_ms / NULLIF(v.num_of_writes, 0) AS ms_per_write FROM sys.dm_io_virtual_file_stats(DB_ID(N&#x27;Sales&#x27;), NULL) v JOIN sys.master_files f ON f.database_id = v.database_id AND f.file_id = v.file_id;" data-copied="Commands copied">Copy commands</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>SELECT f.type_desc, f.physical_name, v.num_of_writes, v.io_stall_write_ms / NULLIF(v.num_of_writes, 0) AS ms_per_write FROM sys.dm_io_virtual_file_stats(DB_ID(N&#x27;Sales&#x27;), NULL) v JOIN sys.master_files f ON f.database_id = v.database_id AND f.file_id = v.file_id;</span><span class="t-out">type_desc physical_name            num_of_writes ms_per_write</span><span class="t-out">ROWS      D:\Data\Sales.mdf        48211930      74</span><span class="t-out">LOG       L:\Log\Sales_log.ldf     90177342      1</span></code></pre></figure>
+<p>This is the average since the instance last started. At 74 ms per write on the data file, the checkpoint cannot keep up: the problem is the <strong>storage</strong>, not the log. Compare with another time of day and with the other disks before you conclude.</p>
+<p class="g-warn">Do not switch the database to SIMPLE to empty the log: you break the backup chain and lose point-in-time restore. Do not set <code>TARGET_RECOVERY_TIME = 0</code> as a first fix either: you go back to automatic checkpoints, with their write spikes, and cover up the slow disk.</p>
+<h2>5. The other reasons</h2>
+<div class="g-table"><table><thead><tr><th>Value</th><th>What holds the log</th><th>What to do</th></tr></thead><tbody><tr><td><code>NOTHING</code></td><td>Nothing</td><td>Nothing</td></tr><tr><td><code>CHECKPOINT</code></td><td>There has been no checkpoint yet</td><td>Normal if it is brief</td></tr><tr><td><code>LOG_BACKUP</code></td><td>A log backup is missing (FULL or BULK_LOGGED)</td><td>Take it and find out why it was not taken</td></tr><tr><td><code>ACTIVE_BACKUP_OR_RESTORE</code></td><td>A backup or restore is running</td><td>Wait for it to finish</td></tr><tr><td><code>ACTIVE_TRANSACTION</code></td><td>An open transaction</td><td><code>DBCC OPENTRAN</code>, and talk to its owner before killing it</td></tr><tr><td><code>REPLICATION</code></td><td>Replication or CDC is behind</td><td>Check the log reader agent or the CDC jobs</td></tr><tr><td><code>AVAILABILITY_REPLICA</code></td><td>An availability group replica is behind</td><td>Check the replica and its network</td></tr><tr><td><code>DATABASE_MIRRORING</code></td><td>The mirror is behind or paused</td><td>Check the mirror</td></tr><tr><td><code>DATABASE_SNAPSHOT_CREATION</code></td><td>A snapshot is being created</td><td>Wait: it is brief</td></tr><tr><td><code>LOG_SCAN</code></td><td>The log is being scanned</td><td>Wait: it is brief</td></tr><tr><td><code>OLDEST_PAGE</code></td><td>A modified page not yet written</td><td>Steps 3 and 4</td></tr><tr><td><code>XTP_CHECKPOINT</code></td><td>A checkpoint of in-memory tables is due</td><td>A manual <code>CHECKPOINT</code> if it does not move</td></tr></tbody></table></div>
+<h2>6. The ticket: &quot;the Sales log grows every night and always says OLDEST_PAGE&quot;</h2>
+<p>Monday, 08:50. The <code>Sales</code> log has gone from 20 to 64 GB in a week. Somebody has suggested shrinking it with <code>DBCC SHRINKFILE</code> every morning.</p>
+<ol><li>At 08:50 the reason is <code>NOTHING</code> and 200 MB are active. The growth happens at night.</li><li>The log backup history shows one every 15 minutes, all successful. It is not <code>LOG_BACKUP</code>.</li><li>The query from step 1 is saved every five minutes overnight. From 02:00 to 03:40 the reason is OLDEST_PAGE and the active part keeps rising.</li><li>At that time the data warehouse load and the virtual machine backup overlap, on the same storage array. Writes on <code>D:</code> go from 4 to 130 ms.</li><li>The backup is moved to 05:00. The following night, OLDEST_PAGE comes and goes, and the log does not go over 9 GB.</li><li>The file is shrunk <strong>once</strong>, to 20 GB, which is what it needs at its worst moment.</li></ol>
+<p>In the ticket: the overnight chart, the two jobs that overlapped, the change of time and why shrinking the log every morning only made it grow again.</p>
+<h2>Next steps</h2>
+<ul><li>The full plan of backups, indexes and alerts is in the <a href="sql-server-mantenimiento-dbcc-checkdb-indices-estadisticas-copias-de-log-y-trabajos-del-agente.html">SQL Server maintenance</a> guide.</li><li>To restore to a given minute with those log backups, <a href="sql-server-copias-y-restauracion-de-la-base-de-datos-del-erp.html">ERP backup and restore</a>.</li></ul>
+<p class="practica">Want to practise it? Solve the ticket <a href="https://sysadmindesksbyigg.pages.dev/tickets/sql-log-full#en">“The ERP cannot save: transaction log full”</a> in SysAdmin Desks, free and in your browser.</p>
+<p>Is something missing, or different in your environment? <a href="../about.html#contacto">Get in touch</a> and I'll fix it.</p>
+      </div>
+      <div class="news-box">
+        <p class="label kicker">Tech Career Lab · newsletter</p>
+        <p class="news-box-t"><span class="en">Found this useful? Every two weeks I send one practical idea for IT professionals: LinkedIn, projects, networking and hiring processes.</span></p>
+        <a class="btn" href="../recursos.html"><span class="en">Sign up and get the 33 ideas</span> →</a>
+      </div>
+      <section class="author-box" aria-label="Iñigo González"><span class="author-mark" aria-hidden="true">IG</span><div><p class="label kicker"><span class="en">Author</span></p><p class="author-n"><a href="../about.html" rel="author">Iñigo González</a></p><p class="author-t"><span class="en">In IT operations since 2015: consulting, luxury retail, healthcare, manufacturing and financial services. I publish step-by-step guides and open-source tools.</span></p><p class="author-l"><a href="../journey.html"><span class="en">My background</span></a><a href="../guias.html#como-se-hacen"><span class="en">How the guides are made</span></a><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="me noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/igonzalez93" target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a></p></div></section>
+      <div class="comments" id="comments" data-repo="inigogonzalezgarcia/inigogonzalezgarcia.github.io" data-repo-id="R_kgDOVCsNKA" data-category="Announcements" data-category-id="DIC_kwDOVCsNKM4DONm9" data-term="guias/sql-server-log-reuse-wait-desc-oldest-page-y-los-demas-motivos"><p class="label kicker"><span class="en">Comments</span></p><p class="small muted"><span class="en">Comments run on GitHub Discussions (giscus). They load only when you press the button, and writing one needs a GitHub account.</span></p><button class="btn" type="button" data-load-comments><span class="en">Load comments</span></button></div><script src="../assets/comments.js" defer></script>
+    </article>
+    <aside class="post-aside">
+      <p class="label muted"><span class="en">This guide</span></p>
+      <p class="repo-name"><span class="en">Level 3</span> · <span class="en">PostgreSQL, MySQL and SQL Server</span></p>
+      <p class="muted small"><span class="en">The examples (domains, users, names) are fictional. The windows and terminals are simulated for the guide.</span></p>
+      <dl class="g-facts"><div><dt><span class="en">Published</span></dt><dd><span class="en">24 Dec 2026</span></dd></div><div><dt><span class="en">Versions it names</span></dt><dd>SQL Server 2022, SQL Server 2016</dd></div></dl>
+      <a class="arrow-link" href="nivel-3.html"><span class="en">All Level 3 guides</span> →</a>
+      <div class="practice"><div class="practice-bar" aria-hidden="true"><i></i><i></i><i></i><b>sysadmin-desks</b></div><div class="practice-body"><p class="practice-kicker"><span class="en">Practise it</span></p><p class="practice-h"><span class="en">Solve this ticket in a simulated console</span></p><p class="practice-cmd" aria-hidden="true">PS C:\&gt; </p><p class="practice-t"><span class="en">Investigate, fix the cause and write the work note: it is scored when you close the ticket. Free, with your own account.</span></p><a class="practice-desk en" href="https://sysadmindesksbyigg.pages.dev/?lang=en#/desk/sql-log-full" target="_blank" rel="noopener noreferrer"><span>The ERP cannot save: transaction log full</span><span aria-hidden="true">↗</span></a><p class="practice-t practice-more"><span class="en">More about the simulator: <a href="https://sysadmindesksbyigg.pages.dev/help#en" target="_blank" rel="noopener noreferrer">how it works</a> · <a href="https://sysadmindesksbyigg.pages.dev/faq#en" target="_blank" rel="noopener noreferrer">FAQ</a> · <a href="https://sysadmindesksbyigg.pages.dev/tickets/#en" target="_blank" rel="noopener noreferrer">all the tickets</a></span></p></div></div>
+      <p class="share-msg small muted" role="status" aria-live="polite"></p>
+    </aside>
+  </div>
+  
+  <div class="wrap related">
+    <h2 class="label kicker related-h"><span class="en">Related</span></h2>
+    <div class="related-grid"><a class="related-link" href="../blog/70-sql-server-maintenance-review.html"><span class="label muted"><span class="en">Blog · 70</span></span><span class="related-t"><span class="en">The log backup job was switched off, and one database&#x27;s log grew to nearly four times its data</span></span></a><a class="related-link" href="../blog/32-backup-restore-test-tracker.html"><span class="label muted"><span class="en">Blog · 32</span></span><span class="related-t"><span class="en">A nightly backup that fails three nights in a row leaves a system three days outside its RPO</span></span></a><a class="related-link" href="../blog/65-application-operations-review.html"><span class="label muted"><span class="en">Blog · 65</span></span><span class="related-t"><span class="en">The sanctions list stopped updating on a Tuesday, nothing failed, and the screening ran against old data for three days</span></span></a></div>
+  </div>
+  <div class="wrap post-nav">
+    <a class="post-nav-link prev" href="replicacion-mysql-gtid-y-postgresql-streaming-conmutacion-planificada-failover-cadena-de-conexion-y-replica-con-horas-de-retraso.html"><span class="label muted"><span class="en">Previous</span></span><span><span class="en">Replication and failover: MySQL 8.4 with GTID, PostgreSQL streaming replication, lag, switchover versus failover, the connection string and a replica hours behind</span></span></a>
+    <a class="post-nav-link next" href="sql-server-mantenimiento-dbcc-checkdb-indices-estadisticas-copias-de-log-y-trabajos-del-agente.html"><span class="label muted"><span class="en">Next</span></span><span><span class="en">SQL Server: the maintenance you cannot skip, with DBCC CHECKDB, indexes, statistics, log backups WITH CHECKSUM, failing Agent jobs and a transaction log that keeps growing</span></span></a>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="en">IT operations, Modern Workplace and infrastructure from Madrid. Open tools, guides and a free simulator to practise.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="en">Get in touch</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="en">Tools</span></dt><dd>82</dd></div><div><dt><span class="en">Guides</span></dt><dd>218</dd></div><div><dt><span class="en">In IT since</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div class="foot-col"><p class="foot-h label"><span class="en">The site</span></p><ul><li><a href="../journey.html"><span class="en">Journey</span></a></li><li><a href="../about.html"><span class="en">About</span></a></li><li><a href="../blog/"><span class="en">Blog</span></a></li><li><a href="../guias.html"><span class="en">Guides</span></a></li><li><a href="../store.html"><span class="en">Services</span></a></li><li><a href="../recursos.html"><span class="en">Resources</span></a></li><li><a href="../search.html"><span class="en">Search</span></a></li><li><a href="https://inigogonzalezgarcia.github.io/feed.xml">RSS</a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="en">Projects</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://fx-trading-lab.pages.dev/" target="_blank" rel="noopener noreferrer">Lab de Inversión <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://fx-trading-lab.pages.dev/backtests/leer-un-informe" target="_blank" rel="noopener noreferrer"><span class="en">Lab · how to read a backtest</span> <span aria-hidden="true">↗</span></a></li><li><a href="https://emss-studio.pages.dev/" target="_blank" rel="noopener noreferrer">EMSS <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/makina" target="_blank" rel="noopener noreferrer"><span class="en">EMSS · màkina sets</span> <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/hard-techno" target="_blank" rel="noopener noreferrer"><span class="en">EMSS · hard techno set</span> <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/hardcore" target="_blank" rel="noopener noreferrer"><span class="en">EMSS · hardcore set</span> <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="en">Tools on GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="en">Free</span></p><ul><li><a href="../guias.html"><span class="en">Step-by-step IT guides</span></a></li><li><a href="../recursos.html"><span class="en">33 ideas and newsletter</span></a></li><li><span class="en"><a href="https://sysadmindesksbyigg.pages.dev/about#en" target="_blank" rel="noopener noreferrer">SysAdmin Desks: about <span aria-hidden="true">↗</span></a></span></li><li><span class="en"><a href="https://sysadmindesksbyigg.pages.dev/faq#en" target="_blank" rel="noopener noreferrer">Questions and answers <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="en">Legal notice</span></a></li><li><a href="../privacidad.html"><span class="en">Privacy and cookies</span></a></li><li><a href="../condiciones.html"><span class="en">Terms</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="en">Cookie settings</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="en">Hand-built in HTML, CSS and Python · Analytics only if you accept</span></span>
+      <a class="foot-up" href="#top"><span class="en">Back to top</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/consent.js"></script>
+<script src="../assets/xmas.js" defer></script>
+</body>
+</html>

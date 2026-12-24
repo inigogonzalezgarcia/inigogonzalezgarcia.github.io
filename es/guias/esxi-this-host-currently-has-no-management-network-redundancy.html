@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com https://giscus.app; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>ESXi: gestión sin redundancia de red · Iñigo González</title>
+<meta name="description" content="Aviso de ESXi: la red de gestión no tiene redundancia. Ver las vmnic, añadir la segunda, reconfigurar vSphere HA y cuándo tiene sentido ocultarlo.">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/es/guias/esxi-this-host-currently-has-no-management-network-redundancy.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/guias/esxi-this-host-currently-has-no-management-network-redundancy.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/guias/esxi-this-host-currently-has-no-management-network-redundancy.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/guias/esxi-this-host-currently-has-no-management-network-redundancy.html">
+<link rel="alternate" type="application/rss+xml" title="Iñigo González · herramientas y guías de IT" href="https://inigogonzalezgarcia.github.io/es/feed.xml">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ESXi: gestión sin redundancia de red · Iñigo González">
+<meta property="og:description" content="Aviso de ESXi: la red de gestión no tiene redundancia. Ver las vmnic, añadir la segunda, reconfigurar vSphere HA y cuándo tiene sentido ocultarlo.">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/es/guias/esxi-this-host-currently-has-no-management-network-redundancy.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/guias-nivel-3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ESXi: gestión sin redundancia de red · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="../../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"«This host currently has no management network redundancy» en ESXi: dar una segunda tarjeta a la gestión y qué hacer si el aviso no se va","alternativeHeadline":"\"This host currently has no management network redundancy\" in ESXi: give management a second NIC, and what to do if the warning stays","description":"vSphere HA avisa de que la red de gestión del host depende de un solo camino. Cómo ver qué tarjetas usa, añadir la segunda, reconfigurar HA para que el aviso desaparezca y cuándo tiene sentido ocultarlo.","datePublished":"2026-12-24","dateModified":"2026-12-24","inLanguage":"es","proficiencyLevel":"Expert","image":"https://inigogonzalezgarcia.github.io/assets/guides/esxi-this-host-currently-has-no-management-network-redundancy-es.svg","url":"https://inigogonzalezgarcia.github.io/es/guias/esxi-this-host-currently-has-no-management-network-redundancy.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/es/guias/esxi-this-host-currently-has-no-management-network-redundancy.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/about.html","sameAs":["https://www.linkedin.com/in/igonzalez93","https://github.com/inigogonzalezgarcia"]},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/about.html","sameAs":["https://www.linkedin.com/in/igonzalez93","https://github.com/inigogonzalezgarcia"]},"publishingPrinciples":"https://inigogonzalezgarcia.github.io/es/guias.html#como-se-hacen","articleSection":"VMware vSphere y vCenter"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://inigogonzalezgarcia.github.io/es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://inigogonzalezgarcia.github.io/es/guias.html"},{"@type":"ListItem","position":3,"name":"Nivel 3","item":"https://inigogonzalezgarcia.github.io/es/guias/nivel-3.html"},{"@type":"ListItem","position":4,"name":"«This host currently has no management network redundancy» en ESXi: dar una segunda tarjeta a la gestión y qué hacer si el aviso no se va","item":"https://inigogonzalezgarcia.github.io/es/guias/esxi-this-host-currently-has-no-management-network-redundancy.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="es">Saltar al contenido</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Principal"><a href="../journey.html"><span class="es">Viaje</span></a><a href="../about.html"><span class="es">Sobre mí</span></a><a href="../blog/"><span class="es">Blog</span></a><a href="../guias.html" aria-current="page"><span class="es">Guías</span></a><a href="../store.html"><span class="es">Servicios</span></a><a href="../recursos.html"><span class="es">Recursos</span></a><a href="../links.html"><span class="es">Links</span></a></nav>
+    <div class="head-actions">
+      <a class="search-btn" href="../search.html" aria-label="Buscar en la web"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="es">Menú</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../../guias/esxi-this-host-currently-has-no-management-network-redundancy.html" hreflang="en" aria-label="Read this page in English" lang="en"><span data-l="es" class="on">ES</span> · <span data-l="en">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="es">Cerrar ×</span></button>
+  </div>
+  <nav aria-label="Menú"><a href="../journey.html"><span class="label">01</span><span class="es">Viaje</span></a><a href="../about.html"><span class="label">02</span><span class="es">Sobre mí</span></a><a href="../blog/"><span class="label">03</span><span class="es">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="es">Guías</span></a><a href="../store.html"><span class="label">05</span><span class="es">Servicios</span></a><a href="../recursos.html"><span class="label">06</span><span class="es">Recursos</span></a><a href="../links.html"><span class="label">07</span><span class="es">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="es">Contacto</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="../guias.html"><span class="es">Guías</span></a> · <a href="nivel-3.html"><span class="es">Nivel 3</span></a></p>
+    <h1><span class="es">«This host currently has no management network redundancy» en ESXi: dar una segunda tarjeta a la gestión y qué hacer si el aviso no se va</span></h1>
+    <p class="lede"><span class="es">vSphere HA avisa de que la red de gestión del host depende de un solo camino. Cómo ver qué tarjetas usa, añadir la segunda, reconfigurar HA para que el aviso desaparezca y cuándo tiene sentido ocultarlo.</span></p><p class="label post-meta"><span class="es">Nivel 3</span> · <span class="es">VMware vSphere y vCenter</span> · <span class="es">6 min</span> · <span class="es">Actualizado</span> <span class="es">24 dic 2026</span></p>
+  </div>
+</section>
+
+<section class="section post">
+  <div class="wrap post-grid">
+    <article class="prose guide">
+      <div class="es" lang="es">
+<a class="practice-strip" href="https://sysadmindesksbyigg.pages.dev/?lang=es#/desk/esxi-not-responding" target="_blank" rel="noopener noreferrer"><b>¿Prefieres practicarlo?</b><span>Resuelve el ticket simulado «Host ESXi «not responding» en vCenter» en SysAdmin Desks ↗</span></a>
+<h2>Qué vas a conseguir</h2>
+<p>Quitar el aviso <em>This host currently has no management network redundancy</em> arreglando lo que dice: la red de gestión del host depende de <strong>un solo camino</strong>. Si ese cable, esa tarjeta o ese switch falla, los demás hosts dejan de oírlo y vSphere HA puede dar el host por aislado, con las máquinas virtuales funcionando perfectamente.</p>
+<h2>Antes de empezar</h2>
+<ul><li>Acceso a vCenter con permiso para cambiar la red del host y la configuración del clúster.</li><li>Una tarjeta de red libre en el host, conectada a un <strong>switch físico distinto</strong> del que usa la gestión.</li><li>El puerto de ese switch configurado igual que el primero: misma VLAN y mismo modo.</li><li>El aviso solo aparece en clústeres con <strong>vSphere HA</strong> activado.</li></ul>
+<figure class="g-map"><img src="../../assets/guides/esxi-this-host-currently-has-no-management-network-redundancy-es.svg" alt="Mapa de la guía «ESXi: gestión sin redundancia de red»: sus 6 pasos, en orden" width="760" height="470" loading="lazy" decoding="async"><figcaption class="small muted">Los pasos de esta guía, de un vistazo.</figcaption></figure>
+<h2>1. Ver qué tarjetas usa la gestión</h2>
+<p>En <strong>Host › Configurar › Redes › Conmutadores virtuales</strong>, o por SSH:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">SSH · esx03</span><button class="t-copy" type="button" data-copy="esxcli network vswitch standard list -v vSwitch0 | grep -E &#x27;Uplinks|Portgroups&#x27;&#10;esxcli network vswitch standard portgroup policy failover get -p &quot;Management Network&quot; | grep Adapters&#10;esxcli network nic list" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>esxcli network vswitch standard list -v vSwitch0 | grep -E &#x27;Uplinks|Portgroups&#x27;</span><span class="t-out">   Uplinks: vmnic0</span><span class="t-out">   Portgroups: VM Network, Management Network</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>esxcli network vswitch standard portgroup policy failover get -p &quot;Management Network&quot; | grep Adapters</span><span class="t-out">   Active Adapters: vmnic0</span><span class="t-out">   Standby Adapters:</span><span class="t-out">   Unused Adapters:</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>esxcli network nic list</span><span class="t-out">Name    PCI Device    Driver  Admin Status  Link Status  Speed  Duplex  MAC Address         MTU  Description</span><span class="t-out">vmnic0  0000:19:00.0  ntg3    Up            Up            1000  Full    00:50:56:00:03:10  1500  Broadcom NetXtreme</span><span class="t-out">vmnic1  0000:19:00.1  ntg3    Up            Up            1000  Full    00:50:56:00:03:11  1500  Broadcom NetXtreme</span></code></pre></figure>
+<p>Aquí se ve el problema: <code>vmnic1</code> tiene enlace, pero el vSwitch solo usa <code>vmnic0</code>.</p>
+<div class="g-table"><table><thead><tr><th>Lo que ves</th><th>Qué significa</th></tr></thead><tbody><tr><td>Un solo uplink</td><td>Falta la segunda tarjeta. Punto 2</td></tr><tr><td>Dos uplinks, uno en <em>Unused Adapters</em></td><td>El grupo de puertos tiene su propia política y descarta la segunda. Punto 2</td></tr><tr><td>Dos uplinks y uno con <em>Link Status: Down</em></td><td>Cable, puerto o switch físico</td></tr><tr><td>Dos activos o activo y en espera, los dos con enlace</td><td>La red está bien: el aviso es antiguo. Punto 3</td></tr></tbody></table></div>
+<h2>2. Añadir la segunda tarjeta</h2>
+<p>Con el host en <strong>modo mantenimiento</strong> si puedes: la gestión no debería cortarse, pero un puerto mal configurado se nota justo ahora.</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">SSH · esx03</span><button class="t-copy" type="button" data-copy="esxcli network vswitch standard uplink add -u vmnic1 -v vSwitch0&#10;esxcli network vswitch standard portgroup policy failover set -p &quot;Management Network&quot; -a vmnic0,vmnic1&#10;esxcli network vswitch standard portgroup policy failover get -p &quot;Management Network&quot; | grep Adapters" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>esxcli network vswitch standard uplink add -u vmnic1 -v vSwitch0</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>esxcli network vswitch standard portgroup policy failover set -p &quot;Management Network&quot; -a vmnic0,vmnic1</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>esxcli network vswitch standard portgroup policy failover get -p &quot;Management Network&quot; | grep Adapters</span><span class="t-out">   Active Adapters: vmnic0, vmnic1</span><span class="t-out">   Standby Adapters:</span><span class="t-out">   Unused Adapters:</span></code></pre></figure>
+<p>En vCenter es <strong>Conmutadores virtuales › vSwitch0 › Administrar adaptadores físicos</strong>. Si usas un conmutador <strong>distribuido</strong>, el cambio se hace en el conmutador y no en el host: se asigna <code>vmnic1</code> a un uplink y se revisa el orden de conmutación del grupo de puertos de gestión.</p>
+<p>La otra forma válida es una <strong>segunda red de gestión</strong>: otro adaptador VMkernel con el tráfico de gestión marcado, en otra subred y con otras tarjetas. Con dos tarjetas en el mismo vSwitch suele bastar.</p>
+<p class="g-warn">Dos tarjetas en el mismo switch físico quitan el aviso, pero no el riesgo. Cuando ese switch se reinicie, el host se queda sin gestión igual. HA cuenta tarjetas; los cables los tienes que mirar tú.</p>
+<h2>3. Reconfigurar HA para que el aviso desaparezca</h2>
+<p>El aviso no se va solo al arreglar la red: el agente de HA no vuelve a comprobarla hasta que se reconfigura.</p>
+<ol><li>Clic derecho en el host › <strong>Reconfigurar para vSphere HA</strong>. No afecta a las máquinas virtuales.</li><li>Si sigue ahí, desactiva y vuelve a activar vSphere HA en el clúster. Mientras está desactivado, nadie reinicia las máquinas virtuales si cae un host: hazlo en un momento tranquilo.</li><li>Como último recurso, reinicia los agentes de gestión del host:</li></ol>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">SSH · esx03</span><button class="t-copy" type="button" data-copy="services.sh restart" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>services.sh restart</span></code></pre></figure>
+<p>El host aparece desconectado de vCenter un par de minutos y las máquinas virtuales siguen encendidas. No lo lances con una copia, un vMotion u otra tarea en marcha en ese host.</p>
+<h2>4. Probar que la redundancia funciona</h2>
+<p>Con el host en mantenimiento, deja un ping a su IP de gestión desde tu equipo y corta la primera tarjeta:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">SSH · esx03</span><button class="t-copy" type="button" data-copy="esxcli network nic down -n vmnic0&#10;esxcli network nic list | grep vmnic&#10;esxcli network nic up -n vmnic0" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>esxcli network nic down -n vmnic0</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>esxcli network nic list | grep vmnic</span><span class="t-out">vmnic0  0000:19:00.0  ntg3    Down          Down             0  Half    00:50:56:00:03:10  1500  Broadcom NetXtreme</span><span class="t-out">vmnic1  0000:19:00.1  ntg3    Up            Up            1000  Full    00:50:56:00:03:11  1500  Broadcom NetXtreme</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>esxcli network nic up -n vmnic0</span></code></pre></figure>
+<p>Como mucho se pierde algún ping. Si se corta del todo, la segunda tarjeta no sirve: casi siempre es la VLAN del puerto físico. Ten a mano la consola de <a href="idrac-e-ilo-gestion-fuera-de-banda-red-usuarios-consola-firmware-y-alertas.html">iDRAC o iLO</a> antes de cortar nada, porque por SSH ya no podrás volver a levantarla.</p>
+<h2>5. Ocultar el aviso, solo si es una decisión</h2>
+<p>En un laboratorio, o en un host que físicamente solo tiene una tarjeta, se puede silenciar en el clúster: <strong>Configurar › Disponibilidad de vSphere › Editar › Opciones avanzadas</strong>, y se añade:</p>
+<div class="g-table"><table><thead><tr><th>Opción</th><th>Valor</th></tr></thead><tbody><tr><td><code>das.ignoreRedundantNetWarning</code></td><td><code>true</code></td></tr></tbody></table></div>
+<p>Después hay que <strong>reconfigurar HA en cada host</strong>. Con PowerCLI:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerCLI · clúster de laboratorio</span><button class="t-copy" type="button" data-copy="$cl = Get-Cluster &#x27;CL-LAB&#x27;&#10;New-AdvancedSetting -Entity $cl -Type ClusterHA -Name &#x27;das.ignoreRedundantNetWarning&#x27; -Value &#x27;true&#x27; -Confirm:$false&#10;$cl | Get-VMHost | ForEach-Object { $_.ExtensionData.ReconfigureHostForDAS() }" data-copied="Comandos copiados">Copiar comandos</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>$cl = Get-Cluster &#x27;CL-LAB&#x27;</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>New-AdvancedSetting -Entity $cl -Type ClusterHA -Name &#x27;das.ignoreRedundantNetWarning&#x27; -Value &#x27;true&#x27; -Confirm:$false</span><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>$cl | Get-VMHost | ForEach-Object { $_.ExtensionData.ReconfigureHostForDAS() }</span></code></pre></figure>
+<p>En producción, esta opción tapa el aviso en <strong>todos</strong> los hosts del clúster, también en el que mañana pierda una tarjeta de verdad.</p>
+<h2>6. El ticket: &quot;esx03 tiene un triángulo amarillo desde la ampliación&quot;</h2>
+<p>Miércoles, 16:40. Tras añadir <code>esx03</code> al clúster, el host muestra el aviso. El técnico dice que tiene dos tarjetas y que ya lo ha reconfigurado dos veces.</p>
+<ol><li><code>vSwitch0</code> tiene <code>vmnic0</code> y <code>vmnic1</code>, las dos con enlace.</li><li>La política del grupo <em>Management Network</em> dice <code>Active Adapters: vmnic0</code> y <code>Unused Adapters: vmnic1</code>. Se instaló con una sola tarjeta y ese ajuste se quedó guardado en el grupo de puertos.</li><li>Se pasa <code>vmnic1</code> a activa y se reconfigura HA en el host. El aviso desaparece.</li><li>Se prueba con el host en mantenimiento: al cortar <code>vmnic0</code> se pierde el ping del todo. El puerto físico de <code>vmnic1</code> está en la VLAN 1, no en la 10.</li><li>Se corrige el puerto y se repite la prueba: se pierde un ping.</li></ol>
+<p>En el ticket: la política antes y después, el puerto del switch corregido y el resultado de la prueba. Sin el paso 4, el aviso se habría ido y el host seguiría dependiendo de un solo cable.</p>
+<h2>Siguientes pasos</h2>
+<ul><li>La guía de <a href="esxi-8-instalar-un-host-red-de-gestion-ntp-alta-en-vcenter-y-un-host-not-responding.html">instalar un host ESXi 8</a> deja las dos tarjetas puestas desde el principio y cubre el <em>Not Responding</em>.</li><li>Para poner hosts en mantenimiento sin cortar nada, <a href="vsphere-vcenter-crear-vm-snapshots-con-caducidad-y-host-en-mantenimiento.html">vSphere y vCenter</a>.</li><li>El lado del switch físico está en <a href="cisco-vlans-troncales-router-de-la-sede-y-un-puerto-que-no-da-red.html">VLANs y troncales en Cisco</a>.</li></ul>
+<p class="practica">¿Quieres practicarlo? Resuelve el ticket <a href="https://sysadmindesksbyigg.pages.dev/tickets/esxi-not-responding">«Host ESXi «not responding» en vCenter»</a> en SysAdmin Desks, gratis y en el navegador.</p>
+<p>¿Falta algo o en tu entorno es distinto? <a href="../about.html#contacto">Escríbeme</a> y lo corrijo.</p>
+      </div>
+      
+      <div class="news-box">
+        <p class="label kicker">Tech Career Lab · newsletter</p>
+        <p class="news-box-t"><span class="es">¿Te ha servido? Cada dos semanas envío una idea práctica para perfiles IT: LinkedIn, proyectos, networking y procesos de selección.</span></p>
+        <a class="btn" href="../recursos.html"><span class="es">Apúntate y llévate las 33 ideas</span> →</a>
+      </div>
+      <section class="author-box" aria-label="Iñigo González"><span class="author-mark" aria-hidden="true">IG</span><div><p class="label kicker"><span class="es">Autor</span></p><p class="author-n"><a href="../about.html" rel="author">Iñigo González</a></p><p class="author-t"><span class="es">En operaciones IT desde 2015: consultoría, retail de lujo, sanidad, industria y servicios financieros. Publico guías paso a paso y herramientas de código abierto.</span></p><p class="author-l"><a href="../journey.html"><span class="es">Mi trayectoria</span></a><a href="../guias.html#como-se-hacen"><span class="es">Cómo se hacen las guías</span></a><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="me noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/igonzalez93" target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a></p></div></section>
+      <div class="comments" id="comments" data-repo="inigogonzalezgarcia/inigogonzalezgarcia.github.io" data-repo-id="R_kgDOVCsNKA" data-category="Announcements" data-category-id="DIC_kwDOVCsNKM4DONm9" data-term="guias/esxi-this-host-currently-has-no-management-network-redundancy"><p class="label kicker"><span class="es">Comentarios</span></p><p class="small muted"><span class="es">Los comentarios funcionan con GitHub Discussions (giscus). Solo se cargan si pulsas el botón, y para escribir hace falta una cuenta de GitHub.</span></p><button class="btn" type="button" data-load-comments><span class="es">Cargar los comentarios</span></button></div><script src="../../assets/comments.js" defer></script>
+    </article>
+    <aside class="post-aside">
+      <p class="label muted"><span class="es">Esta guía</span></p>
+      <p class="repo-name"><span class="es">Nivel 3</span> · <span class="es">VMware vSphere y vCenter</span></p>
+      <p class="muted small"><span class="es">Los ejemplos (dominios, usuarios, nombres) son ficticios. Las ventanas y terminales están simuladas para la guía.</span></p>
+      <dl class="g-facts"><div><dt><span class="es">Publicada</span></dt><dd><span class="es">24 dic 2026</span></dd></div><div><dt><span class="es">Versiones que cita</span></dt><dd>ESXi 8</dd></div></dl>
+      <a class="arrow-link" href="nivel-3.html"><span class="es">Todas las guías del Nivel 3</span> →</a>
+      <div class="practice"><div class="practice-bar" aria-hidden="true"><i></i><i></i><i></i><b>sysadmin-desks</b></div><div class="practice-body"><p class="practice-kicker"><span class="es">Practícalo</span></p><p class="practice-h"><span class="es">Resuelve este ticket en una consola simulada</span></p><p class="practice-cmd" aria-hidden="true">PS C:\&gt; </p><p class="practice-t"><span class="es">Investiga, arregla la causa y escribe la nota de trabajo: te puntúa al cerrar. Gratis, con tu propia cuenta.</span></p><a class="practice-desk es" href="https://sysadmindesksbyigg.pages.dev/?lang=es#/desk/esxi-not-responding" target="_blank" rel="noopener noreferrer"><span>Host ESXi «not responding» en vCenter</span><span aria-hidden="true">↗</span></a><p class="practice-t practice-more"><span class="es">Más sobre el simulador: <a href="https://sysadmindesksbyigg.pages.dev/help" target="_blank" rel="noopener noreferrer">cómo funciona</a> · <a href="https://sysadmindesksbyigg.pages.dev/faq" target="_blank" rel="noopener noreferrer">preguntas frecuentes</a> · <a href="https://sysadmindesksbyigg.pages.dev/tickets/" target="_blank" rel="noopener noreferrer">todos los tickets</a></span></p></div></div>
+      <p class="share-msg small muted" role="status" aria-live="polite"></p>
+    </aside>
+  </div>
+  
+  <div class="wrap related">
+    <h2 class="label kicker related-h"><span class="es">Relacionado</span></h2>
+    <div class="related-grid"><a class="related-link" href="../blog/35-private-cloud-capacity-review.html"><span class="label muted"><span class="es">Blog · 35</span></span><span class="related-t"><span class="es">Un clúster de nube privada al 74% de su RAM cruza su límite N+1 en enero al contar los proyectos aprobados</span></span></a></div>
+  </div>
+  <div class="wrap post-nav">
+    <a class="post-nav-link prev" href="esxi-8-instalar-un-host-red-de-gestion-ntp-alta-en-vcenter-y-un-host-not-responding.html"><span class="label muted"><span class="es">Anterior</span></span><span><span class="es">VMware ESXi 8 desde cero: instalación, red de gestión en la DCUI, NTP, alta en vCenter, vSwitch, datastore y un host en Not Responding</span></span></a>
+    <a class="post-nav-link next" href="powercli-informes-a-csv-plantillas-especificaciones-de-personalizacion-ampliar-discos-y-consolidacion-pendiente.html"><span class="label muted"><span class="es">Siguiente</span></span><span><span class="es">PowerCLI para operaciones: informes a CSV, plantillas, especificaciones de personalización con IP fija, ampliar discos y una VM que pide consolidación</span></span></a>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="es">Operaciones IT, Modern Workplace e infraestructura desde Madrid. Herramientas abiertas, guías y un simulador gratis para practicar.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="es">Escríbeme</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="es">Herramientas</span></dt><dd>82</dd></div><div><dt><span class="es">Guías</span></dt><dd>218</dd></div><div><dt><span class="es">En IT desde</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Pie de página">
+      <div class="foot-col"><p class="foot-h label"><span class="es">La web</span></p><ul><li><a href="../journey.html"><span class="es">Viaje</span></a></li><li><a href="../about.html"><span class="es">Sobre mí</span></a></li><li><a href="../blog/"><span class="es">Blog</span></a></li><li><a href="../guias.html"><span class="es">Guías</span></a></li><li><a href="../store.html"><span class="es">Servicios</span></a></li><li><a href="../recursos.html"><span class="es">Recursos</span></a></li><li><a href="../search.html"><span class="es">Buscar</span></a></li><li><a href="https://inigogonzalezgarcia.github.io/es/feed.xml">RSS</a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Proyectos</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://fx-trading-lab.pages.dev/" target="_blank" rel="noopener noreferrer">Lab de Inversión <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://fx-trading-lab.pages.dev/backtests/leer-un-informe" target="_blank" rel="noopener noreferrer"><span class="es">Lab · cómo leer un backtest</span> <span aria-hidden="true">↗</span></a></li><li><a href="https://emss-studio.pages.dev/" target="_blank" rel="noopener noreferrer">EMSS <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/makina" target="_blank" rel="noopener noreferrer"><span class="es">EMSS · sesiones de màkina</span> <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/hard-techno" target="_blank" rel="noopener noreferrer"><span class="es">EMSS · set de hard techno</span> <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/hardcore" target="_blank" rel="noopener noreferrer"><span class="es">EMSS · set de hardcore</span> <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="es">Herramientas en GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Gratis</span></p><ul><li><a href="../guias.html"><span class="es">Guías IT paso a paso</span></a></li><li><a href="../recursos.html"><span class="es">33 ideas y newsletter</span></a></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/about" target="_blank" rel="noopener noreferrer">SysAdmin Desks: qué es <span aria-hidden="true">↗</span></a></span></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/faq" target="_blank" rel="noopener noreferrer">Preguntas frecuentes <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="es">Aviso legal</span></a></li><li><a href="../privacidad.html"><span class="es">Privacidad y cookies</span></a></li><li><a href="../condiciones.html"><span class="es">Condiciones</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="es">Preferencias de cookies</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="es">Hecha a mano en HTML, CSS y Python · Analítica solo si la aceptas</span></span>
+      <a class="foot-up" href="#top"><span class="es">Volver arriba</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../../assets/data.js"></script>
+<script src="../../assets/app.js"></script>
+<script src="../../assets/consent.js"></script>
+<script src="../../assets/xmas.js" defer></script>
+</body>
+</html>

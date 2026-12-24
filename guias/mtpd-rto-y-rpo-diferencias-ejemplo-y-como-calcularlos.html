@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com https://giscus.app; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>MTPD vs RTO vs RPO, with an example · Iñigo González</title>
+<meta name="description" content="MTPD is how long the business can survive, RTO how fast IT must recover, RPO how much data you can lose. An hour-by-hour example and a check that they fit.">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/guias/mtpd-rto-y-rpo-diferencias-ejemplo-y-como-calcularlos.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/guias/mtpd-rto-y-rpo-diferencias-ejemplo-y-como-calcularlos.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/guias/mtpd-rto-y-rpo-diferencias-ejemplo-y-como-calcularlos.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/guias/mtpd-rto-y-rpo-diferencias-ejemplo-y-como-calcularlos.html">
+<link rel="alternate" type="application/rss+xml" title="Iñigo González · IT tools and guides" href="https://inigogonzalezgarcia.github.io/feed.xml">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MTPD vs RTO vs RPO, with an example · Iñigo González">
+<meta property="og:description" content="MTPD is how long the business can survive, RTO how fast IT must recover, RPO how much data you can lose. An hour-by-hour example and a check that they fit.">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/guias/mtpd-rto-y-rpo-diferencias-ejemplo-y-como-calcularlos.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/guias-nivel-4.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MTPD vs RTO vs RPO, with an example · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"MTPD vs RTO vs RPO: how they differ, an example with hours and how to check that they fit","alternativeHeadline":"MTPD, RTO y RPO: en qué se diferencian, un ejemplo con horas y cómo comprobar que encajan","description":"MTPD is the business limit, RTO is IT's target and RPO measures data, not downtime. With an hour-by-hour example, a template to work them out and the three mistakes that show up in nearly every table.","datePublished":"2026-12-24","dateModified":"2026-12-24","inLanguage":"en","proficiencyLevel":"Expert","image":"https://inigogonzalezgarcia.github.io/assets/guides/mtpd-rto-y-rpo-diferencias-ejemplo-y-como-calcularlos-en.svg","url":"https://inigogonzalezgarcia.github.io/guias/mtpd-rto-y-rpo-diferencias-ejemplo-y-como-calcularlos.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/guias/mtpd-rto-y-rpo-diferencias-ejemplo-y-como-calcularlos.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/about.html","sameAs":["https://www.linkedin.com/in/igonzalez93","https://github.com/inigogonzalezgarcia"]},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/about.html","sameAs":["https://www.linkedin.com/in/igonzalez93","https://github.com/inigogonzalezgarcia"]},"publishingPrinciples":"https://inigogonzalezgarcia.github.io/guias.html#como-se-hacen","articleSection":"Backup and disaster recovery (DR/BCP)"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://inigogonzalezgarcia.github.io/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://inigogonzalezgarcia.github.io/guias.html"},{"@type":"ListItem","position":3,"name":"Level 4","item":"https://inigogonzalezgarcia.github.io/guias/nivel-4.html"},{"@type":"ListItem","position":4,"name":"MTPD vs RTO vs RPO: how they differ, an example with hours and how to check that they fit","item":"https://inigogonzalezgarcia.github.io/guias/mtpd-rto-y-rpo-diferencias-ejemplo-y-como-calcularlos.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="en">Skip to content</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Main"><a href="../journey.html"><span class="en">Journey</span></a><a href="../about.html"><span class="en">About</span></a><a href="../blog/"><span class="en">Blog</span></a><a href="../guias.html" aria-current="page"><span class="en">Guides</span></a><a href="../store.html"><span class="en">Services</span></a><a href="../recursos.html"><span class="en">Resources</span></a><a href="../links.html"><span class="en">Links</span></a></nav>
+    <div class="head-actions">
+      <a class="search-btn" href="../search.html" aria-label="Search the site"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="en">Menu</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../es/guias/mtpd-rto-y-rpo-diferencias-ejemplo-y-como-calcularlos.html" hreflang="es" aria-label="Leer esta página en español" lang="es"><span data-l="es">ES</span> · <span data-l="en" class="on">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="en">Close ×</span></button>
+  </div>
+  <nav aria-label="Menu"><a href="../journey.html"><span class="label">01</span><span class="en">Journey</span></a><a href="../about.html"><span class="label">02</span><span class="en">About</span></a><a href="../blog/"><span class="label">03</span><span class="en">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="en">Guides</span></a><a href="../store.html"><span class="label">05</span><span class="en">Services</span></a><a href="../recursos.html"><span class="label">06</span><span class="en">Resources</span></a><a href="../links.html"><span class="label">07</span><span class="en">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="en">Contact</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="../guias.html"><span class="en">Guides</span></a> · <a href="nivel-4.html"><span class="en">Level 4</span></a></p>
+    <h1><span class="en">MTPD vs RTO vs RPO: how they differ, an example with hours and how to check that they fit</span></h1>
+    <p class="lede"><span class="en">MTPD is the business limit, RTO is IT&#x27;s target and RPO measures data, not downtime. With an hour-by-hour example, a template to work them out and the three mistakes that show up in nearly every table.</span></p><p class="label post-meta"><span class="en">Level 4</span> · <span class="en">Backup and disaster recovery (DR/BCP)</span> · <span class="en">6 min read</span> · <span class="en">Updated</span> <span class="en">24 Dec 2026</span></p>
+  </div>
+</section>
+
+<section class="section post">
+  <div class="wrap post-grid">
+    <article class="prose guide">
+      
+      <div class="en" lang="en">
+<a class="practice-strip" href="https://sysadmindesksbyigg.pages.dev/?lang=en#/desk/dr-erp-rto" target="_blank" rel="noopener noreferrer"><b>Rather practise it?</b><span>Solve the simulated ticket "ERP with a 4 h RTO and a 15 min RPO: design the recovery" in SysAdmin Desks ↗</span></a>
+<h2>What you&#x27;ll get</h2>
+<p>Telling apart the three numbers that come out of an impact analysis, and checking that they fit together:</p>
+<div class="g-table"><table><thead><tr><th></th><th>The question it answers</th><th>Who answers it</th><th>Looks</th></tr></thead><tbody><tr><td><strong>MTPD</strong></td><td>How long can the process be down before the damage is unacceptable?</td><td>The business</td><td>Forward, from the outage</td></tr><tr><td><strong>RTO</strong></td><td>How soon does it have to be working again?</td><td>Business and IT</td><td>Forward, from the outage</td></tr><tr><td><strong>RPO</strong></td><td>How much data can be lost, measured in time?</td><td>Business and IT</td><td><strong>Back</strong>, from the outage</td></tr></tbody></table></div>
+<p>MTPD is a <strong>limit</strong> and RTO is a <strong>target</strong>, which has to sit below the limit with room to spare.</p>
+<h2>Before you start</h2>
+<ul><li>The name of the <strong>process</strong>, not the server: &quot;invoicing&quot;, not &quot;SRV-ERP01&quot;.</li><li>Somebody from the business who can decide for that process.</li><li>The acronyms change with the source. <strong>MTPD</strong> (<em>maximum tolerable period of disruption</em>) is the one in the ISO 22301 family. You will also see <strong>MTPoD</strong>, <strong>MAO</strong> (<em>maximum acceptable outage</em>) and <strong>MTD</strong> (<em>maximum tolerable downtime</em>), which is NIST&#x27;s. In practice they ask the same thing.</li></ul>
+<figure class="g-map"><img src="../assets/guides/mtpd-rto-y-rpo-diferencias-ejemplo-y-como-calcularlos-en.svg" alt="Map of the guide &quot;MTPD vs RTO vs RPO, with an example&quot;: its 6 steps, in order" width="760" height="470" loading="lazy" decoding="async"><figcaption class="small muted">The steps of this guide at a glance.</figcaption></figure>
+<h2>1. MTPD comes from the damage, not from the technology</h2>
+<p>Do not ask &quot;what is your MTPD?&quot;. Ask what happens if the process stops, in stages:</p>
+<div class="g-table"><table><thead><tr><th>Down for</th><th>Orders and invoicing (fictional example)</th><th>Damage</th></tr></thead><tbody><tr><td>1 hour</td><td>Orders are written down by hand</td><td>Low</td></tr><tr><td>4 hours</td><td>The afternoon lorry leaves half empty</td><td>Medium</td></tr><tr><td>8 hours</td><td>No lorry leaves and customers have to be told</td><td>High</td></tr><tr><td>24 hours</td><td>Contract penalties, and customers buying elsewhere</td><td><strong>Unacceptable</strong></td></tr></tbody></table></div>
+<p>MTPD is the moment the line into unacceptable is crossed: here, <strong>24 hours</strong>. Ask about the worst day too. At month end it may be half.</p>
+<h2>2. RTO: the target, with room to spare</h2>
+<p>RTO is not &quot;how long the backup takes to restore&quot;. The clock runs from the outage until <strong>people can work</strong>:</p>
+<div class="g-table"><table><thead><tr><th>Stage</th><th>In the example</th></tr></thead><tbody><tr><td>Noticing and raising the alarm</td><td>30 min</td></tr><tr><td>Deciding to activate the plan</td><td>30 min</td></tr><tr><td>Recovering systems and data</td><td>4 h</td></tr><tr><td>Checking, and catching up with what was written by hand</td><td>2 h</td></tr><tr><td><strong>Total</strong></td><td><strong>7 h</strong></td></tr></tbody></table></div>
+<p>With an MTPD of 24 hours, an RTO of <strong>8 hours</strong> is reasonable: the real work fits and there are 16 left for whatever goes wrong. An RTO of 24 would be betting on everything working first time.</p>
+<p class="g-tip">Some guides separate the last stage and call it <strong>WRT</strong> (<em>work recovery time</em>). It does not matter how you count it as long as you count it: recovery plus catching up has to be less than the MTPD.</p>
+<h2>3. RPO looks back</h2>
+<p>RPO is the maximum age of the data you come back with. If the outage is at 11:00 and the last good backup is from 23:00 the night before, you lose <strong>12 hours</strong> of work, however long the restart takes.</p>
+<div class="g-table"><table><thead><tr><th>Agreed RPO</th><th>What it takes</th></tr></thead><tbody><tr><td>24 hours</td><td>A daily backup</td></tr><tr><td>4 hours</td><td>Backups or snapshots every four hours or less</td></tr><tr><td>15 minutes</td><td>Database log backups or replication</td></tr><tr><td>Close to zero</td><td>Synchronous replication, with its cost and latency</td></tr></tbody></table></div>
+<p>RTO and RPO are independent. A catalogue website can have an RTO of one hour and an RPO of a week, because it changes little. A trade log may cope with half a day down and not be able to lose a single line.</p>
+<p class="g-warn">A replica also copies an accidental deletion and ransomware encryption. It lowers the RPO when a device fails, but it does not replace a backup.</p>
+<h2>4. The full example, on a timeline</h2>
+<p>Orders and invoicing: MTPD 24 h, RTO 8 h, RPO 1 h.</p>
+<div class="g-table"><table><thead><tr><th>Time</th><th>What happens</th><th>What it measures</th></tr></thead><tbody><tr><td>10:15</td><td>Last successful log backup</td><td></td></tr><tr><td>11:00</td><td>The storage array goes down</td><td>All the clocks start</td></tr><tr><td></td><td>45 minutes of data are lost</td><td><strong>RPO</strong> of 1 h: met</td></tr><tr><td>11:30</td><td>Users call and the scope is confirmed</td><td></td></tr><tr><td>12:00</td><td>The plan is activated</td><td></td></tr><tr><td>16:30</td><td>The ERP starts at the secondary site</td><td>Nobody can work yet</td></tr><tr><td>18:10</td><td>Invoicing checks the data and enters what was written by hand</td><td><strong>RTO</strong> of 8 h: met, 7 h 10 min</td></tr><tr><td>11:00 the next day</td><td>From here the damage would be unacceptable</td><td><strong>MTPD</strong></td></tr></tbody></table></div>
+<h2>5. Check that the table fits together</h2>
+<p>With the numbers in a CSV, four checks find nearly every mistake:</p>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">check-bia.ps1</span><button class="t-copy" type="button" data-copy="Import-Csv .\bia.csv | ForEach-Object {&#10;    $mtpd = [double]$_.MTPD_h; $rto = [double]$_.RTO_h; $rpo = [double]$_.RPO_h&#10;    $notes = @()&#10;    if ($rto -ge $mtpd)                       { $notes += &#x27;the RTO leaves no margin&#x27; }&#10;    if (-not $_.Tested_h)                     { $notes += &#x27;the RTO has never been tested&#x27; }&#10;    elseif ([double]$_.Tested_h -gt $rto)     { $notes += &#x27;the test took longer than the RTO&#x27; }&#10;    if ([double]$_.Backup_every_h -gt $rpo)   { $notes += &#x27;backups do not meet the RPO&#x27; }&#10;    [pscustomobject]@{ Process = $_.Process; Result = if ($notes) { $notes -join &#x27;; &#x27; } else { &#x27;correct&#x27; } }&#10;}" data-copied="Copied">Copy</button></figcaption><pre class="t-body"><code><span class="t-out">Import-Csv .\bia.csv | ForEach-Object {</span><span class="t-out">    $mtpd = [double]$_.MTPD_h; $rto = [double]$_.RTO_h; $rpo = [double]$_.RPO_h</span><span class="t-out">    $notes = @()</span><span class="t-out">    if ($rto -ge $mtpd)                       { $notes += &#x27;the RTO leaves no margin&#x27; }</span><span class="t-out">    if (-not $_.Tested_h)                     { $notes += &#x27;the RTO has never been tested&#x27; }</span><span class="t-out">    elseif ([double]$_.Tested_h -gt $rto)     { $notes += &#x27;the test took longer than the RTO&#x27; }</span><span class="t-out">    if ([double]$_.Backup_every_h -gt $rpo)   { $notes += &#x27;backups do not meet the RPO&#x27; }</span><span class="t-out">    [pscustomobject]@{ Process = $_.Process; Result = if ($notes) { $notes -join &#x27;; &#x27; } else { &#x27;correct&#x27; } }</span><span class="t-out">}</span></code></pre></figure>
+<figure class="term"><figcaption class="t-bar"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-title">PowerShell · PC-ADM01</span><button class="t-copy" type="button" data-copy=".\check-bia.ps1 | Format-Table -AutoSize" data-copied="Commands copied">Copy commands</button></figcaption><pre class="t-body"><code><span class="t-cmd"><span class="t-ps" aria-hidden="true">›</span>.\check-bia.ps1 | Format-Table -AutoSize</span><span class="t-out">Process              Result</span><span class="t-out">-------              ------</span><span class="t-out">Orders and invoicing correct</span><span class="t-out">Payroll              the RTO leaves no margin; backups do not meet the RPO</span><span class="t-out">Customer service     the RTO has never been tested</span><span class="t-out">Warehouse            the test took longer than the RTO</span></code></pre></figure>
+<p>And a fifth that is not in the CSV: the <strong>dependencies</strong>. A process with an RTO of 4 hours that needs a file server with one of 24 has, in reality, an RTO of 24.</p>
+<h2>6. The ticket: &quot;audit says the Payroll RTO is wrong&quot;</h2>
+<p>Tuesday, 12:00. The Payroll row says MTPD 24 h, RTO 24 h and RPO 4 h. The backup is daily.</p>
+<ol><li><strong>The RTO equals the MTPD.</strong> Somebody copied the same figure into both columns. There is no margin: any delay is already unacceptable.</li><li><strong>The backup does not meet the RPO.</strong> With one backup a day you can lose 24 hours, not 4.</li><li>HR is asked. Outside month end, Payroll copes for five days. The real limit is the <strong>last three days of the month</strong>: there it is 24 hours.</li><li>It ends up as: MTPD 24 h, measured at month end; RTO 8 h; RPO 4 h.</li><li>For the RPO, log backups every hour. For the RTO, a restore test before the next month end: it takes 5 h 20 min.</li></ol>
+<p>In the ticket: the table before and after, who approved it, the date of the test and the time measured.</p>
+<h2>Next steps</h2>
+<ul><li>The <a href="dr-bcp-rpo-y-rto-por-servicio-plan-de-recuperacion-y-prueba-completa.html">backup and disaster recovery</a> guide turns these numbers into a plan and a test.</li><li>An RTO is proved by measuring it: <a href="dr-bcp-preparar-y-supervisar-una-prueba-de-recuperacion-en-una-sede-financiera.html">preparing a recovery test</a>.</li><li>The <strong>58-business-impact-analysis</strong> repository on my GitHub reviews a table like the one in step 5 and follows the dependencies.</li></ul>
+<p class="practica">Want to practise it? Solve the ticket <a href="https://sysadmindesksbyigg.pages.dev/tickets/dr-erp-rto#en">“ERP with a 4 h RTO and a 15 min RPO: design the recovery”</a> in SysAdmin Desks, free and in your browser.</p>
+<p>Is something missing, or different in your environment? <a href="../about.html#contacto">Get in touch</a> and I'll fix it.</p>
+      </div>
+      <div class="news-box">
+        <p class="label kicker">Tech Career Lab · newsletter</p>
+        <p class="news-box-t"><span class="en">Found this useful? Every two weeks I send one practical idea for IT professionals: LinkedIn, projects, networking and hiring processes.</span></p>
+        <a class="btn" href="../recursos.html"><span class="en">Sign up and get the 33 ideas</span> →</a>
+      </div>
+      <section class="author-box" aria-label="Iñigo González"><span class="author-mark" aria-hidden="true">IG</span><div><p class="label kicker"><span class="en">Author</span></p><p class="author-n"><a href="../about.html" rel="author">Iñigo González</a></p><p class="author-t"><span class="en">In IT operations since 2015: consulting, luxury retail, healthcare, manufacturing and financial services. I publish step-by-step guides and open-source tools.</span></p><p class="author-l"><a href="../journey.html"><span class="en">My background</span></a><a href="../guias.html#como-se-hacen"><span class="en">How the guides are made</span></a><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="me noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/igonzalez93" target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a></p></div></section>
+      <div class="comments" id="comments" data-repo="inigogonzalezgarcia/inigogonzalezgarcia.github.io" data-repo-id="R_kgDOVCsNKA" data-category="Announcements" data-category-id="DIC_kwDOVCsNKM4DONm9" data-term="guias/mtpd-rto-y-rpo-diferencias-ejemplo-y-como-calcularlos"><p class="label kicker"><span class="en">Comments</span></p><p class="small muted"><span class="en">Comments run on GitHub Discussions (giscus). They load only when you press the button, and writing one needs a GitHub account.</span></p><button class="btn" type="button" data-load-comments><span class="en">Load comments</span></button></div><script src="../assets/comments.js" defer></script>
+    </article>
+    <aside class="post-aside">
+      <p class="label muted"><span class="en">This guide</span></p>
+      <p class="repo-name"><span class="en">Level 4</span> · <span class="en">Backup and disaster recovery (DR/BCP)</span></p>
+      <p class="muted small"><span class="en">The examples (domains, users, names) are fictional. The windows and terminals are simulated for the guide.</span></p>
+      <dl class="g-facts"><div><dt><span class="en">Published</span></dt><dd><span class="en">24 Dec 2026</span></dd></div></dl>
+      <a class="arrow-link" href="nivel-4.html"><span class="en">All Level 4 guides</span> →</a>
+      <div class="practice"><div class="practice-bar" aria-hidden="true"><i></i><i></i><i></i><b>sysadmin-desks</b></div><div class="practice-body"><p class="practice-kicker"><span class="en">Practise it</span></p><p class="practice-h"><span class="en">Solve this ticket in a simulated console</span></p><p class="practice-cmd" aria-hidden="true">PS C:\&gt; </p><p class="practice-t"><span class="en">Investigate, fix the cause and write the work note: it is scored when you close the ticket. Free, with your own account.</span></p><a class="practice-desk en" href="https://sysadmindesksbyigg.pages.dev/?lang=en#/desk/dr-erp-rto" target="_blank" rel="noopener noreferrer"><span>ERP with a 4 h RTO and a 15 min RPO: design the recovery</span><span aria-hidden="true">↗</span></a><p class="practice-t practice-more"><span class="en">More about the simulator: <a href="https://sysadmindesksbyigg.pages.dev/help#en" target="_blank" rel="noopener noreferrer">how it works</a> · <a href="https://sysadmindesksbyigg.pages.dev/faq#en" target="_blank" rel="noopener noreferrer">FAQ</a> · <a href="https://sysadmindesksbyigg.pages.dev/tickets/#en" target="_blank" rel="noopener noreferrer">all the tickets</a></span></p></div></div>
+      <p class="share-msg small muted" role="status" aria-live="polite"></p>
+    </aside>
+  </div>
+  
+  <div class="wrap related">
+    <h2 class="label kicker related-h"><span class="en">Related</span></h2>
+    <div class="related-grid"><a class="related-link" href="../blog/58-business-impact-analysis.html"><span class="label muted"><span class="en">Blog · 58</span></span><span class="related-t"><span class="en">Settlement could wait twelve hours, and the file shares it reads would take a day to come back and had never been tested</span></span></a><a class="related-link" href="../blog/32-backup-restore-test-tracker.html"><span class="label muted"><span class="en">Blog · 32</span></span><span class="related-t"><span class="en">A nightly backup that fails three nights in a row leaves a system three days outside its RPO</span></span></a><a class="related-link" href="../blog/49-it-project-portfolio-health.html"><span class="label muted"><span class="en">Blog · 49</span></span><span class="related-t"><span class="en">A project reported green buys 78 cents of work per euro spent, in a portfolio 6 % over its approved budget</span></span></a></div>
+  </div>
+  <div class="wrap post-nav">
+    <a class="post-nav-link prev" href="dr-bcp-rpo-y-rto-por-servicio-plan-de-recuperacion-y-prueba-completa.html"><span class="label muted"><span class="en">Previous</span></span><span><span class="en">DR/BCP: RPO and RTO per service, the recovery plan and a full test</span></span></a>
+    <a class="post-nav-link next" href="cisco-etherchannel-lacp-hsrp-relay-dhcp-y-un-miembro-del-port-channel-suspendido.html"><span class="label muted"><span class="en">Next</span></span><span><span class="en">Cisco: EtherChannel with LACP between core and access, HSRP for the gateways, DHCP relay and a suspended port-channel member</span></span></a>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="en">IT operations, Modern Workplace and infrastructure from Madrid. Open tools, guides and a free simulator to practise.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="en">Get in touch</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="en">Tools</span></dt><dd>82</dd></div><div><dt><span class="en">Guides</span></dt><dd>218</dd></div><div><dt><span class="en">In IT since</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div class="foot-col"><p class="foot-h label"><span class="en">The site</span></p><ul><li><a href="../journey.html"><span class="en">Journey</span></a></li><li><a href="../about.html"><span class="en">About</span></a></li><li><a href="../blog/"><span class="en">Blog</span></a></li><li><a href="../guias.html"><span class="en">Guides</span></a></li><li><a href="../store.html"><span class="en">Services</span></a></li><li><a href="../recursos.html"><span class="en">Resources</span></a></li><li><a href="../search.html"><span class="en">Search</span></a></li><li><a href="https://inigogonzalezgarcia.github.io/feed.xml">RSS</a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="en">Projects</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://fx-trading-lab.pages.dev/" target="_blank" rel="noopener noreferrer">Lab de Inversión <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://fx-trading-lab.pages.dev/backtests/leer-un-informe" target="_blank" rel="noopener noreferrer"><span class="en">Lab · how to read a backtest</span> <span aria-hidden="true">↗</span></a></li><li><a href="https://emss-studio.pages.dev/" target="_blank" rel="noopener noreferrer">EMSS <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/makina" target="_blank" rel="noopener noreferrer"><span class="en">EMSS · màkina sets</span> <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/hard-techno" target="_blank" rel="noopener noreferrer"><span class="en">EMSS · hard techno set</span> <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/hardcore" target="_blank" rel="noopener noreferrer"><span class="en">EMSS · hardcore set</span> <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="en">Tools on GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="en">Free</span></p><ul><li><a href="../guias.html"><span class="en">Step-by-step IT guides</span></a></li><li><a href="../recursos.html"><span class="en">33 ideas and newsletter</span></a></li><li><span class="en"><a href="https://sysadmindesksbyigg.pages.dev/about#en" target="_blank" rel="noopener noreferrer">SysAdmin Desks: about <span aria-hidden="true">↗</span></a></span></li><li><span class="en"><a href="https://sysadmindesksbyigg.pages.dev/faq#en" target="_blank" rel="noopener noreferrer">Questions and answers <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="en">Legal notice</span></a></li><li><a href="../privacidad.html"><span class="en">Privacy and cookies</span></a></li><li><a href="../condiciones.html"><span class="en">Terms</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="en">Cookie settings</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="en">Hand-built in HTML, CSS and Python · Analytics only if you accept</span></span>
+      <a class="foot-up" href="#top"><span class="en">Back to top</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/consent.js"></script>
+<script src="../assets/xmas.js" defer></script>
+</body>
+</html>
