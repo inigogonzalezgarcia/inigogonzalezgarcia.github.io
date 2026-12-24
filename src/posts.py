@@ -4606,4 +4606,58 @@ Un exportador de solo lectura saca de la API REST del PVWA de CyberArk las cuent
 
 La herramienta nace de trabajar con el acceso privilegiado: CyberArk y ManageEngine Password Manager Pro, Intune Endpoint Privilege Management, la administración global de Microsoft 365, PIM y el acceso just-in-time en Entra ID, Active Directory y auditorías frente a ISO 27001 y NIS2. La lección que me quedo: un inicio de sesión sin checkout detrás es un incidente de seguridad, no un hallazgo para el mes que viene."""),
 
+dict(n="82", repo="82-runbook-freshness-review", date="2026-12-24", cat="tools",
+ title_en="The on-call runbook named a server retired in March, and 58 cafés went 94 minutes without card payments",
+ title_es="El runbook de guardia nombraba un servidor retirado en marzo, y 58 cafeterías estuvieron 94 minutos sin cobrar con tarjeta",
+ seo_title_en="Runbook review: stale, ownerless, missing · Iñigo González",
+ seo_title_es="Revisión de runbooks: caducados y sin dueño · Iñigo González",
+ seo_desc="Monthly runbook review: critical services with none, runbooks that failed in an incident, owners who left, broken links and passwords on the page.",
+ seo_desc_es="Revisión mensual de runbooks: servicios críticos sin ninguno, los que fallaron en una incidencia, dueños que se fueron, enlaces rotos y contraseñas.",
+ dek_en="The review, published with fictional data from a coffee roaster with 58 runbooks and 24 services, finds which runbooks are no longer true, which services have none, and who should correct each one.",
+ dek_es="La revisión, publicada con datos ficticios de un tostador de café con 58 runbooks y 24 servicios, encuentra qué runbooks ya no son ciertos, qué servicios no tienen ninguno y quién debe corregir cada uno.",
+ en="""
+On Saturday 12 December, at 11:52, card payments stopped in all 58 cafés of a coffee chain. The engineer on call opened the right runbook, and it sent them to a server that had been retired in March. The payments took 94 minutes to come back. Twelve days later, the page still says the same. The runbook freshness review published with this post puts it at the top of its list. It is an open-source project that runs on sample data from a fictional coffee roaster.
+
+A runbook is right on the day it is written, and nobody is told the day it stops being right. The review reads every month each runbook with its owner, its dates and the systems it names, the incidents with the runbook used and whether it worked, and the changes on each service, and asks two questions: if this service fails tonight, is there a runbook, and is it still true?
+
+## What is no longer true
+
+Besides the payments one, the runbook for the coffee roaster also failed in November, and two more worked only in part. Four runbooks name systems that no longer exist. Twelve have not been read since their service changed, and eleven are past their review date, which is six months for the critical services and longer for the rest. Two recovery runbooks have not been rehearsed for more than a year, one of them the failover of the payments gateway.
+
+## What nobody has written
+
+Online orders is a critical service with five incidents and 390 minutes of outage in 90 days, and it has no runbook, only a draft from August. The ERP is in the recovery plan with no recovery runbook. On the pages there is also a password, the one of the local administrator of the tills, together with 15 links to a wiki that no longer exists and two current copies of the VPN runbook. Nine runbooks have nobody to answer for them, five of them because their owner has left.
+
+The demo scores 40 of 58 runbooks (69.0 %) with nothing to fix, 10.1 points up on the last review, with 9 red and 20 amber findings and six decisions: take the password off the page today, correct what would make an incident worse, write the three that are missing, give every runbook an owner who works there, review what the changes left behind and tidy the pages. A calendar gives each reviewer two runbooks a week, the critical ones first.
+
+## How to use it with real data
+
+A read-only exporter reads the pages from Confluence Cloud with their owners, headings and links, looks for the names of the retired systems, and says whether a password seems to be on the page without ever saving it. The incidents and the changes come from the ticketing tool in CSV. It runs on Python with no external dependencies and produces a web report, a one-page pack for the review and CSV files with the runbooks, the services, what to write, the calendar, the broken links, the findings and the actions. The repository also has a runbook template with the parts the review looks for. The demo data is fictional: the company, the people, the systems and the figures.
+
+## Where it comes from
+
+The tool comes from writing runbooks and procedures and training others to use them, from being the process owner of incidents, changes and problems, from leading the technical response in major incidents, and from administering Confluence and Jira. The lesson I keep: a runbook that failed is corrected before the incident is closed, because the next person on call will open the same page.""",
+ es="""
+El sábado 12 de diciembre, a las 11:52, los pagos con tarjeta dejaron de funcionar en las 58 cafeterías de una cadena. La persona de guardia abrió el runbook correcto, y la página la envió a un servidor retirado en marzo. Los pagos tardaron 94 minutos en volver. Doce días después, la página sigue diciendo lo mismo. La revisión de runbooks publicada con este artículo la pone en lo alto de su lista. Es un proyecto de código abierto que funciona con datos de ejemplo de un tostador de café ficticio.
+
+Un runbook es correcto el día que se escribe, y nadie avisa del día en que deja de serlo. La revisión lee cada mes cada runbook con su dueño, sus fechas y los sistemas que nombra, las incidencias con el runbook que se usó y si funcionó, y los cambios de cada servicio, y hace dos preguntas: si este servicio falla esta noche, ¿hay un runbook?, y ¿sigue siendo cierto?
+
+## Lo que ya no es cierto
+
+Además del de los pagos, el runbook de la tostadora también falló en noviembre, y otros dos funcionaron solo en parte. Cuatro nombran sistemas que ya no existen. Doce no se han leído desde que cambió su servicio, y once han pasado su fecha de revisión, que es de seis meses para los servicios críticos y más larga para el resto. Dos runbooks de recuperación llevan más de un año sin ensayarse, uno de ellos el de la conmutación de la pasarela de pagos.
+
+## Lo que nadie ha escrito
+
+Los pedidos por internet son un servicio crítico con cinco incidencias y 390 minutos de caída en 90 días, y no tienen runbook, solo un borrador de agosto. El ERP está en el plan de recuperación sin un runbook de recuperación. En las páginas hay también una contraseña, la del administrador local de las cajas, junto con 15 enlaces a una wiki que ya no existe y dos copias vigentes del runbook de la VPN. Nueve runbooks no tienen a nadie que responda por ellos, cinco porque su dueño se ha ido.
+
+La demo saca 40 de 58 runbooks (69,0 %) sin nada que corregir, 10,1 puntos más que en la revisión anterior, con 9 hallazgos rojos y 20 ámbar y seis decisiones: quitar hoy la contraseña de la página, corregir lo que empeoraría una incidencia, escribir los tres que faltan, dar a cada runbook un dueño que siga en la empresa, revisar lo que los cambios dejaron atrás y ordenar las páginas. Un calendario reparte dos runbooks por semana a cada revisor, primero los críticos.
+
+## Cómo usarlo con datos reales
+
+Un exportador de solo lectura saca de Confluence Cloud las páginas con sus dueños, sus apartados y sus enlaces, busca los nombres de los sistemas retirados y dice si parece haber una contraseña en la página, sin guardarla nunca. Las incidencias y los cambios salen de la herramienta de tickets en CSV. Funciona con Python y sin dependencias externas, y genera un informe web, un dosier de una página para la revisión y ficheros CSV con los runbooks, los servicios, lo que hay que escribir, el calendario, los enlaces rotos, los hallazgos y las acciones. El repositorio trae también una plantilla de runbook con las partes que busca la revisión. Los datos de la demo son ficticios: la empresa, las personas, los sistemas y las cifras.
+
+## De dónde sale
+
+La herramienta nace de escribir runbooks y procedimientos y formar a otros para usarlos, de ser el responsable de los procesos de incidencias, cambios y problemas, de liderar la respuesta técnica en incidencias graves y de administrar Confluence y Jira. La lección que me quedo: un runbook que ha fallado se corrige antes de cerrar la incidencia, porque la siguiente persona de guardia abrirá la misma página."""),
+
 ]

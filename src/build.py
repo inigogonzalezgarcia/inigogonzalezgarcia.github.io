@@ -436,7 +436,7 @@ RELATED = {
     "ios": ["21-apple-fleet-audit"], "jira": ["30-jira-confluence-admin-kit", "72-service-desk-backlog-ageing", "04-itsm-kpi-dashboard", "40-change-calendar-risk-review", "46-problem-management-review", "49-it-project-portfolio-health"], "m365": ["27-m365-tenant-governance-review", "44-m365-copilot-readiness", "48-new-starter-day-one-readiness", "50-saas-licence-spend-review"],
     "teams": ["22-dex-experience-score"], "outlook": ["74-exchange-online-mail-flow-review", "27-m365-tenant-governance-review", "sysadmindesksbyigg"],
     "windows": ["22-dex-experience-score", "18-mecm-intune-comanagement-tracker", "sysadmindesksbyigg", "41-windows-update-ring-tracker", "80-windows-11-migration-waves"],
-    "azure-ad-connect": ["03-entra-id-hygiene-audit", "19-ad-infra-health-check"], "confluence": ["30-jira-confluence-admin-kit", "46-problem-management-review", "49-it-project-portfolio-health"],
+    "azure-ad-connect": ["03-entra-id-hygiene-audit", "19-ad-infra-health-check"], "confluence": ["82-runbook-freshness-review", "30-jira-confluence-admin-kit", "46-problem-management-review", "49-it-project-portfolio-health"],
     "git": ["16-gitops-gpu-fleet"], "jamf-pro": ["21-apple-fleet-audit", "38-it-asset-lifecycle-planner", "48-new-starter-day-one-readiness"], "mecm-sccm": ["68-intune-app-deployment-health", "18-mecm-intune-comanagement-tracker", "29-tenant-separation-cutover-planner", "41-windows-update-ring-tracker", "80-windows-11-migration-waves"],
     "teams-rooms": ["17-teams-rooms-fleet-health", "33-executive-meeting-readiness"], "powershell": ["05-it-ops-console"],
     "sharepoint": ["27-m365-tenant-governance-review", "44-m365-copilot-readiness"], "veeam": ["32-backup-restore-test-tracker"], "windows-server": ["19-ad-infra-health-check", "53-dns-dhcp-ipam-review"],
@@ -476,7 +476,7 @@ RELATED = {
     "anyconnect-retail": ["42-retail-store-it-health", "46-problem-management-review"],
     "as400": ["42-retail-store-it-health"],
     "lan-wan-wifi": ["42-retail-store-it-health"],
-    "itsm": ["72-service-desk-backlog-ageing", "36-major-incident-command-kit", "40-change-calendar-risk-review", "77-release-readiness-review", "46-problem-management-review", "04-itsm-kpi-dashboard", "61-change-freeze-oncall-planner"],
+    "itsm": ["72-service-desk-backlog-ageing", "36-major-incident-command-kit", "40-change-calendar-risk-review", "77-release-readiness-review", "46-problem-management-review", "04-itsm-kpi-dashboard", "61-change-freeze-oncall-planner", "82-runbook-freshness-review"],
     "datos-mercado": ["75-market-data-feed-health", "59-market-data-entitlement-review", "60-fix-session-health"],
     "citrix-vdi": ["73-citrix-vdi-session-health", "22-dex-experience-score", "35-private-cloud-capacity-review"],
     "citrix-apps": ["73-citrix-vdi-session-health"],
@@ -504,7 +504,10 @@ GUIDE_PIN = {"19-ad-infra-health-check": [q for q in _GR if q["slug"] == "active
                                                for q in _GR if q["slug"] == x],
              "81-privileged-account-vault-review": [q for x in ("cyberark-safes-rotacion-automatica-sesiones-grabadas-y-una-cuenta-que-el-cpm-no-cambia",
                                                                 "intune-epm-quitar-administrador-local-y-elevar-solo-lo-necesario")
-                                                    for q in _GR if q["slug"] == x]}
+                                                    for q in _GR if q["slug"] == x],
+             "82-runbook-freshness-review": [q for x in ("confluence-espacio-de-it-y-runbooks-que-se-usan",
+                                                         "incidencia-grave-major-incident-declarar-roles-puente-comunicaciones-cronologia-y-revision-posterior")
+                                             for q in _GR if q["slug"] == x]}
 def related_html(items):
     """items: (href, kicker_es, kicker_en, title_es, title_en)"""
     if not items: return ""
@@ -543,7 +546,7 @@ POST_RELATED = {
     "68-intune-app-deployment-health": ["18-mecm-intune-comanagement-tracker", "41-windows-update-ring-tracker", "02-intune-compliance-report"],
     "67-bitlocker-recovery-key-audit": ["02-intune-compliance-report", "52-endpoint-security-coverage", "41-windows-update-ring-tracker"],
     "66-grafana-alert-hygiene": ["36-major-incident-command-kit", "08-edge-health-slo-monitor", "65-application-operations-review"],
-    "65-application-operations-review": ["46-problem-management-review", "23-it-vendor-contract-tracker", "36-major-incident-command-kit"],
+    "65-application-operations-review": ["46-problem-management-review", "23-it-vendor-contract-tracker", "36-major-incident-command-kit", "82-runbook-freshness-review"],
     "46-problem-management-review": ["36-major-incident-command-kit", "40-change-calendar-risk-review", "49-it-project-portfolio-health", "56-cmdb-data-quality-review", "65-application-operations-review"],
     "45-network-config-compliance": ["38-it-asset-lifecycle-planner", "26-ot-segmentation-lab", "53-dns-dhcp-ipam-review", "79-firewall-rule-review"],
     "44-m365-copilot-readiness": ["27-m365-tenant-governance-review", "25-security-controls-evidence", "57-ai-use-case-register"],
@@ -577,11 +580,12 @@ POST_RELATED = {
     "79-firewall-rule-review": ["45-network-config-compliance", "26-ot-segmentation-lab", "76-siem-log-source-health"],
     "80-windows-11-migration-waves": ["41-windows-update-ring-tracker", "18-mecm-intune-comanagement-tracker", "38-it-asset-lifecycle-planner"],
     "81-privileged-account-vault-review": ["69-pim-role-activation-review", "37-iam-access-review", "62-conditional-access-policy-review"],
+    "82-runbook-freshness-review": ["30-jira-confluence-admin-kit", "36-major-incident-command-kit", "65-application-operations-review"],
     "27-m365-tenant-governance-review": ["62-conditional-access-policy-review", "44-m365-copilot-readiness", "20-entra-sso-app-audit", "74-exchange-online-mail-flow-review"],
     "74-exchange-online-mail-flow-review": ["27-m365-tenant-governance-review", "37-iam-access-review", "62-conditional-access-policy-review"],
     "28-euc-provider-service-review": ["04-itsm-kpi-dashboard", "23-it-vendor-contract-tracker"],
     "29-tenant-separation-cutover-planner": ["27-m365-tenant-governance-review", "18-mecm-intune-comanagement-tracker"],
-    "30-jira-confluence-admin-kit": ["23-it-vendor-contract-tracker", "27-m365-tenant-governance-review"],
+    "30-jira-confluence-admin-kit": ["82-runbook-freshness-review", "23-it-vendor-contract-tracker", "27-m365-tenant-governance-review"],
     "31-dealer-systems-health": ["42-retail-store-it-health", "28-euc-provider-service-review"],
     "60-fix-session-health": ["59-market-data-entitlement-review", "75-market-data-feed-health", "36-major-incident-command-kit", "45-network-config-compliance"],
     "59-market-data-entitlement-review": ["60-fix-session-health", "75-market-data-feed-health", "50-saas-licence-spend-review", "37-iam-access-review"],
@@ -593,7 +597,7 @@ POST_RELATED = {
     "33-executive-meeting-readiness": ["17-teams-rooms-fleet-health", "21-apple-fleet-audit"],
     "34-venue-service-readiness": ["24-hospitality-it-preopening", "42-retail-store-it-health", "53-dns-dhcp-ipam-review"],
     "35-private-cloud-capacity-review": ["32-backup-restore-test-tracker", "43-azure-cost-rightsizing"],
-    "36-major-incident-command-kit": ["46-problem-management-review", "40-change-calendar-risk-review", "60-fix-session-health", "63-sentinel-detection-coverage", "66-grafana-alert-hygiene"],
+    "36-major-incident-command-kit": ["46-problem-management-review", "40-change-calendar-risk-review", "60-fix-session-health", "63-sentinel-detection-coverage", "66-grafana-alert-hygiene", "82-runbook-freshness-review"],
     "64-linux-ad-integration-health": ["19-ad-infra-health-check", "37-iam-access-review", "53-dns-dhcp-ipam-review"],
     "37-iam-access-review": ["48-new-starter-day-one-readiness", "03-entra-id-hygiene-audit", "59-market-data-entitlement-review", "64-linux-ad-integration-health", "81-privileged-account-vault-review"],
     "38-it-asset-lifecycle-planner": ["45-network-config-compliance", "21-apple-fleet-audit", "55-printer-fleet-health", "56-cmdb-data-quality-review", "78-comms-room-ups-health"],
