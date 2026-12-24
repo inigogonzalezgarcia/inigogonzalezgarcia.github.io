@@ -145,6 +145,7 @@ def write_llms(site, posts, guides, site_url, topic_name):
          f"- [About]({site_url}about.html): background and contact form",
          f"- [Blog]({site_url}blog/): one story per open-source tool",
          f"- [Guides]({site_url}guias.html): step-by-step IT guides by level and by sector",
+         f"- [Error codes and event IDs]({site_url}error-codes.html): Windows, Intune, Entra ID and Active Directory codes, each with its meaning and its guide",
          f"- [SysAdmin Desks](https://sysadmindesksbyigg.pages.dev/): free IT support ticket simulator linked from the guides",
          f"- [RSS feed]({site_url}feed.xml)",
          f"- [RSS feed, Intune only]({site_url}feed-intune.xml)", "",

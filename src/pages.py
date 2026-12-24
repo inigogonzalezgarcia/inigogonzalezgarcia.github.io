@@ -380,6 +380,7 @@ def site_footer(R="", home_link=False, lang=None):
             ("hardcore", "EMSS · set de hardcore", "EMSS · hardcore set"))]
     projects += [f'<a href="{GITHUB}"{ext}>{bi("Herramientas en GitHub", "Tools on GitHub")}{arrow}</a>']
     free = [f'<a href="{R}guias.html">{bi("Guías IT paso a paso", "Step-by-step IT guides")}</a>',
+            f'<a href="{R}error-codes.html">{bi("Códigos de error y eventos", "Error codes and event IDs")}</a>',
             f'<a href="{R}recursos.html">{bi("33 ideas y newsletter", "33 ideas and newsletter")}</a>',
             bi(f'<a href="{SD_URL}about"{ext}>SysAdmin Desks: qué es{arrow}</a>', f'<a href="{SD_URL}about#en"{ext}>SysAdmin Desks: about{arrow}</a>'),
             bi(f'<a href="{SD_URL}faq"{ext}>Preguntas frecuentes{arrow}</a>', f'<a href="{SD_URL}faq#en"{ext}>Questions and answers{arrow}</a>')]

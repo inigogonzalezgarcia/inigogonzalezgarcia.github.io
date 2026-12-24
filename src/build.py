@@ -1195,6 +1195,9 @@ sizes["links.html"] = write("links.html", layout(R="", path="links.html", active
 
 # guides
 GUIDE_LINKS = [
+    ("error-codes.html", "Consulta rápida", "Quick lookup", "Códigos de error y eventos", "Error codes and event IDs",
+     "Pega un código como 0x80070643 o un evento como el 4740: qué significa, por dónde empezar y la guía que lo resuelve.",
+     "Paste a code such as 0x80070643 or an event such as 4740: what it means, where to start and the guide that solves it."),
     ("https://sysadmindesksbyigg.pages.dev/", "Práctica", "Practice", "SysAdmin Desks", "SysAdmin Desks",
      "Practica 193 tickets de soporte en una consola simulada: de Active Directory y Microsoft 365 a VPN, Veeam, Citrix, Linux, SQL Server, redes Cisco y FortiGate y RMA. Cada puesto enlaza con su guía. Gratis, con tu propia cuenta.",
      "Practise 193 support tickets in a simulated console: from Active Directory and Microsoft 365 to VPN, Veeam, Citrix, Linux, SQL Server, Cisco and FortiGate networking and RMA. Each desk links to its guide. Free, with your own account."),
@@ -2126,6 +2129,67 @@ sizes["404.html"] = write("404.html", layout(R="/", path="404.html", active="", 
 
 # sitemap.xml + robots.txt: every indexable page (not noindex, not redirects); lastmod = post date, or the newest
 # post date for pages that list posts, so the file only changes when content does
+# error-codes.html: every code and event ID the guides explain, in one table that filters in the browser (assets/codes.js)
+import codes
+_CODES_SKIP = {"what-you-ll-get", "what-you-will-achieve", "before-you-start", "next-steps", "que-vas-a-conseguir", "antes-de-empezar", "siguientes-pasos"}
+def _codes_page():
+    n, used = 0, {}
+    def guide_of(code, start):
+        m = [q for q in GUIDES if q["slug"].startswith(start)]
+        assert len(m) == 1, f"codes.py: {code}: {start} matches {len(m)} guides"
+        q = m[0]
+        for l in LANGS: assert re.search(rf"(?<![0-9a-z]){re.escape(code.lower())}(?![0-9a-z])", q[l].lower()), f"codes.py: {q['slug']} ({l}) does not name {code}"
+        return q
+    def anchor(q, code, l):
+        """The section that explains the code: one with the code in a table first, then the one that names it most. None if only the intro or the closing links name it."""
+        if q["slug"] in KEEP_GUIDES: return ""
+        best, hit = "", 0
+        for i, body in re.findall(r'<h2 id="([^"]+)">(.*?)(?=<h2 id=|$)', guide_toc(gmd(q[l], l), l), flags=re.S):
+            if i in _CODES_SKIP: continue
+            pat = rf"(?<![0-9a-z]){re.escape(code.lower())}(?![0-9a-z])"
+            c = 100 * bool(re.search(pat, " ".join(re.findall(r"<td>(.*?)</td>", body, flags=re.S)).lower())) + len(re.findall(rf"(?<![0-9a-z]){re.escape(code.lower())}(?![0-9a-z])", re.sub(r"<[^>]+>", " ", body).lower()))
+            if c > hit: best, hit = i, c
+        # named only in the intro or the closing links: the code does not belong here
+        assert best, f"codes.py: {q['slug']} ({l}) names {code} but no section explains it"
+        return "#" + best if best else ""
+    secs, seen = [], set()
+    for key, tes, ten, des, den, rows in codes.GROUPS:
+        trs = []
+        for code, alt, mes, men, ses, sen, start in rows:
+            assert (key, code) not in seen, f"codes.py: {code} twice"; seen.add((key, code)); n += 1
+            q = guide_of(code, start)
+            link = bi(*(f'<a href="guias/{q["slug"]}.html{anchor(q, code, l)}">{html.escape(extras.short_title(q, l))}</a>' for l in ("es", "en")))
+            find = html.escape(f"{code} {alt}".lower(), quote=True)
+            more = f'<span class="c-alt">{html.escape(alt)}</span>' if alt else ""
+            trs.append(f'<tr data-c="{find}"><th scope="row"><code>{code}</code>{more}</th><td><strong>{bi(html.escape(mes), html.escape(men))}</strong> {bi(html.escape(ses), html.escape(sen))}</td><td>{link}</td></tr>')
+        secs.append(f'<section class="c-group" id="{key}"><h2>{bi(html.escape(tes), html.escape(ten))}</h2><p class="small muted">{bi(html.escape(des), html.escape(den))}</p>'
+                    f'<table class="c-table"><thead><tr><th scope="col">{bi("Código", "Code")}</th><th scope="col">{bi("Qué significa y por dónde empezar", "What it means and where to start")}</th><th scope="col">{bi("Guía", "Guide")}</th></tr></thead><tbody>{"".join(trs)}</tbody></table></section>')
+    nav = "".join(f'<li><a href="#{k}">{bi(html.escape(a), html.escape(b))}</a></li>' for k, a, b, *_ in codes.GROUPS)
+    body = page_hero(f'<a href="guias.html">{bi("Guías", "Guides")}</a>', bi("Códigos de error e ID de evento de Windows, Intune y Active Directory", "Windows, Intune and Active Directory error codes and event IDs"),
+        bi(f"{n} códigos explicados en una línea: qué significan, por dónde empezar y la guía que los resuelve.", f"{n} codes explained in one line: what they mean, where to start and the guide that solves them.")).replace('class="page-hero"', 'class="page-hero post-hero"', 1) + f"""
+
+<section class="section">
+  <div class="wrap c-page">
+    <form class="search-form" id="cform" role="search" hidden>
+      <label class="skip" for="cq">{bi("Buscar un código", "Search for a code")}</label>
+      <input id="cq" name="q" type="search" autocomplete="off" spellcheck="false" maxlength="60" placeholder="[es]Pega un código: 0x80070643, 1603, 4740…[en]Paste a code: 0x80070643, 1603, 4740…">
+    </form>
+    <p class="small muted" id="cstat" role="status" aria-live="polite" hidden></p>
+    <ul class="c-nav">{nav}</ul>
+{chr(10).join(secs)}
+    <p>{bi("¿Falta el código que buscas? <a href='about.html#contacto'>Escríbeme</a> y lo añado con su guía, o <a href='search.html'>busca en toda la web</a>.", "Is the code you need missing? <a href='about.html#contacto'>Get in touch</a> and I'll add it with its guide, or <a href='search.html'>search the whole site</a>.")}</p>
+  </div>
+</section>
+<script src="assets/codes.js" defer></script>"""
+    return n, body
+N_CODES, _codes_body = _codes_page()
+sizes["error-codes.html"] = write("error-codes.html", layout(R="", path="error-codes.html", active="guides",
+    title_en="Windows & Intune error codes and event IDs · Iñigo González", title_es="Códigos de error y eventos de Windows · Iñigo González",
+    desc=f"{N_CODES} Windows, Intune, Entra ID and Active Directory error codes and event IDs: what each one means, where to start and the guide that solves it.",
+    desc_es=f"{N_CODES} códigos de error e ID de evento de Windows, Intune, Entra ID y Active Directory: qué significan, por dónde empezar y la guía que los resuelve.",
+    body=_codes_body, ld=lambda l: [{"@type": "CollectionPage", "url": lurl("error-codes.html", l), "inLanguage": l, "name": pick(l, "Códigos de error e ID de evento", "Error codes and event IDs"), "author": PERSON_REF, "isPartOf": {"@id": SITE_URL + "#website"}},
+        crumbs((HOME, ""), (("Guías", "Guides"), "guias.html"), (("Códigos de error", "Error codes"), "error-codes.html"), lang=l)]))
+
 # search: a page with a box and its results, filled in the browser from assets/search-<lang>.json
 sizes["search.html"] = write("search.html", layout(R="", path="search.html", active="", noindex=True,
     title_en="Search · Iñigo González", title_es="Buscar · Iñigo González",
@@ -2159,6 +2223,7 @@ post_date = {f'blog/{q["repo"]}.html': q.get("updated") or q["date"] for q in PO
 post_date.update({f'guias/{q["slug"]}.html': q.get("updated") or q["date"] for q in GUIDES})
 assert all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", q["updated"]) and q["updated"] >= q["date"] for q in POSTS + GUIDES if q.get("updated")), "bad updated date"
 post_date["guias.html"] = max(q["date"] for q in GUIDES)
+post_date["error-codes.html"] = "2026-12-24"  # move it when src/codes.py changes
 for _k in LEVELS: post_date[f"guias/{_k}.html"] = max((q["date"] for q in GUIDES if LVL_OF[q["slug"]] == _k), default=post_date["guias.html"])
 # every page is listed in both languages, each <url> with its hreflang alternates (en, es, x-default = en)
 urls = []
