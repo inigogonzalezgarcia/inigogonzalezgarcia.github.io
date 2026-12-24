@@ -714,6 +714,18 @@ def guide_facts(q):
     if seen: rows.append((("Versiones que cita", "Versions it names"), html.escape(", ".join(seen))))
     return '<dl class="g-facts">' + "".join(f"<div><dt>{bi(*k)}</dt><dd>{v}</dd></div>" for k, v in rows) + "</dl>"
 
+import sources
+def guide_sources(slug):
+    """The rows of src/sources.py for a guide, or none."""
+    return next((v for k, v in sources.SOURCES.items() if slug.startswith(k)), [])
+
+def sources_html(slug, l):
+    """Links to the maker's documentation, after the text of the guide."""
+    rows = "".join(f'<li><a href="{html.escape(u, quote=True)}" target="_blank" rel="noopener">{html.escape(pick(l, es, en))}</a> <span class="muted">· {site}</span></li>' for site, u, es, en in guide_sources(slug))
+    if not rows: return ""
+    return (f'<h2 id="{pick(l, "documentacion-oficial", "official-documentation")}">{pick(l, "Documentación oficial", "Official documentation")}</h2>'
+            f'<p>{pick(l, "Páginas del fabricante para ampliar o contrastar esta guía. Algunas están solo en inglés.", "The vendor\'s own pages, to go further or to check this guide against.")}</p><ul>{rows}</ul>\n')
+
 def comments_html(term, R="../"):
     """The comments box of a post or guide; empty until giscus is configured in src/config.json."""
     if not COMMENTS_ON: return ""
@@ -1372,7 +1384,7 @@ guides_body = page_hero(bi("Guías IT", "IT guides"),
     </div>
     <dl class="spec reveal">
       <div class="spec-row"><dt class="label">{bi("Ejemplos", "Examples")}</dt><dd>{bi("Los dominios, usuarios, equipos y empresas son ficticios. Las ventanas y los terminales están simulados para la guía: lo que veas en tu pantalla puede variar.", "Domains, users, devices and companies are fictional. Windows and terminals are simulated for the guide: what you see on your screen may differ.")}</dd></div>
-      <div class="spec-row"><dt class="label">{bi("Versiones", "Versions")}</dt><dd>{bi("Las versiones de producto que nombra cada guía aparecen en su ficha. Si la tuya es otra, comprueba antes el paso en la documentación del fabricante.", "The product versions each guide names are listed in its details. If yours is different, check the step in the vendor's documentation first.")}</dd></div>
+      <div class="spec-row"><dt class="label">{bi("Versiones", "Versions")}</dt><dd>{bi("Las versiones de producto que nombra cada guía aparecen en su ficha. Si la tuya es otra, comprueba antes el paso en la documentación del fabricante. Las guías más buscadas la enlazan al final.", "The product versions each guide names are listed in its details. If yours is different, check the step in the vendor's documentation first. The most-searched guides link to it at the end.")}</dd></div>
       <div class="spec-row"><dt class="label">{bi("Fechas", "Dates")}</dt><dd>{bi("La fecha de actualización solo cambia cuando cambia el contenido de la guía.", "The updated date only changes when the content of the guide changes.")}</dd></div>
       <div class="spec-row"><dt class="label">{bi("Antes de aplicarlo", "Before you apply it")}</dt><dd>{bi("Prueba primero en un equipo o entorno de pruebas, y ten a mano la vuelta atrás.", "Try it first on a test device or environment, and have your way back ready.")}</dd></div>
       <div class="spec-row"><dt class="label">{bi("Correcciones", "Corrections")}</dt><dd><a href="about.html#contacto">{bi("Escríbeme", "Get in touch")}</a>{bi(" o deja un comentario en la guía si ves un error. Lo corrijo y actualizo la fecha.", " or leave a comment on the guide if you spot a mistake. I fix it and update the date.")}</dd></div>
@@ -2019,11 +2031,11 @@ for i, q in enumerate(G_ORDER):
     <article class="prose guide">
       <div class="es" lang="es">
 {practice_strip(q["slug"], "es")}{guide_body(q, "es")}
-{practice_end(q["slug"], "es")}<p>¿Falta algo o en tu entorno es distinto? <a href="../about.html#contacto">Escríbeme</a> y lo corrijo.</p>
+{practice_end(q["slug"], "es")}{sources_html(q["slug"], "es")}<p>¿Falta algo o en tu entorno es distinto? <a href="../about.html#contacto">Escríbeme</a> y lo corrijo.</p>
       </div>
       <div class="en" lang="en">
 {practice_strip(q["slug"], "en")}{guide_body(q, "en")}
-{practice_end(q["slug"], "en")}<p>Is something missing, or different in your environment? <a href="../about.html#contacto">Get in touch</a> and I'll fix it.</p>
+{practice_end(q["slug"], "en")}{sources_html(q["slug"], "en")}<p>Is something missing, or different in your environment? <a href="../about.html#contacto">Get in touch</a> and I'll fix it.</p>
       </div>
       <div class="news-box">
         <p class="label kicker">Tech Career Lab · newsletter</p>
@@ -2055,7 +2067,8 @@ for i, q in enumerate(G_ORDER):
         desc=q.get("seo_desc") or q["dek_en"], desc_es=q.get("seo_desc_es") or desc_cut(q["dek_es"]), body=body, og_type="article", og_image=OG_G[L["key"]],
         ld=lambda l, q=q, t=t, L=L: [{"@type": "TechArticle", "headline": pick(l, q["title_es"], q["title_en"]), "alternativeHeadline": pick(l, q["title_en"], q["title_es"]),
              "description": pick(l, q["dek_es"], q["dek_en"]),
-             "datePublished": q["date"], "dateModified": q.get("updated") or q["date"], "inLanguage": l, "proficiencyLevel": "Beginner" if t[0] == "nivel-1" else "Expert",
+             "datePublished": q["date"], "dateModified": q.get("updated") or q["date"], "inLanguage": l,
+             **({"citation": [{"@type": "WebPage", "name": pick(l, a, b), "url": u} for _, u, a, b in guide_sources(q["slug"])]} if guide_sources(q["slug"]) else {}), "proficiencyLevel": "Beginner" if t[0] == "nivel-1" else "Expert",
              **({"image": SITE_URL + GUIDE_MAPS[(q["slug"], l)][0]} if (q["slug"], l) in GUIDE_MAPS and q["slug"] not in KEEP_GUIDES else {}),
              "url": lurl(f'guias/{q["slug"]}.html', l), "mainEntityOfPage": lurl(f'guias/{q["slug"]}.html', l),
              "author": PERSON_REF, "publisher": PERSON_REF, "publishingPrinciples": lurl("guias.html", l) + "#como-se-hacen", "articleSection": pick(l, t[2], t[3])},
@@ -2129,6 +2142,8 @@ sizes["404.html"] = write("404.html", layout(R="/", path="404.html", active="", 
 
 # sitemap.xml + robots.txt: every indexable page (not noindex, not redirects); lastmod = post date, or the newest
 # post date for pages that list posts, so the file only changes when content does
+for _k in sources.SOURCES:
+    assert sum(q["slug"].startswith(_k) for q in GUIDES) == 1, f"sources.py: {_k} must match one guide"
 # error-codes.html: every code and event ID the guides explain, in one table that filters in the browser (assets/codes.js)
 import codes
 _CODES_SKIP = {"what-you-ll-get", "what-you-will-achieve", "before-you-start", "next-steps", "que-vas-a-conseguir", "antes-de-empezar", "siguientes-pasos"}
