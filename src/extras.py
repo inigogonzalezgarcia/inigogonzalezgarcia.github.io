@@ -131,7 +131,7 @@ def _feeds(site, posts, guides, site_url, n, name, titles, descs):
         f.write_text(feed)
 
 
-def write_llms(site, posts, guides, site_url, topic_name):
+def write_llms(site, posts, guides, site_url, topic_name, collections=()):
     """llms.txt: what the site is and where everything is, as a plain list (English pages; each has a Spanish twin under /es/)."""
     tools = [p for p in posts if str(p["n"]).isdigit()]
     o = ["# Iñigo González · IT operations tools and guides", "",
@@ -149,7 +149,8 @@ def write_llms(site, posts, guides, site_url, topic_name):
          f"- [SysAdmin Desks](https://sysadmindesksbyigg.pages.dev/): free IT support ticket simulator linked from the guides",
          f"- [RSS feed]({site_url}feed.xml)",
          f"- [RSS feed, Intune only]({site_url}feed-intune.xml)", "",
-         "## Guides", ""]
+         "## Guides by technology and by role", ""]
+    o += [f"- [{t[4]}]({site_url}guias/{t[0]}.html): {t[6]}" for t in collections] + ["", "## Guides", ""]
     for q in sorted(guides, key=lambda q: (topic_name(q), q["slug"])):
         o.append(f'- [{short_title(q, "en")}]({site_url}guias/{q["slug"]}.html): {q.get("seo_desc") or q["dek_en"]}')
     o += ["", "## Tools (blog)", ""]
@@ -158,10 +159,10 @@ def write_llms(site, posts, guides, site_url, topic_name):
     (site / "llms.txt").write_text("\n".join(o) + "\n")
 
 
-def write_search(site, posts, guides, topic_name):
+def write_search(site, posts, guides, topic_name, extra=lambda i: []):
     """assets/search-<lang>.json: title, description, section and headings of every post and guide (paths without /es/)."""
     for lang in ("en", "es"):
-        rows = []
+        rows = extra(int(lang == "es"))  # pages by technology and paths by role
         for q in guides:
             heads = [_plain(l.lstrip("# ")) for l in q[lang].split("\n") if l.startswith("## ") or l.startswith("### ")]
             rows.append({"u": f'guias/{q["slug"]}.html', "k": "g", "t": q[f"title_{lang}"], "a": short_title(q, lang), "s": topic_name(q, lang),

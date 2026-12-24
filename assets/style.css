@@ -687,3 +687,25 @@ a.practice-desk:hover{background:var(--accent)}
 .c-table code{font-family:var(--mono);font-size:16px;font-weight:700}
 .c-alt{display:block;font-size:13px;font-weight:400;color:var(--muted)}
 @media (max-width:700px){.c-table,.c-table tbody,.c-table tr,.c-table th,.c-table td{display:block;width:auto}.c-table thead{display:none}.c-table th:first-child,.c-table th:last-child{width:auto}.c-table tr{padding:14px 0;border-bottom:1px solid var(--line)}.c-table tr[hidden]{display:none}.c-table th,.c-table td{border:0;padding:2px 0}.c-table td:last-child a{display:inline-block;padding:6px 0}}
+/* P27 and P18: pages by technology and paths by role */
+.t-page{max-width:980px;counter-reset:t}
+.t-group{margin-top:52px;scroll-margin-top:96px}
+.t-group h2{font-size:26px;letter-spacing:-.02em;line-height:1.2;margin:0 0 6px}
+.t-why{margin:0;color:var(--muted);max-width:66ch}
+.t-list{list-style:none;margin:18px 0 0;padding:0}
+.t-list>li{counter-increment:t;position:relative;padding:16px 0 16px 44px;border-top:1px solid var(--line)}
+.t-list>li::before{content:counter(t);position:absolute;left:0;top:16px;font-weight:800;font-size:19px;line-height:1.35;color:var(--accent)}
+.t-list h3{font-size:19px;line-height:1.35;margin:0 0 4px}
+.t-list p{margin:0;font-size:16px;max-width:68ch}
+.t-min{font-size:14px;font-weight:400;color:var(--muted);white-space:nowrap}
+.t-ticket{padding-top:6px;color:var(--muted)}
+.t-ticket a{color:var(--ink)}
+.t-links{list-style:none;margin:14px 0 0;padding:0}
+.t-links li{padding:9px 0;border-top:1px solid var(--line)}
+.t-codes{display:inline-flex;flex-wrap:wrap;gap:2px 12px;margin-left:10px;font-size:14px;color:var(--muted)}
+.t-codes code{font-family:var(--mono)}
+.t-more{line-height:2}
+.t-index{margin:0 0 56px;scroll-margin-top:96px}
+.t-index h3{margin:0}
+.t-index .c-nav{margin-top:8px}
+@media (max-width:700px){.t-list>li{padding-left:32px}.t-codes{display:flex;margin:4px 0 0}}

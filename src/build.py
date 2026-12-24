@@ -1339,6 +1339,10 @@ def guide_card(href, tes, ten, hes, hen, des, den):
     return (f'      <a class="etm-item reveal guide-card" href="{href}"{tgt}><p class="label muted">{bi(tes, ten)}</p>'
             f'<h3>{bi(hes, hen)} {"↗" if ext else "→"}</h3><p>{bi(des, den)}</p></a>')
 guide_cards = "\n".join(guide_card(*g) for g in GUIDE_LINKS)
+import tech
+guide_paths = "\n".join(f'      <div class="guide-level reveal open"><p class="label kicker">{bi(f"{len(t[9])} guías", f"{len(t[9])} guides")}</p><h3>{bi(html.escape(t[1]), html.escape(t[2]))}</h3>'
+                        f'<p class="muted small">{bi(html.escape(t[7]), html.escape(t[8]))}</p><a class="btn" href="guias/{t[0]}.html">{bi("Ver la ruta", "See the route")} →</a></div>' for t in tech.PATHS)
+guide_tech = "".join(f'<li><a href="guias/{t[0]}.html">{bi(html.escape(t[1]), html.escape(t[2]))}</a></li>' for t in tech.TECH)
 guides_body = page_hero(bi("Guías IT", "IT guides"),
     bi("Guías prácticas<br>para el día a día en IT.", "Practical guides<br>for everyday IT work."),
     bi("Paso a paso, con comandos y comprobaciones, sobre lo que uso en mi trabajo: Intune, Jamf Pro, Active Directory, GPO, Entra ID, MECM y operaciones en sede.",
@@ -1346,7 +1350,17 @@ guides_body = page_hero(bi("Guías IT", "IT guides"),
 
 <section class="section">
   <div class="wrap">
-    <div class="numbers-head reveal">
+    <div class="numbers-head reveal" id="empieza-aqui">
+      <div>
+        <p class="label kicker">{bi("Empieza aquí", "Start here")}</p>
+        <h2 class="h2 sm">{bi("Elige tu puesto<br>o tu tecnología.", "Pick your role<br>or your technology.")}</h2>
+      </div>
+    </div>
+    <div class="guide-levels three">
+{guide_paths}
+    </div>
+    <div class="t-index" id="por-tecnologia"><h3>{bi("Por tecnología", "By technology")}</h3><ul class="c-nav">{guide_tech}</ul></div>
+    <div class="numbers-head reveal u-mt34">
       <div>
         <p class="label kicker">{bi("Lo que vas a encontrar", "What you'll find")}</p>
         <h2 class="h2 sm">{bi("De lo básico<br>a lo experto.", "From the basics<br>to expert level.")}</h2>
@@ -1970,6 +1984,22 @@ TKEYS = [t[1] for t in TOPICS]
 G_ORDER = sorted(GUIDES, key=lambda q: (TKEYS.index(q["topic"]), q["slug"]))
 LVL_OF = {q["slug"]: TOPIC[q["topic"]][0] for q in GUIDES}
 GUIDE_MAPS = extras.write_guide_maps(SITE, GUIDES)
+# pages by technology and paths by role (src/tech.py): every start of a slug becomes its guide
+import tech, codes
+def _guide(start):
+    m = [q for q in GUIDES if q["slug"].startswith(start)]
+    assert len(m) == 1, f"tech.py: {start} matches {len(m)} guides"
+    return m[0]
+TECH_OF = {}  # guide -> the technology pages that list it, in the order of tech.TECH
+for _t in tech.TECH:
+    for _g in _t[9]:
+        for _s in _g[4]: TECH_OF.setdefault(_guide(_s)["slug"], []).append(_t)
+assert not {t[0] for t in tech.TECH + tech.PATHS} & ({q["slug"] for q in GUIDES} | set(LEVELS)), "tech.py: a key repeats a page"
+def tech_link(slug):
+    """From a guide to the page of its technology."""
+    if slug in KEEP_GUIDES or slug not in TECH_OF: return ""
+    t = TECH_OF[slug][0]
+    return "\n      " + f'<a class="arrow-link" href="{t[0]}.html">{bi(f"Todo sobre {t[1]}", f"More on {t[2]}")} →</a>'
 
 def guide_map(q, lang):
     """The image with the steps of the guide, placed just before step 1."""
@@ -2050,7 +2080,7 @@ for i, q in enumerate(G_ORDER):
       <p class="repo-name">{bi(L["n_es"], L["n_en"])} · {bi(html.escape(t[2]), html.escape(t[3]))}</p>
       <p class="muted small">{bi("Los ejemplos (dominios, usuarios, nombres) son ficticios. Las ventanas y terminales están simuladas para la guía.", "The examples (domains, users, names) are fictional. The windows and terminals are simulated for the guide.")}</p>
       {guide_facts(q) if q["slug"] not in KEEP_GUIDES else ""}
-      <a class="arrow-link" href="{L["key"]}.html">{bi("Todas las guías del " + L["n_es"], "All " + L["n_en"] + " guides")} →</a>
+      <a class="arrow-link" href="{L["key"]}.html">{bi("Todas las guías del " + L["n_es"], "All " + L["n_en"] + " guides")} →</a>{tech_link(q["slug"])}
       {practice_box(q["slug"])}
       <p class="share-msg small muted" role="status" aria-live="polite"></p>
     </aside>
@@ -2118,6 +2148,80 @@ for lk, L in LEVELS.items():
                          "name": pick(l, f'{L["n_es"]} · {L["t_es"]}', f'{L["n_en"]} · {L["t_en"]}'), "inLanguage": l, "isPartOf": {"@id": SITE_URL + "#website"},
                          "hasPart": [{"@type": "TechArticle", "headline": pick(l, q["title_es"], q["title_en"]), "url": lurl(f'guias/{q["slug"]}.html', l)} for q in lg]},
                         crumbs((HOME, ""), (("Guías", "Guides"), "guias.html"), ((L["n_es"], L["n_en"]), f"guias/{lk}.html"), lang=l)]))
+
+# guias/intune.html, guias/active-directory.html…: the guides of one technology in reading order; guias/empieza-*.html: a path by role
+def _summary(q, l):
+    return (q.get("seo_desc") or q["dek_en"]) if l == "en" else (q.get("seo_desc_es") or q["dek_es"])
+def _ticket(slug, d=None):
+    """Link to the public page of the first simulator ticket of a guide."""
+    d = (PRACTICE.get(slug) or [""])[0] if d is None else d
+    if not d: return ""
+    en = f"{SIM_URL}en/tickets/{d}" if d in SIM_EN else f"{SIM_URL}tickets/{d}#en"
+    return bi(f'<a href="{SIM_URL}tickets/{d}" target="_blank" rel="noopener">{html.escape(_DESK[d][0])} ↗</a>', f'<a href="{en}" target="_blank" rel="noopener">{html.escape(_DESK[d][1])} ↗</a>')
+def _t_row(q, text, extra=""):
+    mins = bi(f"{minutes(q['es'])} min", f"{minutes(q['en'])} min")
+    return (f'<li><h3><a href="{q["slug"]}.html">{bi(*(html.escape(extras.short_title(q, l)) for l in ("es", "en")))}</a> <span class="t-min">{mins}</span></h3>'
+            f'<p>{text}</p>{extra}</li>')
+def _t_page(t, kind, body, guides, meta, names):
+    others = " · ".join(f'<a href="{o[0]}.html">{bi(html.escape(o[1]), html.escape(o[2]))}</a>' for o in names if o[0] != t[0])
+    k = bi("Por tecnología", "By technology") if kind == "tech" else bi("Empieza aquí", "Start here")
+    anchor = "por-tecnologia" if kind == "tech" else "empieza-aqui"
+    h1 = bi(f"Guías de {t[1]}, en orden", f"{t[2]} guides, in order") if kind == "tech" else bi(f"{t[1]}: por dónde empezar", f"{t[2]}: where to start")
+    pbody = page_hero(f'<a href="../guias.html">{bi("Guías", "Guides")}</a> · <a href="../guias.html#{anchor}">{k}</a>', h1, bi(html.escape(t[7]), html.escape(t[8])),
+        f'<p class="label post-meta">{meta}</p>').replace('class="page-hero"', 'class="page-hero post-hero"', 1) + f"""
+
+<section class="section">
+  <div class="wrap t-page">
+{body}
+    <section class="t-group"><h2>{bi("Otras tecnologías", "Other technologies") if kind == "tech" else bi("Otras rutas", "Other routes")}</h2><p class="t-more">{others}</p>
+    <p><a class="arrow-link" href="../guias.html">{bi("Todas las guías", "All the guides")} →</a></p></section>
+  </div>
+</section>"""
+    path = f"guias/{t[0]}.html"
+    sizes[path] = write(path, layout(R="../", path=path, active="guides", title_en=f"{t[4]} · Iñigo González", title_es=f"{t[3]} · Iñigo González", desc=t[6], desc_es=t[5], body=pbody,
+        ld=lambda l: [{"@type": "CollectionPage", "@id": lurl(path, l), "url": lurl(path, l), "name": pick(l, t[3], t[4]), "inLanguage": l, "author": PERSON_REF, "isPartOf": {"@id": SITE_URL + "#website"},
+                       "mainEntity": {"@type": "ItemList", "itemListOrder": "https://schema.org/ItemListOrderAscending", "numberOfItems": len(guides),
+                                      "itemListElement": [{"@type": "ListItem", "position": i, "name": extras.short_title(q, l), "url": lurl(f'guias/{q["slug"]}.html', l)} for i, q in enumerate(guides, 1)]}},
+                      crumbs((HOME, ""), (("Guías", "Guides"), "guias.html"), ((t[1], t[2]), path), lang=l)]))
+_POST_N = {p["n"]: p for p in POSTS}
+_CODE_AREA = {g[0]: g for g in codes.GROUPS}
+def _nmeta(guides):
+    n = len(guides); m = lambda l: sum(minutes(q[l]) for q in guides)
+    return bi(f"{n} guías · {m('es')} min de lectura", f"{n} guides · {m('en')} min read")
+for t in tech.TECH:
+    seen, out = [], []
+    nav = "".join(f'<li><a href="#g{i}">{bi(html.escape(g[0]), html.escape(g[1]))}</a></li>' for i, g in enumerate(t[9], 1))
+    for i, (hes, hen, wes, wen, starts) in enumerate(t[9], 1):
+        gs = [_guide(x) for x in starts]; seen += gs
+        out.append(f'    <section class="t-group" id="g{i}"><h2>{bi(html.escape(hes), html.escape(hen))}</h2><p class="t-why">{bi(html.escape(wes), html.escape(wen))}</p>'
+                   f'<ol class="t-list">{"".join(_t_row(q, bi(*(html.escape(_summary(q, l)) for l in ("es", "en")))) for q in gs)}</ol></section>')
+    assert len({q["slug"] for q in seen}) == len(seen), f"tech.py: {t[0]} repeats a guide"
+    desks = list(dict.fromkeys(d for q in seen for d in PRACTICE.get(q["slug"], [])[:1]))
+    if desks:
+        out.append(f'    <section class="t-group" id="tickets"><h2>{bi("Practícalo en el simulador", "Practise it in the simulator")}</h2>'
+                   f'<p class="t-why">{bi("Tickets de SysAdmin Desks sobre lo que explican estas guías. Gratis.", "SysAdmin Desks tickets on what these guides explain. Free.")}</p>'
+                   f'<ul class="t-links">{"".join(f"<li>{_ticket(None, d)}</li>" for d in desks)}</ul></section>')
+        nav += f'<li><a href="#tickets">{bi("Tickets para practicar", "Tickets to practise")}</a></li>'
+    slugs = {q["slug"] for q in seen}
+    areas = []
+    for k in t[11]:
+        cs = [c[0] for c in _CODE_AREA[k][5] if any(x.startswith(c[6]) for x in slugs)]
+        if cs: areas.append(f'<li><a href="../error-codes.html#{k}">{bi(html.escape(_CODE_AREA[k][1]), html.escape(_CODE_AREA[k][2]))}</a> <span class="t-codes">{" ".join(f"<code>{c}</code>" for c in cs)}</span></li>')
+    if areas:
+        out.append(f'    <section class="t-group" id="codes"><h2>{bi("Códigos y eventos que resuelven", "Codes and events they solve")}</h2><ul class="t-links">{"".join(areas)}</ul></section>')
+        nav += f'<li><a href="#codes">{bi("Códigos y eventos", "Codes and events")}</a></li>'
+    tools = "".join(f'<li><a href="../blog/{p["repo"]}.html">{bi(*(html.escape(extras.short_title(p, l)) for l in ("es", "en")))}</a></li>' for p in (_POST_N[n] for n in t[10].split()))
+    out.append(f'    <section class="t-group" id="tools"><h2>{bi("Herramientas de código abierto", "Open-source tools")}</h2>'
+               f'<p class="t-why">{bi("Hechas por mí, con datos de ejemplo ficticios.", "Built by me, with fictional sample data.")}</p><ul class="t-links">{tools}</ul></section>')
+    nav += f'<li><a href="#tools">{bi("Herramientas", "Tools")}</a></li>'
+    _t_page(t, "tech", f'    <ul class="c-nav">{nav}</ul>\n' + "\n".join(out), seen, _nmeta(seen), tech.TECH)
+for t in tech.PATHS:
+    steps = [(_guide(a), es, en, d) for a, es, en, d in t[9]]
+    rows = ""
+    for q, es, en, d in steps:
+        tk = _ticket(q["slug"], d)
+        rows += _t_row(q, bi(html.escape(es), html.escape(en)), f'<p class="t-ticket">{bi("Practícalo:", "Practise it:")} {tk}</p>' if tk else "")
+    _t_page(t, "path", f'    <ol class="t-list t-steps">{rows}</ol>', [x[0] for x in steps], _nmeta([x[0] for x in steps]), tech.PATHS)
 
 # legal pages (legal notice, terms); privacidad.html stays hand-written
 import legal
@@ -2226,9 +2330,10 @@ sizes["search.html"] = write("search.html", layout(R="", path="search.html", act
 </section>
 <script src="assets/search.js" defer></script>"""))
 _topic_name = lambda q, lang="en": TOPIC[q["topic"]][3 if lang == "en" else 2]
-extras.write_search(SITE, POSTS, GUIDES, _topic_name)
+extras.write_search(SITE, POSTS, GUIDES, _topic_name, extra=lambda i: [{"u": f"guias/{t[0]}.html", "k": "g", "t": t[4 - i], "a": t[2 - i], "s": ["By technology", "Por tecnología"][i] if t in tech.TECH else ["Start here", "Empieza aquí"][i],
+                    "d": t[6 - i], "h": ""} for t in tech.TECH + tech.PATHS])
 extras.write_feeds(SITE, POSTS, GUIDES, SITE_URL)
-extras.write_llms(SITE, POSTS, GUIDES, SITE_URL, _topic_name)
+extras.write_llms(SITE, POSTS, GUIDES, SITE_URL, _topic_name, tech.TECH + tech.PATHS)
 
 NOINDEX = {"404.html", "asesoria.html", "privacidad.html", "search.html"} | set(legal.PAGES)
 NOINDEX |= {lpath(r, "es") for r in NOINDEX}
@@ -2237,8 +2342,10 @@ newest = max(q["date"] for q in POSTS)
 post_date = {f'blog/{q["repo"]}.html': q.get("updated") or q["date"] for q in POSTS}
 post_date.update({f'guias/{q["slug"]}.html': q.get("updated") or q["date"] for q in GUIDES})
 assert all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", q["updated"]) and q["updated"] >= q["date"] for q in POSTS + GUIDES if q.get("updated")), "bad updated date"
-post_date["guias.html"] = max(q["date"] for q in GUIDES)
+post_date["guias.html"] = max(["2026-12-24"] + [q["date"] for q in GUIDES])
 post_date["error-codes.html"] = "2026-12-24"  # move it when src/codes.py changes
+for _t in tech.TECH: post_date[f"guias/{_t[0]}.html"] = max(["2026-12-24"] + [_guide(s)["date"] for g in _t[9] for s in g[4]])
+for _t in tech.PATHS: post_date[f"guias/{_t[0]}.html"] = "2026-12-24"  # move it when its steps change
 for _k in LEVELS: post_date[f"guias/{_k}.html"] = max((q["date"] for q in GUIDES if LVL_OF[q["slug"]] == _k), default=post_date["guias.html"])
 # every page is listed in both languages, each <url> with its hreflang alternates (en, es, x-default = en)
 urls = []
