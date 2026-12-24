@@ -1695,6 +1695,11 @@ _DESK = {
 
 }
 PRACTICE = {
+    "windows-update-error-0x8007027f-no-hay-suficiente-energia-bateria-y-firmware": ["win-update-rollback"],
+    "winrm-client-cannot-process-the-request-trustedhosts-https-y-kerberos": ["ps-remoting-double-hop"],
+    "esxi-this-host-currently-has-no-management-network-redundancy": ["esxi-not-responding"],
+    "sql-server-log-reuse-wait-desc-oldest-page-y-los-demas-motivos": ["sql-log-full"],
+    "mtpd-rto-y-rpo-diferencias-ejemplo-y-como-calcularlos": ["dr-erp-rto"],
     "gpresult-informe-html-que-gpo-se-aplican-y-por-que-una-se-deniega": ["gpo-drive-missing", "gpo-msi-not-installed"],
     "dhcp-opcion-5-o-6-cual-entrega-el-dns-y-como-comprobarlo": ["dns-intranet", "dhcp-scope-full"],
     "incidencia-grave-major-incident-declarar-roles-puente-comunicaciones-cronologia-y-revision-posterior": ["major-incident-mail"],

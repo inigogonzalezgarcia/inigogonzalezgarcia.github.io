@@ -10268,7 +10268,7 @@ TimeGenerated         CodeSymbolic                              Source        Me
 """)
 
 # ---------------------------------------------------------------- L4 · DR/BCP
-g(slug="dr-bcp-rpo-y-rto-por-servicio-plan-de-recuperacion-y-prueba-completa", topic="dr-bcp", date="2026-10-27",
+g(slug="dr-bcp-rpo-y-rto-por-servicio-plan-de-recuperacion-y-prueba-completa", topic="dr-bcp", date="2026-10-27", updated="2026-12-24",
   title_es="DR/BCP: RPO y RTO por servicio, el plan de recuperación y una prueba completa",
   title_en="DR/BCP: RPO and RTO per service, the recovery plan and a full test",
   seo_title_en="DR/BCP: RPO, RTO and a full recovery test · Iñigo González",
@@ -10389,6 +10389,7 @@ El ERP se pasó de su RTO por algo que ninguna copia arregla: la licencia. Para 
 
 ## Siguientes pasos
 
+- Si en tu análisis de impacto aparece también el MTPD, [en qué se diferencia del RTO y del RPO](mtpd-rto-y-rpo-diferencias-ejemplo-y-como-calcularlos.html).
 - **Azure Site Recovery** para usar una región de Azure como sitio secundario y pagar el cómputo solo cuando se usa.
 - Un **plan específico de ransomware**: aislar, decidir desde qué punto restaurar (el último limpio, no el último) y comprobar con antivirus el punto antes de devolverlo a producción.
 - **ISO 22301** si la empresa necesita certificar su continuidad de negocio.
@@ -10508,6 +10509,7 @@ The ERP missed its RTO because of something no backup fixes: the licence. That i
 
 ## Next steps
 
+- If your impact analysis also has an MTPD, [how it differs from RTO and RPO](mtpd-rto-y-rpo-diferencias-ejemplo-y-como-calcularlos.html).
 - **Azure Site Recovery** to use an Azure region as the secondary site and pay for compute only when you use it.
 - A **ransomware-specific plan**: isolate, decide which point to restore from (the last clean one, not the last one) and scan that point before it goes back to production.
 - **ISO 22301** if the company needs to certify its business continuity.
@@ -33178,7 +33180,7 @@ In the ticket: the interface error message, which of the three causes it was, th
 
 
 # ---------------------------------------------------------------- 3.x · ESXi from scratch to vCenter
-g(slug="esxi-8-instalar-un-host-red-de-gestion-ntp-alta-en-vcenter-y-un-host-not-responding", topic="vsphere", date="2026-11-03",
+g(slug="esxi-8-instalar-un-host-red-de-gestion-ntp-alta-en-vcenter-y-un-host-not-responding", topic="vsphere", date="2026-11-03", updated="2026-12-24",
   title_es="VMware ESXi 8 desde cero: instalación, red de gestión en la DCUI, NTP, alta en vCenter, vSwitch, datastore y un host en Not Responding",
   title_en="VMware ESXi 8 from scratch: installation, management network in the DCUI, NTP, adding it to vCenter, vSwitch, datastore and a host showing Not Responding",
   seo_title_en="ESXi 8: install, vCenter and Not Responding · Iñigo González",
@@ -33384,6 +33386,7 @@ En el ticket: hora de la caída, qué falló (DNS, cortafuegos, servicio), qué 
 
 ## Siguientes pasos
 
+- Si el host avisa de que la gestión no tiene redundancia, [cómo dársela y quitar el aviso](esxi-this-host-currently-has-no-management-network-redundancy.html).
 - La guía de [vSphere y vCenter](vsphere-vcenter-crear-vm-snapshots-con-caducidad-y-host-en-mantenimiento.html) sigue desde aquí: VMs desde plantilla, snapshots con caducidad y un host en mantenimiento con las VMs en marcha.
 - La de [iDRAC e iLO](idrac-e-ilo-gestion-fuera-de-banda-red-usuarios-consola-firmware-y-alertas.html) cubre la consola fuera de banda que necesitas cuando la red de gestión del host no responde.
 - Con más de tres o cuatro hosts, un **Distributed Switch** y un **Host Profile** evitan repetir los pasos 4 y 6 en cada uno.
@@ -33586,6 +33589,7 @@ In the ticket: time of the outage, what failed (DNS, firewall, service), what wa
 
 ## Next steps
 
+- If the host warns that management has no redundancy, [how to add it and clear the warning](esxi-this-host-currently-has-no-management-network-redundancy.html).
 - The [vSphere and vCenter](vsphere-vcenter-crear-vm-snapshots-con-caducidad-y-host-en-mantenimiento.html) guide carries on from here: VMs from a template, snapshots with an expiry and a host in maintenance with the VMs running.
 - The [iDRAC and iLO](idrac-e-ilo-gestion-fuera-de-banda-red-usuarios-consola-firmware-y-alertas.html) guide covers the out-of-band console you need when the host's management network does not answer.
 - With more than three or four hosts, a **Distributed Switch** and a **Host Profile** save repeating steps 4 and 6 on each one.
@@ -39030,7 +39034,7 @@ Tuesday, 03:40. The database upgrade was due to finish at 03:15 and is at 80 %. 
 
 
 # ---------------------------------------------------------------- 2.x · Windows: updates that fail or roll back
-g(slug="windows-11-actualizaciones-que-fallan-o-se-deshacen-historial-registros-dism-sfc-y-reinicio-de-componentes", topic="windows", date="2026-11-04",
+g(slug="windows-11-actualizaciones-que-fallan-o-se-deshacen-historial-registros-dism-sfc-y-reinicio-de-componentes", topic="windows", date="2026-11-04", updated="2026-12-24",
   title_es="Windows 11: actualizaciones que fallan o se deshacen, historial y códigos de error, registros, DISM, SFC y reinicio de componentes",
   title_en="Windows 11: updates that fail or roll back, history and error codes, logs, DISM, SFC and resetting the components",
   seo_title_en="Windows 11: updates that fail and roll back · Iñigo González",
@@ -39201,6 +39205,7 @@ En el ticket: KB, código, líneas de los dos registros, qué se reparó y con q
 
 ## Siguientes pasos
 
+- Si el código es `0x8007027F`, falta energía: [su propia guía](windows-update-error-0x8007027f-no-hay-suficiente-energia-bateria-y-firmware.html), con el caso del firmware.
 - El [diagnóstico básico de un equipo lento o con errores](windows-diagnostico-basico-equipo-lento-o-con-errores.html) es la primera guía de este tema: versión, disco, eventos e integridad del sistema.
 - Si el equipo lo gestiona Intune, la guía de [anillos de Windows Update en Intune](intune-anillos-de-windows-update-plazos-actualizaciones-urgentes-y-un-equipo-que-no-se-parchea.html) explica plazos, reinicios forzados y los informes de cumplimiento.
 - En servidores, el mismo método con ventanas y clústeres está en [actualizaciones planificadas de Windows Server](windows-server-actualizaciones-planificadas-sin-cortar-el-servicio.html).
@@ -39368,13 +39373,14 @@ In the ticket: KB, code, the lines from both logs, what was repaired and with wh
 
 ## Next steps
 
+- If the code is `0x8007027F`, power is short: it has [its own guide](windows-update-error-0x8007027f-no-hay-suficiente-energia-bateria-y-firmware.html), including the firmware case.
 - [Basic diagnosis of a slow device or one with errors](windows-diagnostico-basico-equipo-lento-o-con-errores.html) is the first guide in this topic: version, disk, events and system integrity.
 - If Intune manages the device, the guide on [Windows Update rings in Intune](intune-anillos-de-windows-update-plazos-actualizaciones-urgentes-y-un-equipo-que-no-se-parchea.html) explains deadlines, forced restarts and the compliance reports.
 - For servers, the same method with maintenance windows and clusters is in [planned Windows Server updates](windows-server-actualizaciones-planificadas-sin-cortar-el-servicio.html).
 """)
 
 # ---------------------------------------------------------------- 2.x · PowerShell: remoting for IT operations
-g(slug="powershell-remoto-winrm-invoke-command-en-lote-segundo-salto-jea-y-acceso-denegado", topic="powershell", date="2026-11-04", updated="2026-12-23",
+g(slug="powershell-remoto-winrm-invoke-command-en-lote-segundo-salto-jea-y-acceso-denegado", topic="powershell", date="2026-11-04", updated="2026-12-24",
   title_es="PowerShell remoto: WinRM, Invoke-Command contra muchos equipos, Enter-PSSession, el segundo salto, JEA, registro y un acceso denegado",
   title_en="PowerShell remoting: WinRM, Invoke-Command against many computers, Enter-PSSession, the second hop, JEA, logging and an access denied",
   seo_title_en="PowerShell remoting: WinRM, JEA and errors · Iñigo González",
@@ -39543,6 +39549,7 @@ Cuando alguien necesita hacer una tarea concreta en un servidor, como reiniciar 
 
 ## Siguientes pasos
 
+- Si ves *The WinRM client cannot process the request*, [qué arreglar según la segunda frase](winrm-client-cannot-process-the-request-trustedhosts-https-y-kerberos.html).
 - El [informe semanal de Active Directory](powershell-informe-semanal-de-active-directory-inactivos-contrasenas-y-cuentas-deshabilitadas.html) es la otra guía de este tema: se programa con una gMSA y se puede combinar con la consulta remota de este artículo.
 - Para que WinRM, el firewall y el grupo de administradores lleguen igual a todos los servidores, la guía de [GPO de seguridad](gpo-de-seguridad-base-ntlm-llmnr-smb-laps-y-despliegue-en-piloto.html) explica el despliegue con piloto.
 - Las cuentas de servicio sin contraseña que caduca están en la guía de [gMSA y tareas programadas](windows-server-cuentas-de-servicio-gmsa-tareas-programadas-y-un-servicio-que-no-arranca.html).
@@ -39708,6 +39715,7 @@ When someone needs to do one specific task on a server, such as restarting the p
 
 ## Next steps
 
+- If you see *The WinRM client cannot process the request*, [what to fix, by the second sentence](winrm-client-cannot-process-the-request-trustedhosts-https-y-kerberos.html).
 - The [weekly Active Directory report](powershell-informe-semanal-de-active-directory-inactivos-contrasenas-y-cuentas-deshabilitadas.html) is the other guide in this topic: it is scheduled with a gMSA and can be combined with the remote query in this article.
 - To make WinRM, the firewall and the administrators group reach every server the same way, the [security GPOs](gpo-de-seguridad-base-ntlm-llmnr-smb-laps-y-despliegue-en-piloto.html) guide explains the rollout with a pilot.
 - Service accounts with no expiring password are in the guide on [gMSA and scheduled tasks](windows-server-cuentas-de-servicio-gmsa-tareas-programadas-y-un-servicio-que-no-arranca.html).
@@ -57137,7 +57145,7 @@ In the ticket: the error code, the log extract, what the rule had and what it ha
 - If you come from Configuration Manager, [MECM / SCCM: package and deploy](mecm-sccm-empaquetar-una-aplicacion-y-desplegarla.html) uses the same detection logic.
 """)
 
-g(slug="sql-server-mantenimiento-dbcc-checkdb-indices-estadisticas-copias-de-log-y-trabajos-del-agente", topic="databases", date="2026-12-04",
+g(slug="sql-server-mantenimiento-dbcc-checkdb-indices-estadisticas-copias-de-log-y-trabajos-del-agente", topic="databases", date="2026-12-04", updated="2026-12-24",
   title_es="SQL Server: el mantenimiento que no puede faltar, con DBCC CHECKDB, índices, estadísticas, copias de log con CHECKSUM, trabajos del Agente que fallan y un registro de transacciones que no para de crecer",
   title_en="SQL Server: the maintenance you cannot skip, with DBCC CHECKDB, indexes, statistics, log backups WITH CHECKSUM, failing Agent jobs and a transaction log that keeps growing",
   seo_title_en="SQL Server maintenance: CHECKDB, indexes, stats · Iñigo González",
@@ -57251,6 +57259,7 @@ En el ticket: error, `log_reuse_wait_desc`, causa del fallo del trabajo, acción
 
 ## Siguientes pasos
 
+- Si `log_reuse_wait_desc` dice OLDEST_PAGE u otro motivo, [qué hacer con cada uno](sql-server-log-reuse-wait-desc-oldest-page-y-los-demas-motivos.html).
 - La guía de [tareas de operaciones en PostgreSQL, MySQL y SQL Server](postgresql-mysql-sql-server-tareas-de-operaciones-copia-restauracion-espacio-y-consulta-lenta.html) compara las tres plataformas.
 - Para alta disponibilidad, la de [réplica y conmutación](replicacion-mysql-gtid-y-postgresql-streaming-conmutacion-planificada-failover-cadena-de-conexion-y-replica-con-horas-de-retraso.html) explica switchover y failover.
 """,
@@ -57360,6 +57369,7 @@ In the ticket: the error, `log_reuse_wait_desc`, why the job failed, the action 
 
 ## Next steps
 
+- If `log_reuse_wait_desc` says OLDEST_PAGE or another reason, [what to do about each one](sql-server-log-reuse-wait-desc-oldest-page-y-los-demas-motivos.html).
 - The [PostgreSQL, MySQL and SQL Server operations tasks](postgresql-mysql-sql-server-tareas-de-operaciones-copia-restauracion-espacio-y-consulta-lenta.html) guide compares the three platforms.
 - For high availability, [replication and failover](replicacion-mysql-gtid-y-postgresql-streaming-conmutacion-planificada-failover-cadena-de-conexion-y-replica-con-horas-de-retraso.html) explains switchover and failover.
 """)
@@ -60589,4 +60599,1223 @@ In the ticket: the full error line, what was filling the disk, since when, and *
 - The guide on [a full disk on Ubuntu Server](ubuntu-server-disco-lleno-journald-logrotate-y-un-servicio-que-no-arranca.html) goes on to logrotate, old kernels and the service that will not start.
 - So that logs do not depend on the server's disk, [centralise logs with ELK](elk-centralizar-logs-de-servidores-y-buscar-un-error-en-kibana.html).
 - For the disk and inode alert, [Zabbix on Windows and Linux](zabbix-windows-y-linux-a-fondo-servicios-eventlog-logs-procesos-userparameter-psk-y-un-elemento-no-soportado.html).
+""")
+
+
+# ---- P05, second batch: guides by error message and by concrete question
+g(slug="windows-update-error-0x8007027f-no-hay-suficiente-energia-bateria-y-firmware", topic="windows", date="2026-12-24",
+  title_es="Error 0x8007027F en Windows Update: no hay energía suficiente para completar la operación",
+  title_en="Windows Update error 0x8007027F: there is not enough power to complete the requested operation",
+  seo_title_en="0x8007027F: not enough power, fixed · Iñigo González",
+  seo_title_es="Error 0x8007027F: falta de energía · Iñigo González",
+  dek_es="El código es el error 639 de Windows, energía insuficiente. Cómo confirmarlo, por qué puede fallar con el cargador puesto, qué pide una actualización de firmware y cuándo el problema es la batería.",
+  dek_en="The code is Windows error 639, insufficient power. How to confirm it, why it can fail with the charger plugged in, what a firmware update asks for and when the battery is the problem.",
+  seo_desc="0x8007027F is Windows error 639: not enough power. Check the charge, the charger and the battery's health, and why firmware updates fail on AC power.",
+  es=r"""
+## Qué vas a conseguir
+
+Resolver el error **0x8007027F** en Windows Update sin reiniciar componentes ni pasar DISM. El código significa *no hay energía suficiente para completar la operación solicitada*. Casi siempre es un portátil con poca batería, y a menudo la actualización que falla es de **firmware**.
+
+## Antes de empezar
+
+- El portátil y su cargador original, o uno de la misma potencia.
+- Una cuenta con permisos de administrador para ver el historial y el informe de batería.
+- Si el código que ves es otro, la guía de [actualizaciones que fallan o se deshacen](windows-11-actualizaciones-que-fallan-o-se-deshacen-historial-registros-dism-sfc-y-reinicio-de-componentes.html) tiene la tabla de los más habituales.
+
+## 1. Traducir el código
+
+Los códigos que empiezan por `0x8007` llevan dentro un error de Windows normal: son las cuatro últimas cifras, en hexadecimal. `027F` es **639**.
+
+:::term PowerShell · PC-0427
+$ 0x027F
+639
+$ certutil -error 0x8007027F
+0x8007027f (WIN32: 639 ERROR_INSUFFICIENT_POWER) -- 2147943039 (-2147024257)
+Error message text: There is not enough power to complete the requested operation.
+CertUtil: -error command completed successfully.
+:::
+
+No habla de archivos dañados ni de red. Por eso `sfc`, DISM o borrar `SoftwareDistribution` no lo arreglan.
+
+## 2. Ver qué actualización falla
+
+:::term PowerShell (administrador) · PC-0427
+$ $s = (New-Object -ComObject Microsoft.Update.Session).CreateUpdateSearcher()
+$ $s.QueryHistory(0, 20) | Where-Object HResult -eq 0x8007027F | Select-Object Date, Title, @{n='HResult';e={'0x{0:X8}' -f $_.HResult}} | Format-List
+Date    : 22/12/2026 8:41:10
+Title   : Contoso Devices - Firmware - 1.18.0.0
+HResult : 0x8007027F
+:::
+
+- Si el título dice **Firmware**, **BIOS** o **UEFI**, sigue con el punto 3: tiene reglas propias.
+- Si es una actualización normal, comprueba la carga (punto 4) y vuelve a intentarlo.
+
+## 3. Por qué el firmware falla con el cargador puesto
+
+Un corte de luz a mitad de una actualización de firmware puede dejar el equipo sin arrancar. Por eso la comprobación es más estricta, y mira la **batería**, no el enchufe:
+
+| Quién comprueba | Qué pide, según la documentación de Microsoft |
+|---|---|
+| El firmware del equipo (UEFI) | Un mínimo de carga, por ejemplo el 25 % |
+| Windows Update, si instalas tú a mano | Al menos un 40 % |
+| Windows Update en segundo plano | Deja el firmware preparado y no fuerza el reinicio hasta tener el 40 % |
+
+El fabricante puede pedir más. Con un 15 % de batería y el cargador recién conectado, la actualización falla igual: hay que esperar a que cargue.
+
+El resultado del último intento queda en el registro, un número por cada componente:
+
+:::term PowerShell (administrador) · PC-0427
+$ Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\FirmwareResources\*' | Select-Object PSChildName, Version, LastAttemptVersion, @{n='Estado';e={'0x{0:X8}' -f $_.LastAttemptStatus}} | Format-List
+PSChildName        : {6bd2e5f0-0000-4000-8000-0000000000b7}
+Version            : 65554
+LastAttemptVersion : 65560
+Estado             : 0xC00002DE
+:::
+
+- `0xC00002DE`: batería insuficiente.
+- `0xC00002D3`: el cargador no estaba conectado.
+- `0x00000000`: el último intento salió bien.
+
+! No apagues el equipo ni quites el cargador mientras se aplica el firmware, aunque la pantalla parezca parada.
+
+## 4. Comprobar la carga y el cargador
+
+:::term PowerShell · PC-0427
+$ Get-CimInstance Win32_Battery | Select-Object Name, EstimatedChargeRemaining, BatteryStatus
+Name      EstimatedChargeRemaining BatteryStatus
+----      ------------------------ -------------
+DELL 7X4K                       17             2
+:::
+
+`BatteryStatus` **1** es descargando. **2** es que hay corriente, pero no garantiza que esté cargando. Si es 2 y el porcentaje no sube en diez minutos:
+
+1. Conecta el cargador directamente al portátil, sin base ni monitor USB-C de por medio.
+2. Comprueba la potencia: un cargador de 45 W mantiene encendido un portátil que pide 90, pero puede no cargarlo.
+3. Mira en la utilidad del fabricante si hay un **límite de carga**. Un límite del 50 % u 80 % es normal en equipos siempre enchufados y no impide actualizar; uno por debajo del 40 %, sí.
+
+## 5. Cuando la batería está gastada
+
+:::term Símbolo del sistema (administrador) · PC-0427
+$ powercfg /batteryreport /output C:\Temp\bateria.html
+Battery life report saved to file path C:\Temp\bateria.html.
+:::
+
+En el informe, compara **Design capacity** con **Full charge capacity**. Si la segunda no llega a la mitad de la primera, la batería está agotada: puede marcar un 100 % y caer de golpe. Si se queda en el 0 % o nunca llega al mínimo, el firmware no se instalará, y la solución es **cambiar la batería**.
+
+> Hay quien recomienda desactivar la batería en el Administrador de dispositivos para saltarse la comprobación. No lo hagas con firmware: quitas justo la protección que evita dejar el equipo inservible.
+
+## 6. Reintentar
+
+Con más del 40 % de carga y el cargador puesto, **Configuración › Windows Update › Reintentar** y reinicia cuando lo pida. Los fallos por energía no gastan intentos: Windows los repite en cada reinicio hasta que hay batería suficiente.
+
+En una flota, conviene que el reinicio caiga cuando los portátiles están en la mesa y enchufados, no a primera hora, cuando llegan de casa con un 12 %.
+
+## 7. El ticket: "la actualización de la BIOS falla desde hace dos semanas"
+
+Martes, 9:10. Laura, de Ventas, tiene una actualización de firmware que falla todos los días con `0x8007027F`. En el ticket ya se ha pasado DISM y se ha borrado `SoftwareDistribution`.
+
+1. El historial muestra ocho fallos seguidos, todos del mismo firmware y todos antes de las 9:15.
+2. `FirmwareResources` tiene `0xC00002DE`: batería insuficiente. A esa hora, el equipo está al 17 %.
+3. Laura trabaja de viaje, llega con la batería casi vacía y acepta el reinicio nada más conectar el cargador.
+4. El informe de batería da un 91 % de la capacidad de diseño: la batería está bien.
+5. Se deja cargar hasta las 11:00, se reinicia y el firmware se instala. El estado pasa a `0x00000000`.
+
+En el ticket: el código traducido, el estado del firmware, el porcentaje al fallar y al instalar, y que DISM no hacía falta.
+
+## Siguientes pasos
+
+- Para el resto de códigos, [actualizaciones que fallan o se deshacen](windows-11-actualizaciones-que-fallan-o-se-deshacen-historial-registros-dism-sfc-y-reinicio-de-componentes.html).
+- Si gestionas los reinicios desde Intune, la guía de [anillos de Windows Update](intune-anillos-de-windows-update-plazos-actualizaciones-urgentes-y-un-equipo-que-no-se-parchea.html).
+- La misma forma de leer un `0x8007` sirve para los instaladores: [0x80070643 y 0x8007EA61 en Intune](intune-error-0x80070643-y-0x8007ea61-traducir-el-codigo-al-del-instalador.html).
+""",
+  en=r"""
+## What you'll get
+
+Fixing error **0x8007027F** in Windows Update without resetting components or running DISM. The code means *there is not enough power to complete the requested operation*. It is nearly always a laptop with a low battery, and the update that fails is often a **firmware** one.
+
+## Before you start
+
+- The laptop and its original charger, or one with the same wattage.
+- An account with administrator rights to see the history and the battery report.
+- If the code you see is a different one, the guide on [updates that fail or roll back](windows-11-actualizaciones-que-fallan-o-se-deshacen-historial-registros-dism-sfc-y-reinicio-de-componentes.html) has the table of the most common ones.
+
+## 1. Translate the code
+
+Codes that start with `0x8007` carry an ordinary Windows error inside: the last four digits, in hexadecimal. `027F` is **639**.
+
+:::term PowerShell · PC-0427
+$ 0x027F
+639
+$ certutil -error 0x8007027F
+0x8007027f (WIN32: 639 ERROR_INSUFFICIENT_POWER) -- 2147943039 (-2147024257)
+Error message text: There is not enough power to complete the requested operation.
+CertUtil: -error command completed successfully.
+:::
+
+It says nothing about damaged files or the network. That is why `sfc`, DISM or deleting `SoftwareDistribution` do not fix it.
+
+## 2. See which update fails
+
+:::term PowerShell (administrator) · PC-0427
+$ $s = (New-Object -ComObject Microsoft.Update.Session).CreateUpdateSearcher()
+$ $s.QueryHistory(0, 20) | Where-Object HResult -eq 0x8007027F | Select-Object Date, Title, @{n='HResult';e={'0x{0:X8}' -f $_.HResult}} | Format-List
+Date    : 12/22/2026 8:41:10 AM
+Title   : Contoso Devices - Firmware - 1.18.0.0
+HResult : 0x8007027F
+:::
+
+- If the title says **Firmware**, **BIOS** or **UEFI**, go on to step 3: it has rules of its own.
+- If it is an ordinary update, check the charge (step 4) and try again.
+
+## 3. Why firmware fails with the charger plugged in
+
+Losing power halfway through a firmware update can leave the device unable to boot. So the check is stricter, and it looks at the **battery**, not at the socket:
+
+| Who checks | What it asks for, according to Microsoft's documentation |
+|---|---|
+| The device's firmware (UEFI) | A minimum charge, for example 25% |
+| Windows Update, when you install by hand | At least 40% |
+| Windows Update in the background | Stages the firmware and does not force the restart until there is 40% |
+
+The manufacturer may ask for more. With 15% of battery and the charger just connected, the update still fails: you have to wait for it to charge.
+
+The result of the last attempt stays in the registry, one number per component:
+
+:::term PowerShell (administrator) · PC-0427
+$ Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\FirmwareResources\*' | Select-Object PSChildName, Version, LastAttemptVersion, @{n='Status';e={'0x{0:X8}' -f $_.LastAttemptStatus}} | Format-List
+PSChildName        : {6bd2e5f0-0000-4000-8000-0000000000b7}
+Version            : 65554
+LastAttemptVersion : 65560
+Status             : 0xC00002DE
+:::
+
+- `0xC00002DE`: insufficient battery.
+- `0xC00002D3`: the charger was not connected.
+- `0x00000000`: the last attempt went well.
+
+! Do not switch the device off or unplug the charger while firmware is being applied, even if the screen looks frozen.
+
+## 4. Check the charge and the charger
+
+:::term PowerShell · PC-0427
+$ Get-CimInstance Win32_Battery | Select-Object Name, EstimatedChargeRemaining, BatteryStatus
+Name      EstimatedChargeRemaining BatteryStatus
+----      ------------------------ -------------
+DELL 7X4K                       17             2
+:::
+
+`BatteryStatus` **1** is discharging. **2** means there is mains power, but it does not guarantee that it is charging. If it is 2 and the percentage does not rise in ten minutes:
+
+1. Connect the charger straight to the laptop, with no dock or USB-C monitor in between.
+2. Check the wattage: a 45 W charger keeps a laptop that asks for 90 running, but it may not charge it.
+3. Look in the manufacturer's tool for a **charge limit**. A limit of 50% or 80% is normal on devices that are always plugged in and does not stop updates; one below 40% does.
+
+## 5. When the battery is worn out
+
+:::term Command Prompt (administrator) · PC-0427
+$ powercfg /batteryreport /output C:\Temp\battery.html
+Battery life report saved to file path C:\Temp\battery.html.
+:::
+
+In the report, compare **Design capacity** with **Full charge capacity**. If the second is less than half of the first, the battery is worn out: it can show 100% and then drop suddenly. If it stays at 0% or never reaches the minimum, the firmware will not install, and the fix is to **replace the battery**.
+
+> Some people recommend disabling the battery in Device Manager to get past the check. Do not do that with firmware: you remove the very protection that keeps the device from being bricked.
+
+## 6. Try again
+
+With more than 40% of charge and the charger connected, **Settings › Windows Update › Retry**, and restart when it asks. Power failures do not use up attempts: Windows repeats them at every restart until there is enough battery.
+
+Across a fleet, it helps if the restart falls when laptops are on the desk and plugged in, not first thing in the morning, when they arrive from home at 12%.
+
+## 7. The ticket: "the BIOS update has been failing for two weeks"
+
+Tuesday, 09:10. Laura, from Sales, has a firmware update that fails every day with `0x8007027F`. According to the ticket, DISM has been run and `SoftwareDistribution` deleted.
+
+1. The history shows eight failures in a row, all for the same firmware and all before 09:15.
+2. `FirmwareResources` holds `0xC00002DE`: insufficient battery. At that time, the device is at 17%.
+3. Laura travels for work, arrives with the battery almost empty and accepts the restart as soon as she plugs in the charger.
+4. The battery report gives 91% of design capacity: the battery is fine.
+5. It is left to charge until 11:00, restarted, and the firmware installs. The status becomes `0x00000000`.
+
+In the ticket: the translated code, the firmware status, the percentage when it failed and when it installed, and that DISM was not needed.
+
+## Next steps
+
+- For every other code, [updates that fail or roll back](windows-11-actualizaciones-que-fallan-o-se-deshacen-historial-registros-dism-sfc-y-reinicio-de-componentes.html).
+- If you manage restarts from Intune, the guide on [Windows Update rings](intune-anillos-de-windows-update-plazos-actualizaciones-urgentes-y-un-equipo-que-no-se-parchea.html).
+- The same way of reading a `0x8007` works for installers: [0x80070643 and 0x8007EA61 in Intune](intune-error-0x80070643-y-0x8007ea61-traducir-el-codigo-al-del-instalador.html).
+""")
+
+g(slug="winrm-client-cannot-process-the-request-trustedhosts-https-y-kerberos", topic="powershell", date="2026-12-24",
+  title_es="«El cliente WinRM no puede procesar la solicitud»: TrustedHosts, HTTPS, Kerberos y qué arreglar según la segunda frase",
+  title_en="\"The WinRM client cannot process the request\": TrustedHosts, HTTPS, Kerberos and what to fix, by the second sentence",
+  seo_title_en="WinRM client cannot process the request · Iñigo González",
+  seo_title_es="El cliente WinRM no puede procesar · Iñigo González",
+  dek_es="La primera frase es siempre la misma y no dice nada; la segunda dice qué falla. Una tabla con los seis mensajes, cómo conectar por nombre con Kerberos, cuándo usar TrustedHosts y cómo montar HTTPS en un servidor fuera del dominio.",
+  dek_en="The first sentence is always the same and tells you nothing; the second one says what fails. A table with the six messages, how to connect by name with Kerberos, when to use TrustedHosts and how to set up HTTPS on a server outside the domain.",
+  seo_desc="The WinRM client cannot process the request: read the second sentence. Six causes, from using an IP to TrustedHosts, plus HTTPS outside the domain.",
+  es=r"""
+## Qué vas a conseguir
+
+Resolver el error *The WinRM client cannot process the request* (*El cliente WinRM no puede procesar la solicitud*) cuando usas `Enter-PSSession` o `Invoke-Command`. Quien se queja es **tu equipo**, no el servidor: se ha negado a conectar porque no puede comprobar con quién habla o porque le falta una credencial. La solución está en la frase que viene después.
+
+## Antes de empezar
+
+- PowerShell como administrador en tu equipo, para cambiar la configuración de WinRM.
+- El nombre completo del servidor, no solo su IP.
+- Si WinRM aún no está activado en el servidor, empieza por la guía de [PowerShell remoto](powershell-remoto-winrm-invoke-command-en-lote-segundo-salto-jea-y-acceso-denegado.html).
+
+## 1. Leer la segunda frase
+
+| Lo que sigue a «cannot process the request» | Qué pasa | Dónde se arregla |
+|---|---|---|
+| *If the authentication scheme is different from Kerberos, or if the client computer is not joined to a domain…* | No se puede usar Kerberos: equipo fuera del dominio, o conexión por IP | Puntos 2, 3 y 4 |
+| *Default authentication may be used with an IP address under the following conditions…* | Has puesto una IP y no has dado credenciales | Punto 2 |
+| *…because the server name cannot be resolved* | El DNS no conoce ese nombre | Punto 2 |
+| *Unencrypted traffic is currently disabled…* | Se intenta autenticación básica por HTTP | Punto 5 |
+| *Basic authentication is currently disabled…* | El script pide `Basic` y el cliente no la permite | Punto 5 |
+| *It cannot determine the content type of the HTTP response…* | Ha contestado algo que no es WinRM: un proxy, otra web o un IIS mal configurado | Punto 5 |
+
+Si el mensaje empieza por *WinRM cannot process the request* y trae un código como `0x80090322`, es otro caso: Kerberos se ha intentado y ha fallado. Suele ser un SPN duplicado o el reloj, y está en el ticket de la guía de [PowerShell remoto](powershell-remoto-winrm-invoke-command-en-lote-segundo-salto-jea-y-acceso-denegado.html).
+
+## 2. Dentro del dominio: por nombre, nunca por IP
+
+Kerberos no funciona con direcciones IP. Es la causa más frecuente y la más fácil de arreglar:
+
+:::term PowerShell · PC-ADM01
+$ Enter-PSSession -ComputerName 10.10.0.31
+Enter-PSSession : Connecting to remote server 10.10.0.31 failed with the following error message : The WinRM client
+cannot process the request. Default authentication may be used with an IP address under the following conditions: the
+transport is HTTPS or the destination is in the TrustedHosts list, and explicit credentials are provided.
+$ Resolve-DnsName srv-files01.contoso.local | Select-Object Name, IPAddress
+Name                      IPAddress
+----                      ---------
+srv-files01.contoso.local 10.10.0.31
+$ Enter-PSSession -ComputerName srv-files01.contoso.local
+[srv-files01.contoso.local]: PS C:\Users\adm.mrivas\Documents>
+:::
+
+Si el nombre no se resuelve, arregla el registro en el DNS. Añadir la IP a TrustedHosts para esquivarlo te deja sin Kerberos.
+
+## 3. Fuera del dominio: TrustedHosts, y con cuidado
+
+Para un servidor en grupo de trabajo, una DMZ o un laboratorio hacen falta las dos cosas: el destino en **TrustedHosts** y `-Credential`.
+
+:::term PowerShell (administrador) · PC-ADM01
+$ Get-Item WSMan:\localhost\Client\TrustedHosts | Select-Object Value
+Value
+-----
+
+$ Set-Item WSMan:\localhost\Client\TrustedHosts -Value 'srv-dmz01' -Concatenate -Force
+$ Enter-PSSession -ComputerName srv-dmz01 -Credential srv-dmz01\soporte
+[srv-dmz01]: PS C:\Users\soporte\Documents>
+:::
+
+- Se cambia en **tu equipo**, no en el servidor.
+- `-Concatenate` añade. Sin él, sustituyes la lista que hubiera.
+- Tiene que coincidir con lo que escribes: si pones el nombre corto en la lista, conecta con el nombre corto.
+- La cuenta local necesita contraseña, y se escribe como `servidor\usuario`.
+
+! TrustedHosts no hace seguro a nadie: solo silencia el aviso de que no se puede comprobar la identidad del servidor. Con `*`, tu equipo entregaría la autenticación a cualquiera que responda con ese nombre. Pon solo los servidores que necesitas y quítalos cuando acabes.
+
+Si el valor no se deja cambiar, lo fija una GPO: *Configuración del equipo › Plantillas administrativas › Componentes de Windows › Administración remota de Windows (WinRM) › Cliente WinRM › Hosts de confianza*.
+
+## 4. La solución buena fuera del dominio: HTTPS
+
+Con un certificado, el servidor demuestra quién es y TrustedHosts deja de hacer falta. En el servidor, con un certificado de la CA interna cuyo nombre coincida con el del servidor:
+
+:::term PowerShell (administrador) · srv-dmz01
+$ $c = Get-ChildItem Cert:\LocalMachine\My | Where-Object Subject -like '*srv-dmz01.contoso.com*'
+$ New-Item -Path WSMan:\localhost\Listener -Transport HTTPS -Address * -CertificateThumbPrint $c.Thumbprint -Force
+$ New-NetFirewallRule -DisplayName 'WinRM HTTPS' -Direction Inbound -Protocol TCP -LocalPort 5986 -RemoteAddress 10.10.5.0/24 -Action Allow
+:::
+
+Y desde tu equipo, que tiene que confiar en esa CA:
+
+:::term PowerShell · PC-ADM01
+$ Test-WSMan -ComputerName srv-dmz01.contoso.com -UseSSL | Select-Object ProductVendor
+ProductVendor
+-------------
+Microsoft Corporation
+$ Enter-PSSession -ComputerName srv-dmz01.contoso.com -UseSSL -Credential srv-dmz01\soporte
+[srv-dmz01.contoso.com]: PS C:\Users\soporte\Documents>
+:::
+
+Si se queja del certificado, revisa el nombre, la caducidad y la CA. `-SkipCACheck` y `-SkipCNCheck` sirven para una prueba, no para dejarlos en un script.
+
+## 5. Los otros mensajes
+
+- **Unencrypted traffic / Basic authentication disabled**: un script o un producto pide autenticación básica. No actives `AllowUnencrypted`: la contraseña viajaría casi en claro. Usa HTTPS, o quita `-Authentication Basic` del script.
+- **Cannot determine the content type**: comprueba el proxy con `netsh winhttp show proxy` y que el puerto sea el de WinRM (5985 o 5986). Si pasa al abrir la consola de Exchange Server, Microsoft lo achaca a la configuración de IIS o a que el usuario no tiene PowerShell remoto habilitado.
+- **Dos equipos unidos solo a Entra ID**: para WinRM son equipos de grupo de trabajo. Valen los puntos 3 y 4.
+
+## 6. El ticket: "el script de inventario falla con los servidores nuevos"
+
+Lunes, 12:15. El script de inventario lee una lista de 40 direcciones IP y falla con seis servidores. El compañero propone poner `*` en TrustedHosts, porque "así funciona".
+
+1. El mensaje es *Default authentication may be used with an IP address…*. Los otros 34 funcionan porque alguien los añadió uno a uno a TrustedHosts en su equipo.
+2. Los 40 están en el dominio: no hace falta TrustedHosts, hace falta el nombre.
+3. Se cambia la lista de IP por `(Get-ADComputer -Filter 'OperatingSystem -like "*Server*"').DNSHostName`. Funcionan 39.
+4. El que falta no resuelve: tiene un registro DNS antiguo. Se corrige y entra.
+5. Se vacía TrustedHosts en el equipo del compañero: `Set-Item WSMan:\localhost\Client\TrustedHosts -Value '' -Force`.
+
+En el ticket: el mensaje completo, por qué fallaba por IP, el cambio en el script y que TrustedHosts se ha quedado vacío.
+
+## Siguientes pasos
+
+- [PowerShell remoto en varios servidores](powershell-remoto-winrm-invoke-command-en-lote-segundo-salto-jea-y-acceso-denegado.html) sigue desde aquí: lotes, segundo salto y JEA.
+- Para que el certificado del punto 4 no caduque sin aviso, la guía de [certificados que caducan](certificados-que-caducan-inventario-de-tls-secretos-de-app-registrations-firma-saml-y-ca-interna-y-renovacion-sin-corte.html).
+- Para abrir WinRM solo desde los equipos de administración, el [firewall de Windows por GPO](firewall-de-windows-por-gpo-perfiles-reglas-registro-y-una-aplicacion-que-deja-de-funcionar.html).
+""",
+  en=r"""
+## What you'll get
+
+Fixing *The WinRM client cannot process the request* when you use `Enter-PSSession` or `Invoke-Command`. The one complaining is **your computer**, not the server: it has refused to connect because it cannot check who it is talking to, or because it is missing a credential. The fix is in the sentence that comes next.
+
+## Before you start
+
+- PowerShell as administrator on your computer, to change the WinRM settings.
+- The server's full name, not only its IP.
+- If WinRM is not enabled on the server yet, start with the [PowerShell remoting](powershell-remoto-winrm-invoke-command-en-lote-segundo-salto-jea-y-acceso-denegado.html) guide.
+
+## 1. Read the second sentence
+
+| What follows "cannot process the request" | What happens | Where to fix it |
+|---|---|---|
+| *If the authentication scheme is different from Kerberos, or if the client computer is not joined to a domain…* | Kerberos cannot be used: a computer outside the domain, or a connection by IP | Steps 2, 3 and 4 |
+| *Default authentication may be used with an IP address under the following conditions…* | You typed an IP and gave no credentials | Step 2 |
+| *…because the server name cannot be resolved* | DNS does not know that name | Step 2 |
+| *Unencrypted traffic is currently disabled…* | Something is trying basic authentication over HTTP | Step 5 |
+| *Basic authentication is currently disabled…* | The script asks for `Basic` and the client does not allow it | Step 5 |
+| *It cannot determine the content type of the HTTP response…* | Something other than WinRM answered: a proxy, another website or a misconfigured IIS | Step 5 |
+
+If the message starts with *WinRM cannot process the request* and carries a code such as `0x80090322`, it is a different case: Kerberos was tried and failed. It is usually a duplicate SPN or the clock, and it is in the ticket of the [PowerShell remoting](powershell-remoto-winrm-invoke-command-en-lote-segundo-salto-jea-y-acceso-denegado.html) guide.
+
+## 2. Inside the domain: by name, never by IP
+
+Kerberos does not work with IP addresses. It is the most common cause and the easiest to fix:
+
+:::term PowerShell · PC-ADM01
+$ Enter-PSSession -ComputerName 10.10.0.31
+Enter-PSSession : Connecting to remote server 10.10.0.31 failed with the following error message : The WinRM client
+cannot process the request. Default authentication may be used with an IP address under the following conditions: the
+transport is HTTPS or the destination is in the TrustedHosts list, and explicit credentials are provided.
+$ Resolve-DnsName srv-files01.contoso.local | Select-Object Name, IPAddress
+Name                      IPAddress
+----                      ---------
+srv-files01.contoso.local 10.10.0.31
+$ Enter-PSSession -ComputerName srv-files01.contoso.local
+[srv-files01.contoso.local]: PS C:\Users\adm.mrivas\Documents>
+:::
+
+If the name does not resolve, fix the record in DNS. Adding the IP to TrustedHosts to get round it leaves you without Kerberos.
+
+## 3. Outside the domain: TrustedHosts, with care
+
+For a workgroup server, a DMZ or a lab you need both things: the target in **TrustedHosts** and `-Credential`.
+
+:::term PowerShell (administrator) · PC-ADM01
+$ Get-Item WSMan:\localhost\Client\TrustedHosts | Select-Object Value
+Value
+-----
+
+$ Set-Item WSMan:\localhost\Client\TrustedHosts -Value 'srv-dmz01' -Concatenate -Force
+$ Enter-PSSession -ComputerName srv-dmz01 -Credential srv-dmz01\support
+[srv-dmz01]: PS C:\Users\support\Documents>
+:::
+
+- You change it on **your computer**, not on the server.
+- `-Concatenate` adds. Without it, you replace whatever list was there.
+- It has to match what you type: if the short name is on the list, connect with the short name.
+- The local account needs a password, and is written as `server\user`.
+
+! TrustedHosts does not make anyone safe: it only silences the warning that the server's identity cannot be checked. With `*`, your computer would hand its authentication to anyone answering to that name. Add only the servers you need and remove them when you finish.
+
+If the value cannot be changed, a GPO sets it: *Computer Configuration › Administrative Templates › Windows Components › Windows Remote Management (WinRM) › WinRM Client › Trusted Hosts*.
+
+## 4. The proper fix outside the domain: HTTPS
+
+With a certificate, the server proves who it is and TrustedHosts is no longer needed. On the server, with a certificate from the internal CA whose name matches the server's:
+
+:::term PowerShell (administrator) · srv-dmz01
+$ $c = Get-ChildItem Cert:\LocalMachine\My | Where-Object Subject -like '*srv-dmz01.contoso.com*'
+$ New-Item -Path WSMan:\localhost\Listener -Transport HTTPS -Address * -CertificateThumbPrint $c.Thumbprint -Force
+$ New-NetFirewallRule -DisplayName 'WinRM HTTPS' -Direction Inbound -Protocol TCP -LocalPort 5986 -RemoteAddress 10.10.5.0/24 -Action Allow
+:::
+
+And from your computer, which has to trust that CA:
+
+:::term PowerShell · PC-ADM01
+$ Test-WSMan -ComputerName srv-dmz01.contoso.com -UseSSL | Select-Object ProductVendor
+ProductVendor
+-------------
+Microsoft Corporation
+$ Enter-PSSession -ComputerName srv-dmz01.contoso.com -UseSSL -Credential srv-dmz01\support
+[srv-dmz01.contoso.com]: PS C:\Users\support\Documents>
+:::
+
+If it complains about the certificate, check the name, the expiry date and the CA. `-SkipCACheck` and `-SkipCNCheck` are fine for a test, not for leaving in a script.
+
+## 5. The other messages
+
+- **Unencrypted traffic / Basic authentication disabled**: a script or a product asks for basic authentication. Do not turn on `AllowUnencrypted`: the password would travel almost in the clear. Use HTTPS, or take `-Authentication Basic` out of the script.
+- **Cannot determine the content type**: check the proxy with `netsh winhttp show proxy` and that the port is WinRM's (5985 or 5986). If it happens when opening the Exchange Server console, Microsoft puts it down to the IIS configuration or to the user not having remote PowerShell enabled.
+- **Two devices joined only to Entra ID**: to WinRM they are workgroup computers. Steps 3 and 4 apply.
+
+## 6. The ticket: "the inventory script fails on the new servers"
+
+Monday, 12:15. The inventory script reads a list of 40 IP addresses and fails on six servers. A colleague suggests putting `*` in TrustedHosts, because "that way it works".
+
+1. The message is *Default authentication may be used with an IP address…*. The other 34 work because somebody added them one by one to TrustedHosts on their computer.
+2. All 40 are in the domain: TrustedHosts is not needed, the name is.
+3. The list of IPs is replaced by `(Get-ADComputer -Filter 'OperatingSystem -like "*Server*"').DNSHostName`. 39 work.
+4. The one left does not resolve: it has an old DNS record. It is corrected and gets in.
+5. TrustedHosts is emptied on the colleague's computer: `Set-Item WSMan:\localhost\Client\TrustedHosts -Value '' -Force`.
+
+In the ticket: the full message, why it failed by IP, the change to the script and that TrustedHosts is now empty.
+
+## Next steps
+
+- [PowerShell remoting on many servers](powershell-remoto-winrm-invoke-command-en-lote-segundo-salto-jea-y-acceso-denegado.html) carries on from here: batches, the second hop and JEA.
+- So that the certificate in step 4 does not expire unnoticed, the guide on [certificates that expire](certificados-que-caducan-inventario-de-tls-secretos-de-app-registrations-firma-saml-y-ca-interna-y-renovacion-sin-corte.html).
+- To open WinRM only from the admin workstations, the [Windows firewall by GPO](firewall-de-windows-por-gpo-perfiles-reglas-registro-y-una-aplicacion-que-deja-de-funcionar.html).
+""")
+
+g(slug="esxi-this-host-currently-has-no-management-network-redundancy", topic="vsphere", date="2026-12-24",
+  title_es="«This host currently has no management network redundancy» en ESXi: dar una segunda tarjeta a la gestión y qué hacer si el aviso no se va",
+  title_en="\"This host currently has no management network redundancy\" in ESXi: give management a second NIC, and what to do if the warning stays",
+  seo_title_en="ESXi: no management network redundancy · Iñigo González",
+  seo_title_es="ESXi: gestión sin redundancia de red · Iñigo González",
+  dek_es="vSphere HA avisa de que la red de gestión del host depende de un solo camino. Cómo ver qué tarjetas usa, añadir la segunda, reconfigurar HA para que el aviso desaparezca y cuándo tiene sentido ocultarlo.",
+  dek_en="vSphere HA warns that the host's management network hangs on a single path. How to see which NICs it uses, add the second one, reconfigure HA so the warning clears and when it makes sense to hide it.",
+  seo_desc="This host currently has no management network redundancy: check the vmnics, add a second uplink, reconfigure vSphere HA and know when to hide the warning.",
+  es=r"""
+## Qué vas a conseguir
+
+Quitar el aviso *This host currently has no management network redundancy* arreglando lo que dice: la red de gestión del host depende de **un solo camino**. Si ese cable, esa tarjeta o ese switch falla, los demás hosts dejan de oírlo y vSphere HA puede dar el host por aislado, con las máquinas virtuales funcionando perfectamente.
+
+## Antes de empezar
+
+- Acceso a vCenter con permiso para cambiar la red del host y la configuración del clúster.
+- Una tarjeta de red libre en el host, conectada a un **switch físico distinto** del que usa la gestión.
+- El puerto de ese switch configurado igual que el primero: misma VLAN y mismo modo.
+- El aviso solo aparece en clústeres con **vSphere HA** activado.
+
+## 1. Ver qué tarjetas usa la gestión
+
+En **Host › Configurar › Redes › Conmutadores virtuales**, o por SSH:
+
+:::term SSH · esx03
+$ esxcli network vswitch standard list -v vSwitch0 | grep -E 'Uplinks|Portgroups'
+   Uplinks: vmnic0
+   Portgroups: VM Network, Management Network
+$ esxcli network vswitch standard portgroup policy failover get -p "Management Network" | grep Adapters
+   Active Adapters: vmnic0
+   Standby Adapters:
+   Unused Adapters:
+$ esxcli network nic list
+Name    PCI Device    Driver  Admin Status  Link Status  Speed  Duplex  MAC Address         MTU  Description
+vmnic0  0000:19:00.0  ntg3    Up            Up            1000  Full    00:50:56:00:03:10  1500  Broadcom NetXtreme
+vmnic1  0000:19:00.1  ntg3    Up            Up            1000  Full    00:50:56:00:03:11  1500  Broadcom NetXtreme
+:::
+
+Aquí se ve el problema: `vmnic1` tiene enlace, pero el vSwitch solo usa `vmnic0`.
+
+| Lo que ves | Qué significa |
+|---|---|
+| Un solo uplink | Falta la segunda tarjeta. Punto 2 |
+| Dos uplinks, uno en *Unused Adapters* | El grupo de puertos tiene su propia política y descarta la segunda. Punto 2 |
+| Dos uplinks y uno con *Link Status: Down* | Cable, puerto o switch físico |
+| Dos activos o activo y en espera, los dos con enlace | La red está bien: el aviso es antiguo. Punto 3 |
+
+## 2. Añadir la segunda tarjeta
+
+Con el host en **modo mantenimiento** si puedes: la gestión no debería cortarse, pero un puerto mal configurado se nota justo ahora.
+
+:::term SSH · esx03
+$ esxcli network vswitch standard uplink add -u vmnic1 -v vSwitch0
+$ esxcli network vswitch standard portgroup policy failover set -p "Management Network" -a vmnic0,vmnic1
+$ esxcli network vswitch standard portgroup policy failover get -p "Management Network" | grep Adapters
+   Active Adapters: vmnic0, vmnic1
+   Standby Adapters:
+   Unused Adapters:
+:::
+
+En vCenter es **Conmutadores virtuales › vSwitch0 › Administrar adaptadores físicos**. Si usas un conmutador **distribuido**, el cambio se hace en el conmutador y no en el host: se asigna `vmnic1` a un uplink y se revisa el orden de conmutación del grupo de puertos de gestión.
+
+La otra forma válida es una **segunda red de gestión**: otro adaptador VMkernel con el tráfico de gestión marcado, en otra subred y con otras tarjetas. Con dos tarjetas en el mismo vSwitch suele bastar.
+
+! Dos tarjetas en el mismo switch físico quitan el aviso, pero no el riesgo. Cuando ese switch se reinicie, el host se queda sin gestión igual. HA cuenta tarjetas; los cables los tienes que mirar tú.
+
+## 3. Reconfigurar HA para que el aviso desaparezca
+
+El aviso no se va solo al arreglar la red: el agente de HA no vuelve a comprobarla hasta que se reconfigura.
+
+1. Clic derecho en el host › **Reconfigurar para vSphere HA**. No afecta a las máquinas virtuales.
+2. Si sigue ahí, desactiva y vuelve a activar vSphere HA en el clúster. Mientras está desactivado, nadie reinicia las máquinas virtuales si cae un host: hazlo en un momento tranquilo.
+3. Como último recurso, reinicia los agentes de gestión del host:
+
+:::term SSH · esx03
+$ services.sh restart
+:::
+
+El host aparece desconectado de vCenter un par de minutos y las máquinas virtuales siguen encendidas. No lo lances con una copia, un vMotion u otra tarea en marcha en ese host.
+
+## 4. Probar que la redundancia funciona
+
+Con el host en mantenimiento, deja un ping a su IP de gestión desde tu equipo y corta la primera tarjeta:
+
+:::term SSH · esx03
+$ esxcli network nic down -n vmnic0
+$ esxcli network nic list | grep vmnic
+vmnic0  0000:19:00.0  ntg3    Down          Down             0  Half    00:50:56:00:03:10  1500  Broadcom NetXtreme
+vmnic1  0000:19:00.1  ntg3    Up            Up            1000  Full    00:50:56:00:03:11  1500  Broadcom NetXtreme
+$ esxcli network nic up -n vmnic0
+:::
+
+Como mucho se pierde algún ping. Si se corta del todo, la segunda tarjeta no sirve: casi siempre es la VLAN del puerto físico. Ten a mano la consola de [iDRAC o iLO](idrac-e-ilo-gestion-fuera-de-banda-red-usuarios-consola-firmware-y-alertas.html) antes de cortar nada, porque por SSH ya no podrás volver a levantarla.
+
+## 5. Ocultar el aviso, solo si es una decisión
+
+En un laboratorio, o en un host que físicamente solo tiene una tarjeta, se puede silenciar en el clúster: **Configurar › Disponibilidad de vSphere › Editar › Opciones avanzadas**, y se añade:
+
+| Opción | Valor |
+|---|---|
+| `das.ignoreRedundantNetWarning` | `true` |
+
+Después hay que **reconfigurar HA en cada host**. Con PowerCLI:
+
+:::term PowerCLI · clúster de laboratorio
+$ $cl = Get-Cluster 'CL-LAB'
+$ New-AdvancedSetting -Entity $cl -Type ClusterHA -Name 'das.ignoreRedundantNetWarning' -Value 'true' -Confirm:$false
+$ $cl | Get-VMHost | ForEach-Object { $_.ExtensionData.ReconfigureHostForDAS() }
+:::
+
+En producción, esta opción tapa el aviso en **todos** los hosts del clúster, también en el que mañana pierda una tarjeta de verdad.
+
+## 6. El ticket: "esx03 tiene un triángulo amarillo desde la ampliación"
+
+Miércoles, 16:40. Tras añadir `esx03` al clúster, el host muestra el aviso. El técnico dice que tiene dos tarjetas y que ya lo ha reconfigurado dos veces.
+
+1. `vSwitch0` tiene `vmnic0` y `vmnic1`, las dos con enlace.
+2. La política del grupo *Management Network* dice `Active Adapters: vmnic0` y `Unused Adapters: vmnic1`. Se instaló con una sola tarjeta y ese ajuste se quedó guardado en el grupo de puertos.
+3. Se pasa `vmnic1` a activa y se reconfigura HA en el host. El aviso desaparece.
+4. Se prueba con el host en mantenimiento: al cortar `vmnic0` se pierde el ping del todo. El puerto físico de `vmnic1` está en la VLAN 1, no en la 10.
+5. Se corrige el puerto y se repite la prueba: se pierde un ping.
+
+En el ticket: la política antes y después, el puerto del switch corregido y el resultado de la prueba. Sin el paso 4, el aviso se habría ido y el host seguiría dependiendo de un solo cable.
+
+## Siguientes pasos
+
+- La guía de [instalar un host ESXi 8](esxi-8-instalar-un-host-red-de-gestion-ntp-alta-en-vcenter-y-un-host-not-responding.html) deja las dos tarjetas puestas desde el principio y cubre el *Not Responding*.
+- Para poner hosts en mantenimiento sin cortar nada, [vSphere y vCenter](vsphere-vcenter-crear-vm-snapshots-con-caducidad-y-host-en-mantenimiento.html).
+- El lado del switch físico está en [VLANs y troncales en Cisco](cisco-vlans-troncales-router-de-la-sede-y-un-puerto-que-no-da-red.html).
+""",
+  en=r"""
+## What you'll get
+
+Clearing the warning *This host currently has no management network redundancy* by fixing what it says: the host's management network hangs on **a single path**. If that cable, that NIC or that switch fails, the other hosts stop hearing it and vSphere HA may treat the host as isolated, with its virtual machines running perfectly well.
+
+## Before you start
+
+- Access to vCenter with permission to change the host's network and the cluster settings.
+- A free network card in the host, connected to a **different physical switch** from the one management uses.
+- That switch port configured like the first one: same VLAN and same mode.
+- The warning only appears in clusters with **vSphere HA** turned on.
+
+## 1. See which NICs management uses
+
+In **Host › Configure › Networking › Virtual switches**, or over SSH:
+
+:::term SSH · esx03
+$ esxcli network vswitch standard list -v vSwitch0 | grep -E 'Uplinks|Portgroups'
+   Uplinks: vmnic0
+   Portgroups: VM Network, Management Network
+$ esxcli network vswitch standard portgroup policy failover get -p "Management Network" | grep Adapters
+   Active Adapters: vmnic0
+   Standby Adapters:
+   Unused Adapters:
+$ esxcli network nic list
+Name    PCI Device    Driver  Admin Status  Link Status  Speed  Duplex  MAC Address         MTU  Description
+vmnic0  0000:19:00.0  ntg3    Up            Up            1000  Full    00:50:56:00:03:10  1500  Broadcom NetXtreme
+vmnic1  0000:19:00.1  ntg3    Up            Up            1000  Full    00:50:56:00:03:11  1500  Broadcom NetXtreme
+:::
+
+The problem is visible here: `vmnic1` has a link, but the vSwitch only uses `vmnic0`.
+
+| What you see | What it means |
+|---|---|
+| A single uplink | The second NIC is missing. Step 2 |
+| Two uplinks, one under *Unused Adapters* | The port group has its own policy and discards the second one. Step 2 |
+| Two uplinks and one with *Link Status: Down* | Cable, port or physical switch |
+| Two active, or active and standby, both with a link | The network is fine: the warning is stale. Step 3 |
+
+## 2. Add the second NIC
+
+With the host in **maintenance mode** if you can: management should not drop, but this is when a badly configured port shows up.
+
+:::term SSH · esx03
+$ esxcli network vswitch standard uplink add -u vmnic1 -v vSwitch0
+$ esxcli network vswitch standard portgroup policy failover set -p "Management Network" -a vmnic0,vmnic1
+$ esxcli network vswitch standard portgroup policy failover get -p "Management Network" | grep Adapters
+   Active Adapters: vmnic0, vmnic1
+   Standby Adapters:
+   Unused Adapters:
+:::
+
+In vCenter it is **Virtual switches › vSwitch0 › Manage Physical Adapters**. If you use a **distributed** switch, the change is made on the switch and not on the host: you assign `vmnic1` to an uplink and review the failover order of the management port group.
+
+The other valid way is a **second management network**: another VMkernel adapter with management traffic ticked, on another subnet and with other NICs. Two NICs on the same vSwitch are usually enough.
+
+! Two NICs on the same physical switch clear the warning, but not the risk. When that switch restarts, the host loses management all the same. HA counts NICs; checking the cables is up to you.
+
+## 3. Reconfigure HA so the warning clears
+
+The warning does not go away by itself once the network is fixed: the HA agent does not check it again until it is reconfigured.
+
+1. Right-click the host › **Reconfigure for vSphere HA**. It does not affect the virtual machines.
+2. If it is still there, turn vSphere HA off and on again in the cluster. While it is off, nobody restarts the virtual machines if a host goes down: do it at a quiet time.
+3. As a last resort, restart the host's management agents:
+
+:::term SSH · esx03
+$ services.sh restart
+:::
+
+The host shows as disconnected from vCenter for a couple of minutes and the virtual machines stay on. Do not run it with a backup, a vMotion or another task in progress on that host.
+
+## 4. Test that the redundancy works
+
+With the host in maintenance, leave a ping running from your computer to its management IP and take the first NIC down:
+
+:::term SSH · esx03
+$ esxcli network nic down -n vmnic0
+$ esxcli network nic list | grep vmnic
+vmnic0  0000:19:00.0  ntg3    Down          Down             0  Half    00:50:56:00:03:10  1500  Broadcom NetXtreme
+vmnic1  0000:19:00.1  ntg3    Up            Up            1000  Full    00:50:56:00:03:11  1500  Broadcom NetXtreme
+$ esxcli network nic up -n vmnic0
+:::
+
+At most a ping or two is lost. If it drops completely, the second NIC is no use: it is nearly always the VLAN on the physical port. Have the [iDRAC or iLO](idrac-e-ilo-gestion-fuera-de-banda-red-usuarios-consola-firmware-y-alertas.html) console ready before you take anything down, because over SSH you will not be able to bring it back up.
+
+## 5. Hide the warning, only if it is a decision
+
+In a lab, or on a host that physically has a single NIC, it can be silenced in the cluster: **Configure › vSphere Availability › Edit › Advanced Options**, and add:
+
+| Option | Value |
+|---|---|
+| `das.ignoreRedundantNetWarning` | `true` |
+
+Then HA has to be **reconfigured on each host**. With PowerCLI:
+
+:::term PowerCLI · lab cluster
+$ $cl = Get-Cluster 'CL-LAB'
+$ New-AdvancedSetting -Entity $cl -Type ClusterHA -Name 'das.ignoreRedundantNetWarning' -Value 'true' -Confirm:$false
+$ $cl | Get-VMHost | ForEach-Object { $_.ExtensionData.ReconfigureHostForDAS() }
+:::
+
+In production, this option hides the warning on **every** host in the cluster, including the one that really loses a NIC tomorrow.
+
+## 6. The ticket: "esx03 has had a yellow triangle since the expansion"
+
+Wednesday, 16:40. After `esx03` was added to the cluster, the host shows the warning. The technician says it has two NICs and that they have already reconfigured it twice.
+
+1. `vSwitch0` has `vmnic0` and `vmnic1`, both with a link.
+2. The policy of the *Management Network* port group says `Active Adapters: vmnic0` and `Unused Adapters: vmnic1`. It was installed with a single NIC and that setting stayed in the port group.
+3. `vmnic1` is moved to active and HA is reconfigured on the host. The warning clears.
+4. It is tested with the host in maintenance: taking `vmnic0` down loses the ping completely. The physical port of `vmnic1` is in VLAN 1, not 10.
+5. The port is corrected and the test repeated: one ping is lost.
+
+In the ticket: the policy before and after, the corrected switch port and the result of the test. Without step 4, the warning would have gone and the host would still hang on a single cable.
+
+## Next steps
+
+- The guide on [installing an ESXi 8 host](esxi-8-instalar-un-host-red-de-gestion-ntp-alta-en-vcenter-y-un-host-not-responding.html) sets both NICs from the start and covers *Not Responding*.
+- To put hosts into maintenance without cutting anything, [vSphere and vCenter](vsphere-vcenter-crear-vm-snapshots-con-caducidad-y-host-en-mantenimiento.html).
+- The physical switch side is in [Cisco VLANs and trunks](cisco-vlans-troncales-router-de-la-sede-y-un-puerto-que-no-da-red.html).
+""")
+
+g(slug="sql-server-log-reuse-wait-desc-oldest-page-y-los-demas-motivos", topic="databases", date="2026-12-24",
+  title_es="log_reuse_wait_desc = OLDEST_PAGE en SQL Server: qué significa, cuándo preocuparse y qué hacer con cada motivo",
+  title_en="log_reuse_wait_desc = OLDEST_PAGE in SQL Server: what it means, when to worry and what to do about each reason",
+  seo_title_en="log_reuse_wait_desc OLDEST_PAGE, explained · Iñigo González",
+  seo_title_es="OLDEST_PAGE: qué retiene el log de SQL · Iñigo González",
+  dek_es="El log no se vacía porque una página modificada sigue en memoria sin escribirse a disco. Cómo distinguir un estado de paso de un problema, qué mirar en los checkpoints indirectos y en el disco, y una tabla con los demás motivos.",
+  dek_en="The log is not emptying because a modified page is still in memory, not yet written to disk. How to tell a passing state from a problem, what to look at in indirect checkpoints and the disk, and a table with the other reasons.",
+  seo_desc="OLDEST_PAGE means a dirty page not yet on disk holds the log. When it is normal, how to check checkpoints and disk, and every log_reuse_wait_desc value.",
+  es=r"""
+## Qué vas a conseguir
+
+Entender qué retiene el registro de transacciones cuando `log_reuse_wait_desc` dice **OLDEST_PAGE**, saber si hay que hacer algo y tener a mano qué hacer con los demás valores. La respuesta corta: hay páginas modificadas en memoria que aún no se han escrito en el disco, y SQL Server guarda el log hasta que se escriban. Suele durar segundos.
+
+## Antes de empezar
+
+- Permiso `VIEW SERVER STATE` en la instancia (`VIEW SERVER PERFORMANCE STATE` desde SQL Server 2022).
+- Saber en qué **modelo de recuperación** está la base y cada cuánto se copia su log.
+- Si el log ya está lleno y la aplicación no puede grabar (error 9002), empieza por el ticket de la guía de [mantenimiento de SQL Server](sql-server-mantenimiento-dbcc-checkdb-indices-estadisticas-copias-de-log-y-trabajos-del-agente.html) y vuelve luego.
+
+## 1. Mirar el motivo y el espacio, juntos
+
+El motivo por sí solo no dice si hay un problema. Hace falta el porcentaje de log ocupado:
+
+:::term T-SQL · SQLPROD01
+$ SELECT d.name, d.recovery_model_desc, d.log_reuse_wait_desc, d.target_recovery_time_in_seconds AS objetivo_s, CAST(s.total_log_size_mb AS int) AS log_mb, CAST(s.active_log_size_mb AS int) AS activo_mb FROM sys.databases d CROSS APPLY sys.dm_db_log_stats(d.database_id) s WHERE d.database_id > 4;
+name     recovery_model_desc log_reuse_wait_desc objetivo_s log_mb activo_mb
+Ventas   FULL                OLDEST_PAGE         60         20480  310
+RRHH     FULL                NOTHING             60         4096   12
+Archivo  SIMPLE              NOTHING             0          2048   3
+:::
+
+`sys.dm_db_log_stats` existe desde SQL Server 2016 SP2. En versiones anteriores, `DBCC SQLPERF(LOGSPACE)` da el porcentaje usado.
+
+Aquí `Ventas` tiene OLDEST_PAGE, pero solo 310 MB activos de 20 GB: **no pasa nada**.
+
+## 2. Qué es OLDEST_PAGE
+
+SQL Server cambia las páginas de datos en memoria y las escribe en el disco más tarde. Mientras una página modificada no está en el disco, el log que explica ese cambio hace falta para recuperar la base si el servidor se cae, así que ese tramo no se puede reutilizar.
+
+Con los **checkpoints indirectos**, esas páginas se van escribiendo poco a poco para cumplir un tiempo de recuperación. La página pendiente más antigua puede ser anterior al último checkpoint, y entonces es ella la que retiene el log. Eso es OLDEST_PAGE.
+
+| `target_recovery_time_in_seconds` | Tipo de checkpoint | De dónde sale |
+|---|---|---|
+| `60` | Indirecto | Bases creadas en SQL Server 2016 o posterior |
+| `0` | Automático | Bases actualizadas o restauradas desde versiones anteriores, si nadie lo ha cambiado |
+
+## 3. ¿Es de paso o se queda?
+
+Repite la consulta del punto 1 varias veces durante unos minutos:
+
+- **Cambia** a `NOTHING` o a `LOG_BACKUP`, y lo activo no crece: es normal. No toques nada.
+- **Se queda** en OLDEST_PAGE y `activo_mb` sube: las páginas no llegan al disco al ritmo que se modifican. Punto 4.
+
+> El valor es el motivo de la **última vez** que SQL Server intentó reutilizar el log. Por eso puede seguir ahí un rato aunque la causa haya pasado.
+
+## 4. Si se queda: checkpoint, copia de log y disco
+
+Fuerza un checkpoint en esa base y, si está en FULL, haz la copia de log que tocaría:
+
+:::term T-SQL · SQLPROD01
+$ USE Ventas;
+$ CHECKPOINT;
+$ BACKUP LOG Ventas TO DISK = N'R:\Backup\Log\Ventas_20261224_1140.trn' WITH CHECKSUM, COMPRESSION;
+$ SELECT log_reuse_wait_desc FROM sys.databases WHERE name = N'Ventas';
+log_reuse_wait_desc
+NOTHING
+:::
+
+Guarda esa copia con las demás: forma parte de la cadena, y sin ella no podrás restaurar las siguientes.
+
+Si vuelve al poco rato, mira cuánto tarda el disco en escribir:
+
+:::term T-SQL · SQLPROD01
+$ SELECT f.type_desc, f.physical_name, v.num_of_writes, v.io_stall_write_ms / NULLIF(v.num_of_writes, 0) AS ms_por_escritura FROM sys.dm_io_virtual_file_stats(DB_ID(N'Ventas'), NULL) v JOIN sys.master_files f ON f.database_id = v.database_id AND f.file_id = v.file_id;
+type_desc physical_name             num_of_writes ms_por_escritura
+ROWS      D:\Data\Ventas.mdf        48211930      74
+LOG       L:\Log\Ventas_log.ldf     90177342      1
+:::
+
+Es la media desde el último arranque de la instancia. Con 74 ms por escritura en los datos, el checkpoint no da abasto: el problema es el **almacenamiento**, no el log. Compara con otro momento del día y con los demás discos antes de concluir.
+
+! No cambies la base a SIMPLE para vaciar el log: rompes la cadena de copias y pierdes la restauración a un punto en el tiempo. Tampoco pongas `TARGET_RECOVERY_TIME = 0` como primer arreglo: vuelves a los checkpoints automáticos, con sus picos de escritura, y tapas el disco lento.
+
+## 5. Los demás motivos
+
+| Valor | Qué retiene el log | Qué hacer |
+|---|---|---|
+| `NOTHING` | Nada | Nada |
+| `CHECKPOINT` | Aún no ha habido un checkpoint | Normal si es breve |
+| `LOG_BACKUP` | Falta una copia de log (FULL o BULK_LOGGED) | Hacerla y revisar por qué no se hizo |
+| `ACTIVE_BACKUP_OR_RESTORE` | Hay una copia o restauración en marcha | Esperar a que acabe |
+| `ACTIVE_TRANSACTION` | Una transacción abierta | `DBCC OPENTRAN` y hablar con su dueño antes de cortarla |
+| `REPLICATION` | Replicación o CDC atrasados | Revisar el agente de lectura del log o los trabajos de CDC |
+| `AVAILABILITY_REPLICA` | Una réplica del grupo de disponibilidad va por detrás | Revisar la réplica y su red |
+| `DATABASE_MIRRORING` | El espejo va por detrás o está en pausa | Revisar el espejo |
+| `DATABASE_SNAPSHOT_CREATION` | Se está creando una instantánea | Esperar: es breve |
+| `LOG_SCAN` | Se está recorriendo el log | Esperar: es breve |
+| `OLDEST_PAGE` | Una página modificada sin escribir | Puntos 3 y 4 |
+| `XTP_CHECKPOINT` | Falta un checkpoint de tablas en memoria | Un `CHECKPOINT` manual si no avanza |
+
+## 6. El ticket: "el log de Ventas crece todas las noches y siempre dice OLDEST_PAGE"
+
+Lunes, 8:50. El log de `Ventas` ha pasado de 20 a 64 GB en una semana. Alguien ha propuesto reducirlo con `DBCC SHRINKFILE` cada mañana.
+
+1. A las 8:50 el motivo es `NOTHING` y hay 200 MB activos. El crecimiento ocurre de noche.
+2. El historial de copias de log muestra una cada 15 minutos, todas correctas. No es `LOG_BACKUP`.
+3. Se guarda la consulta del punto 1 cada cinco minutos durante la noche. De 2:00 a 3:40 el motivo es OLDEST_PAGE y lo activo sube sin parar.
+4. A esa hora coinciden la carga del almacén de datos y la copia de máquinas virtuales, en la misma cabina. La escritura en `D:` pasa de 4 a 130 ms.
+5. Se mueve la copia a las 5:00. A la noche siguiente, OLDEST_PAGE aparece y desaparece, y el log no pasa de 9 GB.
+6. Se reduce el archivo **una sola vez**, a 20 GB, que es lo que necesita en su peor momento.
+
+En el ticket: la gráfica de la noche, los dos trabajos que coincidían, el cambio de hora y por qué reducir el log cada mañana solo hacía que volviera a crecer.
+
+## Siguientes pasos
+
+- El plan completo de copias, índices y alertas está en la guía de [mantenimiento de SQL Server](sql-server-mantenimiento-dbcc-checkdb-indices-estadisticas-copias-de-log-y-trabajos-del-agente.html).
+- Para restaurar a un minuto concreto con esas copias de log, [copias y restauración del ERP](sql-server-copias-y-restauracion-de-la-base-de-datos-del-erp.html).
+""",
+  en=r"""
+## What you'll get
+
+Understanding what holds the transaction log when `log_reuse_wait_desc` says **OLDEST_PAGE**, knowing whether you have to do anything, and having at hand what to do about the other values. The short answer: there are modified pages in memory that have not been written to disk yet, and SQL Server keeps the log until they are. It usually lasts seconds.
+
+## Before you start
+
+- The `VIEW SERVER STATE` permission on the instance (`VIEW SERVER PERFORMANCE STATE` from SQL Server 2022).
+- Knowing which **recovery model** the database uses and how often its log is backed up.
+- If the log is already full and the application cannot save (error 9002), start with the ticket in the [SQL Server maintenance](sql-server-mantenimiento-dbcc-checkdb-indices-estadisticas-copias-de-log-y-trabajos-del-agente.html) guide and come back later.
+
+## 1. Look at the reason and the space together
+
+The reason alone does not tell you whether there is a problem. You need how much of the log is in use:
+
+:::term T-SQL · SQLPROD01
+$ SELECT d.name, d.recovery_model_desc, d.log_reuse_wait_desc, d.target_recovery_time_in_seconds AS target_s, CAST(s.total_log_size_mb AS int) AS log_mb, CAST(s.active_log_size_mb AS int) AS active_mb FROM sys.databases d CROSS APPLY sys.dm_db_log_stats(d.database_id) s WHERE d.database_id > 4;
+name     recovery_model_desc log_reuse_wait_desc target_s log_mb active_mb
+Sales    FULL                OLDEST_PAGE         60       20480  310
+HR       FULL                NOTHING             60       4096   12
+Archive  SIMPLE              NOTHING             0        2048   3
+:::
+
+`sys.dm_db_log_stats` exists from SQL Server 2016 SP2. On earlier versions, `DBCC SQLPERF(LOGSPACE)` gives the percentage used.
+
+Here `Sales` shows OLDEST_PAGE, but only 310 MB of 20 GB are active: **nothing is wrong**.
+
+## 2. What OLDEST_PAGE is
+
+SQL Server changes data pages in memory and writes them to disk later. While a modified page is not on disk, the log that explains the change is needed to recover the database if the server goes down, so that stretch cannot be reused.
+
+With **indirect checkpoints**, those pages are written little by little to meet a recovery time. The oldest page still pending can be older than the last checkpoint, and then it is the one holding the log. That is OLDEST_PAGE.
+
+| `target_recovery_time_in_seconds` | Type of checkpoint | Where it comes from |
+|---|---|---|
+| `60` | Indirect | Databases created on SQL Server 2016 or later |
+| `0` | Automatic | Databases upgraded or restored from earlier versions, unless somebody changed it |
+
+## 3. Is it passing, or does it stay?
+
+Repeat the query from step 1 several times over a few minutes:
+
+- It **changes** to `NOTHING` or `LOG_BACKUP`, and the active part does not grow: this is normal. Leave it alone.
+- It **stays** on OLDEST_PAGE and `active_mb` rises: pages are not reaching the disk as fast as they are modified. Step 4.
+
+> The value is the reason from the **last time** SQL Server tried to reuse the log. That is why it can stay there for a while after the cause has gone.
+
+## 4. If it stays: checkpoint, log backup and disk
+
+Force a checkpoint in that database and, if it is in FULL, take the log backup that would be due:
+
+:::term T-SQL · SQLPROD01
+$ USE Sales;
+$ CHECKPOINT;
+$ BACKUP LOG Sales TO DISK = N'R:\Backup\Log\Sales_20261224_1140.trn' WITH CHECKSUM, COMPRESSION;
+$ SELECT log_reuse_wait_desc FROM sys.databases WHERE name = N'Sales';
+log_reuse_wait_desc
+NOTHING
+:::
+
+Keep that backup with the others: it is part of the chain, and without it you cannot restore the ones that follow.
+
+If it comes back shortly after, look at how long the disk takes to write:
+
+:::term T-SQL · SQLPROD01
+$ SELECT f.type_desc, f.physical_name, v.num_of_writes, v.io_stall_write_ms / NULLIF(v.num_of_writes, 0) AS ms_per_write FROM sys.dm_io_virtual_file_stats(DB_ID(N'Sales'), NULL) v JOIN sys.master_files f ON f.database_id = v.database_id AND f.file_id = v.file_id;
+type_desc physical_name            num_of_writes ms_per_write
+ROWS      D:\Data\Sales.mdf        48211930      74
+LOG       L:\Log\Sales_log.ldf     90177342      1
+:::
+
+This is the average since the instance last started. At 74 ms per write on the data file, the checkpoint cannot keep up: the problem is the **storage**, not the log. Compare with another time of day and with the other disks before you conclude.
+
+! Do not switch the database to SIMPLE to empty the log: you break the backup chain and lose point-in-time restore. Do not set `TARGET_RECOVERY_TIME = 0` as a first fix either: you go back to automatic checkpoints, with their write spikes, and cover up the slow disk.
+
+## 5. The other reasons
+
+| Value | What holds the log | What to do |
+|---|---|---|
+| `NOTHING` | Nothing | Nothing |
+| `CHECKPOINT` | There has been no checkpoint yet | Normal if it is brief |
+| `LOG_BACKUP` | A log backup is missing (FULL or BULK_LOGGED) | Take it and find out why it was not taken |
+| `ACTIVE_BACKUP_OR_RESTORE` | A backup or restore is running | Wait for it to finish |
+| `ACTIVE_TRANSACTION` | An open transaction | `DBCC OPENTRAN`, and talk to its owner before killing it |
+| `REPLICATION` | Replication or CDC is behind | Check the log reader agent or the CDC jobs |
+| `AVAILABILITY_REPLICA` | An availability group replica is behind | Check the replica and its network |
+| `DATABASE_MIRRORING` | The mirror is behind or paused | Check the mirror |
+| `DATABASE_SNAPSHOT_CREATION` | A snapshot is being created | Wait: it is brief |
+| `LOG_SCAN` | The log is being scanned | Wait: it is brief |
+| `OLDEST_PAGE` | A modified page not yet written | Steps 3 and 4 |
+| `XTP_CHECKPOINT` | A checkpoint of in-memory tables is due | A manual `CHECKPOINT` if it does not move |
+
+## 6. The ticket: "the Sales log grows every night and always says OLDEST_PAGE"
+
+Monday, 08:50. The `Sales` log has gone from 20 to 64 GB in a week. Somebody has suggested shrinking it with `DBCC SHRINKFILE` every morning.
+
+1. At 08:50 the reason is `NOTHING` and 200 MB are active. The growth happens at night.
+2. The log backup history shows one every 15 minutes, all successful. It is not `LOG_BACKUP`.
+3. The query from step 1 is saved every five minutes overnight. From 02:00 to 03:40 the reason is OLDEST_PAGE and the active part keeps rising.
+4. At that time the data warehouse load and the virtual machine backup overlap, on the same storage array. Writes on `D:` go from 4 to 130 ms.
+5. The backup is moved to 05:00. The following night, OLDEST_PAGE comes and goes, and the log does not go over 9 GB.
+6. The file is shrunk **once**, to 20 GB, which is what it needs at its worst moment.
+
+In the ticket: the overnight chart, the two jobs that overlapped, the change of time and why shrinking the log every morning only made it grow again.
+
+## Next steps
+
+- The full plan of backups, indexes and alerts is in the [SQL Server maintenance](sql-server-mantenimiento-dbcc-checkdb-indices-estadisticas-copias-de-log-y-trabajos-del-agente.html) guide.
+- To restore to a given minute with those log backups, [ERP backup and restore](sql-server-copias-y-restauracion-de-la-base-de-datos-del-erp.html).
+""")
+
+g(slug="mtpd-rto-y-rpo-diferencias-ejemplo-y-como-calcularlos", topic="dr-bcp", date="2026-12-24",
+  title_es="MTPD, RTO y RPO: en qué se diferencian, un ejemplo con horas y cómo comprobar que encajan",
+  title_en="MTPD vs RTO vs RPO: how they differ, an example with hours and how to check that they fit",
+  seo_title_en="MTPD vs RTO vs RPO, with an example · Iñigo González",
+  seo_title_es="MTPD, RTO y RPO: diferencias y ejemplo · Iñigo González",
+  dek_es="El MTPD es el límite del negocio, el RTO es el objetivo de IT y el RPO mide los datos, no el tiempo parado. Con un ejemplo hora a hora, una plantilla para calcularlos y los tres errores que aparecen en casi todas las tablas.",
+  dek_en="MTPD is the business limit, RTO is IT's target and RPO measures data, not downtime. With an hour-by-hour example, a template to work them out and the three mistakes that show up in nearly every table.",
+  seo_desc="MTPD is how long the business can survive, RTO how fast IT must recover, RPO how much data you can lose. An hour-by-hour example and a check that they fit.",
+  es=r"""
+## Qué vas a conseguir
+
+Distinguir los tres números que salen de un análisis de impacto y comprobar que son coherentes entre sí:
+
+| | Pregunta que responde | Quién la contesta | Mira hacia |
+|---|---|---|---|
+| **MTPD** | ¿Cuánto puede estar parado el proceso antes de que el daño sea inaceptable? | El negocio | Delante, desde el corte |
+| **RTO** | ¿En cuánto tiempo hay que tenerlo funcionando otra vez? | Negocio e IT | Delante, desde el corte |
+| **RPO** | ¿Cuántos datos se pueden perder, medidos en tiempo? | Negocio e IT | **Atrás**, desde el corte |
+
+El MTPD es un **límite** y el RTO es un **objetivo**, que tiene que quedar por debajo del límite con margen.
+
+## Antes de empezar
+
+- El nombre del **proceso**, no el del servidor: «facturar», no «SRV-ERP01».
+- Una persona del negocio que pueda decidir por ese proceso.
+- Las siglas cambian según la fuente. **MTPD** (*maximum tolerable period of disruption*) es la de la familia ISO 22301. También verás **MTPoD**, **MAO** (*maximum acceptable outage*) y **MTD** (*maximum tolerable downtime*), que es la del NIST. En la práctica preguntan lo mismo.
+
+## 1. El MTPD sale del daño, no de la tecnología
+
+No preguntes «¿cuál es tu MTPD?». Pregunta qué pasa si el proceso se para, por tramos:
+
+| Parado durante | Pedidos y facturación (ejemplo ficticio) | Daño |
+|---|---|---|
+| 1 hora | Se apuntan los pedidos a mano | Bajo |
+| 4 horas | El camión de la tarde sale incompleto | Medio |
+| 8 horas | No sale ningún camión y hay que avisar a los clientes | Alto |
+| 24 horas | Penalizaciones de contrato y clientes que compran en otro sitio | **Inaceptable** |
+
+El MTPD es el momento en que se cruza la línea de lo inaceptable: aquí, **24 horas**. Pregunta también por el peor día. En un cierre de mes puede ser la mitad.
+
+## 2. El RTO: el objetivo, con margen
+
+El RTO no es «lo que tarda en restaurarse la copia». El reloj corre desde el corte hasta que **la gente puede trabajar**:
+
+| Tramo | En el ejemplo |
+|---|---|
+| Darse cuenta y avisar | 30 min |
+| Decidir que se activa el plan | 30 min |
+| Recuperar sistemas y datos | 4 h |
+| Comprobar y ponerse al día con lo apuntado a mano | 2 h |
+| **Total** | **7 h** |
+
+Con un MTPD de 24 horas, un RTO de **8 horas** es razonable: cabe el trabajo real y quedan 16 de margen para lo que salga mal. Un RTO de 24 sería apostar a que todo va a la primera.
+
+> Algunas guías separan el último tramo y lo llaman **WRT** (*work recovery time*). Da igual cómo lo cuentes, si lo cuentas: recuperación más puesta al día tiene que ser menor que el MTPD.
+
+## 3. El RPO mira hacia atrás
+
+El RPO es la antigüedad máxima de los datos con los que vuelves. Si el corte es a las 11:00 y la última copia buena es de las 23:00 de la noche anterior, pierdes **12 horas** de trabajo, tardes lo que tardes en arrancar.
+
+| RPO acordado | Lo que hace falta |
+|---|---|
+| 24 horas | Una copia diaria |
+| 4 horas | Copias o instantáneas cada cuatro horas o menos |
+| 15 minutos | Copias de log de la base de datos o réplica |
+| Casi cero | Réplica síncrona, con su coste y su latencia |
+
+RTO y RPO son independientes. Una web de catálogo puede tener un RTO de una hora y un RPO de una semana, porque cambia poco. Un registro de operaciones puede aguantar parado medio día y no poder perder ni una línea.
+
+! Una réplica también copia el borrado accidental y el cifrado de un ransomware. Baja el RPO ante la avería de un equipo, pero no sustituye a la copia de seguridad.
+
+## 4. El ejemplo completo, en una línea de tiempo
+
+Pedidos y facturación: MTPD 24 h, RTO 8 h, RPO 1 h.
+
+| Hora | Qué pasa | Qué mide |
+|---|---|---|
+| 10:15 | Última copia de log correcta | |
+| 11:00 | Se cae la cabina | Empieza a contar todo |
+| | Se pierden 45 minutos de datos | **RPO** de 1 h: cumplido |
+| 11:30 | Avisan los usuarios y se confirma el alcance | |
+| 12:00 | Se activa el plan | |
+| 16:30 | El ERP arranca en el sitio secundario | Aún no se puede trabajar |
+| 18:10 | Facturación comprueba los datos e introduce lo apuntado a mano | **RTO** de 8 h: cumplido, 7 h 10 min |
+| 11:00 del día siguiente | Aquí el daño sería inaceptable | **MTPD** |
+
+## 5. Comprobar que la tabla encaja
+
+Con los números en un CSV, cuatro comprobaciones encuentran casi todos los errores:
+
+:::term comprobar-bia.ps1
+Import-Csv .\bia.csv -Delimiter ';' | ForEach-Object {
+    $mtpd = [double]$_.MTPD_h; $rto = [double]$_.RTO_h; $rpo = [double]$_.RPO_h
+    $avisos = @()
+    if ($rto -ge $mtpd)                       { $avisos += 'el RTO no deja margen' }
+    if (-not $_.Probado_h)                    { $avisos += 'el RTO nunca se ha probado' }
+    elseif ([double]$_.Probado_h -gt $rto)    { $avisos += 'la prueba tardó más que el RTO' }
+    if ([double]$_.Copia_cada_h -gt $rpo)     { $avisos += 'las copias no cumplen el RPO' }
+    [pscustomobject]@{ Proceso = $_.Proceso; Resultado = if ($avisos) { $avisos -join '; ' } else { 'correcto' } }
+}
+:::
+
+:::term PowerShell · PC-ADM01
+$ .\comprobar-bia.ps1 | Format-Table -AutoSize
+Proceso               Resultado
+-------               ---------
+Pedidos y facturación correcto
+Nóminas               el RTO no deja margen; las copias no cumplen el RPO
+Atención al cliente   el RTO nunca se ha probado
+Almacén               la prueba tardó más que el RTO
+:::
+
+Y una quinta que no está en el CSV: las **dependencias**. Un proceso con un RTO de 4 horas que necesita un servidor de archivos con uno de 24 tiene, en realidad, un RTO de 24.
+
+## 6. El ticket: "auditoría dice que el RTO de Nóminas está mal"
+
+Martes, 12:00. En la tabla de Nóminas pone MTPD 24 h, RTO 24 h y RPO 4 h. La copia es diaria.
+
+1. **El RTO es igual al MTPD.** Alguien copió la misma cifra en las dos columnas. No hay margen: cualquier retraso ya es inaceptable.
+2. **La copia no cumple el RPO.** Con una copia al día se pueden perder 24 horas, no 4.
+3. Se habla con Recursos Humanos. Fuera del cierre, Nóminas aguanta cinco días. El límite real son los **tres últimos días del mes**: ahí sí son 24 horas.
+4. Queda así: MTPD 24 h, medido en el cierre; RTO 8 h; RPO 4 h.
+5. Para el RPO, copias de log cada hora. Para el RTO, una prueba de restauración antes del siguiente cierre: tarda 5 h 20 min.
+
+En el ticket: la tabla de antes y la de ahora, quién la ha aprobado, la fecha de la prueba y el tiempo medido.
+
+## Siguientes pasos
+
+- La guía de [backup y recuperación ante desastres](dr-bcp-rpo-y-rto-por-servicio-plan-de-recuperacion-y-prueba-completa.html) convierte estos números en un plan y una prueba.
+- El RTO se demuestra midiendo: [preparar una prueba de recuperación](dr-bcp-preparar-y-supervisar-una-prueba-de-recuperacion-en-una-sede-financiera.html).
+- El repositorio **58-business-impact-analysis** de mi GitHub revisa una tabla como la del punto 5 y sigue las dependencias.
+""",
+  en=r"""
+## What you'll get
+
+Telling apart the three numbers that come out of an impact analysis, and checking that they fit together:
+
+| | The question it answers | Who answers it | Looks |
+|---|---|---|---|
+| **MTPD** | How long can the process be down before the damage is unacceptable? | The business | Forward, from the outage |
+| **RTO** | How soon does it have to be working again? | Business and IT | Forward, from the outage |
+| **RPO** | How much data can be lost, measured in time? | Business and IT | **Back**, from the outage |
+
+MTPD is a **limit** and RTO is a **target**, which has to sit below the limit with room to spare.
+
+## Before you start
+
+- The name of the **process**, not the server: "invoicing", not "SRV-ERP01".
+- Somebody from the business who can decide for that process.
+- The acronyms change with the source. **MTPD** (*maximum tolerable period of disruption*) is the one in the ISO 22301 family. You will also see **MTPoD**, **MAO** (*maximum acceptable outage*) and **MTD** (*maximum tolerable downtime*), which is NIST's. In practice they ask the same thing.
+
+## 1. MTPD comes from the damage, not from the technology
+
+Do not ask "what is your MTPD?". Ask what happens if the process stops, in stages:
+
+| Down for | Orders and invoicing (fictional example) | Damage |
+|---|---|---|
+| 1 hour | Orders are written down by hand | Low |
+| 4 hours | The afternoon lorry leaves half empty | Medium |
+| 8 hours | No lorry leaves and customers have to be told | High |
+| 24 hours | Contract penalties, and customers buying elsewhere | **Unacceptable** |
+
+MTPD is the moment the line into unacceptable is crossed: here, **24 hours**. Ask about the worst day too. At month end it may be half.
+
+## 2. RTO: the target, with room to spare
+
+RTO is not "how long the backup takes to restore". The clock runs from the outage until **people can work**:
+
+| Stage | In the example |
+|---|---|
+| Noticing and raising the alarm | 30 min |
+| Deciding to activate the plan | 30 min |
+| Recovering systems and data | 4 h |
+| Checking, and catching up with what was written by hand | 2 h |
+| **Total** | **7 h** |
+
+With an MTPD of 24 hours, an RTO of **8 hours** is reasonable: the real work fits and there are 16 left for whatever goes wrong. An RTO of 24 would be betting on everything working first time.
+
+> Some guides separate the last stage and call it **WRT** (*work recovery time*). It does not matter how you count it as long as you count it: recovery plus catching up has to be less than the MTPD.
+
+## 3. RPO looks back
+
+RPO is the maximum age of the data you come back with. If the outage is at 11:00 and the last good backup is from 23:00 the night before, you lose **12 hours** of work, however long the restart takes.
+
+| Agreed RPO | What it takes |
+|---|---|
+| 24 hours | A daily backup |
+| 4 hours | Backups or snapshots every four hours or less |
+| 15 minutes | Database log backups or replication |
+| Close to zero | Synchronous replication, with its cost and latency |
+
+RTO and RPO are independent. A catalogue website can have an RTO of one hour and an RPO of a week, because it changes little. A trade log may cope with half a day down and not be able to lose a single line.
+
+! A replica also copies an accidental deletion and ransomware encryption. It lowers the RPO when a device fails, but it does not replace a backup.
+
+## 4. The full example, on a timeline
+
+Orders and invoicing: MTPD 24 h, RTO 8 h, RPO 1 h.
+
+| Time | What happens | What it measures |
+|---|---|---|
+| 10:15 | Last successful log backup | |
+| 11:00 | The storage array goes down | All the clocks start |
+| | 45 minutes of data are lost | **RPO** of 1 h: met |
+| 11:30 | Users call and the scope is confirmed | |
+| 12:00 | The plan is activated | |
+| 16:30 | The ERP starts at the secondary site | Nobody can work yet |
+| 18:10 | Invoicing checks the data and enters what was written by hand | **RTO** of 8 h: met, 7 h 10 min |
+| 11:00 the next day | From here the damage would be unacceptable | **MTPD** |
+
+## 5. Check that the table fits together
+
+With the numbers in a CSV, four checks find nearly every mistake:
+
+:::term check-bia.ps1
+Import-Csv .\bia.csv | ForEach-Object {
+    $mtpd = [double]$_.MTPD_h; $rto = [double]$_.RTO_h; $rpo = [double]$_.RPO_h
+    $notes = @()
+    if ($rto -ge $mtpd)                       { $notes += 'the RTO leaves no margin' }
+    if (-not $_.Tested_h)                     { $notes += 'the RTO has never been tested' }
+    elseif ([double]$_.Tested_h -gt $rto)     { $notes += 'the test took longer than the RTO' }
+    if ([double]$_.Backup_every_h -gt $rpo)   { $notes += 'backups do not meet the RPO' }
+    [pscustomobject]@{ Process = $_.Process; Result = if ($notes) { $notes -join '; ' } else { 'correct' } }
+}
+:::
+
+:::term PowerShell · PC-ADM01
+$ .\check-bia.ps1 | Format-Table -AutoSize
+Process              Result
+-------              ------
+Orders and invoicing correct
+Payroll              the RTO leaves no margin; backups do not meet the RPO
+Customer service     the RTO has never been tested
+Warehouse            the test took longer than the RTO
+:::
+
+And a fifth that is not in the CSV: the **dependencies**. A process with an RTO of 4 hours that needs a file server with one of 24 has, in reality, an RTO of 24.
+
+## 6. The ticket: "audit says the Payroll RTO is wrong"
+
+Tuesday, 12:00. The Payroll row says MTPD 24 h, RTO 24 h and RPO 4 h. The backup is daily.
+
+1. **The RTO equals the MTPD.** Somebody copied the same figure into both columns. There is no margin: any delay is already unacceptable.
+2. **The backup does not meet the RPO.** With one backup a day you can lose 24 hours, not 4.
+3. HR is asked. Outside month end, Payroll copes for five days. The real limit is the **last three days of the month**: there it is 24 hours.
+4. It ends up as: MTPD 24 h, measured at month end; RTO 8 h; RPO 4 h.
+5. For the RPO, log backups every hour. For the RTO, a restore test before the next month end: it takes 5 h 20 min.
+
+In the ticket: the table before and after, who approved it, the date of the test and the time measured.
+
+## Next steps
+
+- The [backup and disaster recovery](dr-bcp-rpo-y-rto-por-servicio-plan-de-recuperacion-y-prueba-completa.html) guide turns these numbers into a plan and a test.
+- An RTO is proved by measuring it: [preparing a recovery test](dr-bcp-preparar-y-supervisar-una-prueba-de-recuperacion-en-una-sede-financiera.html).
+- The **58-business-impact-analysis** repository on my GitHub reviews a table like the one in step 5 and follows the dependencies.
 """)

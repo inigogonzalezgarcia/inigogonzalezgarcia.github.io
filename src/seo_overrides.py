@@ -143,6 +143,21 @@ GUIDES_SEO = {
     "journald-failed-to-write-entry-despite-vacuuming-disco-lleno-y-journal-danado": {
         "es": "journald avisa de Failed to write entry despite vacuuming: disco o inodos llenos, sistema en solo lectura o journal dañado. Cómo distinguirlo y arreglarlo.",
     },
+    "windows-update-error-0x8007027f-no-hay-suficiente-energia-bateria-y-firmware": {
+        "es": "0x8007027F es el error 639 de Windows: falta energía. Comprueba la carga, el cargador y la batería, y por qué el firmware falla aunque esté enchufado.",
+    },
+    "winrm-client-cannot-process-the-request-trustedhosts-https-y-kerberos": {
+        "es": "El cliente WinRM no puede procesar la solicitud: qué arreglar según la segunda frase. Conectar por nombre, TrustedHosts con cuidado y HTTPS sin dominio.",
+    },
+    "esxi-this-host-currently-has-no-management-network-redundancy": {
+        "es": "Aviso de ESXi: la red de gestión no tiene redundancia. Ver las vmnic, añadir la segunda, reconfigurar vSphere HA y cuándo tiene sentido ocultarlo.",
+    },
+    "sql-server-log-reuse-wait-desc-oldest-page-y-los-demas-motivos": {
+        "es": "OLDEST_PAGE: una página modificada sin escribir en disco retiene el log. Cuándo es normal, qué mirar en checkpoints y disco, y los demás motivos.",
+    },
+    "mtpd-rto-y-rpo-diferencias-ejemplo-y-como-calcularlos": {
+        "es": "MTPD: cuánto aguanta el negocio. RTO: en cuánto recuperar. RPO: cuántos datos se pierden. Ejemplo hora a hora y cómo comprobar que encajan.",
+    },
 }
 
 KEYS = {"en": "seo_desc", "es": "seo_desc_es"}
