@@ -66,7 +66,7 @@ PERSON = {
                    "PowerShell", "Citrix", "VMware", "Microsoft Azure", "AWS", "Kubernetes"],
     "sameAs": [LINKEDIN, GITHUB, LINKTREE],
 }
-PERSON_REF = {"@type": "Person", "@id": PERSON_ID, "name": "Iñigo González", "url": SITE_URL}
+PERSON_REF = {"@type": "Person", "@id": PERSON_ID, "name": "Iñigo González", "url": SITE_URL + "about.html", "sameAs": [LINKEDIN, GITHUB]}
 WEBSITE = {"@type": "WebSite", "@id": SITE_URL + "#website", "url": SITE_URL, "name": "Iñigo González",
            "inLanguage": ["en", "es"], "publisher": PERSON_REF}
 

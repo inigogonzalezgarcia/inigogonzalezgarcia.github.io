@@ -645,3 +645,18 @@ a.practice-desk:hover{background:var(--accent)}
 .cc-btn{font-size:11px;letter-spacing:.06em;padding:12px 6px;min-height:44px}
 }
 @media (max-width:380px){.head-actions{gap:12px}}
+/* P17: who signs the page, and the facts of each guide */
+.author-box{display:grid;grid-template-columns:64px minmax(0,1fr);gap:20px;margin-top:48px;padding-top:26px;border-top:1px solid var(--line)}
+.author-mark{display:grid;place-items:center;width:64px;height:64px;background:var(--ink);color:var(--on-ink);font-weight:800;font-size:24px;letter-spacing:-.04em}
+.author-box .kicker{margin:0 0 4px}
+.author-n{font-size:20px;font-weight:700;margin:0 0 6px}
+.author-n a{text-decoration:none}
+.author-t{margin:0 0 10px;font-size:16px}
+.author-l{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0;font-size:15px}
+.author-l a{padding:6px 0}
+.g-facts{margin:16px 0;font-size:14px}
+.g-facts div{padding:8px 0;border-top:1px solid var(--line)}
+.g-facts dt{color:var(--muted)}
+.g-facts dd{margin:2px 0 0;font-weight:600}
+@media (max-width:480px){.author-box{grid-template-columns:48px minmax(0,1fr);gap:14px}.author-mark{width:48px;height:48px;font-size:18px}}
+#como-se-hacen .spec dt{color:var(--muted)}

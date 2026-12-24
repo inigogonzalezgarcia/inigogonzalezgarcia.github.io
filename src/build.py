@@ -692,6 +692,27 @@ def post_h1(p):
     return bi(f'<span class="h1-kw">{html.escape(extras.short_title(p, "es"))}</span> {html.escape(p["title_es"])}',
               f'<span class="h1-kw">{html.escape(extras.short_title(p, "en"))}</span> {html.escape(p["title_en"])}')
 
+def author_box(R="../", guide=False):
+    """Who signs the page, under every post and guide. No job title and no employer names."""
+    how = f'<a href="{R}guias.html#como-se-hacen">{bi("Cómo se hacen las guías", "How the guides are made")}</a>' if guide else ""
+    return (f'<section class="author-box" aria-label="Iñigo González"><span class="author-mark" aria-hidden="true">IG</span><div>'
+            f'<p class="label kicker">{bi("Autor", "Author")}</p>'
+            f'<p class="author-n"><a href="{R}about.html" rel="author">Iñigo González</a></p>'
+            f'<p class="author-t">{bi("En operaciones IT desde 2015: consultoría, retail de lujo, sanidad, industria y servicios financieros. Publico guías paso a paso y herramientas de código abierto.", "In IT operations since 2015: consulting, luxury retail, healthcare, manufacturing and financial services. I publish step-by-step guides and open-source tools.")}</p>'
+            f'<p class="author-l"><a href="{R}journey.html">{bi("Mi trayectoria", "My background")}</a>{how}'
+            f'<a href="{GITHUB}" target="_blank" rel="me noopener">GitHub ↗</a><a href="{LINKEDIN}" target="_blank" rel="me noopener">LinkedIn ↗</a></p></div></section>')
+
+VERSION_RE = re.compile(r"Windows Server 20\d\d(?: R2)?|Windows 11,? (?:version )?2\dH\d|Ubuntu(?: Server)? \d\d\.04|RHEL \d+|ESXi \d|vSphere \d"
+                        r"|Zabbix \d\.\d|PowerShell 7(?:\.\d)?|SQL Server 20\d\d|FortiOS \d\.\d|iOS \d\d|macOS \d\d|PostgreSQL \d\d|MySQL \d\.\d"
+                        r"|GLPI \d\d|Keycloak \d\d|Nagios Core \d|Python 3\.\d+|Grafana \d\d")
+def guide_facts(q):
+    """Dates of the guide and the product versions its own text names. It says "named", not "tested": nothing here is a claim of testing."""
+    seen = list(dict.fromkeys(re.sub(r",? version ", " ", v).replace("Ubuntu Server", "Ubuntu") for v in VERSION_RE.findall(q["en"])))
+    rows = [(("Publicada", "Published"), fdate(q["date"]))]
+    if q.get("updated") and q["updated"] != q["date"]: rows.append((("Revisada", "Revised"), fdate(q["updated"])))
+    if seen: rows.append((("Versiones que cita", "Versions it names"), html.escape(", ".join(seen))))
+    return '<dl class="g-facts">' + "".join(f"<div><dt>{bi(*k)}</dt><dd>{v}</dd></div>" for k, v in rows) + "</dl>"
+
 def comments_html(term, R="../"):
     """The comments box of a post or guide; empty until giscus is configured in src/config.json."""
     if not COMMENTS_ON: return ""
@@ -735,6 +756,7 @@ for p in order:
         <p class="news-box-t">{bi("¿Te ha servido? Cada dos semanas envío una idea práctica para perfiles IT: LinkedIn, proyectos, networking y procesos de selección.", "Found this useful? Every two weeks I send one practical idea for IT professionals: LinkedIn, projects, networking and hiring processes.")}</p>
         <a class="btn" href="../recursos.html">{bi("Apúntate y llévate las 33 ideas", "Sign up and get the 33 ideas")} →</a>
       </div>
+      {author_box()}
       {comments_html("blog/" + p["repo"])}
     </article>
     <aside class="post-aside">
@@ -1335,6 +1357,23 @@ guides_body = page_hero(bi("Guías IT", "IT guides"),
     <div class="etm-grid guide-grid">
 {guide_cards}
     </div>
+  </div>
+</section>
+
+<section class="section" id="como-se-hacen">
+  <div class="wrap now-grid">
+    <div class="reveal">
+      <p class="label kicker">{bi("Transparencia", "Transparency")}</p>
+      <h2 class="h2 sm">{bi("Cómo se hacen las guías.", "How the guides are made.")}</h2>
+    </div>
+    <dl class="spec reveal">
+      <div class="spec-row"><dt class="label">{bi("Ejemplos", "Examples")}</dt><dd>{bi("Los dominios, usuarios, equipos y empresas son ficticios. Las ventanas y los terminales están simulados para la guía: lo que veas en tu pantalla puede variar.", "Domains, users, devices and companies are fictional. Windows and terminals are simulated for the guide: what you see on your screen may differ.")}</dd></div>
+      <div class="spec-row"><dt class="label">{bi("Versiones", "Versions")}</dt><dd>{bi("Las versiones de producto que nombra cada guía aparecen en su ficha. Si la tuya es otra, comprueba antes el paso en la documentación del fabricante.", "The product versions each guide names are listed in its details. If yours is different, check the step in the vendor's documentation first.")}</dd></div>
+      <div class="spec-row"><dt class="label">{bi("Fechas", "Dates")}</dt><dd>{bi("La fecha de actualización solo cambia cuando cambia el contenido de la guía.", "The updated date only changes when the content of the guide changes.")}</dd></div>
+      <div class="spec-row"><dt class="label">{bi("Antes de aplicarlo", "Before you apply it")}</dt><dd>{bi("Prueba primero en un equipo o entorno de pruebas, y ten a mano la vuelta atrás.", "Try it first on a test device or environment, and have your way back ready.")}</dd></div>
+      <div class="spec-row"><dt class="label">{bi("Correcciones", "Corrections")}</dt><dd><a href="about.html#contacto">{bi("Escríbeme", "Get in touch")}</a>{bi(" o deja un comentario en la guía si ves un error. Lo corrijo y actualizo la fecha.", " or leave a comment on the guide if you spot a mistake. I fix it and update the date.")}</dd></div>
+      <div class="spec-row"><dt class="label">{bi("Autor", "Author")}</dt><dd><a href="about.html">Iñigo González</a>{bi(", en operaciones IT desde 2015.", ", in IT operations since 2015.")}</dd></div>
+    </dl>
   </div>
 </section>'''
 sizes["guias.html"] = write("guias.html", layout(R="", path="guias.html", active="guides",
@@ -1958,12 +1997,14 @@ for i, q in enumerate(G_ORDER):
         <p class="news-box-t">{bi("¿Te ha servido? Cada dos semanas envío una idea práctica para perfiles IT: LinkedIn, proyectos, networking y procesos de selección.", "Found this useful? Every two weeks I send one practical idea for IT professionals: LinkedIn, projects, networking and hiring processes.")}</p>
         <a class="btn" href="../recursos.html">{bi("Apúntate y llévate las 33 ideas", "Sign up and get the 33 ideas")} →</a>
       </div>
+      {author_box(guide=True) if q["slug"] not in KEEP_GUIDES else ""}
       {comments_html("guias/" + q["slug"])}
     </article>
     <aside class="post-aside">
       <p class="label muted">{bi("Esta guía", "This guide")}</p>
       <p class="repo-name">{bi(L["n_es"], L["n_en"])} · {bi(html.escape(t[2]), html.escape(t[3]))}</p>
       <p class="muted small">{bi("Los ejemplos (dominios, usuarios, nombres) son ficticios. Las ventanas y terminales están simuladas para la guía.", "The examples (domains, users, names) are fictional. The windows and terminals are simulated for the guide.")}</p>
+      {guide_facts(q) if q["slug"] not in KEEP_GUIDES else ""}
       <a class="arrow-link" href="{L["key"]}.html">{bi("Todas las guías del " + L["n_es"], "All " + L["n_en"] + " guides")} →</a>
       {practice_box(q["slug"])}
       <p class="share-msg small muted" role="status" aria-live="polite"></p>
@@ -1984,7 +2025,7 @@ for i, q in enumerate(G_ORDER):
              "datePublished": q["date"], "dateModified": q.get("updated") or q["date"], "inLanguage": l, "proficiencyLevel": "Beginner" if t[0] == "nivel-1" else "Expert",
              **({"image": SITE_URL + GUIDE_MAPS[(q["slug"], l)][0]} if (q["slug"], l) in GUIDE_MAPS and q["slug"] not in KEEP_GUIDES else {}),
              "url": lurl(f'guias/{q["slug"]}.html', l), "mainEntityOfPage": lurl(f'guias/{q["slug"]}.html', l),
-             "author": PERSON_REF, "publisher": PERSON_REF, "articleSection": pick(l, t[2], t[3])},
+             "author": PERSON_REF, "publisher": PERSON_REF, "publishingPrinciples": lurl("guias.html", l) + "#como-se-hacen", "articleSection": pick(l, t[2], t[3])},
             crumbs((HOME, ""), (("Guías", "Guides"), "guias.html"), ((L["n_es"], L["n_en"]), f'guias/{L["key"]}.html'),
                    ((q["title_es"], q["title_en"]), f'guias/{q["slug"]}.html'), lang=l)]))
 
