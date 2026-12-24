@@ -10,6 +10,7 @@ Every page exists in English and in Spanish (the Spanish copy is the same path u
 - [About](https://inigogonzalezgarcia.github.io/about.html): background and contact form
 - [Blog](https://inigogonzalezgarcia.github.io/blog/): one story per open-source tool
 - [Guides](https://inigogonzalezgarcia.github.io/guias.html): step-by-step IT guides by level and by sector
+- [Error codes and event IDs](https://inigogonzalezgarcia.github.io/error-codes.html): Windows, Intune, Entra ID and Active Directory codes, each with its meaning and its guide
 - [SysAdmin Desks](https://sysadmindesksbyigg.pages.dev/): free IT support ticket simulator linked from the guides
 - [RSS feed](https://inigogonzalezgarcia.github.io/feed.xml)
 - [RSS feed, Intune only](https://inigogonzalezgarcia.github.io/feed-intune.xml)
