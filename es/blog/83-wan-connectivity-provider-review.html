@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com https://giscus.app; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Operadores WAN: SLA y respaldo real · Iñigo González</title>
+<meta name="description" content="Revisión mensual de operadores WAN e Internet: respaldos que comparten zanja, meses bajo el SLA, créditos por reclamar y fechas de preaviso.">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/es/blog/83-wan-connectivity-provider-review.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/blog/83-wan-connectivity-provider-review.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/blog/83-wan-connectivity-provider-review.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/blog/83-wan-connectivity-provider-review.html">
+<link rel="alternate" type="application/rss+xml" title="Iñigo González · herramientas y guías de IT" href="https://inigogonzalezgarcia.github.io/es/feed.xml">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Operadores WAN: SLA y respaldo real · Iñigo González">
+<meta property="og:description" content="Revisión mensual de operadores WAN e Internet: respaldos que comparten zanja, meses bajo el SLA, créditos por reclamar y fechas de preaviso.">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/es/blog/83-wan-connectivity-provider-review.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/83-wan-connectivity-provider-review.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Operadores WAN: SLA y respaldo real · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="../../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"El almacén pagaba a dos operadores, y una sola excavadora cortó las dos líneas durante 192 minutos","alternativeHeadline":"The warehouse paid two operators for its lines, and one digger cut both for 192 minutes","description":"La revisión, publicada con datos ficticios de un importador con 26 circuitos y 14 sedes, encuentra qué sedes no tienen una salida real, qué meses quedaron por debajo del SLA y qué contratos están a punto de renovarse solos.","datePublished":"2026-12-25","dateModified":"2026-12-25","inLanguage":"es","image":"https://inigogonzalezgarcia.github.io/assets/og/83-wan-connectivity-provider-review.png","url":"https://inigogonzalezgarcia.github.io/es/blog/83-wan-connectivity-provider-review.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/es/blog/83-wan-connectivity-provider-review.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/about.html","sameAs":["https://www.linkedin.com/in/igonzalez93","https://github.com/inigogonzalezgarcia"]},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/about.html","sameAs":["https://www.linkedin.com/in/igonzalez93","https://github.com/inigogonzalezgarcia"]},"isPartOf":{"@id":"https://inigogonzalezgarcia.github.io/es/blog/#blog"},"articleSection":"Herramientas de IT Ops"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://inigogonzalezgarcia.github.io/es/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://inigogonzalezgarcia.github.io/es/blog/"},{"@type":"ListItem","position":3,"name":"El almacén pagaba a dos operadores, y una sola excavadora cortó las dos líneas durante 192 minutos","item":"https://inigogonzalezgarcia.github.io/es/blog/83-wan-connectivity-provider-review.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="es">Saltar al contenido</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Principal"><a href="../journey.html"><span class="es">Viaje</span></a><a href="../about.html"><span class="es">Sobre mí</span></a><a href="../blog/" aria-current="page"><span class="es">Blog</span></a><a href="../guias.html"><span class="es">Guías</span></a><a href="../store.html"><span class="es">Servicios</span></a><a href="../recursos.html"><span class="es">Recursos</span></a><a href="../links.html"><span class="es">Links</span></a></nav>
+    <div class="head-actions">
+      <a class="search-btn" href="../search.html" aria-label="Buscar en la web"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="es">Menú</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../../blog/83-wan-connectivity-provider-review.html" hreflang="en" aria-label="Read this page in English" lang="en"><span data-l="es" class="on">ES</span> · <span data-l="en">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="es">Cerrar ×</span></button>
+  </div>
+  <nav aria-label="Menú"><a href="../journey.html"><span class="label">01</span><span class="es">Viaje</span></a><a href="../about.html"><span class="label">02</span><span class="es">Sobre mí</span></a><a href="../blog/"><span class="label">03</span><span class="es">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="es">Guías</span></a><a href="../store.html"><span class="label">05</span><span class="es">Servicios</span></a><a href="../recursos.html"><span class="label">06</span><span class="es">Recursos</span></a><a href="../links.html"><span class="label">07</span><span class="es">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="es">Contacto</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="./">Blog</a> · 83</p>
+    <h1><span class="es"><span class="h1-kw">Operadores WAN: SLA y respaldo real</span> El almacén pagaba a dos operadores, y una sola excavadora cortó las dos líneas durante 192 minutos</span></h1>
+    <p class="lede"><span class="es">La revisión, publicada con datos ficticios de un importador con 26 circuitos y 14 sedes, encuentra qué sedes no tienen una salida real, qué meses quedaron por debajo del SLA y qué contratos están a punto de renovarse solos.</span></p><p class="label post-meta"><span class="es">Herramientas de IT Ops</span> · <span class="es">25 dic 2026</span> · <span class="es">3 min</span></p>
+  </div>
+</section>
+
+<section class="section post">
+  <div class="wrap post-grid">
+    <article class="prose">
+      <figure class="post-fig"><a href="https://github.com/inigogonzalezgarcia/83-wan-connectivity-provider-review" target="_blank" rel="noopener noreferrer"><img src="../../assets/blog/83.webp" alt="Informe de 83-wan-connectivity-provider-review con los datos ficticios de la demo" width="1000" height="820" decoding="async"></a><figcaption class="small muted"><span class="es">Informe que genera el repo con los datos ficticios de la demo.</span></figcaption></figure>
+      <div class="es" lang="es">
+<p>El martes 17 de noviembre, a las 7:06, un almacén de Getafe perdió sus dos líneas a la vez. Las había contratado con dos operadores para que eso no pudiera pasar. Unas obras habían cortado una canalización, y las dos iban por ella: el segundo operador alquila el último tramo al primero. El almacén estuvo sin red 3 horas y 12 minutos. La revisión de proveedores de conectividad publicada con este artículo lo pone en lo alto de su lista. Es un proyecto de código abierto que funciona con datos de ejemplo de un importador ficticio de artículos para casa y jardín.</p>
+<p>Una línea de respaldo es un gasto en una factura hasta el día en que hace falta. La revisión lee cada circuito con su operador, su última milla y su contrato, los cortes y el tráfico que ha medido la monitorización y lo que informa cada operador, y hace dos preguntas: si la línea principal de una sede cae esta mañana, ¿hay de verdad otra salida?, y ¿recibe la empresa el servicio que paga?</p>
+<h2>Los respaldos que no lo son</h2>
+<p>Siete de las 14 sedes tienen dos circuitos sin nada en común. Además de Getafe, la oficina de Lyon tiene una sola línea para 55 personas, y en Milán nadie sabe por dónde van las dos que hay. Dos conmutaciones llevan más de seis meses sin probarse. En Zaragoza el respaldo funciona, pero da 60 Mbps y la hora punta necesita 122.</p>
+<h2>El servicio que nadie reclamó</h2>
+<p>Entre septiembre y noviembre hubo 11 cortes, y siete meses de circuito acabaron por debajo de la disponibilidad del contrato. Seis de esos créditos no se han reclamado: todavía se pueden pedir 925,50 euros, 390 de ellos solo hasta el 30 de diciembre, y otros 110 se han perdido porque pasó la fecha. En dos casos el operador informa de un mes mejor que el que midió la monitorización. En Sevilla, la misma fibra se ha dañado tres veces en tres meses.</p>
+<h2>Las llamadas que se cortan</h2>
+<p>El centro de atención telefónica de Valencia tiene otro de los avisos rojos. En el pico sus llamadas necesitan 16 Mbps, la línea reserva 10 para la voz y se pierde el 3,4 % de los paquetes. La parte de los contratos hace menos ruido: la línea de Milán se renueva sola si nadie avisa a más tardar el 5 de enero, y dos circuitos, 850 euros al mes, se siguen pagando en un almacén que ya ha cerrado.</p>
+<p>La demo saca 9 de 26 circuitos (34,6 %) sin nada que corregir, 3,8 puntos más que en la revisión anterior, con 7 hallazgos rojos y 20 ámbar y seis decisiones: dar al almacén una segunda salida que sea independiente de verdad, arreglar la voz, enviar las reclamaciones, decidir los contratos, llevar el SLA a la reunión de servicio y probar las conmutaciones.</p>
+<h2>Cómo usarlo con datos reales</h2>
+<p>Un exportador de solo lectura saca de Zabbix los cortes y el tráfico de la hora punta. Los circuitos salen de los contratos y las facturas, y las dos columnas que merece la pena pedir al operador son de quién es la última milla y por dónde entra en el edificio. Funciona con Python y sin dependencias externas, y genera un informe web, un dosier de una página para la reunión de servicio y ficheros CSV con los circuitos, las sedes, el SLA mes a mes, los créditos por reclamar, los contratos por fecha de preaviso y una línea por operador. El repositorio trae también una lista de preguntas para hacer a un operador antes de firmar y después de un corte. Los datos de la demo son ficticios: la empresa, los operadores, los precios y las cifras.</p>
+<h2>De dónde sale</h2>
+<p>La herramienta nace de gestionar proveedores de conectividad para oficinas de varios países, de trabajar con redes IP/MPLS con calidad de servicio, de negociar contratos y seguir los SLA, y de supervisar pruebas de recuperación. La lección que me quedo: dos operadores no son dos caminos hasta que alguien ha comparado los mapas de ruta.</p>
+<p>¿Quieres llevarlo a tu entorno o adaptarlo a tu caso? <a href="../about.html#contacto">Escríbeme</a> y lo vemos.</p>
+      </div>
+      
+      <div class="news-box">
+        <p class="label kicker">Tech Career Lab · newsletter</p>
+        <p class="news-box-t"><span class="es">¿Te ha servido? Cada dos semanas envío una idea práctica para perfiles IT: LinkedIn, proyectos, networking y procesos de selección.</span></p>
+        <a class="btn" href="../recursos.html"><span class="es">Apúntate y llévate las 33 ideas</span> →</a>
+      </div>
+      <section class="author-box" aria-label="Iñigo González"><span class="author-mark" aria-hidden="true">IG</span><div><p class="label kicker"><span class="es">Autor</span></p><p class="author-n"><a href="../about.html" rel="author">Iñigo González</a></p><p class="author-t"><span class="es">En operaciones IT desde 2015: consultoría, retail de lujo, sanidad, industria y servicios financieros. Publico guías paso a paso y herramientas de código abierto.</span></p><p class="author-l"><a href="../journey.html"><span class="es">Mi trayectoria</span></a><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="me noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/igonzalez93" target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a></p></div></section>
+      <div class="comments" id="comments" data-repo="inigogonzalezgarcia/inigogonzalezgarcia.github.io" data-repo-id="R_kgDOVCsNKA" data-category="Announcements" data-category-id="DIC_kwDOVCsNKM4DONm9" data-term="blog/83-wan-connectivity-provider-review"><p class="label kicker"><span class="es">Comentarios</span></p><p class="small muted"><span class="es">Los comentarios funcionan con GitHub Discussions (giscus). Solo se cargan si pulsas el botón, y para escribir hace falta una cuenta de GitHub.</span></p><button class="btn" type="button" data-load-comments><span class="es">Cargar los comentarios</span></button></div><script src="../../assets/comments.js" defer></script>
+    </article>
+    <aside class="post-aside">
+      <p class="label muted"><span class="es">El repositorio</span></p>
+      <p class="repo-name">83-wan-connectivity-provider-review</p>
+      <a class="btn" href="https://github.com/inigogonzalezgarcia/83-wan-connectivity-provider-review" target="_blank" rel="noopener noreferrer"><span class="es">Ver en GitHub</span> ↗</a>
+      <p class="muted small"><span class="es">Datos ficticios. Nada de código, datos ni sistemas de ninguna empresa.</span></p>
+      <p class="label muted"><span class="es">Sigue por aquí</span></p><ul class="next-links"><li><a href="../guias/redes.html"><span class="es">Guías de Redes</span></a></li><li><a href="../guias.html#empieza-aqui"><span class="es">Rutas para empezar en IT</span></a></li><li><a href="../error-codes.html"><span class="es">Códigos de error y eventos</span></a></li></ul>
+      <div class="share">
+        <p class="label muted"><span class="es">Compartir</span></p>
+        <div class="share-row es" lang="es"><a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Finigogonzalezgarcia.github.io%2Fes%2Fblog%2F83-wan-connectivity-provider-review.html" target="_blank" rel="noopener noreferrer" aria-label="Compartir en LinkedIn">LinkedIn</a><a class="share-btn" href="https://x.com/intent/post?url=https%3A%2F%2Finigogonzalezgarcia.github.io%2Fes%2Fblog%2F83-wan-connectivity-provider-review.html&amp;text=El%20almac%C3%A9n%20pagaba%20a%20dos%20operadores%2C%20y%20una%20sola%20excavadora%20cort%C3%B3%20las%20dos%20l%C3%ADneas%20durante%20192%20minutos%20%C2%B7%20I%C3%B1igo%20Gonz%C3%A1lez" target="_blank" rel="noopener noreferrer" aria-label="Compartir en X">X</a><a class="share-btn" href="https://wa.me/?text=El%20almac%C3%A9n%20pagaba%20a%20dos%20operadores%2C%20y%20una%20sola%20excavadora%20cort%C3%B3%20las%20dos%20l%C3%ADneas%20durante%20192%20minutos%20%C2%B7%20I%C3%B1igo%20Gonz%C3%A1lez%20https%3A%2F%2Finigogonzalezgarcia.github.io%2Fes%2Fblog%2F83-wan-connectivity-provider-review.html" target="_blank" rel="noopener noreferrer" aria-label="Compartir en WhatsApp">WhatsApp</a><a class="share-btn" href="mailto:?subject=El%20almac%C3%A9n%20pagaba%20a%20dos%20operadores%2C%20y%20una%20sola%20excavadora%20cort%C3%B3%20las%20dos%20l%C3%ADneas%20durante%20192%20minutos%20%C2%B7%20I%C3%B1igo%20Gonz%C3%A1lez&amp;body=https%3A%2F%2Finigogonzalezgarcia.github.io%2Fes%2Fblog%2F83-wan-connectivity-provider-review.html" aria-label="Compartir en Email">Email</a><button class="share-btn" type="button" data-copy="https://inigogonzalezgarcia.github.io/es/blog/83-wan-connectivity-provider-review.html" data-copied="Enlace copiado">Copiar enlace</button><button class="share-btn" type="button" data-share="https://inigogonzalezgarcia.github.io/es/blog/83-wan-connectivity-provider-review.html" data-title="El almacén pagaba a dos operadores, y una sola excavadora cortó las dos líneas durante 192 minutos" hidden>Más…</button></div>
+        
+        <p class="share-msg small muted" role="status" aria-live="polite"></p>
+      </div>
+    </aside>
+  </div>
+  
+  <div class="wrap related">
+    <h2 class="label kicker related-h"><span class="es">Relacionado</span></h2>
+    <div class="related-grid"><a class="related-link" href="23-it-vendor-contract-tracker.html"><span class="label muted"><span class="es">Blog · 23</span></span><span class="related-t"><span class="es">La fecha más cara de un contrato de IT es la del preaviso; una revisión mensual la lleva al calendario</span></span></a><a class="related-link" href="47-multi-site-it-scorecard.html"><span class="label muted"><span class="es">Blog · 47</span></span><span class="related-t"><span class="es">Una oficina se quedó sin su único técnico local y la resolución en el primer contacto cayó del 79% al 56%</span></span></a><a class="related-link" href="45-network-config-compliance.html"><span class="label muted"><span class="es">Blog · 45</span></span><span class="related-t"><span class="es">La revisión semanal de la red da por no conformes 8 de 34 equipos y halla telnet abierto y un cambio sin guardar</span></span></a><a class="related-link" href="../guias/proveedores-de-conectividad-inventario-de-circuitos-averias-y-sla.html"><span class="label muted"><span class="es">Guía · Sector 5</span></span><span class="related-t"><span class="es">Proveedores de conectividad: el inventario de circuitos, las averías con el operador y el SLA de cada mes</span></span></a><a class="related-link" href="../guias/lan-wan-y-wifi-conectar-plantas-y-sedes-de-varios-paises.html"><span class="label muted"><span class="es">Guía · Sector 4</span></span><span class="related-t"><span class="es">LAN, WAN y WiFi: conectar plantas y sedes de varios países</span></span></a><a class="related-link" href="../guias/cisco-salas-de-comunicaciones-de-una-sede-con-sala-de-trading.html"><span class="label muted"><span class="es">Guía · Sector 5</span></span><span class="related-t"><span class="es">Cisco: switches, routers y salas de comunicaciones de una sede con sala de trading</span></span></a></div>
+  </div>
+  <div class="wrap post-nav">
+    <a class="post-nav-link prev" href="82-runbook-freshness-review.html"><span class="label muted"><span class="es">Anterior</span></span><span><span class="es">El runbook de guardia nombraba un servidor retirado en marzo, y 58 cafeterías estuvieron 94 minutos sin cobrar con tarjeta</span></span></a>
+    <span></span>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="es">Operaciones IT, Modern Workplace e infraestructura desde Madrid. Herramientas abiertas, guías y un simulador gratis para practicar.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="es">Escríbeme</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="es">Herramientas</span></dt><dd>83</dd></div><div><dt><span class="es">Guías</span></dt><dd>219</dd></div><div><dt><span class="es">En IT desde</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Pie de página">
+      <div class="foot-col"><p class="foot-h label"><span class="es">La web</span></p><ul><li><a href="../journey.html"><span class="es">Viaje</span></a></li><li><a href="../about.html"><span class="es">Sobre mí</span></a></li><li><a href="../blog/"><span class="es">Blog</span></a></li><li><a href="../guias.html"><span class="es">Guías</span></a></li><li><a href="../store.html"><span class="es">Servicios</span></a></li><li><a href="../recursos.html"><span class="es">Recursos</span></a></li><li><a href="../search.html"><span class="es">Buscar</span></a></li><li><a href="https://inigogonzalezgarcia.github.io/es/feed.xml">RSS</a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Proyectos</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://fx-trading-lab.pages.dev/" target="_blank" rel="noopener noreferrer">Lab de Inversión <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://fx-trading-lab.pages.dev/backtests/leer-un-informe" target="_blank" rel="noopener noreferrer"><span class="es">Lab · cómo leer un backtest</span> <span aria-hidden="true">↗</span></a></li><li><a href="https://emss-studio.pages.dev/" target="_blank" rel="noopener noreferrer">EMSS <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/makina" target="_blank" rel="noopener noreferrer"><span class="es">EMSS · sesiones de màkina</span> <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/hard-techno" target="_blank" rel="noopener noreferrer"><span class="es">EMSS · set de hard techno</span> <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/hardcore" target="_blank" rel="noopener noreferrer"><span class="es">EMSS · set de hardcore</span> <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="es">Herramientas en GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="es">Gratis</span></p><ul><li><a href="../guias.html"><span class="es">Guías IT paso a paso</span></a></li><li><a href="../error-codes.html"><span class="es">Códigos de error y eventos</span></a></li><li><a href="../recursos.html"><span class="es">33 ideas y newsletter</span></a></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/about" target="_blank" rel="noopener noreferrer">SysAdmin Desks: qué es <span aria-hidden="true">↗</span></a></span></li><li><span class="es"><a href="https://sysadmindesksbyigg.pages.dev/faq" target="_blank" rel="noopener noreferrer">Preguntas frecuentes <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="es">Aviso legal</span></a></li><li><a href="../privacidad.html"><span class="es">Privacidad y cookies</span></a></li><li><a href="../condiciones.html"><span class="es">Condiciones</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="es">Preferencias de cookies</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="es">Hecha a mano en HTML, CSS y Python · Analítica solo si la aceptas</span></span>
+      <a class="foot-up" href="#top"><span class="es">Volver arriba</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../../assets/data.js"></script>
+<script src="../../assets/app.js"></script>
+<script src="../../assets/consent.js"></script>
+<script src="../../assets/xmas.js" defer></script>
+</body>
+</html>
