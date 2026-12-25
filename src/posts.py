@@ -4660,4 +4660,68 @@ Un exportador de solo lectura saca de Confluence Cloud las páginas con sus due�
 
 La herramienta nace de escribir runbooks y procedimientos y formar a otros para usarlos, de ser el responsable de los procesos de incidencias, cambios y problemas, de liderar la respuesta técnica en incidencias graves y de administrar Confluence y Jira. La lección que me quedo: un runbook que ha fallado se corrige antes de cerrar la incidencia, porque la siguiente persona de guardia abrirá la misma página."""),
 
+dict(n="83", repo="83-wan-connectivity-provider-review", date="2026-12-25", cat="tools",
+ title_en="The warehouse paid two operators for its lines, and one digger cut both for 192 minutes",
+ title_es="El almacén pagaba a dos operadores, y una sola excavadora cortó las dos líneas durante 192 minutos",
+ seo_title_en="WAN provider review: SLA and real backups · Iñigo González",
+ seo_title_es="Operadores WAN: SLA y respaldo real · Iñigo González",
+ seo_desc="Monthly review of WAN and Internet providers: backups that share a duct, months below the SLA, credits to claim, full lines and notice dates.",
+ seo_desc_es="Revisión mensual de operadores WAN e Internet: respaldos que comparten zanja, meses bajo el SLA, créditos por reclamar y fechas de preaviso.",
+ dek_en="The review, published with fictional data from an importer with 26 circuits and 14 sites, finds which sites have no real way out, which months fell below the SLA and which contracts are about to renew by themselves.",
+ dek_es="La revisión, publicada con datos ficticios de un importador con 26 circuitos y 14 sedes, encuentra qué sedes no tienen una salida real, qué meses quedaron por debajo del SLA y qué contratos están a punto de renovarse solos.",
+ en="""
+On Tuesday 17 November, at 7:06, a warehouse in Getafe lost its two lines at the same time. It had bought them from two operators so that this could not happen. Roadworks had cut a duct, and both went through it: the second operator rents the last stretch from the first. The warehouse had no network for 3 hours and 12 minutes. The connectivity provider review published with this post puts it at the top of its list. It is an open-source project that runs on sample data from a fictional importer of home and garden goods.
+
+A backup line is a cost on an invoice until the day it is needed. The review reads every circuit with its operator, its last mile and its contract, the outages and the traffic that monitoring has measured, and what each operator reports, and asks two questions: if the main line of a site goes down this morning, is there really another way out, and is the company getting the service it pays for?
+
+## The backups that are not
+
+Seven of the 14 sites have two circuits with nothing in common. Besides Getafe, the Lyon office has one line for 55 people, and in Milan nobody knows which way its two lines go. Two failovers have not been tested in more than six months. In Zaragoza the backup works, but it gives 60 Mbps and the busy hour needs 122.
+
+## The service nobody claimed
+
+There were 11 outages between September and November, and seven circuit-months ended below the availability in the contract. Six of those credits have not been claimed: 925.50 euros can still be asked for, 390 of them only until 30 December, and another 110 are lost because the date passed. In two cases the operator reports a better month than the one monitoring measured. In Seville the same fibre has been damaged three times in three months.
+
+## The calls that break up
+
+The contact centre in Valencia has another of the red findings. At the peak its calls need 16 Mbps, the line has 10 reserved for voice, and 3.4 % of the packets are dropped. The contract part is quieter: the line in Milan renews by itself unless somebody gives notice by 5 January, and two circuits, 850 euros a month, are still paid at a depot that has closed.
+
+The demo scores 9 of 26 circuits (34.6 %) with nothing to fix, 3.8 points up on the last review, with 7 red and 20 amber findings and six decisions: give the warehouse a second way out that is really separate, fix the voice, send the claims, decide the contracts, take the SLA to the service review and test the failovers.
+
+## How to use it with real data
+
+A read-only exporter reads the outages and the busy-hour traffic from Zabbix. The circuits come from the contracts and the invoices, and the two columns worth asking the operator for are who owns the last mile and where it enters the building. It runs on Python with no external dependencies and produces a web report, a one-page pack for the service review and CSV files with the circuits, the sites, the SLA month by month, the credits to claim, the contracts by notice date and a line for each operator. The repository also has a list of questions to ask an operator before signing and after an outage. The demo data is fictional: the company, the operators, the prices and the figures.
+
+## Where it comes from
+
+The tool comes from managing connectivity providers for offices in several countries, from IP/MPLS networks with quality of service, from negotiating contracts and following up SLAs, and from supervising disaster recovery tests. The lesson I keep: two operators are not two paths until somebody has compared the route maps.
+""",
+ es="""
+El martes 17 de noviembre, a las 7:06, un almacén de Getafe perdió sus dos líneas a la vez. Las había contratado con dos operadores para que eso no pudiera pasar. Unas obras habían cortado una canalización, y las dos iban por ella: el segundo operador alquila el último tramo al primero. El almacén estuvo sin red 3 horas y 12 minutos. La revisión de proveedores de conectividad publicada con este artículo lo pone en lo alto de su lista. Es un proyecto de código abierto que funciona con datos de ejemplo de un importador ficticio de artículos para casa y jardín.
+
+Una línea de respaldo es un gasto en una factura hasta el día en que hace falta. La revisión lee cada circuito con su operador, su última milla y su contrato, los cortes y el tráfico que ha medido la monitorización y lo que informa cada operador, y hace dos preguntas: si la línea principal de una sede cae esta mañana, ¿hay de verdad otra salida?, y ¿recibe la empresa el servicio que paga?
+
+## Los respaldos que no lo son
+
+Siete de las 14 sedes tienen dos circuitos sin nada en común. Además de Getafe, la oficina de Lyon tiene una sola línea para 55 personas, y en Milán nadie sabe por dónde van las dos que hay. Dos conmutaciones llevan más de seis meses sin probarse. En Zaragoza el respaldo funciona, pero da 60 Mbps y la hora punta necesita 122.
+
+## El servicio que nadie reclamó
+
+Entre septiembre y noviembre hubo 11 cortes, y siete meses de circuito acabaron por debajo de la disponibilidad del contrato. Seis de esos créditos no se han reclamado: todavía se pueden pedir 925,50 euros, 390 de ellos solo hasta el 30 de diciembre, y otros 110 se han perdido porque pasó la fecha. En dos casos el operador informa de un mes mejor que el que midió la monitorización. En Sevilla, la misma fibra se ha dañado tres veces en tres meses.
+
+## Las llamadas que se cortan
+
+El centro de atención telefónica de Valencia tiene otro de los avisos rojos. En el pico sus llamadas necesitan 16 Mbps, la línea reserva 10 para la voz y se pierde el 3,4 % de los paquetes. La parte de los contratos hace menos ruido: la línea de Milán se renueva sola si nadie avisa a más tardar el 5 de enero, y dos circuitos, 850 euros al mes, se siguen pagando en un almacén que ya ha cerrado.
+
+La demo saca 9 de 26 circuitos (34,6 %) sin nada que corregir, 3,8 puntos más que en la revisión anterior, con 7 hallazgos rojos y 20 ámbar y seis decisiones: dar al almacén una segunda salida que sea independiente de verdad, arreglar la voz, enviar las reclamaciones, decidir los contratos, llevar el SLA a la reunión de servicio y probar las conmutaciones.
+
+## Cómo usarlo con datos reales
+
+Un exportador de solo lectura saca de Zabbix los cortes y el tráfico de la hora punta. Los circuitos salen de los contratos y las facturas, y las dos columnas que merece la pena pedir al operador son de quién es la última milla y por dónde entra en el edificio. Funciona con Python y sin dependencias externas, y genera un informe web, un dosier de una página para la reunión de servicio y ficheros CSV con los circuitos, las sedes, el SLA mes a mes, los créditos por reclamar, los contratos por fecha de preaviso y una línea por operador. El repositorio trae también una lista de preguntas para hacer a un operador antes de firmar y después de un corte. Los datos de la demo son ficticios: la empresa, los operadores, los precios y las cifras.
+
+## De dónde sale
+
+La herramienta nace de gestionar proveedores de conectividad para oficinas de varios países, de trabajar con redes IP/MPLS con calidad de servicio, de negociar contratos y seguir los SLA, y de supervisar pruebas de recuperación. La lección que me quedo: dos operadores no son dos caminos hasta que alguien ha comparado los mapas de ruta.
+"""),
+
 ]

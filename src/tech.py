@@ -100,7 +100,7 @@ TECH = [
    ["freeradius-wifi", "cisco-wap", "wifi-de-huespedes", "mikrotik-routeros-7", "lan-wan-y-wifi", "proveedores-de-conectividad"]),
   ("Locales pequeños y proxy", "Small sites and proxy", "Tiendas, restaurantes y oficinas sin nadie de IT en el sitio.", "Shops, restaurants and offices with nobody from IT on site.",
    ["mikrotik-y-tp-link-omada", "tp-link-archer", "router-4g", "cisco-anyconnect", "squid-proxy"])],
- "45 79 53 78 26", ["otros"]),
+ "83 45 79 53 78 26", ["otros"]),
 
 ("sql-server", "SQL Server", "SQL Server",
  "Guías de SQL Server: copias y mantenimiento", "SQL Server guides: backups and upkeep",
