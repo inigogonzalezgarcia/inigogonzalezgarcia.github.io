@@ -14756,7 +14756,7 @@ El PMS es el centro: casi todos los sistemas del hotel le preguntan o le envían
 | Sistema | Qué intercambia con el PMS |
 |---|---|
 | TPV (restaurante, bar, spa) | Consulta del huésped y **cargo a habitación** ([guía de PMS hotelero](pms-hotelero-soporte-interfaces-y-cargo-a-habitacion-desde-el-tpv.html)) |
-| Cerraduras | Codificar la tarjeta al hacer el check-in, anularla al hacer el check-out |
+| Cerraduras | Codificar la tarjeta al hacer el [check-in en el PMS](pms-hotelero-soporte-interfaces-y-cargo-a-habitacion-desde-el-tpv.html#el-check-in-paso-a-paso), anularla al hacer el check-out |
 | Centralita | Llamadas facturables al folio, despertador, estado de habitación desde el teléfono |
 | IPTV | Mensaje de bienvenida con el nombre, idioma, factura en pantalla |
 | WiFi de huéspedes | Acceso con número de habitación y apellido |
@@ -14852,7 +14852,7 @@ The PMS is the centre: almost every system in the hotel asks it something or sen
 | System | What it exchanges with the PMS |
 |---|---|
 | POS (restaurant, bar, spa) | Guest lookup and **room charge** ([hotel PMS guide](pms-hotelero-soporte-interfaces-y-cargo-a-habitacion-desde-el-tpv.html)) |
-| Door locks | Encode the card at check-in, cancel it at check-out |
+| Door locks | Encode the card at [check-in in the PMS](pms-hotelero-soporte-interfaces-y-cargo-a-habitacion-desde-el-tpv.html#the-check-in-step-by-step), cancel it at check-out |
 | PBX | Billable calls to the folio, wake-up calls, room status from the phone |
 | IPTV | Welcome message with the name, language, bill on screen |
 | Guest WiFi | Access with room number and surname |
@@ -15329,17 +15329,33 @@ The POS has an address from **VLAN 20** (offices), not 30: someone moved it to a
 """)
 
 # ---------------------------------------------------------------- Sector 1 · Hotel PMS
-g(slug="pms-hotelero-soporte-interfaces-y-cargo-a-habitacion-desde-el-tpv", topic="pms-hotel", date="2026-10-27",
-  title_es="PMS hotelero: soporte, interfaces y el cargo a habitación desde el TPV",
-  title_en="Hotel PMS: support, interfaces and room charges from the POS",
-  seo_title_en="Hotel PMS: interfaces and room charges · Iñigo González",
-  seo_title_es="PMS hotelero: interfaces y cargo a habitación · Iñigo González",
-  dek_es="Qué es el PMS y por qué todo el hotel depende de él, cómo viaja un cargo del restaurante al folio del huésped, la tabla de correspondencias entre puntos de venta y códigos de transacción, los motivos por los que un cargo se rechaza y qué revisar antes de la auditoría nocturna.",
-  dek_en="What the PMS is and why the whole hotel depends on it, how a restaurant charge travels to the guest's folio, the mapping table between outlets and transaction codes, the reasons a charge is rejected and what to check before the night audit.",
+g(slug="pms-hotelero-soporte-interfaces-y-cargo-a-habitacion-desde-el-tpv", topic="pms-hotel", date="2026-10-27", updated="2026-12-26",
+  title_es="PMS hotelero: el check-in, las interfaces y el cargo a habitación desde el TPV",
+  title_en="Hotel PMS: check-in, interfaces and room charges from the POS",
+  seo_title_en="Hotel PMS: check-in, keys and room charges · Iñigo González",
+  seo_title_es="PMS hotelero: check-in y cargo a habitación · Iñigo González",
+  seo_desc="Hotel PMS check-in step by step: six points where it stops, keys, guest registration in Spain, and room charges from the POS that get rejected.",
+  dek_es="Qué es el PMS y por qué todo el hotel depende de él, qué pasa en cada paso del check-in y qué mirar cuando se para, cómo viaja un cargo del restaurante al folio del huésped, la tabla de correspondencias entre puntos de venta y códigos de transacción, los motivos por los que un cargo se rechaza y qué revisar antes de la auditoría nocturna.",
+  dek_en="What the PMS is and why the whole hotel depends on it, what happens at each step of the check-in and what to look at when it stops, how a restaurant charge travels to the guest's folio, the mapping table between outlets and transaction codes, the reasons a charge is rejected and what to check before the night audit.",
   es="""
+## Respuesta rápida: el check-in en el PMS
+
+El check-in cambia la reserva de «llega hoy» a «alojado», y ese cambio avisa a los demás sistemas del hotel. Cuando se para, casi siempre es uno de estos seis puntos:
+
+| Paso | Se para porque | Quién lo resuelve |
+|---|---|---|
+| 1. Buscar la llegada | La reserva no ha entrado desde la web o la agencia | IT: la interfaz con el channel manager |
+| 2. Asignar habitación | La habitación sigue sucia o sin revisar en el PMS | Recepción con pisos |
+| 3. Leer el documento | El lector no responde o no rellena la ficha | IT: el lector y su programa |
+| 4. Garantía de pago | El datáfono no contesta, o falta un prepago | IT el datáfono; recepción el prepago |
+| 5. Grabar la tarjeta | El codificador o la interfaz de cerraduras | IT |
+| 6. Confirmar | La centralita, la televisión o la WiFi no se enteran | IT: la interfaz de cada una |
+
+En España hay un paso más: comunicar los datos de los viajeros antes de 24 horas. El detalle de cada uno está en el [apartado 2](#el-check-in-paso-a-paso).
+
 ## Qué vas a conseguir
 
-Entender el PMS lo bastante para dar soporte a recepción sin ser recepcionista, y resolver el ticket que más se repite entre el restaurante y la recepción: \"no me deja cargar a la habitación\". El ejemplo usa términos de **Oracle OPERA**, el PMS más extendido en cadenas; otros PMS tienen las mismas piezas con otros nombres. También he dado soporte en **Acigrup**, **Avalon** y **CQR**, habituales en hoteles españoles: el folio, los códigos de transacción y la interfaz con el TPV funcionan igual.
+Entender el PMS lo bastante para dar soporte a recepción sin ser recepcionista, saber en qué paso se ha parado un check-in y resolver el ticket que más se repite entre el restaurante y la recepción: \"no me deja cargar a la habitación\". El ejemplo usa términos de **Oracle OPERA**, el PMS más extendido en cadenas; otros PMS tienen las mismas piezas con otros nombres. También he dado soporte en **Acigrup**, **Avalon** y **CQR**, habituales en hoteles españoles: el folio, los códigos de transacción y la interfaz con el TPV funcionan igual.
 
 ## Antes de empezar
 
@@ -15355,7 +15371,56 @@ Entender el PMS lo bastante para dar soporte a recepción sin ser recepcionista,
 - **Interfaces**: los otros sistemas se conectan al PMS a través de un servidor de interfaces (en OPERA, **IFC8**) o de su API en la nube (**OHIP** en OPERA Cloud), con protocolos como **FIAS**.
 - **Auditoría nocturna**: el cierre del día. Pasa los cargos de habitación, cambia la fecha del hotel y saca los informes. Si una interfaz tiene cargos pendientes, se quedan fuera del día.
 
-## 2. Cómo viaja un cargo a habitación
+## 2. El check-in, paso a paso
+
+Los nombres de los menús cambian de un PMS a otro. En OPERA Cloud se hace desde **Front Desk › Arrivals**; en Acigrup, Avalon, CQR y los demás el orden es el mismo.
+
+1. **Buscar la llegada.** Por apellido o número de reserva. Si el huésped enseña una confirmación y no aparece, mira en el channel manager si la reserva salió hacia el PMS y con qué error. Lo habitual es un tipo de habitación o una tarifa sin correspondencia, como con los puntos de venta del TPV.
+2. **Asignar habitación.** Hace falta una habitación asignada, y el PMS avisa si no está limpia o, en los hoteles que lo usan, revisada. Ese estado lo cambia pisos desde su aplicación o desde el teléfono de la habitación. Si pisos dice que está lista y el PMS que no, lo que falla es esa interfaz.
+3. **Identificar.** El lector de documentos rellena la ficha. Si deja de hacerlo, prueba el lector con su propio programa antes de tocar el PMS: así sabes de qué lado está.
+4. **Garantía de pago.** Preautorización con la tarjeta o cobro por adelantado. Con ciertas reglas de prepago el PMS no deja seguir hasta que el pago está apuntado, y eso no es una avería.
+5. **Tarjeta de la puerta.** El PMS pide la tarjeta al sistema de cerraduras y **espera su respuesta**. Si el codificador está apagado, el PMS parece colgado y no lo está.
+6. **Confirmar.** La reserva pasa a alojada y sale el aviso de entrada: la centralita abre las llamadas, la televisión saluda por el nombre, la WiFi acepta habitación y apellido, y el TPV ya puede cargar.
+
+:::ui PMS · Recepción · Llegadas de hoy
+> Recepción › Llegadas › 27/10/2026
+= 214 · García, M. · Revisada: [x] Alojado
+= 305 · Smith, J. · Sucia: [ ] En espera de pisos
+= 118 · Rossi, L. · Revisada: [ ] Tarjeta sin respuesta del codificador
+= Sin habitación · Dubois, C.: [ ] Pendiente de prepago
+:::
+
+De los tres que esperan, solo el de la 118 es un ticket de IT.
+
+### El check-in está hecho y algo no funciona
+
+| Síntoma | Causa probable | Qué haces |
+|---|---|---|
+| La primera tarjeta dejó de abrir al hacer la segunda | Se grabó como **nueva** y no como **copia**: una tarjeta nueva anula las anteriores | Se graban las dos otra vez: la primera nueva y la segunda copia |
+| La tarjeta no abre desde el principio | Fecha u hora del sistema de cerraduras, o pila de la cerradura | Prueba otra tarjeta en la misma puerta y la misma tarjeta en otra |
+| El TPV no encuentra al huésped | El aviso de entrada no llegó al TPV, o el PMS no contesta | Estado de la interfaz (apartado 6) |
+| La WiFi no acepta habitación y apellido | El apellido se escribió con tildes, dos apellidos o el nombre delante | Prueba con el apellido exacto de la ficha |
+| Tras un cambio de habitación, la televisión saluda a otro | El cambio se hizo con la interfaz caída | Se reenvía la entrada de esa habitación desde el PMS |
+
+### El registro de viajeros en España
+
+El hotel tiene que comunicar los datos al Ministerio del Interior por **SES.HOSPEDAJES** en un máximo de **24 horas**, y no solo al entrar: también cuando se hace o se anula la reserva. En Cataluña se envían a la web de los **Mossos d'Esquadra**. En el País Vasco, confirma el canal con el hotel antes de configurar nada. El parte lo firman los mayores de 14 años.
+
+Muchos PMS lo envían solos. A IT le toca que ese envío no falle en silencio:
+
+- Quién recibe el aviso cuando un envío se rechaza, con nombre. Un buzón que nadie lee no cuenta.
+- Una revisión diaria: entradas de ayer en el PMS frente a envíos aceptados. Los dos números tienen que coincidir.
+- La caducidad de la contraseña o del certificado que usa la conexión, en el calendario.
+
+Esto explica la parte técnica. Qué datos se piden y cuánto se guardan lo decide el responsable legal del hotel.
+
+### Si cae el PMS con gente en recepción
+
+1. La **lista de llegadas y de habitaciones libres**, impresa o en PDF fuera del PMS. Se saca sola varias veces al día: si hay que pedirla cuando ya ha caído, no existe.
+2. Los datos del huésped en papel, y las tarjetas grabadas desde el programa de cerraduras.
+3. Al volver, los check-in se meten **en orden** y con su hora, y se comprueba que dos huéspedes no han acabado en la misma habitación.
+
+## 3. Cómo viaja un cargo a habitación
 
 1. El camarero cierra la mesa y elige **Cargo a habitación**. Escribe el número de habitación (o el apellido).
 2. El TPV envía una **consulta** al PMS: ¿quién está alojado en la 214?
@@ -15364,7 +15429,7 @@ Entender el PMS lo bastante para dar soporte a recepción sin ser recepcionista,
 5. El TPV envía el **cargo**: importe, desglose por tipo (comida, bebida), punto de venta, número de ticket y la reserva.
 6. El PMS lo apunta en el folio con el código de transacción que corresponde y contesta con un OK. Si contesta con un rechazo, el TPV lo muestra y la venta sigue abierta.
 
-## 3. La tabla de correspondencias
+## 4. La tabla de correspondencias
 
 Cada punto de venta del TPV, y cada tipo de venta dentro de él, se corresponde con un código de transacción del PMS. Si falta una fila, el cargo se rechaza.
 
@@ -15379,17 +15444,17 @@ Cada punto de venta del TPV, y cada tipo de venta dentro de él, se corresponde 
 
 La terraza se abrió la semana pasada y nadie añadió su fila: todos sus cargos a habitación fallan. Es el motivo número uno cuando un punto de venta nuevo \"no carga\" y los demás sí.
 
-## 4. El ticket: \"no me deja cargar a la habitación\"
+## 5. El ticket: \"no me deja cargar a la habitación\"
 
 | Lo que dice el TPV | Causa probable | Qué haces |
 |---|---|---|
 | Habitación no encontrada | El huésped ya ha hecho el check-out, o se ha cambiado de habitación | Recepción confirma la habitación actual; si ya se fue, se cobra en el momento |
 | Huésped sin crédito / no admite cargos | La reserva está marcada como **No Post** (sin cargos) o ha superado el límite de crédito | Lo decide recepción, no IT: suele ser un huésped sin tarjeta de garantía |
-| Código de transacción no válido | Falta la correspondencia del punto de venta (apartado 3) | Se añade la fila con el responsable de contabilidad y se reenvía el cargo |
-| Sin respuesta del PMS / tiempo de espera | La interfaz está caída | Apartado 5 |
+| Código de transacción no válido | Falta la correspondencia del punto de venta (apartado 4) | Se añade la fila con el responsable de contabilidad y se reenvía el cargo |
+| Sin respuesta del PMS / tiempo de espera | La interfaz está caída | Apartado 6 |
 | Cargo duplicado | El TPV reintentó tras un tiempo de espera y el primer cargo sí llegó | Recepción anula uno en el folio; se revisa el tiempo de espera de la interfaz |
 
-## 5. Cuando la interfaz está caída
+## 6. Cuando la interfaz está caída
 
 :::ui PMS · Interfaces · Estado
 > Configuración › Interfaces › Estado de las interfaces
@@ -15405,17 +15470,35 @@ IPTV                Conectada       Último mensaje: 27/10/2026 14:04:02
 4. **Los cargos pendientes**: al reconectar, el TPV reenvía los cargos que no pudo entregar (según cómo esté configurado). Se comprueba en el folio de dos o tres huéspedes que han llegado una sola vez.
 5. Si sigue caída, el proveedor del TPV con la hora exacta del último mensaje.
 
-## 6. Antes de la auditoría nocturna
+## 7. Antes de la auditoría nocturna
 
 - Todas las interfaces conectadas y sin cargos pendientes de enviar.
 - Los cierres de caja de los puntos de venta hechos: un cargo que llega después de la auditoría cae en el día siguiente.
 - Los rechazos del día revisados con recepción: cada uno es un importe que alguien tiene que cobrar.
 
-## 7. Lo que revisas cada mes
+## 8. Lo que revisas cada mes
 
 - La tabla de correspondencias frente a los puntos de venta que existen de verdad (los nuevos, añadidos; los cerrados, retirados).
 - Los usuarios del PMS: altas con su rol, bajas el último día. El PMS tiene datos personales y de pago de los huéspedes.
 - Las versiones del servidor de interfaces y de cada interfaz, con sus proveedores.
+
+## Preguntas frecuentes
+
+### ¿Qué diferencia hay entre check-in y pre-check-in?
+
+El pre-check-in recoge los datos y a veces el pago antes de llegar, desde la web o el móvil. La reserva sigue como llegada: el huésped no está alojado, y no puede cargar nada, hasta que se hace el check-in.
+
+### ¿Se puede hacer el check-in si la habitación no está lista?
+
+Depende de cómo esté configurado el PMS: unos avisan y dejan seguir, otros ponen la reserva en espera. Lo prudente es no confirmar hasta que lo esté, porque el check-in ya activa la tarjeta, el teléfono y los cargos.
+
+### ¿Cómo hago el check-in en Acigrup, Avalon o CQR?
+
+Con los mismos seis pasos y otros nombres en los menús. Para el botón exacto, el manual de tu versión o el soporte del fabricante. Esta guía sirve para saber en qué paso se ha parado y a quién llamar.
+
+### El huésped está alojado y el restaurante no puede cargarle
+
+El check-in está bien y el problema está entre el TPV y el PMS. Sigue la tabla del apartado 5.
 
 ## Siguientes pasos
 
@@ -15424,9 +15507,24 @@ IPTV                Conectada       Último mensaje: 27/10/2026 14:04:02
 - La de **IPTV en hotel** usa la interfaz con el PMS para el mensaje de bienvenida y la factura en pantalla.
 """,
   en="""
+## Quick answer: the check-in in the PMS
+
+The check-in changes the reservation from \"arriving today\" to \"in house\", and that change tells the hotel's other systems. When it stops, it is nearly always one of these six points:
+
+| Step | It stops because | Who fixes it |
+|---|---|---|
+| 1. Find the arrival | The reservation has not come in from the website or the agency | IT: the channel manager interface |
+| 2. Assign a room | The room is still dirty or not inspected in the PMS | Reception with housekeeping |
+| 3. Read the document | The scanner does not answer or does not fill in the form | IT: the scanner and its software |
+| 4. Payment guarantee | The card terminal does not answer, or a prepayment is missing | IT the terminal; reception the prepayment |
+| 5. Encode the key card | The encoder or the door lock interface | IT |
+| 6. Confirm | The PBX, the TV or the WiFi never find out | IT: each one's interface |
+
+In Spain there is one more step: reporting the guests' details within 24 hours. Each one is explained in [section 2](#the-check-in-step-by-step).
+
 ## What you'll get
 
-Understanding the PMS well enough to support the front office without being a receptionist, and solving the most repeated ticket between the restaurant and reception: \"it won't let me charge it to the room\". The example uses **Oracle OPERA** terms, the most widespread PMS in hotel chains; other PMSs have the same pieces under other names. I have also given support on **Acigrup**, **Avalon** and **CQR**, common in Spanish hotels: the folio, the transaction codes and the interface to the POS work the same way.
+Understanding the PMS well enough to support the front office without being a receptionist, knowing at which step a check-in has stopped, and solving the most repeated ticket between the restaurant and reception: \"it won't let me charge it to the room\". The example uses **Oracle OPERA** terms, the most widespread PMS in hotel chains; other PMSs have the same pieces under other names. I have also given support on **Acigrup**, **Avalon** and **CQR**, common in Spanish hotels: the folio, the transaction codes and the interface to the POS work the same way.
 
 ## Before you start
 
@@ -15442,7 +15540,56 @@ Understanding the PMS well enough to support the front office without being a re
 - **Interfaces**: the other systems connect to the PMS through an interface server (in OPERA, **IFC8**) or its cloud API (**OHIP** in OPERA Cloud), with protocols such as **FIAS**.
 - **Night audit**: the end of the day. It posts room charges, rolls the hotel date and produces the reports. If an interface has pending charges, they miss the day.
 
-## 2. How a room charge travels
+## 2. The check-in, step by step
+
+Menu names change from one PMS to another. In OPERA Cloud it is done from **Front Desk › Arrivals**; in Acigrup, Avalon, CQR and the rest the order is the same.
+
+1. **Find the arrival.** By surname or reservation number. If the guest shows a confirmation and it is not there, check in the channel manager whether the reservation left for the PMS and with which error. It is usually a room type or a rate with no mapping, as with the POS outlets.
+2. **Assign a room.** A room has to be assigned, and the PMS warns if it is not clean or, in hotels that use it, inspected. Housekeeping changes that status from their app or from the room phone. If housekeeping says it is ready and the PMS says it is not, that interface is what is failing.
+3. **Identify.** The document scanner fills in the form. If it stops doing so, try the scanner with its own software before you touch the PMS: that tells you which side it is on.
+4. **Payment guarantee.** A pre-authorisation on the card or a payment in advance. With some prepayment rules the PMS will not go on until the payment is posted, and that is not a fault.
+5. **The door key.** The PMS asks the door lock system for the card and **waits for its answer**. If the encoder is switched off, the PMS looks frozen and it is not.
+6. **Confirm.** The reservation becomes in house and the guest-in message goes out: the PBX opens calls, the TV greets by name, the WiFi accepts room and surname, and the POS can post charges.
+
+:::ui PMS · Front desk · Today's arrivals
+> Front desk › Arrivals › 27/10/2026
+= 214 · García, M. · Inspected: [x] In house
+= 305 · Smith, J. · Dirty: [ ] Waiting for housekeeping
+= 118 · Rossi, L. · Inspected: [ ] Key with no answer from the encoder
+= No room · Dubois, C.: [ ] Prepayment pending
+:::
+
+Of the three waiting, only the one in 118 is an IT ticket.
+
+### The check-in is done and something does not work
+
+| Symptom | Likely cause | What you do |
+|---|---|---|
+| The first card stopped opening when the second was made | It was encoded as **new** and not as a **duplicate**: a new key cancels the earlier ones | Encode both again: the first as new and the second as a duplicate |
+| The card has never opened the door | Date or time of the lock system, or the battery in the lock | Try another card on the same door, and the same card on another |
+| The POS cannot find the guest | The guest-in message never reached the POS, or the PMS does not answer | Interface status (section 6) |
+| The WiFi does not accept room and surname | The surname was typed with accents, two surnames or the first name in front | Try the exact surname on the profile |
+| After a room move, the TV greets somebody else | The move was made while the interface was down | Send the check-in of that room again from the PMS |
+
+### Registering guests in Spain
+
+The hotel has to report the details to the Ministry of the Interior through **SES.HOSPEDAJES** within **24 hours**, and not only on arrival: also when the reservation is made or cancelled. In Catalonia they go to the **Mossos d'Esquadra** website. In the Basque Country, confirm the channel with the hotel before you configure anything. Everybody over 14 signs the form.
+
+Many PMSs send it by themselves. The IT part is making sure it does not fail in silence:
+
+- Who gets the alert when a submission is rejected, by name. A mailbox nobody reads does not count.
+- A daily check: yesterday's arrivals in the PMS against accepted submissions. The two numbers have to match.
+- The expiry of the password or certificate the connection uses, in the calendar.
+
+This covers the technical side. Which details are collected and how long they are kept is for the hotel's legal contact to decide.
+
+### If the PMS goes down with people at reception
+
+1. The **list of arrivals and free rooms**, printed or as a PDF outside the PMS. It is produced automatically several times a day: if you have to ask for it once the PMS is down, it does not exist.
+2. The guest's details on paper, and the cards encoded from the door lock software.
+3. When it is back, the check-ins go in **in order** and with their time, and somebody checks that two guests have not ended up in the same room.
+
+## 3. How a room charge travels
 
 1. The waiter closes the table and picks **Room charge**. They type the room number (or the surname).
 2. The POS sends an **inquiry** to the PMS: who is staying in 214?
@@ -15451,7 +15598,7 @@ Understanding the PMS well enough to support the front office without being a re
 5. The POS sends the **charge**: amount, breakdown by type (food, beverage), outlet, receipt number and the reservation.
 6. The PMS posts it to the folio with the matching transaction code and answers OK. If it answers with a rejection, the POS shows it and the sale stays open.
 
-## 3. The mapping table
+## 4. The mapping table
 
 Each POS outlet, and each sale type within it, maps to a PMS transaction code. If a row is missing, the charge is rejected.
 
@@ -15466,17 +15613,17 @@ Each POS outlet, and each sale type within it, maps to a PMS transaction code. I
 
 The terrace opened last week and nobody added its row: all its room charges fail. It is the number one reason a new outlet \"won't post\" while the others do.
 
-## 4. The ticket: \"it won't let me charge it to the room\"
+## 5. The ticket: \"it won't let me charge it to the room\"
 
 | What the POS says | Likely cause | What you do |
 |---|---|---|
 | Room not found | The guest has checked out, or moved room | Reception confirms the current room; if they have left, take payment there and then |
 | Guest has no credit / no posting allowed | The reservation is flagged **No Post** or is over its credit limit | Reception decides, not IT: usually a guest without a guarantee card |
-| Invalid transaction code | The outlet's mapping is missing (section 3) | Add the row with the accounting lead and resend the charge |
-| No answer from the PMS / timeout | The interface is down | Section 5 |
+| Invalid transaction code | The outlet's mapping is missing (section 4) | Add the row with the accounting lead and resend the charge |
+| No answer from the PMS / timeout | The interface is down | Section 6 |
 | Duplicate charge | The POS retried after a timeout and the first charge did arrive | Reception voids one on the folio; review the interface timeout |
 
-## 5. When the interface is down
+## 6. When the interface is down
 
 :::ui PMS · Interfaces · Status
 > Configuration › Interfaces › Interface status
@@ -15492,17 +15639,35 @@ IPTV                Connected       Last message: 27/10/2026 14:04:02
 4. **The pending charges**: on reconnecting, the POS resends the charges it couldn't deliver (depending on how it is configured). Check on two or three guests' folios that they arrived exactly once.
 5. If it is still down, the POS vendor with the exact time of the last message.
 
-## 6. Before the night audit
+## 7. Before the night audit
 
 - Every interface connected with no charges waiting to be sent.
 - The outlets' end-of-day closes done: a charge arriving after the audit lands on the next day.
 - The day's rejections reviewed with reception: each one is an amount someone has to collect.
 
-## 7. What you review each month
+## 8. What you review each month
 
 - The mapping table against the outlets that actually exist (new ones added; closed ones removed).
 - PMS users: joiners with their role, leavers on their last day. The PMS holds guests' personal and payment data.
 - The versions of the interface server and of each interface, with their vendors.
+
+## Frequently asked questions
+
+### What is the difference between check-in and pre-check-in?
+
+Pre-check-in collects the details, and sometimes the payment, before arrival, from the website or the phone. The reservation is still an arrival: the guest is not in house, and cannot charge anything, until the check-in is done.
+
+### Can I check in a guest if the room is not ready?
+
+It depends on how the PMS is set up: some warn and let you go on, others put the reservation in a queue. The careful option is not to confirm until it is ready, because the check-in already turns on the key, the phone and the charges.
+
+### How do I check in with Acigrup, Avalon or CQR?
+
+With the same six steps and other names in the menus. For the exact button, use the manual of your version or the vendor's support. This guide is for knowing at which step it stopped and who to call.
+
+### The guest is in house and the restaurant cannot charge them
+
+The check-in is fine and the problem is between the POS and the PMS. Follow the table in section 5.
 
 ## Next steps
 

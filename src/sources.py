@@ -10,6 +10,11 @@ GMSA = MS + "windows-server/identity/ad-ds/manage/group-managed-service-accounts
 ARUBA = "https://arubanetworking.hpe.com/techdocs/AOS-Switch/16.11/"
 
 SOURCES = {
+"pms-hotelero": [
+ ("Oracle", "https://docs.oracle.com/en/industries/hospitality/opera-cloud/25.4/ocsuh/t_checking_in_multiple_reservations_mass_check_in.htm", "OPERA Cloud: check-in de varias reservas y estado de las habitaciones", "OPERA Cloud: checking in several reservations and room status"),
+ ("Oracle", "https://docs.oracle.com/en/industries/hospitality/integration-platform/ohipu/c_property_interfaces.htm", "Interfaces del PMS: IFC8, FIAS y XML_POS", "PMS property interfaces: IFC8, FIAS and XML_POS"),
+ ("Ministerio del Interior", "https://www.interior.gob.es/opencms/es/servicios-al-ciudadano/hospedajes-y-alquiler-de-vehiculos/", "Registro de viajeros y SES.HOSPEDAJES", "Guest registration and SES.HOSPEDAJES (in Spanish)"),
+],
 "active-directory-comprobar-la-salud": [
  (ML, MS + "windows-server/administration/windows-commands/dcdiag", "dcdiag: todas las pruebas y sus parámetros", "dcdiag: every test and its parameters"),
  (ML, MS + "troubleshoot/windows-server/active-directory/diagnose-replication-failures", "Diagnosticar fallos de replicación de Active Directory", "Diagnose Active Directory replication failures"),

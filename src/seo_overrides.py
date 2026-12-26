@@ -73,6 +73,9 @@ POSTS_SEO = {
 }
 
 GUIDES_SEO = {
+    "pms-hotelero-soporte-interfaces-y-cargo-a-habitacion-desde-el-tpv": {
+        "es": "Check-in en el PMS de un hotel paso a paso: seis puntos donde se para, tarjetas, registro de viajeros y cargos a habitación rechazados desde el TPV.",
+    },
     "hotel-en-pre-apertura-checklist-de-it-hasta-el-dia-de-apertura": {
         "es": "Checklist IT para la pre-apertura de un hotel: calendario desde la apertura, red por usos, circuitos, interfaces con el PMS, pruebas de check-in y soporte.",
     },

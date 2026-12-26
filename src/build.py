@@ -1459,8 +1459,8 @@ def _ginline(t):
     t = html.escape(t)
     t = _re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
     t = _re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
-    # [text](other-guide.html): a link to another guide (local slugs only)
-    t = _re.sub(r"\[([^\[\]]+)\]\(((?:\.\./)?[a-z0-9-]+\.html)\)", r'<a href="\2">\1</a>', t)
+    # [text](other-guide.html): a link to another guide or to one of its sections (local slugs only)
+    t = _re.sub(r"\[([^\[\]]+)\]\(((?:\.\./)?[a-z0-9-]+\.html(?:#[a-z0-9-]+)?|#[a-z0-9-]+)\)", r'<a href="\2">\1</a>', t)
     # [text](https://sysadmindesksbyigg.pages.dev/...): a link to practise the guide in SysAdmin Desks (that host only)
     t = _re.sub(r"\[([^\[\]]+)\]\((https://sysadmindesksbyigg\.pages\.dev/[a-z0-9/-]*)\)", r'<a href="\2">\1</a>', t)
     # *text* → italics (menu names, statuses), never inside <code>
