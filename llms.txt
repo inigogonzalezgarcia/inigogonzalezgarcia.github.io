@@ -262,6 +262,7 @@ Every page exists in English and in Spanish (the Spanish copy is the same path u
 
 ## Tools (blog)
 
+- [IT showback and chargeback by cost centre](https://inigogonzalezgarcia.github.io/blog/84-it-showback-chargeback.html): IT showback and chargeback with FOCUS data: cost by department to the cent, shared services, unit costs and five conditions before charging.
 - [WAN provider review: SLA and real backups](https://inigogonzalezgarcia.github.io/blog/83-wan-connectivity-provider-review.html): Monthly review of WAN and Internet providers: backups that share a duct, months below the SLA, credits to claim, full lines and notice dates.
 - [Runbook review: stale, ownerless, missing](https://inigogonzalezgarcia.github.io/blog/82-runbook-freshness-review.html): Monthly runbook review: critical services with none, runbooks that failed in an incident, owners who left, broken links and passwords on the page.
 - [Privileged account vault review for CyberArk](https://inigogonzalezgarcia.github.io/blog/81-privileged-account-vault-review.html): Monthly privileged access review: accounts outside the vault, failing rotations, logons with no checkout, leavers in safes and local admin rights.

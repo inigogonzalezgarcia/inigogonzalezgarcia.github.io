@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en" class="no-js inner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: GitHub Pages cannot send custom HTTP headers, so only what works in <meta> is set here (CSP, referrer).
+     Pending until the site moves behind Cloudflare (needs a custom domain), because they only work as real HTTP headers:
+     CSP frame-ancestors / X-Frame-Options (clickjacking), X-Content-Type-Options, Permissions-Policy, HSTS,
+     Cross-Origin-Opener-Policy, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy.
+     No Subresource Integrity on gtag.js and Turnstile api.js: both are unversioned by design and change without notice
+     (Cloudflare says not to pin Turnstile with SRI); the CSP limits them to their exact origins instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://b6aad168.sibforms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com https://giscus.app; form-action 'self' https://formspree.io https://b6aad168.sibforms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>IT showback and chargeback by cost centre · Iñigo González</title>
+<meta name="description" content="IT showback and chargeback with FOCUS data: cost by department to the cent, shared services, unit costs and five conditions before charging.">
+<meta name="author" content="Iñigo González">
+<meta name="theme-color" content="#0e1a24">
+<link rel="canonical" href="https://inigogonzalezgarcia.github.io/blog/84-it-showback-chargeback.html">
+<link rel="alternate" hreflang="en" href="https://inigogonzalezgarcia.github.io/blog/84-it-showback-chargeback.html">
+<link rel="alternate" hreflang="es" href="https://inigogonzalezgarcia.github.io/es/blog/84-it-showback-chargeback.html">
+<link rel="alternate" hreflang="x-default" href="https://inigogonzalezgarcia.github.io/blog/84-it-showback-chargeback.html">
+<link rel="alternate" type="application/rss+xml" title="Iñigo González · IT tools and guides" href="https://inigogonzalezgarcia.github.io/feed.xml">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Iñigo González">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:type" content="article">
+<meta property="og:title" content="IT showback and chargeback by cost centre · Iñigo González">
+<meta property="og:description" content="IT showback and chargeback with FOCUS data: cost by department to the cent, shared services, unit costs and five conditions before charging.">
+<meta property="og:url" content="https://inigogonzalezgarcia.github.io/blog/84-it-showback-chargeback.html">
+<meta property="og:image" content="https://inigogonzalezgarcia.github.io/assets/og/84-it-showback-chargeback.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IT showback and chargeback by cost centre · Iñigo González">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/InterTight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/boot.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"A resort group wants to charge its departments for IT, and 12,889 euros of November have no owner","alternativeHeadline":"Un grupo de estaciones de esquí quiere cobrar la IT a sus departamentos, y 12.889 euros de noviembre no tienen dueño","description":"The tool, published with fictional data from a group with ski resorts, hotels and shops, shares out 70,517 euros of cloud and licences among 12 departments, and says whether the figures are good enough to charge anybody. For now, they are not.","datePublished":"2026-12-26","dateModified":"2026-12-26","inLanguage":"en","image":"https://inigogonzalezgarcia.github.io/assets/og/84-it-showback-chargeback.png","url":"https://inigogonzalezgarcia.github.io/blog/84-it-showback-chargeback.html","mainEntityOfPage":"https://inigogonzalezgarcia.github.io/blog/84-it-showback-chargeback.html","author":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/about.html","sameAs":["https://www.linkedin.com/in/igonzalez93","https://github.com/inigogonzalezgarcia"]},"publisher":{"@type":"Person","@id":"https://inigogonzalezgarcia.github.io/#person","name":"Iñigo González","url":"https://inigogonzalezgarcia.github.io/about.html","sameAs":["https://www.linkedin.com/in/igonzalez93","https://github.com/inigogonzalezgarcia"]},"isPartOf":{"@id":"https://inigogonzalezgarcia.github.io/blog/#blog"},"articleSection":"IT Ops tools"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://inigogonzalezgarcia.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://inigogonzalezgarcia.github.io/blog/"},{"@type":"ListItem","position":3,"name":"A resort group wants to charge its departments for IT, and 12,889 euros of November have no owner","item":"https://inigogonzalezgarcia.github.io/blog/84-it-showback-chargeback.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="en">Skip to content</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Iñigo González">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg>
+      <span class="brand-name">Iñigo González<small>IT Operations · Infra</small></span>
+    </a>
+    <nav class="top-nav label" aria-label="Main"><a href="../journey.html"><span class="en">Journey</span></a><a href="../about.html"><span class="en">About</span></a><a href="../blog/" aria-current="page"><span class="en">Blog</span></a><a href="../guias.html"><span class="en">Guides</span></a><a href="../store.html"><span class="en">Services</span></a><a href="../recursos.html"><span class="en">Resources</span></a><a href="../links.html"><span class="en">Links</span></a></nav>
+    <div class="head-actions">
+      <a class="search-btn" href="../search.html" aria-label="Search the site"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+      <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span class="en">Menu</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="lang-btn" id="langBtn" href="../es/blog/84-it-showback-chargeback.html" hreflang="es" aria-label="Leer esta página en español" lang="es"><span data-l="es">ES</span> · <span data-l="en" class="on">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="label">Iñigo González</span>
+    <button class="menu-btn" id="menuClose"><span class="en">Close ×</span></button>
+  </div>
+  <nav aria-label="Menu"><a href="../journey.html"><span class="label">01</span><span class="en">Journey</span></a><a href="../about.html"><span class="label">02</span><span class="en">About</span></a><a href="../blog/"><span class="label">03</span><span class="en">Blog</span></a><a href="../guias.html"><span class="label">04</span><span class="en">Guides</span></a><a href="../store.html"><span class="label">05</span><span class="en">Services</span></a><a href="../recursos.html"><span class="label">06</span><span class="en">Resources</span></a><a href="../links.html"><span class="label">07</span><span class="en">Links</span></a></nav>
+  <div class="menu-foot label">
+    <a href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+    <a href="../about.html#contacto"><span class="en">Contact</span> →</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <p class="label kicker"><a href="./">Blog</a> · 84</p>
+    <h1><span class="en"><span class="h1-kw">IT showback and chargeback by cost centre</span> A resort group wants to charge its departments for IT, and 12,889 euros of November have no owner</span></h1>
+    <p class="lede"><span class="en">The tool, published with fictional data from a group with ski resorts, hotels and shops, shares out 70,517 euros of cloud and licences among 12 departments, and says whether the figures are good enough to charge anybody. For now, they are not.</span></p><p class="label post-meta"><span class="en">IT Ops tools</span> · <span class="en">26 Dec 2026</span> · <span class="en">4 min read</span></p>
+  </div>
+</section>
+
+<section class="section post">
+  <div class="wrap post-grid">
+    <article class="prose">
+      <figure class="post-fig"><a href="https://github.com/inigogonzalezgarcia/84-it-showback-chargeback" target="_blank" rel="noopener noreferrer"><img src="../assets/blog/84.webp" alt="Report of 84-it-showback-chargeback from the fictional demo data" width="1000" height="820" decoding="async"></a><figcaption class="small muted"><span class="en">Report the repo builds from the fictional demo data.</span></figcaption></figure>
+      
+      <div class="en" lang="en">
+<p>The ticketing department of a group with ski resorts spent 12,586 euros of IT in November, 20 % over its budget. On a list of departments in the red it would be the first name, and the wrong one: it sold 38,900 season passes, against 14,200 in October, and each one cost 32 cents of IT instead of 62. Putting those two figures side by side is what the showback tool published with this post does. It is an open-source project that runs on sample data from a fictional company that wants to start charging its departments in January.</p>
+<p>Showback is telling each department what it uses. Chargeback is taking it from its budget. The arithmetic is the same, and what changes is how much a mistake costs. The tool shares out a month of Azure, Microsoft 365 and the service desk by cost centre, and then asks whether the result can be put in front of finance.</p>
+<h2>The money that belongs to nobody</h2>
+<p>Of the 70,517.05 euros of November, 81.7 % has an owner. The largest gap is the data platform: 7,558 euros in a resource group with no tag, because everybody uses it and nobody asked for it. The application of the equipment hire shops is tagged CC-230 instead of CC-320, and two digits the wrong way round leave 1,244 euros with no owner. Another 635 still go to a department that has closed.</p>
+<h2>The split nobody can defend</h2>
+<p>Networks, monitoring, containers and backup are shared, and they need a figure to be split with. For the backup, 3,088 euros, there is none. The containers are split with the hours of June, which still count the department that closed. And the online shop, 18 people, pays nothing of the network, because the list of people was made before it was on it. Any of the three is enough for a manager to send the statement back, and to be right.</p>
+<h2>The invoice that does not match</h2>
+<p>The Azure figure matches its invoice to the cent. The one of Microsoft 365 does not: the invoice is 1,420 euros higher than the licence list, so there is something bought that is not on it. If the departments were charged today, nobody would pay for that difference. The review also finds 2,209 euros a month of licences that nobody has.</p>
+<h2>Five conditions before charging</h2>
+<p>The tool gives a plain answer: charging can start when 95 % of the month has an owner, every invoice matches, every split uses current figures, no dispute has been waiting for more than 30 days and every department has somebody who signs. Only the last one is met. Until the five are, the file with the entries for finance is called a draft.</p>
+<p>The demo ends in red, with 2 red and 16 amber findings and six decisions. One of the amber ones is in a department that looks fine: the hotels are 15 % under their budget, and each booking costs them 12 % more than in October.</p>
+<h2>How to use it with real data</h2>
+<p>The cost comes from a FOCUS export, the open format for cloud bills that Azure and other providers offer. A converter reads the files already downloaded and connects to nothing. The other file it needs is the list of cost centres that finance has. The rules, the figures for the shared services, the licences, the invoices and what each department sells can be added little by little. It runs on Python with no external dependencies and produces a web report, a page for the meeting with finance, a statement for each department and CSV files with every line and where it went. The departments and the money with no owner always add up to the total, to the cent. The demo data is fictional: the company, the prices and the figures.</p>
+<h2>Where it comes from</h2>
+<p>The tool comes from setting up showback and chargeback of IT cost, working with unit costs, using Azure Cost Management and FOCUS exports, and keeping licence and supplier costs under control. The lesson I keep: show the figures for a few months before charging anybody, because the first statement always comes back with corrections, and it is better if it comes back free.</p>
+<p>Want to bring it to your environment or adapt it to your case? <a href="../about.html#contacto">Get in touch</a> and we can look at it together.</p>
+      </div>
+      <div class="news-box">
+        <p class="label kicker">Tech Career Lab · newsletter</p>
+        <p class="news-box-t"><span class="en">Found this useful? Every two weeks I send one practical idea for IT professionals: LinkedIn, projects, networking and hiring processes.</span></p>
+        <a class="btn" href="../recursos.html"><span class="en">Sign up and get the 33 ideas</span> →</a>
+      </div>
+      <section class="author-box" aria-label="Iñigo González"><span class="author-mark" aria-hidden="true">IG</span><div><p class="label kicker"><span class="en">Author</span></p><p class="author-n"><a href="../about.html" rel="author">Iñigo González</a></p><p class="author-t"><span class="en">In IT operations since 2015: consulting, luxury retail, healthcare, manufacturing and financial services. I publish step-by-step guides and open-source tools.</span></p><p class="author-l"><a href="../journey.html"><span class="en">My background</span></a><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="me noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/igonzalez93" target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a></p></div></section>
+      <div class="comments" id="comments" data-repo="inigogonzalezgarcia/inigogonzalezgarcia.github.io" data-repo-id="R_kgDOVCsNKA" data-category="Announcements" data-category-id="DIC_kwDOVCsNKM4DONm9" data-term="blog/84-it-showback-chargeback"><p class="label kicker"><span class="en">Comments</span></p><p class="small muted"><span class="en">Comments run on GitHub Discussions (giscus). They load only when you press the button, and writing one needs a GitHub account.</span></p><button class="btn" type="button" data-load-comments><span class="en">Load comments</span></button></div><script src="../assets/comments.js" defer></script>
+    </article>
+    <aside class="post-aside">
+      <p class="label muted"><span class="en">The repository</span></p>
+      <p class="repo-name">84-it-showback-chargeback</p>
+      <a class="btn" href="https://github.com/inigogonzalezgarcia/84-it-showback-chargeback" target="_blank" rel="noopener noreferrer"><span class="en">View on GitHub</span> ↗</a>
+      <p class="muted small"><span class="en">Synthetic data. No employer code, data or systems.</span></p>
+      <p class="label muted"><span class="en">Where to go next</span></p><ul class="next-links"><li><a href="../guias/nube-y-automatizacion.html"><span class="en">Cloud, containers and automation guides</span></a></li><li><a href="../guias.html#empieza-aqui"><span class="en">Routes to start in IT</span></a></li><li><a href="../error-codes.html"><span class="en">Error codes and event IDs</span></a></li></ul>
+      <div class="share">
+        <p class="label muted"><span class="en">Share</span></p>
+        
+        <div class="share-row en" lang="en"><a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Finigogonzalezgarcia.github.io%2Fblog%2F84-it-showback-chargeback.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">LinkedIn</a><a class="share-btn" href="https://x.com/intent/post?url=https%3A%2F%2Finigogonzalezgarcia.github.io%2Fblog%2F84-it-showback-chargeback.html&amp;text=A%20resort%20group%20wants%20to%20charge%20its%20departments%20for%20IT%2C%20and%2012%2C889%20euros%20of%20November%20have%20no%20owner%20%C2%B7%20I%C3%B1igo%20Gonz%C3%A1lez" target="_blank" rel="noopener noreferrer" aria-label="Share on X">X</a><a class="share-btn" href="https://wa.me/?text=A%20resort%20group%20wants%20to%20charge%20its%20departments%20for%20IT%2C%20and%2012%2C889%20euros%20of%20November%20have%20no%20owner%20%C2%B7%20I%C3%B1igo%20Gonz%C3%A1lez%20https%3A%2F%2Finigogonzalezgarcia.github.io%2Fblog%2F84-it-showback-chargeback.html" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp">WhatsApp</a><a class="share-btn" href="mailto:?subject=A%20resort%20group%20wants%20to%20charge%20its%20departments%20for%20IT%2C%20and%2012%2C889%20euros%20of%20November%20have%20no%20owner%20%C2%B7%20I%C3%B1igo%20Gonz%C3%A1lez&amp;body=https%3A%2F%2Finigogonzalezgarcia.github.io%2Fblog%2F84-it-showback-chargeback.html" aria-label="Share on Email">Email</a><button class="share-btn" type="button" data-copy="https://inigogonzalezgarcia.github.io/blog/84-it-showback-chargeback.html" data-copied="Link copied">Copy link</button><button class="share-btn" type="button" data-share="https://inigogonzalezgarcia.github.io/blog/84-it-showback-chargeback.html" data-title="A resort group wants to charge its departments for IT, and 12,889 euros of November have no owner" hidden>More…</button></div>
+        <p class="share-msg small muted" role="status" aria-live="polite"></p>
+      </div>
+    </aside>
+  </div>
+  
+  <div class="wrap related">
+    <h2 class="label kicker related-h"><span class="en">Related</span></h2>
+    <div class="related-grid"><a class="related-link" href="43-azure-cost-rightsizing.html"><span class="label muted"><span class="en">Blog · 43</span></span><span class="related-t"><span class="en">Azure review finds 11,101 euros a month of savings and a reservation at 55% that was set to renew itself</span></span></a><a class="related-link" href="50-saas-licence-spend-review.html"><span class="label muted"><span class="en">Blog · 50</span></span><span class="related-t"><span class="en">A licence review finds EUR 223.7k of savings, starting with 180 people on E5 who use nothing beyond E3</span></span></a><a class="related-link" href="01-finops-cloud-cost-dashboard.html"><span class="label muted"><span class="en">Blog · 01</span></span><span class="related-t"><span class="en">A cloud cost dashboard flags a last-week spike in development EC2 spend in 90 days of synthetic billing</span></span></a><a class="related-link" href="../guias/azure-cost-management-ambitos-presupuestos-etiquetas-reservas-focus-y-la-factura-que-se-dispara.html"><span class="label muted"><span class="en">Guide · Level 4</span></span><span class="related-t"><span class="en">Azure Cost Management: scopes, budgets, tags, reservations, FOCUS export and the month the bill jumps</span></span></a><a class="related-link" href="../guias/presupuesto-de-it-preparar-y-seguir-el-presupuesto-anual-en-una-empresa-multisede.html"><span class="label muted"><span class="en">Guide · Sector 4</span></span><span class="related-t"><span class="en">IT budget: preparing and tracking the annual budget of a company with sites in several countries</span></span></a><a class="related-link" href="../guias/business-case-de-it-opciones-costes-beneficios-medibles-y-la-decision-del-comite.html"><span class="label muted"><span class="en">Guide · Level 4</span></span><span class="related-t"><span class="en">IT business case: options, costs, measurable benefits, five-year TCO and the decision you ask the committee for</span></span></a></div>
+  </div>
+  <div class="wrap post-nav">
+    <a class="post-nav-link prev" href="83-wan-connectivity-provider-review.html"><span class="label muted"><span class="en">Previous</span></span><span><span class="en">The warehouse paid two operators for its lines, and one digger cut both for 192 minutes</span></span></a>
+    <span></span>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v16M17 9v16M17 9h7M17 17h5M24 17v8h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="10" cy="9" r="2.2" fill="#c4672b"/></svg><span>Iñigo González García</span></a>
+        <p class="foot-lede"><span class="en">IT operations, Modern Workplace and infrastructure from Madrid. Open tools, guides and a free simulator to practise.</span></p>
+        <div class="foot-cta">
+          <a class="btn foot-btn" href="../about.html#contacto"><span class="en">Get in touch</span> <span aria-hidden="true">→</span></a>
+          <a class="foot-social" href="https://www.linkedin.com/in/igonzalez93" rel="me noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="foot-social" href="https://github.com/inigogonzalezgarcia" rel="me noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="foot-stats"><div><dt><span class="en">Tools</span></dt><dd>84</dd></div><div><dt><span class="en">Guides</span></dt><dd>219</dd></div><div><dt><span class="en">In IT since</span></dt><dd>2015</dd></div></dl>
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div class="foot-col"><p class="foot-h label"><span class="en">The site</span></p><ul><li><a href="../journey.html"><span class="en">Journey</span></a></li><li><a href="../about.html"><span class="en">About</span></a></li><li><a href="../blog/"><span class="en">Blog</span></a></li><li><a href="../guias.html"><span class="en">Guides</span></a></li><li><a href="../store.html"><span class="en">Services</span></a></li><li><a href="../recursos.html"><span class="en">Resources</span></a></li><li><a href="../search.html"><span class="en">Search</span></a></li><li><a href="https://inigogonzalezgarcia.github.io/feed.xml">RSS</a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="en">Projects</span></p><ul><li><a href="https://sysadmindesksbyigg.pages.dev/" target="_blank" rel="noopener noreferrer">SysAdmin Desks <span aria-hidden="true">↗</span></a></li><li><a href="https://fx-trading-lab.pages.dev/" target="_blank" rel="noopener noreferrer">Lab de Inversión <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://fx-trading-lab.pages.dev/backtests/leer-un-informe" target="_blank" rel="noopener noreferrer"><span class="en">Lab · how to read a backtest</span> <span aria-hidden="true">↗</span></a></li><li><a href="https://emss-studio.pages.dev/" target="_blank" rel="noopener noreferrer">EMSS <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/makina" target="_blank" rel="noopener noreferrer"><span class="en">EMSS · màkina sets</span> <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/hard-techno" target="_blank" rel="noopener noreferrer"><span class="en">EMSS · hard techno set</span> <span aria-hidden="true">↗</span></a></li><li><a class="foot-sub" href="https://emss-studio.pages.dev/hardcore" target="_blank" rel="noopener noreferrer"><span class="en">EMSS · hardcore set</span> <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/inigogonzalezgarcia" target="_blank" rel="noopener noreferrer"><span class="en">Tools on GitHub</span> <span aria-hidden="true">↗</span></a></li></ul></div>
+      <div class="foot-col"><p class="foot-h label"><span class="en">Free</span></p><ul><li><a href="../guias.html"><span class="en">Step-by-step IT guides</span></a></li><li><a href="../error-codes.html"><span class="en">Error codes and event IDs</span></a></li><li><a href="../recursos.html"><span class="en">33 ideas and newsletter</span></a></li><li><span class="en"><a href="https://sysadmindesksbyigg.pages.dev/about#en" target="_blank" rel="noopener noreferrer">SysAdmin Desks: about <span aria-hidden="true">↗</span></a></span></li><li><span class="en"><a href="https://sysadmindesksbyigg.pages.dev/faq#en" target="_blank" rel="noopener noreferrer">Questions and answers <span aria-hidden="true">↗</span></a></span></li></ul></div>
+      <div class="foot-col"><p class="foot-h label">Legal</p><ul><li><a href="../aviso-legal.html"><span class="en">Legal notice</span></a></li><li><a href="../privacidad.html"><span class="en">Privacy and cookies</span></a></li><li><a href="../condiciones.html"><span class="en">Terms</span></a></li><li><button class="linkbtn" type="button" data-cookie-settings><span class="en">Cookie settings</span></button></li></ul></div>
+    </nav>
+    <div class="foot-bar label">
+      <span>© <span id="year">2026</span> Iñigo González García · Madrid</span>
+      <span class="foot-made"><span class="en">Hand-built in HTML, CSS and Python · Analytics only if you accept</span></span>
+      <a class="foot-up" href="#top"><span class="en">Back to top</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Iñigo González</p>
+</footer>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/consent.js"></script>
+<script src="../assets/xmas.js" defer></script>
+</body>
+</html>
