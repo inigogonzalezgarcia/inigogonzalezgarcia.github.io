@@ -29099,15 +29099,25 @@ $ & "C:\\Program Files\\GLPI-Agent\\glpi-agent.bat" --force --debug
 """)
 
 # ---------------------------------------------------------------- 1.x · Windows: user profiles
-g(slug="windows-11-perfil-temporal-o-danado-diagnostico-reparacion-y-datos-del-usuario", topic="windows", date="2026-11-03", updated="2026-12-14",
+g(slug="windows-11-perfil-temporal-o-danado-diagnostico-reparacion-y-datos-del-usuario", topic="windows", date="2026-11-03", updated="2026-12-26",
   title_es="Windows 11: perfil temporal o dañado, diagnóstico, reparación segura y los datos del usuario",
   title_en="Windows 11: temporary or corrupted user profile, diagnosis, a safe fix and the user's data",
-  seo_title_en="Windows 11: fix a temp (temporary) user profile · Iñigo González",
-  seo_title_es="Windows 11: arreglar un perfil temporal o dañado · Iñigo González",
+  seo_title_en="Windows 11 temp user profile fix (registry) · Iñigo González",
+  seo_title_es="Perfil temporal en Windows 11: arreglarlo · Iñigo González",
   dek_es="El usuario entra y no tiene escritorio ni archivos: reconocer un perfil temporal, leer los eventos del servicio de perfiles, las claves .bak de ProfileList, la reparación sin perder nada, un perfil nuevo con los datos copiados, OneDrive y cómo evitar que se repita.",
   dek_en="The user signs in and their desktop and files are gone: spotting a temporary profile, reading User Profile Service events, the ProfileList .bak keys, a fix that loses nothing, a new profile with the data copied across, OneDrive, and how to stop it happening again.",
   seo_desc="Windows 11 temporary or corrupted user profile: User Profile Service events, ProfileList .bak keys, a safe fix, recovering data and OneDrive folder backup.",
   es="""
+## Respuesta rápida: quitar el perfil temporal
+
+1. No guardes nada en esa sesión: se borra al cerrarla. Cierra sesión y **reinicia una vez**. Si el fallo fue puntual, el perfil vuelve solo.
+2. Si sigue igual, entra con **otra cuenta de administrador** y abre `regedit` en `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\ProfileList`.
+3. Exporta esa clave y copia la carpeta del usuario antes de tocar nada.
+4. Busca las dos claves con el mismo SID. Elimina la que apunta a `C:\\Users\\TEMP` y quita `.bak` del nombre de la otra.
+5. En la clave renombrada, deja `State` y `RefCount` a **0**. Reinicia y entra con la cuenta del usuario.
+
+Los archivos casi nunca se han perdido: siguen en la carpeta del usuario, dentro de `C:\\Users`. El detalle de cada paso, y qué hacer si el perfil está dañado de verdad, más abajo.
+
 ## Qué vas a conseguir
 
 Resolver el ticket "he encendido el portátil y no está nada: ni mi escritorio ni mis archivos". Sabrás distinguir un perfil temporal de un perfil dañado, arreglar el registro sin perder datos, crear un perfil nuevo con los archivos del usuario cuando el viejo no tiene arreglo y comprobar que OneDrive protege sus carpetas para que la próxima vez sea un susto de cinco minutos.
@@ -29260,6 +29270,28 @@ Lunes, 9:05. Laura Martín llama: escritorio vacío, Outlook pidiendo configurar
 
 En el ticket: SID, eventos, caso de `ProfileList`, cambios hechos, dónde está la copia y la comprobación final.
 
+## Preguntas frecuentes
+
+### ¿Se han perdido los archivos del usuario?
+
+Casi nunca. El perfil temporal es una carpeta aparte, `C:\\Users\\TEMP`. La de siempre sigue en `C:\\Users` con sus archivos. Lo que sí se pierde es lo que se guarde durante la sesión temporal.
+
+### He quitado el .bak y el perfil temporal ha vuelto
+
+Algo impide cargar `NTUSER.DAT` en cada inicio. Mira el evento **1500**, el espacio libre en `C:` y si un antivirus o una copia tienen abierto el archivo. Si nada de eso lo explica, el archivo está dañado: crea un perfil nuevo (apartado 5).
+
+### ¿Se puede arreglar sin tocar el registro?
+
+A veces basta con reiniciar. Si no, la alternativa es crear un perfil nuevo y copiar los datos, que tarda más pero no necesita renombrar claves.
+
+### ¿Cómo elimino un perfil sin provocar esto?
+
+Desde **Configuración avanzada del sistema › Perfiles de usuario**, que borra la carpeta y su clave a la vez. Borrar solo la carpeta es una de las causas del perfil temporal.
+
+### Les pasa a varios equipos a la vez
+
+Entonces no es un perfil dañado. Busca qué han recibido en común: una directiva que elimina perfiles antiguos, un cambio de FSLogix o de redirección de carpetas, o una actualización reciente.
+
 ## Siguientes pasos
 
 - La guía de [diagnóstico básico de un equipo lento o con errores](windows-diagnostico-basico-equipo-lento-o-con-errores.html) es la primera de este tema: disco, eventos, integridad del sistema e Intune.
@@ -29267,6 +29299,16 @@ En el ticket: SID, eventos, caso de `ProfileList`, cambios hechos, dónde está 
 - Si el perfil vive en un contenedor (escritorios virtuales en AVD o Citrix), la guía de [contenedores de perfil FSLogix](fslogix-contenedores-de-perfil-en-avd-y-citrix-vhdlocations-registros-perfil-bloqueado-y-tamano.html) cubre VHDLocations, los registros, el perfil bloqueado por otra sesión, el perfil temporal y el tamaño del disco.
 """,
   en="""
+## Quick answer: fix a temp profile in Windows 11
+
+1. Do not save anything in that session: it is deleted at sign-out. Sign out and **restart once**. If it was a one-off, the profile comes back by itself.
+2. If it does not, sign in with **another administrator account** and open `regedit` at `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\ProfileList`.
+3. Export that key and copy the user's folder before you touch anything.
+4. Find the two keys with the same SID. Delete the one that points to `C:\\Users\\TEMP` and remove `.bak` from the name of the other.
+5. In the renamed key, set `State` and `RefCount` to **0**. Restart and sign in as the user.
+
+The files are hardly ever lost: they are still in the user's folder, inside `C:\\Users`. Every step in detail, and what to do when the profile is really corrupted, is below.
+
 ## What you'll get
 
 Solving the ticket "I turned my laptop on and everything is gone: my desktop and my files". You will tell a temporary profile from a corrupted one, fix the registry without losing data, build a new profile with the user's files when the old one cannot be saved, and check that OneDrive protects their folders so next time it is a five-minute scare.
@@ -29418,6 +29460,28 @@ Monday, 9:05. Laura Martín calls: empty desktop, Outlook asking to be set up, h
 5. Laura signs in to her own desktop. Her Desktop pointed to `C:\\Users\\lmartin\\Desktop`: you open another ticket to turn on OneDrive folder backup on her device.
 
 In the ticket: SID, events, which `ProfileList` case, changes made, where the backup is and the final check.
+
+## Frequently asked questions
+
+### Have the user's files been lost?
+
+Hardly ever. The temporary profile is a separate folder, `C:\\Users\\TEMP`. The usual one is still in `C:\\Users` with its files. What does get lost is anything saved during the temporary session.
+
+### I removed .bak and the temp profile came back
+
+Something stops `NTUSER.DAT` from loading at every sign-in. Check event **1500**, the free space on `C:` and whether an antivirus or a backup has the file open. If none of that explains it, the file is corrupted: create a new profile (step 5).
+
+### Can I fix it without the registry?
+
+Sometimes a restart is enough. If not, the alternative is a new profile and copying the data across, which takes longer but needs no keys renamed.
+
+### How do I delete a profile without causing this?
+
+From **Advanced system settings › User Profiles**, which removes the folder and its key together. Deleting only the folder is one of the causes of a temporary profile.
+
+### It is happening on several devices at once
+
+Then it is not one corrupted profile. Look for what they have in common: a policy that deletes old profiles, a change to FSLogix or folder redirection, or a recent update.
 
 ## Next steps
 
@@ -42640,15 +42704,29 @@ In the ticket: port-channel and members with their state before and after, count
 - The [LAN, WAN and WiFi across floors and sites](lan-wan-y-wifi-conectar-plantas-y-sedes-de-varios-paises.html) guide describes the core and access design all of this fits into.
 """)
 
-g(slug="switches-hp-aruba-vlan-de-voz-lldp-med-trunk-lacp-enrutamiento-y-telefonos-en-la-vlan-de-datos", topic="switch-hp", date="2026-11-06", updated="2026-12-23",
+g(slug="switches-hp-aruba-vlan-de-voz-lldp-med-trunk-lacp-enrutamiento-y-telefonos-en-la-vlan-de-datos", topic="switch-hp", date="2026-11-06", updated="2026-12-26",
   title_es="Switches HP y Aruba: VLAN de voz con LLDP-MED, trunk LACP, enrutamiento entre VLANs, relay DHCP, SNMPv3 y teléfonos que arrancan en la VLAN de datos",
   title_en="HP and Aruba switches: voice VLAN with LLDP-MED, LACP trunk, inter-VLAN routing, DHCP relay, SNMPv3 and phones that boot into the data VLAN",
-  seo_title_en="Aruba switches: voice VLAN, LACP and routing · Iñigo González",
-  seo_title_es="Switches Aruba: voz, LACP y enrutamiento · Iñigo González",
+  seo_title_en="Aruba voice VLAN: AOS-S and AOS-CX setup · Iñigo González",
+  seo_title_es="VLAN de voz en Aruba: AOS-S y AOS-CX · Iñigo González",
   dek_es="En ArubaOS-Switch (2530 y 2930F): la VLAN de voz que el teléfono aprende por LLDP-MED, un trunk LACP hacia el núcleo, el 2930F enrutando entre VLANs con relay DHCP, SNMPv3, syslog y NTP, y los teléfonos IP que cogen IP de la VLAN de usuarios.",
   dek_en="On ArubaOS-Switch (2530 and 2930F): the voice VLAN the phone learns over LLDP-MED, an LACP trunk to the core, the 2930F routing between VLANs with DHCP relay, SNMPv3, syslog and NTP, and IP phones that pick up an address from the user VLAN.",
-  seo_desc="ArubaOS-Switch 2530/2930F: voice VLAN with LLDP-MED, LACP trunks, inter-VLAN routing, DHCP relay, SNMPv3, and IP phones landing in the data VLAN.",
+  seo_desc="Set up a voice VLAN on Aruba switches with LLDP-MED: commands for ArubaOS-Switch (2530, 2930F) and AOS-CX, and phones that land in the data VLAN.",
   es="""
+## Respuesta rápida: la VLAN de voz en un switch Aruba
+
+Son dos cosas: marcar la VLAN como **voice**, y que el puerto lleve los datos sin etiquetar y la voz etiquetada. El teléfono aprende la VLAN por **LLDP-MED**. Los comandos cambian según el sistema del switch:
+
+| | ArubaOS-Switch (2530, 2930F) | AOS-CX (6000, 6100, 6200, 6300) |
+|---|---|---|
+| Crear la VLAN de voz | `vlan 30` y dentro `voice` | `vlan 30` y dentro `voice` |
+| Voz en el puerto | `vlan 30 tagged 7` | `interface 1/1/7` y dentro `vlan trunk allowed 20,30` |
+| Datos en el puerto | `vlan 20 untagged 7` | `vlan trunk native 20` |
+| Comprobar la VLAN | `show vlans 30` (`Voice: Yes`) | `show vlan voice` |
+| Ver el teléfono | `show lldp info remote-device 7` | `show lldp neighbor-info 1/1/7` |
+
+`show version` dice cuál tienes: las versiones que empiezan por `WC.16` o `YA.16` son ArubaOS-Switch. El resto de la guía usa ese sistema.
+
 ## Qué vas a conseguir
 
 Dejar una planta con switches ArubaOS-Switch lista para teléfonos IP y con su propio enrutamiento: la VLAN de voz que el teléfono descubre solo por **LLDP-MED**, el enlace al núcleo con dos cables agregados por **LACP**, un 2930F que hace de puerta de enlace de las VLANs de la sede y reenvía el DHCP al servidor, y la gestión con SNMPv3, syslog y NTP. Y resolver el ticket clásico de una migración de telefonía: los teléfonos arrancan, cogen IP de la red de usuarios y no registran. Las guías de [VLANs, copia y firmware](switches-hp-aruba-vlans-copia-de-configuracion-firmware-y-puerto-a-100-mb.html) y de [LLDP, bucles y port-security](switches-hp-aruba-localizar-equipos-por-lldp-bucles-con-loop-protect-y-port-security.html) cubren lo básico; esta parte de ahí.
@@ -42829,6 +42907,24 @@ $ write memory
 
 En el ticket: puertos afectados, qué anunciaba el switch y qué faltaba, el cambio en la plantilla, cómo se reiniciaron los teléfonos y la IP de voz de uno de ellos como prueba.
 
+## Preguntas frecuentes
+
+### ¿Qué hace exactamente el comando voice?
+
+Dice al switch qué VLAN tiene que anunciar como VLAN de voz a los equipos que hablan LLDP-MED. No cambia los puertos: eso va aparte.
+
+### ¿El puerto va en modo trunk o en modo acceso?
+
+En ArubaOS-Switch no hay modos: el puerto es *untagged* en datos y *tagged* en voz. En AOS-CX se configura como trunk, con la VLAN de datos como nativa y la de voz entre las permitidas.
+
+### El teléfono coge primero una IP de datos y luego cambia
+
+Pidió la dirección antes de recibir el anuncio. En ArubaOS-Switch, `lldp fast-start-count 5` lo adelanta. Si el modelo no espera a LLDP, usa la opción DHCP de VLAN de su fabricante.
+
+### ¿Hace falta la VLAN de voz también en el uplink?
+
+Sí. Tiene que ir etiquetada hasta el equipo que hace de puerta de enlace. Si falta en el enlace al núcleo, el teléfono aprende la VLAN y se queda sin dirección.
+
 ## Siguientes pasos
 
 - La guía de [Cisco: EtherChannel, HSRP y relay DHCP](cisco-etherchannel-lacp-hsrp-relay-dhcp-y-un-miembro-del-port-channel-suspendido.html) es el mismo trabajo con IOS, y el otro extremo cuando el núcleo es Cisco.
@@ -42836,6 +42932,20 @@ En el ticket: puertos afectados, qué anunciaba el switch y qué faltaba, el cam
 - La de [Zabbix](zabbix-servidor-agente-2-plantillas-macros-dependencias-avisos-y-un-agente-no-disponible.html) usa el usuario SNMPv3 para vigilar puertos, el trunk y los errores.
 """,
   en="""
+## Quick answer: a voice VLAN on an Aruba switch
+
+It takes two things: marking the VLAN as **voice**, and a port that carries data untagged and voice tagged. The phone learns the VLAN over **LLDP-MED**. The commands depend on the switch's operating system:
+
+| | ArubaOS-Switch (2530, 2930F) | AOS-CX (6000, 6100, 6200, 6300) |
+|---|---|---|
+| Create the voice VLAN | `vlan 30`, then `voice` | `vlan 30`, then `voice` |
+| Voice on the port | `vlan 30 tagged 7` | `interface 1/1/7`, then `vlan trunk allowed 20,30` |
+| Data on the port | `vlan 20 untagged 7` | `vlan trunk native 20` |
+| Check the VLAN | `show vlans 30` (`Voice: Yes`) | `show vlan voice` |
+| See the phone | `show lldp info remote-device 7` | `show lldp neighbor-info 1/1/7` |
+
+`show version` tells you which one you have: versions starting with `WC.16` or `YA.16` are ArubaOS-Switch. The rest of the guide uses that system.
+
 ## What you'll get
 
 Getting a floor of ArubaOS-Switch switches ready for IP phones and with its own routing: the voice VLAN the phone discovers by itself over **LLDP-MED**, the core link with two cables bundled by **LACP**, a 2930F acting as the gateway for the site's VLANs and relaying DHCP to the server, and management with SNMPv3, syslog and NTP. And solving the classic ticket of a phone system migration: the phones boot, take an address from the user network and do not register. The [VLANs, backup and firmware](switches-hp-aruba-vlans-copia-de-configuracion-firmware-y-puerto-a-100-mb.html) and [LLDP, loops and port-security](switches-hp-aruba-localizar-equipos-por-lldp-bucles-con-loop-protect-y-port-security.html) guides cover the basics; this one starts from there.
@@ -43015,6 +43125,24 @@ $ write memory
 ! If a phone has the VLAN saved by hand in its local settings (a manual VLAN setting), it ignores LLDP-MED: remove it on the phone or in the provisioning profile.
 
 In the ticket: affected ports, what the switch was advertising and what was missing, the template change, how the phones were restarted and the voice IP of one of them as proof.
+
+## Frequently asked questions
+
+### What does the voice command actually do?
+
+It tells the switch which VLAN to advertise as the voice VLAN to devices that speak LLDP-MED. It does not change the ports: that is done separately.
+
+### Is the port in trunk mode or access mode?
+
+ArubaOS-Switch has no modes: the port is *untagged* in data and *tagged* in voice. On AOS-CX it is set up as a trunk, with the data VLAN as native and the voice one among those allowed.
+
+### The phone takes a data address first and then changes
+
+It asked for an address before it received the advertisement. On ArubaOS-Switch, `lldp fast-start-count 5` brings it forward. If the model does not wait for LLDP, use its vendor's DHCP VLAN option.
+
+### Does the uplink need the voice VLAN too?
+
+Yes. It has to be tagged all the way to the device acting as the gateway. If it is missing on the link to the core, the phone learns the VLAN and gets no address.
 
 ## Next steps
 

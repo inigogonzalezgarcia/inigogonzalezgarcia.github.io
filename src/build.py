@@ -722,8 +722,7 @@ import extras
 from pages import GISCUS, COMMENTS_ON
 # Posts and guides whose title and text stay as they are (decided 2-dic-2026), and the guide being measured until 28-dic-2026
 KEEP_POSTS = {"19", "22", "44", "14", "32", "10"}
-KEEP_GUIDES = {"active-directory-directiva-de-contrasenas-pso-bloqueos-y-la-cuenta-que-se-bloquea-cada-manana",
-               "windows-11-perfil-temporal-o-danado-diagnostico-reparacion-y-datos-del-usuario"}
+KEEP_GUIDES = {"active-directory-directiva-de-contrasenas-pso-bloqueos-y-la-cuenta-que-se-bloquea-cada-manana"}
 
 def post_h1(p):
     """The headline of a post, with what people search for (its search title) on a line above it, inside the same <h1>."""
@@ -2418,7 +2417,7 @@ post_date = {f'blog/{q["repo"]}.html': q.get("updated") or q["date"] for q in PO
 post_date.update({f'guias/{q["slug"]}.html': q.get("updated") or q["date"] for q in GUIDES})
 assert all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", q["updated"]) and q["updated"] >= q["date"] for q in POSTS + GUIDES if q.get("updated")), "bad updated date"
 post_date["guias.html"] = max(["2026-12-24"] + [q["date"] for q in GUIDES])
-post_date["error-codes.html"] = "2026-12-24"  # move it when src/codes.py changes
+post_date["error-codes.html"] = "2026-12-26"  # move it when src/codes.py changes
 for _t in tech.TECH: post_date[f"guias/{_t[0]}.html"] = max(["2026-12-24"] + [_guide(s)["date"] for g in _t[9] for s in g[4]])
 for _t in tech.PATHS: post_date[f"guias/{_t[0]}.html"] = "2026-12-24"  # move it when its steps change
 for _k in checklists.CHECKLISTS: post_date[f"guias/{_k[0]}.html"] = CHECK_DATE

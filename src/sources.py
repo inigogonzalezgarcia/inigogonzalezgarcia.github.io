@@ -97,6 +97,11 @@ SOURCES = {
  (ML, MS + "windows/win32/adschema/a-lastlogontimestamp", "El atributo Last-Logon-Timestamp", "The Last-Logon-Timestamp attribute"),
  (ML, MS + "windows-server/identity/ad-ds/get-started/adac/active-directory-recycle-bin", "Activar y usar la papelera de reciclaje de Active Directory", "Enable and use the Active Directory Recycle Bin"),
 ],
+"windows-11-perfil-temporal": [
+ (ML, MS + "windows/win32/shell/temporary-user-profiles", "Qué es un perfil temporal", "What a temporary user profile is"),
+ (ML, MS + "troubleshoot/windows-server/user-profiles-and-logon/troubleshoot-user-profiles-events", "Resolver problemas de perfiles con los eventos", "Troubleshoot user profiles with events"),
+ (ML, MS + "windows/win32/shell/about-user-profiles", "Los perfiles de usuario y NTUSER.DAT", "User profiles and NTUSER.DAT"),
+],
 "fslogix-contenedores": [
  (ML, MS + "fslogix/how-to-configure-profile-containers", "Configurar contenedores de perfil", "Configure profile containers"),
  (ML, MS + "fslogix/how-to-configure-storage-permissions", "Permisos del recurso compartido", "SMB storage permissions"),
@@ -109,6 +114,7 @@ SOURCES = {
  ("Certbot", "https://eff-certbot.readthedocs.io/en/stable/using.html", "Guía de Certbot: obtener y renovar certificados", "Certbot user guide: getting and renewing certificates"),
 ],
 "switches-hp-aruba-vlan-de-voz": [
+ ("HPE Aruba", "https://arubanetworking.hpe.com/techdocs/AOS-CX/10.13/PDF/l2_bridging_6300-6400.pdf", "AOS-CX 10.13, 6300 y 6400: VLAN y VLAN de voz (PDF)", "AOS-CX 10.13, 6300 and 6400: VLANs and voice VLANs (PDF)"),
  ("HPE Aruba", ARUBA + "Aruba%202930F&2930M%20Advanced%20Traffic%20Management%20Guide%20for%20AOS-S%2016.11.pdf", "2930F y 2930M, AOS-S 16.11: VLAN y VLAN de voz (PDF)", "2930F and 2930M, AOS-S 16.11: VLANs and voice VLANs (PDF)"),
  ("HPE Aruba", ARUBA + "Aruba%202930%20M&F%20Management%20and%20Configuration%20Guide%20for%20AOS-S%2016.11.pdf", "2930F y 2930M, AOS-S 16.11: LLDP, LACP y SNMP (PDF)", "2930F and 2930M, AOS-S 16.11: LLDP, LACP and SNMP (PDF)"),
 ],

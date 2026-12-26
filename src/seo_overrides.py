@@ -120,7 +120,7 @@ GUIDES_SEO = {
         "es": "SharePoint Online: sitio de equipo con grupo de Microsoft 365, tres niveles de permiso, uso compartido externo, versiones, papelera y PowerShell.",
     },
     "switches-hp-aruba-vlan-de-voz-lldp-med-trunk-lacp-enrutamiento-y-telefonos-en-la-vlan-de-datos": {
-        "es": "ArubaOS-Switch 2530/2930F: VLAN de voz con LLDP-MED, trunks LACP, enrutamiento entre VLANs, relay DHCP, SNMPv3 y teléfonos IP en la VLAN de datos.",
+        "es": "VLAN de voz en switches Aruba con LLDP-MED: comandos para ArubaOS-Switch (2530, 2930F) y AOS-CX, y teléfonos que se quedan en la VLAN de datos.",
     },
     "fortigate-revision-de-reglas-contador-de-usos-reglas-sin-uso-any-any-reglas-tapadas-dueno-y-caducidad": {
         "es": "Revisión de políticas de FortiGate: Hit Count y Last Used, reglas sin uso y any-any, reglas tapadas, Policy Lookup, dueños y horarios que caducan.",
