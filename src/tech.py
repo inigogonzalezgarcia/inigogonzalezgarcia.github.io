@@ -250,7 +250,7 @@ TECH = [
    ["terraform-modulo", "ansible-primer", "puppet-servidor"]),
   ("AWS y Azure", "AWS and Azure", "Cuentas, red y coste: lo que hay que ordenar antes del primer servidor.", "Accounts, network and cost: what to sort out before the first server.",
    ["amazon-aws", "azure-cost-management"])],
- "06 07 01 43 05", []),
+ "84 06 07 01 43 05", []),
 ]
 
 PATHS = [

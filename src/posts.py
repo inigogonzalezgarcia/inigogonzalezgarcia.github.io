@@ -4724,4 +4724,76 @@ Un exportador de solo lectura saca de Zabbix los cortes y el tráfico de la hora
 La herramienta nace de gestionar proveedores de conectividad para oficinas de varios países, de trabajar con redes IP/MPLS con calidad de servicio, de negociar contratos y seguir los SLA, y de supervisar pruebas de recuperación. La lección que me quedo: dos operadores no son dos caminos hasta que alguien ha comparado los mapas de ruta.
 """),
 
+dict(n="84", repo="84-it-showback-chargeback", date="2026-12-26", cat="tools",
+ title_en="A resort group wants to charge its departments for IT, and 12,889 euros of November have no owner",
+ title_es="Un grupo de estaciones de esquí quiere cobrar la IT a sus departamentos, y 12.889 euros de noviembre no tienen dueño",
+ seo_title_en="IT showback and chargeback by cost centre · Iñigo González",
+ seo_title_es="Showback y chargeback por centro de coste · Iñigo González",
+ seo_desc="IT showback and chargeback with FOCUS data: cost by department to the cent, shared services, unit costs and five conditions before charging.",
+ seo_desc_es="Showback y chargeback de IT con datos FOCUS: coste por departamento al céntimo, servicios compartidos, coste unitario y cinco condiciones.",
+ dek_en="The tool, published with fictional data from a group with ski resorts, hotels and shops, shares out 70,517 euros of cloud and licences among 12 departments, and says whether the figures are good enough to charge anybody. For now, they are not.",
+ dek_es="La herramienta, publicada con datos ficticios de un grupo con estaciones de esquí, hoteles y tiendas, reparte 70.517 euros de cloud y licencias entre 12 departamentos y dice si las cifras sirven para cobrar a alguien. De momento, no.",
+ en="""
+The ticketing department of a group with ski resorts spent 12,586 euros of IT in November, 20 % over its budget. On a list of departments in the red it would be the first name, and the wrong one: it sold 38,900 season passes, against 14,200 in October, and each one cost 32 cents of IT instead of 62. Putting those two figures side by side is what the showback tool published with this post does. It is an open-source project that runs on sample data from a fictional company that wants to start charging its departments in January.
+
+Showback is telling each department what it uses. Chargeback is taking it from its budget. The arithmetic is the same, and what changes is how much a mistake costs. The tool shares out a month of Azure, Microsoft 365 and the service desk by cost centre, and then asks whether the result can be put in front of finance.
+
+## The money that belongs to nobody
+
+Of the 70,517.05 euros of November, 81.7 % has an owner. The largest gap is the data platform: 7,558 euros in a resource group with no tag, because everybody uses it and nobody asked for it. The application of the equipment hire shops is tagged CC-230 instead of CC-320, and two digits the wrong way round leave 1,244 euros with no owner. Another 635 still go to a department that has closed.
+
+## The split nobody can defend
+
+Networks, monitoring, containers and backup are shared, and they need a figure to be split with. For the backup, 3,088 euros, there is none. The containers are split with the hours of June, which still count the department that closed. And the online shop, 18 people, pays nothing of the network, because the list of people was made before it was on it. Any of the three is enough for a manager to send the statement back, and to be right.
+
+## The invoice that does not match
+
+The Azure figure matches its invoice to the cent. The one of Microsoft 365 does not: the invoice is 1,420 euros higher than the licence list, so there is something bought that is not on it. If the departments were charged today, nobody would pay for that difference. The review also finds 2,209 euros a month of licences that nobody has.
+
+## Five conditions before charging
+
+The tool gives a plain answer: charging can start when 95 % of the month has an owner, every invoice matches, every split uses current figures, no dispute has been waiting for more than 30 days and every department has somebody who signs. Only the last one is met. Until the five are, the file with the entries for finance is called a draft.
+
+The demo ends in red, with 2 red and 16 amber findings and six decisions. One of the amber ones is in a department that looks fine: the hotels are 15 % under their budget, and each booking costs them 12 % more than in October.
+
+## How to use it with real data
+
+The cost comes from a FOCUS export, the open format for cloud bills that Azure and other providers offer. A converter reads the files already downloaded and connects to nothing. The other file it needs is the list of cost centres that finance has. The rules, the figures for the shared services, the licences, the invoices and what each department sells can be added little by little. It runs on Python with no external dependencies and produces a web report, a page for the meeting with finance, a statement for each department and CSV files with every line and where it went. The departments and the money with no owner always add up to the total, to the cent. The demo data is fictional: the company, the prices and the figures.
+
+## Where it comes from
+
+The tool comes from setting up showback and chargeback of IT cost, working with unit costs, using Azure Cost Management and FOCUS exports, and keeping licence and supplier costs under control. The lesson I keep: show the figures for a few months before charging anybody, because the first statement always comes back with corrections, and it is better if it comes back free.
+""",
+ es="""
+El departamento de venta de forfaits de un grupo de estaciones de esquí gastó en noviembre 12.586 euros de IT, un 20 % más que su presupuesto. En una lista de departamentos en rojo sería el primer nombre, y el equivocado: vendió 38.900 pases de temporada, frente a 14.200 en octubre, y cada uno costó 32 céntimos de IT en lugar de 62. Poner esas dos cifras una al lado de la otra es lo que hace la herramienta de showback publicada con este artículo. Es un proyecto de código abierto que funciona con datos de ejemplo de una empresa ficticia que quiere empezar a cobrar a sus departamentos en enero.
+
+Showback es enseñar a cada departamento lo que usa. Chargeback es quitárselo de su presupuesto. Las cuentas son las mismas, y lo que cambia es lo que cuesta un error. La herramienta reparte por centros de coste un mes de Azure, Microsoft 365 y el service desk, y después pregunta si el resultado se puede poner delante de finanzas.
+
+## El dinero que no es de nadie
+
+De los 70.517,05 euros de noviembre, el 81,7 % tiene dueño. El mayor hueco es la plataforma de datos: 7.558 euros en un grupo de recursos sin etiqueta, porque la usan todos y no la pidió nadie. La aplicación de las tiendas de alquiler de material lleva la etiqueta CC-230 en lugar de CC-320, y dos cifras cambiadas de orden dejan 1.244 euros sin dueño. Otros 635 siguen yendo a un departamento que ya ha cerrado.
+
+## El reparto que nadie puede defender
+
+La red, la monitorización, los contenedores y las copias de seguridad son compartidos, y para repartirlos hace falta una cifra. Para las copias, 3.088 euros, no la hay. Los contenedores se reparten con las horas de junio, que todavía cuentan el departamento que cerró. Y la tienda online, 18 personas, no paga nada de la red, porque la lista de personas se hizo antes de que estuviera en ella. Cualquiera de los tres casos basta para que un responsable devuelva el informe, y con razón.
+
+## La factura que no cuadra
+
+La cifra de Azure coincide con su factura al céntimo. La de Microsoft 365 no: la factura es 1.420 euros más alta que la lista de licencias, así que hay algo comprado que no está en ella. Si se cobrara hoy a los departamentos, esa diferencia no la pagaría nadie. La revisión encuentra también 2.209 euros al mes de licencias que no tiene nadie.
+
+## Cinco condiciones antes de cobrar
+
+La herramienta da una respuesta clara: se puede empezar a cobrar cuando el 95 % del mes tiene dueño, todas las facturas cuadran, cada reparto usa cifras actuales, ninguna reclamación lleva más de 30 días esperando y cada departamento tiene a alguien que firma. Solo se cumple la última. Hasta que se cumplan las cinco, el fichero con los asientos para finanzas se llama borrador.
+
+La demo acaba en rojo, con 2 hallazgos rojos y 16 ámbar y seis decisiones. Uno de los ámbar está en un departamento que parece ir bien: los hoteles gastan un 15 % menos que su presupuesto, y cada reserva les cuesta un 12 % más que en octubre.
+
+## Cómo usarlo con datos reales
+
+El coste sale de una exportación FOCUS, el formato abierto para facturas de cloud que ofrecen Azure y otros proveedores. Un conversor lee los ficheros ya descargados y no se conecta a nada. El otro fichero que hace falta es la lista de centros de coste que tiene finanzas. Las reglas, las cifras para los servicios compartidos, las licencias, las facturas y lo que vende cada departamento se pueden añadir poco a poco. Funciona con Python y sin dependencias externas, y genera un informe web, una página para la reunión con finanzas, un extracto para cada departamento y ficheros CSV con cada línea y adónde ha ido. Los departamentos y el dinero sin dueño suman siempre el total, al céntimo. Los datos de la demo son ficticios: la empresa, los precios y las cifras.
+
+## De dónde sale
+
+La herramienta nace de implantar showback y chargeback del coste de IT, de trabajar con costes unitarios, de usar Azure Cost Management y exportaciones FOCUS, y de controlar el gasto en licencias y proveedores. La lección que me quedo: conviene enseñar las cifras unos meses antes de cobrar a nadie, porque el primer extracto siempre vuelve con correcciones, y es mejor que vuelva cuando todavía es gratis.
+"""),
+
 ]
